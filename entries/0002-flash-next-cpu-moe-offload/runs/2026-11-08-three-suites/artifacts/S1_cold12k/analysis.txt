@@ -1,0 +1,12 @@
+cell dir: ${RUN_DIR}
+seed=0 stream=0 status=ok ovl_tps=n/a window_s=n/a cov=n/a nbr_prefill_s=n/a decode_tps=16.04 prefill_tps=408.8 ttft=29.54 finish=stop predN=494 usage_ct=494 prompt_n=12068 reasn=0 err=None
+seed=1 stream=0 status=ok ovl_tps=n/a window_s=n/a cov=n/a nbr_prefill_s=n/a decode_tps=16.25 prefill_tps=664.9 ttft=18.17 finish=stop predN=504 usage_ct=504 prompt_n=12066 reasn=0 err=None
+seed=2 stream=0 status=ok ovl_tps=n/a window_s=n/a cov=n/a nbr_prefill_s=n/a decode_tps=16.39 prefill_tps=678.4 ttft=17.81 finish=stop predN=522 usage_ct=522 prompt_n=12064 reasn=0 err=None
+prefill_tps median=664.94 min=408.84 max=678.42 n=3
+decode_tps median=16.25 min=16.04 max=16.39 n=3
+ttft_s median=18.17 min=17.81 max=29.54 n=3
+ROWS FAILING ok/reasoning_chunks==0/finish_reason present: 0
+seed0 disk_read_GB=5.10  MemAvail_GB before/after=42.5/42.3  Cached_GB before/after=42.8/42.4  RSS_GB after=12.4 RssFile_GB after=11.2  vram_mb after gpu0/gpu1=19955/27290 power_w=30/36
+seed1 disk_read_GB=0.02  MemAvail_GB before/after=42.3/42.3  Cached_GB before/after=42.4/42.4  RSS_GB after=12.4 RssFile_GB after=11.2  vram_mb after gpu0/gpu1=19955/27290 power_w=31/35
+seed2 disk_read_GB=0.02  MemAvail_GB before/after=42.3/42.3  Cached_GB before/after=42.4/42.5  RSS_GB after=12.4 RssFile_GB after=11.2  vram_mb after gpu0/gpu1=19955/27290 power_w=32/37
+thermal max (hwmon): junction=48 C mem=40 C power_avg=182 W; guard margins: guard mem=42G margin=70.0C 02:11:39 | guard mem=42G margin=66.0C 02:13:00 | guard mem=42G margin=64.0C 02:14:01 | 

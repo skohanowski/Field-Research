@@ -1,0 +1,3 @@
+2026-11-18T00:05:39Z watchdog start engine=llama cap_epoch=1794966096 interval=30 hang_s=300
+2026-11-18T00:06:39Z WATCHDOG TRIP kind=server_died detail=server process/container gone while the run was active
+2026-11-18T00:07:00Z watchdog stop rc=0

@@ -1,0 +1,9 @@
+# Aider model settings for this arm (loaded via benchmark.py --read-model-settings): the entry for the served alias only.
+# Source: the Vulkan arm's settings file (model-settings-vulkan.yml), entry for this alias, copied unchanged.
+- name: openai/local-flash-next-iq3-vulkan
+  edit_format: whole
+  use_repo_map: false
+  use_temperature: 0.0
+  streaming: false
+  use_system_prompt: true
+  reminder: user

@@ -1,0 +1,13 @@
+# Source: E1/events.log: stall detection and the outside actions tried (d: amd-smi, a: /health request, b: /proc status read, c: kernel log read).
+11:54:27.5 STALL detect idle=22s last_srv=b'1'.b'16'.b'845' pb=[7, 8, 0, 0] main=[423393 59.0 R -]
+11:56:27.9 CONTROL stall survived 120 s un-kicked; now kicking
+11:56:27.9 KICK action=d rc=0 dur=0.1s stall_age=143s
+11:57:08.0 action d did NOT resume within 40 s
+11:57:08.1 KICK action=a rc=0 dur=0.0s stall_age=183s
+11:57:48.1 action a did NOT resume within 40 s
+11:57:48.1 KICK action=b rc=0 dur=0.0s stall_age=223s
+11:58:28.2 action b did NOT resume within 40 s
+11:58:28.2 KICK action=c rc=0 dur=0.0s stall_age=263s
+11:59:08.3 action c did NOT resume within 40 s
+11:59:08.3 stall survived all four actions; E4 capture then stop
+11:59:13.4 END hang survived 4 actions

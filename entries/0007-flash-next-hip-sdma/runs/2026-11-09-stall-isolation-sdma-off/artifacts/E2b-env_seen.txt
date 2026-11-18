@@ -1,0 +1,3 @@
+# Source: E2b/AXS/env_seen.txt: HIP_VISIBLE_DEVICES and HSA_* variables read from the server process environment after launch.
+HIP_VISIBLE_DEVICES=0,1
+HSA_ENABLE_SDMA=0

@@ -1,0 +1,41 @@
+# Probe outputs, 2026-11-07, container image 0.31.0+rdna. Probe scripts were not saved; what each letter tested is unknown. Files are shown verbatim (E, F, G omitted: hardware listings and source greps).
+== p1 A  (mtime 2026-11-07 21:43:57 to 21:44:03 for A to D)
+count 0
+peer01 n/a
+peer10 n/a
+== p1 B  (mtime 2026-11-07 21:43:57 to 21:44:03 for A to D)
+count 0
+peer01 n/a
+peer10 n/a
+== p1 C  (mtime 2026-11-07 21:43:57 to 21:44:03 for A to D)
+count 0
+peer01 n/a
+peer10 n/a
+== p1 D  (mtime 2026-11-07 21:43:57 to 21:44:03 for A to D)
+count 0
+peer01 n/a
+peer10 n/a
+== p1 H
+True 0
+== p2 case-W
+0,1 0,1
+count 0
+peer01 n/a
+exit=0
+== p2 case-X
+0,1 0,1
+count 0
+peer01 n/a
+exit=0
+== p2 case-Y
+0,1 None
+count 0
+peer01 n/a
+exit=0
+== p2 case-Z
+None 0,1
+count 0
+peer01 n/a
+exit=0
+== p2 diag (first 4 lines)
+2.12.0+rocm7.14.0 7.14.60850 True 0

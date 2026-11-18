@@ -1,0 +1,1 @@
+local-qwen-27b-vulkan-2gpu

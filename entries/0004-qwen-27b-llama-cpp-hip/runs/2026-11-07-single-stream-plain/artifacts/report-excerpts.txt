@@ -1,0 +1,12 @@
+Lines of the run's summary report that record facts not held in the raw files above (line numbers are the report's).
+
+12k cold prompt from the frozen corpus (CORPUS_SHA256 verified), temp 0, 600-token output, n=3 (fresh seed per run), one server
+start per cell, starts >= 15 min apart (23:01:47, 23:17:00, 23:32:05, 23:47:11 UTC), `-t 8 -tb 8`, GPU1 flag template from
+`bench/start_up.sh` line 6 applied by `$WORK/phaseD/start_cell.sh` (because `check_gpu.sh` needs `rocm-smi`,
+absent in ROCm 10.1; VRAM was checked with amd-smi). Bench tool: `bench_conc.py --conc 1` (same as Phase C), not `bench.py`.
+- llama-bench (`-ngl 99 -p 512,4096 -n 128 -t 8`, GPU1): pp512 476.90, pp4096 459.58, tg128 20.39 t/s (`llamabench.out`).
+GPU1 junction peak 58 C, sampled power 218 W. After each kill: 8-10 W, 16 MB VRAM, no llama-server left running.
+- dmesg step-1 check not clean: 3276 "SVM mapping failed" lines, all from the Phase C start-1 stall earlier that evening, none new
+  during Phase D. No other amdgpu error/fail/reset/ring/lost lines (`dmesg_errfail_all.txt`).
+- Root disk went from 33 GB to 202 GB free during the run: the owner-approved deletion of the vLLM AWQ checkpoint by a parallel
+  operator. An IQ3_XXS download (~60 MB/s) ran concurrently; the 27B model was GPU-resident, so the confound is limited to disk I/O.

@@ -1,0 +1,5 @@
+2026-11-18T00:20:37Z run start label=fn-hip-mtp cap_epoch=1794966997
+2026-11-18T00:20:40Z start_llama.sh rc=0
+2026-11-18T00:21:40Z wait_llama.sh rc=14
+2026-11-18T00:22:22Z stop_llama.sh rc=0
+2026-11-18T00:22:22Z run end outcome=failed (script rc=0)

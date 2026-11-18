@@ -1,0 +1,2 @@
+CMD: python3 $BENCH_CONC --url http://localhost:8400 --tokenize-url http://localhost:8400/tokenize --model local-qwen-27b --prompt-tokens 40000 --conc 2 --runs 1 --max-tokens 1500 --cold --stagger-on-first-token --seed 0 --out $RESULTS/h27-1gpu/cells/interference_2x40k/bench.jsonl
+CMD: python3 $BENCH_CONC --url http://localhost:8400 --tokenize-url http://localhost:8400/tokenize --model local-qwen-27b --prompt-tokens 40000 --conc 2 --runs 1 --max-tokens 1500 --cold --stagger-on-first-token --seed 1 --out $RESULTS/h27-1gpu/cells/interference_2x40k/bench.jsonl

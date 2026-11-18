@@ -1,0 +1,15 @@
+== start.time
+2026-11-07T23:01:47Z launching cell A_plain
+== healthy.time
+2026-11-07T23:01:54Z healthy after ~10 s
+== stopped.time
+2026-11-07T23:04:59Z server gone
+== after_kill.txt
+after kill: vram_mb gpu0=16 gpu1=16 power_w gpu0=8 gpu1=10
+== vram_before.txt
+16 16 8 10
+== corpus_sha.txt
+router.json: OK
+router.py: OK
+tests/conftest.py: OK
+tests/test_disconnect.py: OK

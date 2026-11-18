@@ -1,0 +1,9 @@
+mode=cold body chars=47034 est/real tokens=12002 (tokenize-url)
+conc=4 run=0 wall=12.8s ok=0/4 agg=0.0 t/s (sum tokens/wall) sum-of-streams=0.0 t/s tok/chunk=0.00 chunks reasoning/content=0/0 STATUS=['error', 'error', 'error', 'error'] ERR={'code': 500, 'message': 'decode() failed: vk::Queue::submit: ErrorDeviceLost', 'type': 'server_error'}
+BENCH_FAILED: 4 row(s) not status=ok, 0 of them window_partial (HTTP ok but overlap window < 10s or coverage < 0.9; see status/error/window_s/coverage in $SIDECAR_RUN_DIR/fn-vulkan-mtp/cells/x4_cold/bench.jsonl)
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   4   0  0/4      12.8      0.0      0.0         n/a       n/a       n/a                              n/a
+
+per-conc medians across runs:
+  conc=4: agg n/a t/s, med decode n/a t/s, TTFT p50 n/a s

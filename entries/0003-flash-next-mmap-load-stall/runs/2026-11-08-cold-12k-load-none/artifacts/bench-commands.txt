@@ -1,0 +1,4 @@
+# Source: bench_cmds.txt of the cell. Output paths shown relative to $RESULTS_DIR.
+CMD: python3 $BENCH_CONC --url http://localhost:8400 --tokenize-url http://localhost:8400/tokenize --prompt-tokens 12000 --conc 1 --runs 1 --max-tokens 600 --cold --no-think --seed 0 --out $RESULTS_DIR/flashnext-c4-loadmode-20261108T2030Z/L0_none/bench.jsonl
+CMD: python3 $BENCH_CONC --url http://localhost:8400 --tokenize-url http://localhost:8400/tokenize --prompt-tokens 12000 --conc 1 --runs 1 --max-tokens 600 --cold --no-think --seed 1 --out $RESULTS_DIR/flashnext-c4-loadmode-20261108T2030Z/L0_none/bench.jsonl
+CMD: python3 $BENCH_CONC --url http://localhost:8400 --tokenize-url http://localhost:8400/tokenize --prompt-tokens 12000 --conc 1 --runs 1 --max-tokens 600 --cold --no-think --seed 2 --out $RESULTS_DIR/flashnext-c4-loadmode-20261108T2030Z/L0_none/bench.jsonl

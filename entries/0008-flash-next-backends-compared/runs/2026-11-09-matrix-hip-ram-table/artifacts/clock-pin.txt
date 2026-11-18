@@ -1,0 +1,53 @@
+# GPU clock-pin records of the matrix, verbatim. File modification time of both source files: 2026-11-09 19:41 UTC.
+
+## before
+== card0
+-- power_dpm_force_performance_level
+auto
+-- pp_dpm_sclk
+S: 0Mhz *
+1: 500Mhz 
+2: 2570Mhz 
+-- pp_dpm_mclk
+0: 96Mhz *
+1: 456Mhz 
+2: 673Mhz 
+3: 1000Mhz 
+== card1
+-- power_dpm_force_performance_level
+auto
+-- pp_dpm_sclk
+S: 0Mhz *
+1: 500Mhz 
+2: 2570Mhz 
+-- pp_dpm_mclk
+0: 96Mhz *
+1: 456Mhz 
+2: 673Mhz 
+3: 1000Mhz 
+
+## after
+== card0
+-- power_dpm_force_performance_level
+manual
+-- pp_dpm_sclk
+S: 0Mhz *
+1: 500Mhz 
+2: 2570Mhz 
+-- pp_dpm_mclk
+0: 96Mhz *
+1: 456Mhz 
+2: 673Mhz 
+3: 1000Mhz 
+== card1
+-- power_dpm_force_performance_level
+manual
+-- pp_dpm_sclk
+S: 0Mhz *
+1: 500Mhz 
+2: 2570Mhz 
+-- pp_dpm_mclk
+0: 96Mhz *
+1: 456Mhz 
+2: 673Mhz 
+3: 1000Mhz 

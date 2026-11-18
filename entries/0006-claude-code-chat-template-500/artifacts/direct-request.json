@@ -1,0 +1,1 @@
+{"model":"local-flash-next","max_tokens":64,"messages":[{"role":"user","content":"What is the weather in Paris right now? Use the tool."}],"tools":[{"name":"get_weather","description":"Get current weather for a city","input_schema":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"]}}],"tool_choice":{"type":"auto"}}

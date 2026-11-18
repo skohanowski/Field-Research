@@ -1,0 +1,26 @@
+captured_utc=2026-11-18T12:46:40Z epoch=1795006000 host=<host> label=fn-vulkan-mtp backend=vulkan
+uptime:  12:46:40 up 9 days, 16:25,  9 users,  load average: 0.24, 0.39, 0.30
+kernel: Linux 6.8.0-149-generic #149-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:21:10 UTC 2026 x86_64
+uptime_s=836726.51
+gpu_performance_level (left as found, NOT changed by this night's scripts):
+  card0 pci=0000:01:00.0 power_dpm_force_performance_level=auto pp_dpm_sclk_active=S: 0Mhz *;
+  card1 pci=0000:02:00.0 power_dpm_force_performance_level=auto pp_dpm_sclk_active=S: 0Mhz *;
+gpu_vram_mb_sysfs(pci order)=16 16 gpu_power_w_publisher=14 14
+publisher: {"schema": 1, "host": "<host>", "timestamp": 1795006000.6900492, "monotonic": 836726.579, "ok": true, "missing_gpus": [], "hottest_c": 48.0, "gpus": [{"pci": "0000:01:00.0", "temps_c": {"edge": 35.0, "junction": 38.0, "mem": 46.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 14.0, "busy_pct": 0}, {"pci": "0000:02:00.0", "temps_c": {"edge": 36.0, "junction": 39.0, "mem": 48.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 14.0, "busy_pct": 0}]}
+sudo_n_dmesg: available
+vram.sh(sudo -n amd-smi): 16 16 14 14
+meminfo: MemTotal: 48736140 kB MemAvailable: 42562756 kB Cached: 40027020 kB 
+core_pattern=$CORE_DIR/core.%e.%p.%t ulimit_c=0
+binary=$LLAMA_VK_SRC/build/bin/llama-server sha256=8f88bf1eb00350af83332c5bd6a1bae0a32e2bcec0b274d7721f5250a20bff9e
+git_head=6ef57cca0890d25e883a918bfc047ce42743434f dirty_entries=0
+cmake_backend: GGML_HIP:BOOL=OFF GGML_VULKAN:BOOL=ON 
+model_file[fn]: 10946618 bytes mtime=2026-11-07 23:50:18.702777551 +0000 $MODEL_DIR/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf
+  shard  
+  shard 10946618 Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf
+  shard 49946027488 Qwen3.8-Flash-Next-UD-IQ3_XXS-00002-of-00004.gguf
+  shard 4869325888 Qwen3.8-Flash-Next-UD-IQ3_XXS-00003-of-00004.gguf
+  shard 28800138432 Qwen3.8-Flash-Next-UD-IQ3_XXS-00004-of-00004.gguf
+vulkaninfo map (idx bus name):
+  0 1 AMD Radeon Pro V620 (RADV NAVI21)
+  1 2 AMD Radeon Pro V620 (RADV NAVI21)
+  2 - llvmpipe (LLVM 20.1.2, 256 bits)

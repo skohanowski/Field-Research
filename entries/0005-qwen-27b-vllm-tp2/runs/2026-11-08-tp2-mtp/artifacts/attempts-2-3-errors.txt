@@ -1,0 +1,11 @@
+# attempt 2 (03:41:46Z, KV dtype fp8, VLLM_RDNA_AR unchanged): lines of V1_attempt2_fp8.log
+44:(Worker pid=178) WARNING 11-08 03:43:02 [rdna_all_reduce.py:226] rdna_ar: disabled for this group -- init failed on some rank: ['rdna_ar: peer access to device 1: invalid device ordinal']
+45:(Worker pid=177) WARNING 11-08 03:43:02 [rdna_all_reduce.py:226] rdna_ar: disabled for this group -- init failed on some rank: ['rdna_ar: peer access to device 1: invalid device ordinal']
+82:(Worker pid=177) ERROR 11-08 03:43:02 [multiproc_executor.py:952] torch.AcceleratorError: CUDA error: invalid device ordinal
+120:(Worker pid=178) ERROR 11-08 03:43:02 [multiproc_executor.py:952] torch.AcceleratorError: CUDA error: invalid device ordinal
+250:RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+
+# attempt 3 (03:56:55Z, KV dtype fp8, VLLM_RDNA_AR=0): lines of V1_attempt3_rdnaar0.log
+126:(Worker_TP0 pid=102) ERROR 11-08 03:57:53 [multiproc_executor.py:952] ValueError: Selected backend AttentionBackendEnum.RDNA_ATTN is not valid for this configuration. Reason: ['kv_cache_dtype not supported']
+198:(Worker_TP1 pid=103) ERROR 11-08 03:57:53 [multiproc_executor.py:952] ValueError: Selected backend AttentionBackendEnum.RDNA_ATTN is not valid for this configuration. Reason: ['kv_cache_dtype not supported']
+323:RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}

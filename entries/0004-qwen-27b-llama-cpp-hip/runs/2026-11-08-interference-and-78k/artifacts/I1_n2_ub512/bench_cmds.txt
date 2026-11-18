@@ -1,0 +1,2 @@
+CMD: python3 ${BENCH_DIR}/bench_conc.py --url http://localhost:8102 --tokenize-url http://localhost:8102/tokenize --prompt-tokens 40000 --conc 2 --runs 1 --max-tokens 1500 --cold --stagger-on-first-token --seed 0 --out ${RESULTS_DIR}/I1_n2_ub512/bench.jsonl
+CMD: python3 ${BENCH_DIR}/bench_conc.py --url http://localhost:8102 --tokenize-url http://localhost:8102/tokenize --prompt-tokens 40000 --conc 2 --runs 1 --max-tokens 1500 --cold --stagger-on-first-token --seed 1 --out ${RESULTS_DIR}/I1_n2_ub512/bench.jsonl

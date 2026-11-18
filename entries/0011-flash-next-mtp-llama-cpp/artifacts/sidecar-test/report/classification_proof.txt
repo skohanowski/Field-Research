@@ -1,0 +1,178 @@
+classification proof, run 2026-11-18T12:24:43Z on a scratch copy ($SCRATCH_DIR): classify_run.sh + common.sh, synthetic launch_epoch/vram_before/sampler/server.log/bench.jsonl/stopping. COVER_S=120. No memory threshold exists any more.
+case: ok: MTP context created, drafted 30 accepted 20, memory record complete
+OUTCOME=ok
+REASON=incoming reason; MTP verified from log and rows: draft context created, drafted=30 accepted=20
+MEMREC=complete
+run_notes.md memory lines:
+- VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[30500, 30600]
+- GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[1020, 14]
+- sampler: 4 samples (4 healthy), coverage 30..120 s of 130 s, max gap 30 s
+memory record: complete
+PASS (outcome ok, memory record complete)
+
+case: zero drafts: context created, drafted 0 accepted 0 -> partial
+OUTCOME=partial
+REASON=MTP draft context created but drafted=0 accepted=0 (both must be above zero); incoming reason
+MEMREC=complete
+run_notes.md memory lines:
+- VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[30500, 30600]
+- GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[1020, 14]
+- sampler: 4 samples (4 healthy), coverage 30..120 s of 130 s, max gap 30 s
+memory record: complete
+PASS (outcome partial, memory record complete)
+
+case: drafted 30 but accepted 0 -> partial
+OUTCOME=partial
+REASON=MTP draft context created but drafted=30 accepted=0 (both must be above zero); incoming reason
+MEMREC=complete
+run_notes.md memory lines:
+- VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[30500, 30600]
+- GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[1020, 14]
+- sampler: 4 samples (4 healthy), coverage 30..120 s of 130 s, max gap 30 s
+memory record: complete
+PASS (outcome partial, memory record complete)
+
+case: load failure incl. out of memory (run_llama.sh passes failed) -> stays failed
+OUTCOME=failed
+REASON=incoming reason
+MEMREC=complete
+run_notes.md memory lines:
+- VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[30500, 30600]
+- GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[1020, 14]
+- sampler: 4 samples (4 healthy), coverage 30..120 s of 130 s, max gap 30 s
+memory record: complete
+PASS (outcome failed, memory record complete)
+
+case: load failure with no memory files at all -> failed, record incomplete
+OUTCOME=failed
+REASON=incoming reason
+MEMREC=incomplete (no vram_before.txt; no usable pre-start VRAM value; no usable pre-start GTT value; no sampler.log; no usable launch_epoch.txt (cannot check sampler coverage))
+run_notes.md memory lines:
+- VRAM used: pre-start MiB per card=unavailable; peak MiB per card=unavailable
+- GTT used: pre-start MiB per card=unavailable; peak MiB per card=unavailable
+- sampler: 0 samples (0 healthy), coverage none s of unknown s, max gap 0 s
+memory record: incomplete (no vram_before.txt; no usable pre-start VRAM value; no usable pre-start GTT value; no sampler.log; no usable launch_epoch.txt (cannot check sampler coverage))
+PASS (outcome failed, memory record incomplete)
+
+case: incomplete memory record (one sample without GTT value), drafts present -> still ok, incomplete line visible
+OUTCOME=ok
+REASON=incoming reason; MTP verified from log and rows: draft context created, drafted=30 accepted=20
+MEMREC=incomplete (1 sample(s) without a valid GTT value)
+run_notes.md memory lines:
+- VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[100, 100]
+- GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[20, 14]
+- sampler: 3 samples (3 healthy), coverage 30..90 s of 130 s, max gap 30 s
+memory record: incomplete (1 sample(s) without a valid GTT value)
+PASS (outcome ok, memory record incomplete)
+
+case: sampler died after 60 s of a 4000 s run, drafts present -> ok, incomplete line
+OUTCOME=ok
+REASON=incoming reason; MTP verified from log and rows: draft context created, drafted=30 accepted=20
+MEMREC=incomplete (last sample at 60 s but the server stop was at 4000 s (> 120 s): sampler stopped before the run ended)
+run_notes.md memory lines:
+- VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[100, 100]
+- GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[20, 14]
+- sampler: 2 samples (1 healthy), coverage 30..60 s of 4000 s, max gap 30 s
+memory record: incomplete (last sample at 60 s but the server stop was at 4000 s (> 120 s): sampler stopped before the run ended)
+PASS (outcome ok, memory record incomplete)
+
+case: huge GTT rise (9 GB) with drafts -> still ok (no memory threshold), peak reported
+OUTCOME=ok
+REASON=incoming reason; MTP verified from log and rows: draft context created, drafted=30 accepted=20
+MEMREC=complete
+run_notes.md memory lines:
+- VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[100, 100]
+- GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[9000, 14]
+- sampler: 4 samples (4 healthy), coverage 30..120 s of 130 s, max gap 30 s
+memory record: complete
+PASS (outcome ok, memory record complete)
+
+case: base run: ok, memory recorded
+OUTCOME=ok
+REASON=incoming reason
+MEMREC=complete
+run_notes.md memory lines:
+- VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[100, 100]
+- GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[3500, 14]
+- sampler: 4 samples (4 healthy), coverage 30..120 s of 130 s, max gap 30 s
+memory record: complete
+PASS (outcome ok, memory record complete)
+
+case: base run showing speculative lines/drafts -> partial (unchanged rule)
+OUTCOME=partial
+REASON=base run is not clean: speculative lines in server.log=3, drafted tokens in rows=30; incoming reason
+MEMREC=complete
+run_notes.md memory lines:
+- VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[30500, 30600]
+- GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[1020, 14]
+- sampler: 4 samples (4 healthy), coverage 30..120 s of 130 s, max gap 30 s
+memory record: complete
+PASS (outcome partial, memory record complete)
+
+case: sampler lines without VRAM field -> ok, record incomplete
+OUTCOME=ok
+REASON=incoming reason; MTP verified from log and rows: draft context created, drafted=30 accepted=20
+MEMREC=incomplete (4 sample(s) without a valid VRAM value)
+run_notes.md memory lines:
+- VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 16]
+- GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[1020, 14]
+- sampler: 4 samples (4 healthy), coverage 30..120 s of 130 s, max gap 30 s
+memory record: incomplete (4 sample(s) without a valid VRAM value)
+PASS (outcome ok, memory record incomplete)
+
+case: no pre-start GTT value -> ok, record incomplete
+OUTCOME=ok
+REASON=incoming reason; MTP verified from log and rows: draft context created, drafted=30 accepted=20
+MEMREC=incomplete (no usable pre-start GTT value)
+run_notes.md memory lines:
+- VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[30500, 30600]
+- GTT used: pre-start MiB per card=unavailable; peak MiB per card=[1020, 14]
+- sampler: 4 samples (4 healthy), coverage 30..120 s of 130 s, max gap 30 s
+memory record: incomplete (no usable pre-start GTT value)
+PASS (outcome ok, memory record incomplete)
+
+case: no stopping marker -> ok, record incomplete
+OUTCOME=ok
+REASON=incoming reason; MTP verified from log and rows: draft context created, drafted=30 accepted=20
+MEMREC=incomplete (no stopping marker (cannot check sampler coverage of the run))
+run_notes.md memory lines:
+- VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[30500, 30600]
+- GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[1020, 14]
+- sampler: 4 samples (4 healthy), coverage 30..120 s of unknown s, max gap 30 s
+memory record: incomplete (no stopping marker (cannot check sampler coverage of the run))
+PASS (outcome ok, memory record incomplete)
+
+case: sampler stuck 1440 s mid-run -> ok, record incomplete
+OUTCOME=ok
+REASON=incoming reason; MTP verified from log and rows: draft context created, drafted=30 accepted=20
+MEMREC=incomplete (sampler gap of 1440 s between samples (> 120 s) or times not increasing)
+run_notes.md memory lines:
+- VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[100, 100]
+- GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[20, 14]
+- sampler: 4 samples (4 healthy), coverage 30..1530 s of 1560 s, max gap 1440 s
+memory record: incomplete (sampler gap of 1440 s between samples (> 120 s) or times not increasing)
+PASS (outcome ok, memory record incomplete)
+
+case: sampler started 600 s after launch -> ok, record incomplete
+OUTCOME=ok
+REASON=incoming reason; MTP verified from log and rows: draft context created, drafted=30 accepted=20
+MEMREC=incomplete (first sample at 600 s after launch (> 120 s): sampler started late)
+run_notes.md memory lines:
+- VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[100, 100]
+- GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[20, 14]
+- sampler: 2 samples (2 healthy), coverage 600..630 s of 660 s, max gap 30 s
+memory record: incomplete (first sample at 600 s after launch (> 120 s): sampler started late)
+PASS (outcome ok, memory record incomplete)
+
+case: long run, 100 samples, full coverage -> ok, complete
+OUTCOME=ok
+REASON=incoming reason; MTP verified from log and rows: draft context created, drafted=30 accepted=20
+MEMREC=complete
+run_notes.md memory lines:
+- VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[100, 100]
+- GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[1020, 14]
+- sampler: 100 samples (100 healthy), coverage 30..3000 s of 3010 s, max gap 30 s
+memory record: complete
+PASS (outcome ok, memory record complete)
+
+TOTAL FAILS: 0

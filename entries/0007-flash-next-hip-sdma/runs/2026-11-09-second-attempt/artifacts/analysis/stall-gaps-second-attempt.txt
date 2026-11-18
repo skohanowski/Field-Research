@@ -1,0 +1,10 @@
+# Output of analysis/align_ticks.py on this run's launch_epoch.txt, server.log and sampler.log (the server and sampler logs are not copied).
+# Gaps are intervals above 15 s between consecutive main-thread log lines; the sampler is a 30 s loop (its period in this run: 30.143 s).
+stall ends (gap>15s, main-thread line): 103
+residual stall_end - sampler t= stamp (s): median 0.95 p10 0.40 p90 1.68; |r|<1.5s: 88
+synthetic grid period 30.000: best hits (13, 12.9)
+synthetic grid period 30.143: best hits (101, 29.1)
+synthetic grid period 30.300: best hits (11, 23.4)
+first half 52 best (hits,offset) (51, -1.1)
+second half 51 best (hits,offset) (49, -1.15)
+gap / 30.14 s rounded: [(1, 38), (2, 44), (3, 20), (4, 1)]

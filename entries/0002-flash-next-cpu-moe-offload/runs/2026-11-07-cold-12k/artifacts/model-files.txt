@@ -1,0 +1,15 @@
+Model files of the run: <models>/UD-Q3_K_XL/ (listing taken 2026-11-07 21:45:22 UTC; sizes in bytes)
+10946618      Qwen3.8-Flash-Next-UD-Q3_K_XL-00001-of-00004.gguf
+49742117248   Qwen3.8-Flash-Next-UD-Q3_K_XL-00002-of-00004.gguf
+10911746208   Qwen3.8-Flash-Next-UD-Q3_K_XL-00003-of-00004.gguf
+28800138432   Qwen3.8-Flash-Next-UD-Q3_K_XL-00004-of-00004.gguf
+total         89464948506 bytes (83.32 GiB)
+Hashes were not computed.
+
+Other facts recorded in the same listing (step 0 of the run):
+  llama.cpp source commit (HEAD of the build tree): f7591a6a01f9273de03331732bdc0b39721168be
+  llama-server --version: 0.9.0-dev (build 12190, commit f7591a6a0), built with GNU 13.3.0 for Linux x86_64
+  memory (free -g): total 46, used 3, free 41, buff/cache 2, available 43, swap 0
+  root filesystem: ext4 on a QEMU virtual disk (400G, non-rotational flag 0), 33G available
+  vm.swappiness=60, vm.overcommit_memory=0
+Working-tree cleanliness and the binary hash were not recorded.

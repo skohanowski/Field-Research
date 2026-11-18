@@ -1,0 +1,35 @@
+# Evidence at the watchdog trip (08:14:34Z) and the stop of the server (08:14:44Z to 08:14:49Z). Source files are in the run's hang2/ folder.
+
+
+== NOTE.txt
+second hang at ~08:09:30Z last token change; watchdog tripped 08:14:34Z
+
+== metrics.txt (selected counters)
+llamacpp:prompt_tokens_total 804655
+llamacpp:prompt_tokens_cached_total 71682
+llamacpp:tokens_predicted_total 228390
+llamacpp:n_decode_total 58079
+llamacpp:n_tokens_max 28632
+llamacpp:requests_processing 4
+
+== slots.json (id, is_processing, n_prompt_tokens, n_prompt_tokens_processed, n_prompt_tokens_cache)
+slot 0 processing=True n_prompt_tokens=2923 processed=4 cache=1922
+slot 1 processing=True n_prompt_tokens=5131 processed=4589 cache=0
+slot 2 processing=True n_prompt_tokens=27787 processed=25619 cache=0
+slot 3 processing=True n_prompt_tokens=3332 processed=4 cache=2194
+
+== top.txt (per thread; user column omitted)
+top - 08:14:34 up 11:53,  4 users,  load average: 1.02, 1.01, 1.00
+Threads:  22 total,   1 running,  21 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  6.1 us,  0.6 sy,  0.0 ni, 93.3 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :  47593.9 total,   3820.8 free,   7434.7 used,  38106.4 buff/cache     
+PID PR NI VIRT RES SHR S %CPU %MEM TIME+ COMMAND
+283786 20 0 149.7g 7.6g 5.7g R 99.9 16.3 176:48.95 llama-s+
+283789 20 0 149.7g 7.6g 5.7g S 0.0 16.3 0:00.30 llama-s+
+283790 20 0 149.7g 7.6g 5.7g S 0.0 16.3 0:00.00 llama-s+
+
+== stop_arm.out and docker_stop.txt
+2026-11-09T08:14:49Z server gone
+after kill: vram_mb gpu0=16 gpu1=16 power_w gpu0=9 gpu1=10
+guard mem=43G margin=62.0C 08:15:09
+<container>

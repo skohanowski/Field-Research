@@ -1,0 +1,5 @@
+Lines of the run's summary report that record facts not held in the raw files above (line numbers are the report's).
+
+**78k single stream** (`-c 98304`, 1 slot, n=3). Prompts were 77.5k tokens, not 78,000: the tool sizes the body only.
+- **Concurrent HF download:** limited effect. The model was already in the page cache (health in about 10 s) and GPU-resident.
+**Thermals:** GPU1 junction peaked at 77 C, memory at 70 C, power 252 W against the 250 W cap. The lowest junction margin the guard printed was 42 C. The publisher was ok in every snapshot. Starts were at 00:02:16, 00:17:22, 00:32:28, 00:47:34, 01:02:39 and 01:18:03 UTC (at least 15 minutes apart).

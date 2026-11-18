@@ -1,0 +1,11 @@
+{
+  "_note": "Message roles of the first request in the Claude Code session transcript (transcript lines 19-21: two logged message blobs and the request record). The transcript is not published: it holds account identifiers and the full prompt text. Only roles and positions are kept here. The request body as sent on the wire was not saved.",
+  "client_version": "2.1.319",
+  "model": "local-flash-next",
+  "system_parameter_blocks": 2,
+  "messages": [
+    {"index": 0, "role": "user", "content_blocks": 4},
+    {"index": 1, "role": "system", "content_blocks": 1, "begins_with": "# Environment"}
+  ],
+  "cache_control_paths": ["system[0]", "system[1]", "messages[1].content[0]"]
+}

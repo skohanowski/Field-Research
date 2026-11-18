@@ -1,0 +1,2 @@
+# Last line of the aider run log (run.log, 5.5 MB, not copied). The wrapper appends it after benchmark.py returns or is killed.
+WALL_SECONDS=6037 EXIT=137

@@ -1,0 +1,3 @@
+start.time: 2026-11-08T00:02:16Z launching cell I1_n2_ub512
+healthy.time: 2026-11-08T00:02:23Z healthy after ~10 s
+stopped.time: 2026-11-08T00:15:37Z server gone

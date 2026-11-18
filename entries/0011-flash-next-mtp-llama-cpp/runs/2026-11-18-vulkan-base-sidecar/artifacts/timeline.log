@@ -1,0 +1,15 @@
+2026-11-18T12:29:15Z run start label=fn-vulkan-base cap_epoch=1795010715
+2026-11-18T12:29:17Z start_llama.sh rc=0
+2026-11-18T12:30:18Z wait_llama.sh rc=0
+2026-11-18T12:30:19Z cell single12k_cold start
+2026-11-18T12:31:54Z cell single12k_cold rc=0
+2026-11-18T12:31:54Z cell single12k_warm start
+2026-11-18T12:33:17Z cell single12k_warm rc=0
+2026-11-18T12:33:17Z cell x4_cold start
+2026-11-18T12:37:47Z cell x4_cold rc=0
+2026-11-18T12:37:47Z cell x4_warm start
+2026-11-18T12:40:52Z cell x4_warm rc=0
+2026-11-18T12:40:52Z cell interference_2x40k start
+2026-11-18T12:46:18Z cell interference_2x40k rc=0
+2026-11-18T12:46:40Z stop_llama.sh rc=0
+2026-11-18T12:46:40Z run end outcome=ok (script rc=0)

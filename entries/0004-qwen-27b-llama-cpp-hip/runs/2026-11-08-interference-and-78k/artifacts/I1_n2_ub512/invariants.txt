@@ -1,0 +1,22 @@
+PASS server pid 34664 alive
+PASS process exe = ${LLAMA_SRC}/build/bin/llama-server
+binary_sha256 1bbc6b98f3f4d402090e6c1465e59962a5cb3bd5500455e258976ec7c169adcf
+PASS git HEAD 70cf1e718b0e10576a474d03779f989635f30975
+70cf1e718 Port local patches: tool-arg any-order parsing and json-schema degradation
+186eab1cb ci: fix build-cmake-pkg ccache (#31705)
+PASS source tree clean
+PASS patch commit present (HEAD subject: Port local patches: tool-arg any-order parsing and json-schema degradation)
+PASS binary mtime >= HEAD commit time
+PASS cmdline flags as intended (spec=draft-mtp nmax=2 batch=[] np=2 c=196608 cram=0)
+props: total_slots=2 n_ctx=196608 build_info=b12162-70cf1e718 model_alias=<models>/Qwen3.8-27B-UD-Q4_K_XL.gguf temp=0.20000000298023224
+props speculative.types=none
+PASS props total_slots==2 and n_ctx==196608
+PASS device line ROCm0 in server log: 0.03.124.300 W resolve_fused_ops: layer 3 is assigned to device ROCm0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing suppor
+PASS no ROCm1 device in server log
+log-slots: 0.04.469.257 I srv    load_model: initializing, n_slots = 2, n_ctx_slot = 196608, kv_unified = 'true'
+log-kv: 0.04.469.257 I srv    load_model: initializing, n_slots = 2, n_ctx_slot = 196608, kv_unified = 'true'
+log-spec: 0.03.419.525 I common_speculative_init_result: creating MTP draft context against the target model '<models>/Qwen3.8-27B-UD-Q4_K_XL.gguf'
+vram_mb gpu0=16 gpu1=25850 power_w gpu0=8 gpu1=9 (before: 16 16 9 10)
+PASS VRAM rose on GPU1 (0000:02:00.0) only: gpu1=25850 MB, gpu0=16 MB
+PASS corpus sha256 verified (prompts/CORPUS_SHA256)
+PASS publisher ok

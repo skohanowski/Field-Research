@@ -1,0 +1,17 @@
+# Source: server.log of the cell, selected lines with their line numbers. Model path scrubbed.
+2: 0.00.050.569 I cmn  common_param: common_params_print_info: build 12190 (f7591a6a0) with GNU 13.3.0 for Linux x86_64
+5: 0.00.051.507 I cmn  common_param:   - ROCm0   : AMD Radeon Pro V620 (30704 MiB, 30676 MiB free)
+6: 0.00.051.832 I cmn  common_param:   - ROCm1   : AMD Radeon Pro V620 (30704 MiB, 30676 MiB free)
+7: 0.00.051.840 I cmn  common_param:   - CPU     : AMD Ryzen Threadripper PRO 3945WX 12-Cores (47593 MiB, 47593 MiB free)
+8: 0.00.051.951 I cmn  common_param: system_info: n_threads = 8 (n_threads_batch = 8) / 16 | ROCm : NO_VMM = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1
+12: 0.00.056.472 I srv    load_model: loading model '$MODEL_DIR/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf'
+18: 0.00.568.452 I common_memory_breakdown_print: |   - ROCm0 (Pro V620)   | 30704 = 30530 + (26673 = 25734 +     317 +     621) +      -26499 |
+19: 0.00.568.453 I common_memory_breakdown_print: |   - ROCm1 (Pro V620)   | 30704 = 30530 + (27126 = 26044 +     311 +     771) +      -26952 |
+186: 0.00.891.845 I load_tensors: loading model tensors, this can take a while... (load_mode = none)
+187: 0.00.891.970 I add: tensor per_layer_token_embd.weight (size = 27465 MiB) lazy read enabled
+188: 0.00.900.783 I load_tensors: enabling prefetch for 'per_layer_token_embd.weight'
+191: 0.01.759.651 I load_tensors: offloaded 49/49 layers to GPU
+192: 0.01.759.656 I load_tensors:        ROCm0 model buffer size = 25734.67 MiB
+193: 0.01.759.657 I load_tensors:        ROCm1 model buffer size = 26044.00 MiB
+194: 0.01.759.658 I load_tensors:    ROCm_Host model buffer size =   497.31 MiB
+195: 0.01.759.659 I load_tensors:   CPU_Mapped model buffer size = 27465.95 MiB

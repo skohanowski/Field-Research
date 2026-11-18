@@ -1,0 +1,13 @@
+label=fn-hip-mtp backend=hip gpus=2 mtp=on sdma=0 alias=local-flash-next-iq3
+env: LD_LIBRARY_PATH=$LLAMA_HIP_SRC/build/bin HIP_VISIBLE_DEVICES=0,1 HSA_ENABLE_SDMA=0
+binary=$LLAMA_HIP_SRC/build/bin/llama-server sha256=9f0a8c1da76e9b36a4e85e2a5fe65a10ab7c20ba58621c8f6c20a1bf46bcc0d3
+git_head=6ef57cca0890d25e883a918bfc047ce42743434f dirty_entries=0
+model=$MODEL_DIR/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf model_key=fn
+model_file 10946618 bytes mtime=2026-11-07 23:50:18.702777551 +0000 $MODEL_DIR/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf
+model_file 49946027488 bytes mtime=2026-11-08 00:22:19.884999966 +0000 $MODEL_DIR/Qwen3.8-Flash-Next-UD-IQ3_XXS-00002-of-00004.gguf
+model_file 4869325888 bytes mtime=2026-11-07 23:54:51.602620446 +0000 $MODEL_DIR/Qwen3.8-Flash-Next-UD-IQ3_XXS-00003-of-00004.gguf
+model_file 28800138432 bytes mtime=2026-11-08 00:14:17.829996018 +0000 $MODEL_DIR/Qwen3.8-Flash-Next-UD-IQ3_XXS-00004-of-00004.gguf
+model_sha256=not re-hashed
+core_pattern=$CORE_DIR/core.%e.%p.%t ulimit_c=0 (core dumps not enabled by this script)
+HIP_VISIBLE_DEVICES=0,1
+HSA_ENABLE_SDMA=0

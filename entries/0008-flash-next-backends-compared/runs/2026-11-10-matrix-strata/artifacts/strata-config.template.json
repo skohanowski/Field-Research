@@ -1,0 +1,30 @@
+{
+  "exe": "@STRATA_SRC@/build-hip/strata",
+  "args": [
+    "--pack", "@STRATA_PACK@",
+    "--native", "@MODEL_DIR@/@MODEL_FILE@",
+    "--mmap-experts",
+    "--ple-io", "ram",
+    "--kv", "int8",
+    "--max-context", "49152",
+    "--expert-profile", "@EXPERT_PROFILE@",
+    "--expert-cache", "auto",
+    "--prefill", "512",
+    "--spec", "4"
+  ],
+  "cwd": "@STRATA_SRC@",
+  "tokenizer": "@STRATA_PACK@/tokenizer",
+  "model_name": "strata-ud-iq3_xxs-smoke",
+  "gpu": "0,1",
+  "layer_split": "auto",
+  "mtp": false,
+  "env": {
+    "LD_LIBRARY_PATH": "@ROCM_LIB@",
+    "STRATA_HIP_ADAPT_KERNEL_COPY": "1"
+  },
+  "log": "@RUN_DIR@/strata-engine.log",
+  "host": "@BIND_HOST@",
+  "port": @PORT@,
+  "backend": "hip",
+  "parallel": 4
+}

@@ -1,0 +1,11 @@
+# Client commands as run, one per seed (paths replaced by variables). Source: x4/bench_cmds.txt of the run. Each call writes to the file named by --out.
+CMD: python3 $BENCH_CONC --url http://localhost:8400 --tokenize-url http://localhost:8400/tokenize --model local-qwen-27b --prompt-tokens 12000 --conc 4 --runs 1 --max-tokens 400 --no-think --cold --seed 0 --out $RESULTS_DIR/x4/bench_cold.jsonl
+CMD: python3 $BENCH_CONC --url http://localhost:8400 --tokenize-url http://localhost:8400/tokenize --model local-qwen-27b --prompt-tokens 12000 --conc 4 --runs 1 --max-tokens 400 --no-think --cold --seed 1 --out $RESULTS_DIR/x4/bench_cold.jsonl
+CMD: python3 $BENCH_CONC --url http://localhost:8400 --tokenize-url http://localhost:8400/tokenize --model local-qwen-27b --prompt-tokens 12000 --conc 4 --runs 1 --max-tokens 400 --no-think --cold --seed 2 --out $RESULTS_DIR/x4/bench_cold.jsonl
+CMD: python3 $BENCH_CONC --url http://localhost:8400 --tokenize-url http://localhost:8400/tokenize --model local-qwen-27b --prompt-tokens 12000 --conc 4 --runs 1 --max-tokens 400 --no-think --warm --seed 0 --out $RESULTS_DIR/x4/bench_warm.jsonl  [ PRIMER]
+CMD: python3 $BENCH_CONC --url http://localhost:8400 --tokenize-url http://localhost:8400/tokenize --model local-qwen-27b --prompt-tokens 12000 --conc 4 --runs 1 --max-tokens 400 --no-think --warm --seed 1 --out $RESULTS_DIR/x4/bench_warm.jsonl
+CMD: python3 $BENCH_CONC --url http://localhost:8400 --tokenize-url http://localhost:8400/tokenize --model local-qwen-27b --prompt-tokens 12000 --conc 4 --runs 1 --max-tokens 400 --no-think --warm --seed 2 --out $RESULTS_DIR/x4/bench_warm.jsonl
+CMD: python3 $BENCH_CONC --url http://localhost:8400 --tokenize-url http://localhost:8400/tokenize --model local-qwen-27b --prompt-tokens 12000 --conc 4 --runs 1 --max-tokens 400 --no-think --warm --seed 3 --out $RESULTS_DIR/x4/bench_warm.jsonl
+# Scrubbed: the loopback address written as localhost (the originals used the numeric loopback address); client and results paths replaced by $BENCH_CONC and $RESULTS_DIR.
+# All seven calls returned exit code 0 (x4/bench_rc.txt: cold0 cold1 cold2 warm0 PRIMER warm1 warm2 warm3, each rc=0).
+# Start times (UTC, 2026-11-09, from the client rows' start epochs): cold0 08:48:18, cold1 08:50:45, cold2 08:53:12, warm0 (primer) 08:55:34, warm1 08:57:57, warm2 08:59:21, warm3 08:59:56.

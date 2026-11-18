@@ -1,0 +1,10 @@
+cell dir: B_mtp_n3
+seed  prompt prefill/s  decode/s   TTFT s   predN  usage draftN acc      reasn finish status  sha256[:12]
+0      12068     421.9     34.69    28.68     517    517    552 0.601        0 stop   ok      6f8876490222
+1      12066     417.7     34.58    29.07     488    488    522 0.600        0 stop   ok      bd8c58448875
+2      12064     416.5     33.93    29.16     529    529    576 0.583        0 stop   ok      742b46dfedd4
+prefill t/s  n=3 median 417.715 range 416.548-421.940
+decode t/s   n=3 median 34.584 range 33.933-34.694
+TTFT s       n=3 median 29.069 range 28.676-29.155
+acceptance   n=3 median 0.600 range 0.583-0.601
+rows: 3 INVALID rows: 0

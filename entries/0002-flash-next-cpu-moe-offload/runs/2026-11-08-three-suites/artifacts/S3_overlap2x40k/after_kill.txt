@@ -1,0 +1,1 @@
+after kill: vram_mb gpu0=16 gpu1=16 power_w gpu0=8 gpu1=10

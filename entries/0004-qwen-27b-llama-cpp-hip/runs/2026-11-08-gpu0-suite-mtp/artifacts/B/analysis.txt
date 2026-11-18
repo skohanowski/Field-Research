@@ -1,0 +1,37 @@
+== suite B analysis (${RESULTS_DIR}/B)
+S1: rows=3 expected=3 status_ok=3 finish_reason={'length': 3} length_rows_hit_max_tokens=True reasoning_chunks_sum=0 prompt_sha256_distinct=3
+S2: rows=6 expected=6 status_ok=6 finish_reason={'length': 6} length_rows_hit_max_tokens=True reasoning_chunks_sum=0 prompt_sha256_distinct=6
+S3: rows=9 expected=9 status_ok=9 finish_reason={'length': 7, 'stop': 2} length_rows_hit_max_tokens=True reasoning_chunks_sum=0 prompt_sha256_distinct=9
+S4: rows=2 expected=2 status_ok=2 finish_reason={'stop': 2} length_rows_hit_max_tokens=True reasoning_chunks_sum=0 prompt_sha256_distinct=2
+S5: rows=4 expected=4 status_ok=4 finish_reason={'length': 4} length_rows_hit_max_tokens=True reasoning_chunks_sum=0 prompt_sha256_distinct=4
+-- cells vs HANDOFF 113-126 (values from jsonl)
+solo cold decode (S1 n=3): values [35.95, 31.58, 28.58]
+  solo cold: 31.58 vs ref 31.4: +0.6% -> within +-8% (provisional, not same-day)
+2 cold per-stream (S5 n=4): values [15.89, 9.59, 11.16, 17.13]
+  2 cold per stream: 13.52 vs ref 12.9: +4.8% -> within +-8% (provisional, not same-day)
+  S5 agg per run: [7.92, 8.18]
+3 cold (S2 n=6): per-stream values [5.93, 11.71, 17.7, 12.15, 18.41, 6.1]; per-run agg [9.79, 9.82]
+  3 cold per stream: 11.93 vs ref 10.3: +15.8% -> DRIVER GAIN (>+8%) (provisional, not same-day)
+  3 cold agg (mean of runs): 9.80 vs ref 9.1: +7.7% -> within +-8% (provisional, not same-day)
+3 warm (S3 runs>=1 n=6): per-stream [17.22, 16.31, 20.95, 17.47, 20.33, 19.31]; per-run agg [34.21, 36.3]; TTFT [10.28, 10.56, 10.56, 10.17, 10.54, 10.54]; cache_n [11040, 11040, 11042, 11044, 11042, 11045]
+  3 warm per stream: 18.39 vs ref 14.3: +28.6% -> DRIVER GAIN (>+8%) (provisional, not same-day)
+  3 warm agg: 35.25 vs ref 29.5: +19.5% -> DRIVER GAIN (>+8%) (provisional, not same-day)
+  3 warm TTFT (s): 10.54 vs ref 10.5: +0.4% -> within +-8% (provisional, not same-day)
+40k interference: stream0 status=ok decode_tps=2.85 overlap_decode_tps=0.24 window_s=165.7 coverage=1.00 neighbour_prefill_s=165.7; stream1 ttft_s=165.7 decode_tps=14.38 total_s stream0=332.7
+  (HANDOFF row 123 'decoding stream' = whole-stream decode_tps of stream 0 and 'other TTFT' = stream 1 ttft_s: matches old S4*.jsonl 2.29/2.52/2.86 and 181.6/174.6/166.0)
+  40k decoding stream (whole-stream decode_tps): 2.85 vs ref 2.9: -1.8% -> within +-8% (provisional, not same-day)
+  40k other TTFT (s): 165.72 vs ref 166.0: -0.2% -> within +-8% (provisional, not same-day)
+-- prefill (server timings.prompt_per_second, median of ok rows; cold concurrent cells share the GPU so only S1 is a clean single-stream prefill)
+  S1: n=3 median 373.7 t/s range 330.2-426.8
+  S2: n=6 median 233.7 t/s range 174.1-252.9
+  S3: n=3 median 234.3 t/s range 174.7-253.3 (S3: run 0 cold primer rows only)
+  S4: n=2 median 272.5 t/s range 244.2-300.7
+  S5: n=4 median 215.6 t/s range 202.6-233.1
+-- acceptance (draft_n_accepted / draft_n per row; pooled = sum/sum)
+  S1: rows_with_draft=3/3 drafted=1288 accepted=765 acceptance=0.594 per-row [0.641, 0.584, 0.561]
+  S2: rows_with_draft=6/6 drafted=2575 accepted=1532 acceptance=0.595 per-row [0.642, 0.525, 0.544, 0.578, 0.571, 0.741]
+  S3: rows_with_draft=9/9 drafted=3890 accepted=2239 acceptance=0.576 per-row [0.61, 0.544, 0.559, 0.532, 0.45, 0.718, 0.51, 0.687, 0.632]
+  S4: rows_with_draft=2/2 drafted=1083 accepted=601 acceptance=0.555 per-row [0.584, 0.517]
+  S5: rows_with_draft=4/4 drafted=1759 accepted=1005 acceptance=0.571 per-row [0.616, 0.524, 0.601, 0.551]
+  ALL: drafted=10595 accepted=6142 acceptance=0.580
+ROW-LEVEL FLAGS: none

@@ -1,0 +1,11 @@
+2026-11-18T12:46:40Z run start label=fn-vulkan-mtp cap_epoch=1795011760
+2026-11-18T12:46:43Z start_llama.sh rc=0
+2026-11-18T12:47:53Z wait_llama.sh rc=0
+2026-11-18T12:47:55Z cell single12k_cold start
+2026-11-18T12:51:34Z cell single12k_cold rc=0
+2026-11-18T12:51:34Z cell single12k_warm start
+2026-11-18T12:53:55Z cell single12k_warm rc=0
+2026-11-18T12:53:55Z cell x4_cold start
+2026-11-18T13:04:27Z cell x4_cold rc=5
+2026-11-18T13:04:27Z stop_llama.sh rc=2
+2026-11-18T13:04:27Z run end outcome=failed (script rc=0)

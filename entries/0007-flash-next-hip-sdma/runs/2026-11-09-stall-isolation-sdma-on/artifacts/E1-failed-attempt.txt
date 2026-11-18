@@ -1,0 +1,7 @@
+# Source: E1/AXS/NOTE_failed_attempt.txt and failed_attempt_badarg.log (a launch at 11:52:31Z, epoch 1794225151, that failed before any server started).
+
+== NOTE_failed_attempt.txt
+failed attempt (arg bug, no server started) 1794225151
+
+== failed_attempt_badarg.log
+error: invalid argument: E1

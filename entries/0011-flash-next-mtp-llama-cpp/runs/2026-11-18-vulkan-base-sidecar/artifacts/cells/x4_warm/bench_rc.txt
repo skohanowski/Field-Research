@@ -1,0 +1,4 @@
+seed0 PRIMER rc=0
+seed1 rc=0
+seed2 rc=0
+seed3 rc=0

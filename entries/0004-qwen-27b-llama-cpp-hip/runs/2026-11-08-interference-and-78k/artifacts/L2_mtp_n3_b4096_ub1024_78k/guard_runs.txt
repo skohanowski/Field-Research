@@ -1,0 +1,3 @@
+guard mem=41G margin=46.0C 01:18:17
+guard mem=40G margin=42.0C 01:23:03
+guard mem=37G margin=44.0C 01:27:51

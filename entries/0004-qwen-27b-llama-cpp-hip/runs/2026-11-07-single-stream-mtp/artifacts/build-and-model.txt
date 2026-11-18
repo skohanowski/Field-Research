@@ -1,0 +1,4 @@
+70cf1e718b0e10576a474d03779f989635f30975
+70cf1e718 Port local patches: tool-arg any-order parsing and json-schema degradation
+186eab1cb ci: fix build-cmake-pkg ccache (#31705)
+1bbc6b98f3f4d402090e6c1465e59962a5cb3bd5500455e258976ec7c169adcf  build/bin/llama-server

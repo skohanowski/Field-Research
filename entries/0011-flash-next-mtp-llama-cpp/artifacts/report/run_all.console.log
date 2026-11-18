@@ -1,0 +1,36 @@
+2026-11-17T22:00:05Z starting v27-1gpu (run_v27_1gpu.sh ) cap 110 min
+2026-11-17T22:35:48Z v27-1gpu -> ok: all 6 cells complete with valid rows: single12k_cold single12k_warm single12k_exact_repeat x4_cold x4_warm interference_2x40k
+2026-11-17T22:35:48Z starting v27-2gpu (run_v27_2gpu.sh ) cap 100 min
+2026-11-17T23:11:26Z v27-2gpu -> ok: all 6 cells complete with valid rows: single12k_cold single12k_warm single12k_exact_repeat x4_cold x4_warm interference_2x40k
+2026-11-17T23:11:26Z starting h27-1gpu (run_h27_1gpu.sh ) cap 90 min
+2026-11-17T23:35:34Z h27-1gpu -> ok: all 6 cells complete with valid rows: single12k_cold single12k_warm single12k_exact_repeat x4_cold x4_warm interference_2x40k
+2026-11-17T23:35:34Z starting vllm-27b-tp2 (run_vllm_27b_tp2.sh ) cap 90 min
+2026-11-17T23:45:51Z vllm-27b-tp2 -> ok: all 5 cells complete with valid rows: single12k_cold single12k_warm single12k_exact_repeat x4_cold x4_warm
+2026-11-17T23:45:51Z h27-2gpu: waiting 284s for the 900 s spacing
+2026-11-17T23:46:51Z h27-2gpu: waiting 224s for the 900 s spacing
+2026-11-17T23:47:51Z h27-2gpu: waiting 164s for the 900 s spacing
+2026-11-17T23:48:51Z h27-2gpu: waiting 104s for the 900 s spacing
+2026-11-17T23:49:51Z h27-2gpu: waiting 44s for the 900 s spacing
+2026-11-17T23:50:35Z starting h27-2gpu (run_h27_2gpu.sh ) cap 100 min
+2026-11-18T00:03:36Z h27-2gpu -> ok: all 5 cells complete with valid rows: single12k_cold single12k_warm single12k_exact_repeat x4_cold x4_warm
+2026-11-18T00:03:36Z fn-vulkan-mtp: waiting 120s for the 900 s spacing
+2026-11-18T00:04:36Z fn-vulkan-mtp: waiting 60s for the 900 s spacing
+2026-11-18T00:05:36Z starting fn-vulkan-mtp (run_fn_vulkan_mtp.sh ) cap 96 min
+2026-11-18T00:07:21Z fn-vulkan-mtp -> failed: watchdog server_died: server process/container gone while the run was active; MTP not supported or rejected (server died during load, wait exit 14; log lines kept in mtp_log_lines.txt)
+2026-11-18T00:07:21Z fn-hip-mtp: waiting 796s for the 900 s spacing
+2026-11-18T00:08:21Z fn-hip-mtp: waiting 736s for the 900 s spacing
+2026-11-18T00:09:21Z fn-hip-mtp: waiting 676s for the 900 s spacing
+2026-11-18T00:10:21Z fn-hip-mtp: waiting 616s for the 900 s spacing
+2026-11-18T00:11:21Z fn-hip-mtp: waiting 556s for the 900 s spacing
+2026-11-18T00:12:21Z fn-hip-mtp: waiting 496s for the 900 s spacing
+2026-11-18T00:13:21Z fn-hip-mtp: waiting 436s for the 900 s spacing
+2026-11-18T00:14:21Z fn-hip-mtp: waiting 376s for the 900 s spacing
+2026-11-18T00:15:21Z fn-hip-mtp: waiting 316s for the 900 s spacing
+2026-11-18T00:16:21Z fn-hip-mtp: waiting 256s for the 900 s spacing
+2026-11-18T00:17:21Z fn-hip-mtp: waiting 196s for the 900 s spacing
+2026-11-18T00:18:21Z fn-hip-mtp: waiting 136s for the 900 s spacing
+2026-11-18T00:19:21Z fn-hip-mtp: waiting 76s for the 900 s spacing
+2026-11-18T00:20:21Z fn-hip-mtp: waiting 16s for the 900 s spacing
+2026-11-18T00:20:37Z starting fn-hip-mtp (run_fn_hip_mtp.sh ) cap 96 min
+2026-11-18T00:22:22Z fn-hip-mtp -> failed: watchdog server_died: server process/container gone while the run was active; MTP not supported or rejected (server died during load, wait exit 14; log lines kept in mtp_log_lines.txt)
+run_all finished 2026-11-18T00:22:22Z; see $RESULTS/SUMMARY.md

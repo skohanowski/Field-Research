@@ -1,0 +1,4 @@
+status: ok
+reason: all 5 cells complete with valid rows: single12k_cold single12k_warm x4_cold x4_warm interference_2x40k
+label: fn-vulkan-base
+written_utc: 2026-11-18T12:46:40Z

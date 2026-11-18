@@ -1,0 +1,27 @@
+CMD: python3 $BENCH_DIR/bench_conc.py --url http://localhost:8400 --tokenize-url http://localhost:8400/tokenize --model local-flash-next-iq3-vulkan --prompt-tokens 12000 --conc 1 --runs 1 --max-tokens 600 --no-think --cold --seed 0 --out $SIDECAR_RUN_DIR/fn-vulkan-base/cells/single12k_cold/bench.jsonl
+seed0 rc=0
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   1   0  1/1      32.4     15.7     32.5        32.5     16.74     16.74                              n/a
+
+per-conc medians across runs:
+  conc=1: agg 15.7 t/s, med decode 32.5 t/s, TTFT p50 16.74 s
+seed 0 rows=1 ok=1 need=1
+CMD: python3 $BENCH_DIR/bench_conc.py --url http://localhost:8400 --tokenize-url http://localhost:8400/tokenize --model local-flash-next-iq3-vulkan --prompt-tokens 12000 --conc 1 --runs 1 --max-tokens 600 --no-think --cold --seed 1 --out $SIDECAR_RUN_DIR/fn-vulkan-base/cells/single12k_cold/bench.jsonl
+seed1 rc=0
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   1   0  1/1      29.4     15.9     31.7        31.7     14.68     14.68                              n/a
+
+per-conc medians across runs:
+  conc=1: agg 15.9 t/s, med decode 31.7 t/s, TTFT p50 14.68 s
+seed 1 rows=1 ok=1 need=1
+CMD: python3 $BENCH_DIR/bench_conc.py --url http://localhost:8400 --tokenize-url http://localhost:8400/tokenize --model local-flash-next-iq3-vulkan --prompt-tokens 12000 --conc 1 --runs 1 --max-tokens 600 --no-think --cold --seed 2 --out $SIDECAR_RUN_DIR/fn-vulkan-base/cells/single12k_cold/bench.jsonl
+seed2 rc=0
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   1   0  1/1      31.2     16.7     31.9        31.9     14.85     14.85                              n/a
+
+per-conc medians across runs:
+  conc=1: agg 16.7 t/s, med decode 31.9 t/s, TTFT p50 14.85 s
+seed 2 rows=1 ok=1 need=1

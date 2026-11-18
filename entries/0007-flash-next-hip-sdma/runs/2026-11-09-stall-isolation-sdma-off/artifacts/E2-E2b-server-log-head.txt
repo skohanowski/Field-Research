@@ -1,0 +1,6 @@
+# Line 2 of server.log of each stall-isolation server (HSA_ENABLE_SDMA=0).
+# Source: E2/AXS/server.log, E2b/AXS/server.log.
+== E2 (line 2)
+0.00.031.697 I cmn  common_param: common_params_print_info: build 12191 (6ef57cca0) with GNU 13.3.0 for Linux x86_64
+== E2b (line 2)
+0.00.030.881 I cmn  common_param: common_params_print_info: build 12191 (6ef57cca0) with GNU 13.3.0 for Linux x86_64

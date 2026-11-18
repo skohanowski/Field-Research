@@ -1,0 +1,7 @@
+pid=637573
+port=8400
+alias=local-flash-next-iq3-vulkan
+start_epoch=1794267896
+slots=4 n_ctx_total=196608 n_ctx_per_slot=49152
+launched_by=$WORK_DIR/start_axs_vulkan.sh
+rundir=$RESULTS_DIR/vulkan

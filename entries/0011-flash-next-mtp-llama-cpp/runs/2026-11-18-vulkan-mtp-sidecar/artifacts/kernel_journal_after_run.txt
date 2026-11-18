@@ -1,0 +1,11 @@
+# Kernel journal lines for 2026-11-18 13:04:00 to 13:05:00 UTC, read after the run (capture date 2026-11-18; time of capture not recorded).
+# Command: journalctl -k --since "2026-11-18 13:04:00" --until "2026-11-18 13:05:00" --utc -o short-iso-precise. Host name replaced by <host>. Not captured at run time.
+2026-11-18T13:04:26.879207+00:00 <host> kernel: amdgpu 0000:02:00.0: Dumping IP State
+2026-11-18T13:04:26.886374+00:00 <host> kernel: amdgpu 0000:02:00.0: Dumping IP State Completed
+2026-11-18T13:04:26.886581+00:00 <host> kernel: amdgpu 0000:02:00.0: [drm] AMDGPU device coredump file has been created
+2026-11-18T13:04:26.886711+00:00 <host> kernel: amdgpu 0000:02:00.0: [drm] Check your /sys/class/drm/card1/device/devcoredump/data
+2026-11-18T13:04:26.886836+00:00 <host> kernel: amdgpu 0000:02:00.0: ring comp_1.2.0 timeout, signaled seq=1340884, emitted seq=1340886
+2026-11-18T13:04:26.886963+00:00 <host> kernel: amdgpu 0000:02:00.0:  Process llama-server pid 2759413 thread llama-server pid 2759413
+2026-11-18T13:04:26.887088+00:00 <host> kernel: amdgpu 0000:02:00.0: Starting comp_1.2.0 ring reset
+2026-11-18T13:04:26.887235+00:00 <host> kernel: amdgpu 0000:02:00.0: Ring comp_1.2.0 reset succeeded
+2026-11-18T13:04:26.887367+00:00 <host> kernel: amdgpu 0000:02:00.0: [drm] device wedged, but recovered through reset

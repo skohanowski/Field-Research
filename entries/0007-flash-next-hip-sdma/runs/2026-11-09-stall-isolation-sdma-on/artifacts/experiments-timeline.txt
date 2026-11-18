@@ -1,0 +1,16 @@
+# Server starts of the stall-isolation experiments E1 and E1b (UTC, 2026-11-09). Sources: start.time, healthy.time, stopped.time, env_seen.txt and argv_launched.txt of each experiment.
+
+
+== E1
+2026-11-09T11:52:48Z launching E1
+2026-11-09T11:53:36Z health=200
+(no stopped.time)
+env_seen: HIP_VISIBLE_DEVICES=0,1
+argv extra env: EXTRA_ENV=none
+
+== E1b
+2026-11-09T12:23:00Z launching E1b
+2026-11-09T12:23:52Z health=200
+12:30:30 stopped
+env_seen: HIP_VISIBLE_DEVICES=0,1
+argv extra env: EXTRA_ENV=none

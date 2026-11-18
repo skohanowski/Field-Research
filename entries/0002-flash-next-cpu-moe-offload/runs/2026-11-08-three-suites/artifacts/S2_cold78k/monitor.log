@@ -1,0 +1,80 @@
+=== 02:22:48 svm_since_launch=0 (ring-capped ~3275) health=503
+MemFree:          874116 kB MemAvailable:   45270460 kB Cached:         44781812 kB 
+VmRSS:	12157456 kB RssAnon:	  212088 kB RssFile:	11943164 kB 
+sda sectors_read=3409432318 ms_reading=10049566
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 204 204 9 9
+=== 02:23:48 svm_since_launch=0 (ring-capped ~3275) health=503
+MemFree:          427492 kB MemAvailable:   45077240 kB Cached:         45076480 kB 
+VmRSS:	45253044 kB RssAnon:	  277876 kB RssFile:	44938132 kB 
+sda sectors_read=3461197430 ms_reading=10113819
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 18299 26304 10 11
+=== 02:24:50 svm_since_launch=0 (ring-capped ~3275) health=503
+MemFree:          336832 kB MemAvailable:   45077796 kB Cached:         45168584 kB 
+VmRSS:	45396688 kB RssAnon:	  278044 kB RssFile:	45081608 kB 
+sda sectors_read=3506683638 ms_reading=10178987
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 18299 26323 10 12
+=== 02:25:51 svm_since_launch=793 (ring-capped ~3275) health=503
+MemFree:          450876 kB MemAvailable:   45045460 kB Cached:         45020764 kB 
+VmRSS:	45161656 kB RssAnon:	  278048 kB RssFile:	44846572 kB 
+sda sectors_read=3554100230 ms_reading=10240245
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 18299 26323 10 11
+=== 02:26:51 svm_since_launch=793 (ring-capped ~3275) health=503
+MemFree:          451484 kB MemAvailable:   45056448 kB Cached:         45032248 kB 
+VmRSS:	45210112 kB RssAnon:	  278048 kB RssFile:	44895028 kB 
+sda sectors_read=3595935158 ms_reading=10301123
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 18299 26323 10 12
+=== 02:27:51 svm_since_launch=867 (ring-capped ~3275) health=200
+MemFree:          416644 kB MemAvailable:   44452876 kB Cached:         44691116 kB 
+VmRSS:	12212704 kB RssAnon:	  803028 kB RssFile:	11144268 kB 
+sda sectors_read=3636303022 ms_reading=11923896
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 20494 28156 67 251
+=== 02:28:51 svm_since_launch=867 (ring-capped ~3275) health=200
+MemFree:          412612 kB MemAvailable:   44502764 kB Cached:         44735568 kB 
+VmRSS:	13649836 kB RssAnon:	  803040 kB RssFile:	12581388 kB 
+sda sectors_read=3639036870 ms_reading=17085215
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 20494 28156 250 29
+=== 02:29:51 svm_since_launch=867 (ring-capped ~3275) health=200
+MemFree:          418232 kB MemAvailable:   44476184 kB Cached:         44702444 kB 
+VmRSS:	13788612 kB RssAnon:	  803052 kB RssFile:	12720152 kB 
+sda sectors_read=3639301070 ms_reading=17547690
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 20494 28156 249 23
+=== 02:30:51 svm_since_launch=867 (ring-capped ~3275) health=200
+MemFree:          446688 kB MemAvailable:   44226744 kB Cached:         44425236 kB 
+VmRSS:	14043376 kB RssAnon:	 1041580 kB RssFile:	12735868 kB 
+sda sectors_read=3639405854 ms_reading=17552413
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 20496 28158 55 70
+=== 02:31:52 svm_since_launch=867 (ring-capped ~3275) health=200
+MemFree:          626440 kB MemAvailable:   44425508 kB Cached:         44443552 kB 
+VmRSS:	13869636 kB RssAnon:	  855156 kB RssFile:	12748552 kB 
+sda sectors_read=3639443038 ms_reading=17557011
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 20494 28156 76 237
+=== 02:32:52 svm_since_launch=867 (ring-capped ~3275) health=200
+MemFree:          622600 kB MemAvailable:   44422244 kB Cached:         44443996 kB 
+VmRSS:	13869648 kB RssAnon:	  855168 kB RssFile:	12748552 kB 
+sda sectors_read=3639443934 ms_reading=17557062
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 20494 28156 48 248
+=== 02:33:52 svm_since_launch=867 (ring-capped ~3275) health=200
+MemFree:          633108 kB MemAvailable:   44432904 kB Cached:         44444132 kB 
+VmRSS:	13869648 kB RssAnon:	  855168 kB RssFile:	12748552 kB 
+sda sectors_read=3639444158 ms_reading=17557069
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 20494 28156 202 45
+=== 02:34:52 svm_since_launch=867 (ring-capped ~3275) health=200
+MemFree:          594940 kB MemAvailable:   44401636 kB Cached:         44451040 kB 
+VmRSS:	13906588 kB RssAnon:	  886008 kB RssFile:	12754652 kB 
+sda sectors_read=3639457854 ms_reading=17561422
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 20497 28159 147 65
+=== 02:35:52 svm_since_launch=867 (ring-capped ~3275) health=200
+MemFree:          575136 kB MemAvailable:   44382460 kB Cached:         44451608 kB 
+VmRSS:	13906588 kB RssAnon:	  886008 kB RssFile:	12754652 kB 
+sda sectors_read=3639458974 ms_reading=17561455
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 20494 28156 248 37
+=== 02:36:52 svm_since_launch=867 (ring-capped ~3275) health=200
+MemFree:          531392 kB MemAvailable:   44383848 kB Cached:         44490788 kB 
+VmRSS:	13906588 kB RssAnon:	  886008 kB RssFile:	12754652 kB 
+sda sectors_read=3639549174 ms_reading=17561712
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 20494 28156 138 95
+=== 02:37:52 svm_since_launch=867 (ring-capped ~3275) health=200
+MemFree:          472152 kB MemAvailable:   44167096 kB Cached:         44333332 kB 
+VmRSS:	14142040 kB RssAnon:	 1116600 kB RssFile:	12759512 kB 
+sda sectors_read=3639564510 ms_reading=17563919
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 20497 28159 59 62

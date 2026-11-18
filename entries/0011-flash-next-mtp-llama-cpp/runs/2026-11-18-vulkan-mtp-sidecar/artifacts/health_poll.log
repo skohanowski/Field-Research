@@ -1,0 +1,8 @@
+12:46:43 el=2.0s health=503 memavail_kb=42407344 thermal_margin=52.0
+12:46:53 el=12.1s health=503 memavail_kb=42218776 thermal_margin=52.0
+12:47:03 el=22.2s health=503 memavail_kb=41949896 thermal_margin=52.0
+12:47:13 el=32.2s health=503 memavail_kb=41910604 thermal_margin=54.0
+12:47:23 el=42.3s health=503 memavail_kb=41879724 thermal_margin=54.0
+12:47:33 el=52.4s health=503 memavail_kb=41831796 thermal_margin=54.0
+12:47:43 el=62.4s health=503 memavail_kb=39714088 thermal_margin=54.0
+12:47:53 el=72.5s health=200 memavail_kb=37399764 thermal_margin=56.0

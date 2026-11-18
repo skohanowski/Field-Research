@@ -1,0 +1,138 @@
+# Source: E1/e4_capture.log: per-thread state and kernel stacks of the hung server at 11:59:08Z.
+=== 11:59:08.3 E4 capture: pid 423393
+tid 423393 state=R dutime=500 dstime=0 (5 s, ticks)
+tid 423396 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423397 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423400 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423401 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423403 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423404 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423405 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423406 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423407 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423408 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423409 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423410 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423411 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423412 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423413 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423414 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423415 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423416 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423417 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423418 state=S dutime=0 dstime=0 (5 s, ticks)
+tid 423515 state=S dutime=0 dstime=0 (5 s, ticks)
+power/busy p0 p1 b0 b1 = [6, 7, 0, 0]
+ps -L: 423393 89.4 R -
+kernel stacks rc=0
+/proc/423393/task/423393 llama-server 0
+/proc/423393/task/423396 llama-server futex_wait_queue
+[<0>] futex_wait_queue+0x64/0xa0
+[<0>] __futex_wait+0x155/0x1d0
+[<0>] futex_wait+0x74/0x120
+[<0>] do_futex+0x105/0x260
+[<0>] __x64_sys_futex+0x12a/0x200
+[<0>] x64_sys_call+0x111/0x25a0
+[<0>] do_syscall_64+0x87/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+/proc/423393/task/423397 llama-server futex_wait_queue
+[<0>] futex_wait_queue+0x64/0xa0
+[<0>] __futex_wait+0x155/0x1d0
+[<0>] futex_wait+0x74/0x120
+[<0>] do_futex+0x105/0x260
+[<0>] __x64_sys_futex+0x12a/0x200
+[<0>] x64_sys_call+0x111/0x25a0
+[<0>] do_syscall_64+0x87/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+/proc/423393/task/423400 llama-server kfd_wait_on_events
+[<0>] kfd_wait_on_events+0x405/0x580 [amdgpu]
+[<0>] kfd_ioctl_wait_events+0x2c/0x40 [amdgpu]
+[<0>] kfd_ioctl+0x57f/0x760 [amdgpu]
+[<0>] __x64_sys_ioctl+0xa3/0xf0
+[<0>] x64_sys_call+0x12a3/0x25a0
+[<0>] do_syscall_64+0x87/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+/proc/423393/task/423401 llama-server kfd_wait_on_events
+[<0>] kfd_wait_on_events+0x405/0x580 [amdgpu]
+[<0>] kfd_ioctl_wait_events+0x2c/0x40 [amdgpu]
+[<0>] kfd_ioctl+0x57f/0x760 [amdgpu]
+[<0>] __x64_sys_ioctl+0xa3/0xf0
+[<0>] x64_sys_call+0x12a3/0x25a0
+[<0>] do_syscall_64+0x87/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+/proc/423393/task/423403 llama-server futex_wait_queue
+[<0>] futex_wait_queue+0x64/0xa0
+[<0>] __futex_wait+0x155/0x1d0
+[<0>] futex_wait+0x74/0x120
+[<0>] do_futex+0x105/0x260
+[<0>] __x64_sys_futex+0x12a/0x200
+[<0>] x64_sys_call+0x111/0x25a0
+[<0>] do_syscall_64+0x87/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+/proc/423393/task/423404 llama-server futex_wait_queue
+[<0>] futex_wait_queue+0x64/0xa0
+[<0>] __futex_wait+0x155/0x1d0
+[<0>] futex_wait+0x74/0x120
+[<0>] do_futex+0x105/0x260
+[<0>] __x64_sys_futex+0x12a/0x200
+[<0>] x64_sys_call+0x111/0x25a0
+[<0>] do_syscall_64+0x87/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+/proc/423393/task/423405 llama-server futex_wait_queue
+[<0>] futex_wait_queue+0x64/0xa0
+[<0>] __futex_wait+0x155/0x1d0
+[<0>] futex_wait+0x74/0x120
+[<0>] do_futex+0x105/0x260
+[<0>] __x64_sys_futex+0x12a/0x200
+[<0>] x64_sys_call+0x111/0x25a0
+[<0>] do_syscall_64+0x87/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+/proc/423393/task/423406 llama-server futex_wait_queue
+[<0>] futex_wait_queue+0x64/0xa0
+[<0>] __futex_wait+0x155/0x1d0
+[<0>] futex_wait+0x74/0x120
+[<0>] do_futex+0x105/0x260
+[<0>] __x64_sys_futex+0x12a/0x200
+[<0>] x64_sys_call+0x111/0x25a0
+[<0>] do_syscall_64+0x87/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+/proc/423393/task/423407 llama-server futex_wait_queue
+[<0>] futex_wait_queue+0x64/0xa0
+[<0>] __futex_wait+0x155/0x1d0
+[<0>] futex_wait+0x74/0x120
+[<0>] do_futex+0x105/0x260
+[<0>] __x64_sys_futex+0x12a/0x200
+[<0>] x64_sys_call+0x111/0x25a0
+[<0>] do_syscall_64+0x87/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+/proc/423393/task/423408 llama-server futex_wait_queue
+[<0>] futex_wait_queue+0x64/0xa0
+[<0>] __futex_wait+0x155/0x1d0
+[<0>] futex_wait+0x74/0x120
+[<0>] do_futex+0x105/0x260
+[<0>] __x64_sys_futex+0x12a/0x200
+[<0>] x64_sys_call+0x111/0x25a0
+[<0>] do_syscall_64+0x87/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+/proc/423393/task/423409 llama-server futex_wait_queue
+[<0>] futex_wait_queue+0x64/0xa0
+[<0>] __futex_wait+0x155/0x1d0
+[<0>] futex_wait+0x74/0x120
+[<0>] do_futex+0x105/0x260
+[<0>] __x64_sys_futex+0x12a/0x200
+[<0>] x64_sys_call+0x111/0x25a0
+[<0>] do_syscall_64+0x87/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+/proc/423393/task/423410 llama-server futex_wait_queue
+[<0>] futex_wait_queue+0x64/0xa0
+[<0>] __futex_wait+0x155/0x1d0
+[<0>] futex_wait+0x74/0x120
+[<0>] do_futex+0x105/0x260
+[<0>] __x64_sys_futex+0x12a/0x200
+[<0>] x64_sys_call+0x111/0x25a0
+[<0>] do_syscall_64+0x87/0x180
+[<0>] entry_SYSCALL_64_after_hwframe+0x78/0x80
+/proc/423393/task/423411 llama-server futex_wait_queue
+[<0>] futex_wait_queue+0x64/0xa0
+[<0>] __futex_wait+0x155/0x1d0
+[

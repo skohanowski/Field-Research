@@ -1,0 +1,16 @@
+00:21:40 el=62.4s server died
+0:51.255.188 I resolve_fused_ops: resolving fused top-k mask support:
+0:51.258.038 I resolve_fused_ops: fused top-k mask enabled
+0:51.536.336 I sched_reserve:      ROCm0 compute buffer size =  1469.15 MiB
+0:51.536.350 I sched_reserve:      ROCm1 compute buffer size =  1619.12 MiB
+0:51.536.352 I sched_reserve:  ROCm_Host compute buffer size =   506.27 MiB
+0:51.536.356 I sched_reserve: graph: nodes = 6811, splits = 3, input objects = 6, input tensors = 18
+0:51.536.357 I sched_reserve: reserve took 296.00 ms, sched copies = 4
+0:51.536.761 I cmn          init: llama threadpool init, n_threads = 8
+0:51.536.819 I cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0:51.953.295 I common_speculative_init_result: creating MTP draft context against the target model '$MODEL_DIR/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf'
+0:51.953.302 W llama_init_from_model: context type MTP requested but model doesn't contain MTP layers
+0:51.953.302 E common_speculative_init_result: failed to create MTP context
+0:51.953.336 E srv    load_model: failed to create MTP context
+0:51.953.348 I srv    operator(): operator(): cleaning up before exit...
+0:51.954.513 E srv  server_run_i: exiting due to model loading error

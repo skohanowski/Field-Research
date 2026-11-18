@@ -1,0 +1,24 @@
+# Health, kernel and thermal summary derived from the run's source files (values copied or counted, none edited).
+
+Sampler (sampler.log, one reading every 30 s; 319 readings from 08:47:46 to 11:27:32 UTC):
+- first reading: t=08:47:46 el_s=2 health=503
+- first reading with health=200: t=08:48:16 el_s=32
+- last reading: t=11:27:32 el_s=9588 health=200 rss_kb=4339420 rssfile_kb=928580 memavail_kb=41956100
+- vram_mb_g0_g1 at the last reading: 16 27659 (second card used, first card idle)
+- svm_so_far=0 on all 319 readings
+
+Sampler readings inside the 52.7 s step of the warm seed 1 call (step from 08:58:00 to 08:58:53 UTC, from the server log's elapsed times; readings at 08:58:19 and 08:58:49): the field vram_mb_g0_g1_w_g0_g1 reads "16 27571 9 223" and "16 27573 8 223", i.e. 223 W on the second card (the active one) and 8 to 9 W on the first. The reading before the step (08:57:49) also reads 223 W.
+
+Kernel messages other than routine ones since launch (dmesg_other_since_launch.txt): the file is empty (0 bytes).
+Kernel log first line (dmesg_first_line_latest.txt): "[    0.000000] Linux version 6.8.0-149-g" (truncated by the recorder). The log held 1369 lines at 11:27 (dmesg_lines_latest.txt).
+
+Thermal guard before launch (guard_before.txt): guard mem=43G margin=70.0C 08:47:43
+Thermal guard after stop (guard_after.txt):     guard mem=43G margin=56.0C 11:28:08
+Guard before each four-stream call (x4/guard_runs.txt, seven readings 08:48:17 to 08:59:55): margin 66.0, 48.0, 42.0, 40.0, 40.0, 38.0, 34.0 C
+Guard every 5 min during the aider run (aider_guard.log, 20 readings 09:01:06 to 10:36:12): every reading rc=0; smallest margin 22.0 C (10:31:12), largest 36.0 C (09:11:07)
+Hottest reading in the aider watcher log (aider-watch.log, hottest_c field): 79.0 C
+Hottest reading in the four-stream thermal log (x4/thermal.log): 78.0 C
+
+Throttle indicator (THROTTLE_STATUS fields in x4/thermal.log and thermal.log, one per GPU per reading): THROTTLED in 26 of 92 readings; meaning and effect not analysed.
+
+Stop (stopped.time): 2026-11-09T11:27:47Z "server gone". After the stop both cards read 16 MB used (after_kill.txt).

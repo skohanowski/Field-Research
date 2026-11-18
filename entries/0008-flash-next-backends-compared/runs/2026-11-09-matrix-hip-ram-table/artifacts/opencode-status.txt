@@ -1,0 +1,1 @@
+No source file documents the OpenCode probe set as not run for this arm. The directory ramtable/opencode exists (created 2026-11-09 21:26:03Z, before the first cell) and is empty; no NOT_RUN note was written. That no probe ran is inferred from the empty directory. The reason is not documented.

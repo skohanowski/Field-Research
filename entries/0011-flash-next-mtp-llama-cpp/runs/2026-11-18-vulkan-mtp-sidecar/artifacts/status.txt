@@ -1,0 +1,4 @@
+status: failed
+reason: cell x4_cold rc=5 (per-conc medians across runs: conc=4: agg n/a t/s, med decode n/a t/s, TTFT p50 n/a s); cells complete: single12k_cold single12k_warm; STOP FAILED rc=2 (pid 2759413 is not a llama-server; refusing to kill) -- night aborted
+label: fn-vulkan-mtp
+written_utc: 2026-11-18T13:04:27Z

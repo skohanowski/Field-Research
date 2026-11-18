@@ -1,0 +1,22 @@
+# Two failed Strata starts of 2026-11-09, before the matrix run. Each server process wrote a Python traceback and exited; frames of the traceback are omitted here, the lines from the EngineDied error onward are verbatim except that paths are replaced by variables.
+
+## start strata (start.time: 2026-11-09T20:17:43Z launching strata ud-iq3_xxs smoke )
+serve.server.EngineDied: the engine exited before it was ready (see $RUN_DIR/strata-engine.log)
+the engine process ended: exit code 2
+the engine log's last lines:
+  [strata] 2026-11-09 20:17:44 engine started: $STRATA_SRC/build-hip/strata --serve --pack $STRATA_PACK --native $MODEL_DIR/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf --mmap-experts --ple-io ram --kv int8 --max-context 49152 --layer-split auto
+  strata: AMD community tuning (STRATA_AMD_COMMUNITY_TUNING=0 turns it off): on: community rocBLAS tables for gfx1030 are loaded when the running rocBLAS is exactly 5.4.0.ad84daa81c or 5.2.0.dabb6df2b98-dirty and STRATA_ROCBLAS_TUNING points at them (#3343/#3924); the simt2 QSA selector is the default (STRATA_SELECT_SIMT=0 or 1 overrides) (#3073); community-tested only
+  strata generate: memory guard: limit 46.5 GiB (source: meminfo), current 5.4 GiB, reclaimable cache credited 0.0 GiB; available 41.1 GiB (MemAvailable 41.1 GiB), floor 2560 MiB
+  strata generate: a layer split across GPUs needs --expert-profile
+
+## start strata-2 (start.time: 2026-11-09T20:32:59Z launching strata ud-iq3_xxs smoke )
+serve.server.EngineDied: the engine exited before it was ready (see $RUN_DIR/strata-engine.log)
+the engine process ended: exit code 2
+the engine log's last lines:
+  [strata] 2026-11-09 20:33:00 engine started: $STRATA_SRC/build-hip/strata --serve --pack $STRATA_PACK --native $MODEL_DIR/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf --mmap-experts --ple-io ram --kv int8 --max-context 49152 --expert-profile $EXPERT_PROFILE --expert-cache auto --layer-split auto
+  strata: AMD community tuning (STRATA_AMD_COMMUNITY_TUNING=0 turns it off): on: community rocBLAS tables for gfx1030 are loaded when the running rocBLAS is exactly 5.4.0.ad84daa81c or 5.2.0.dabb6df2b98-dirty and STRATA_ROCBLAS_TUNING points at them (#3343/#3924); the simt2 QSA selector is the default (STRATA_SELECT_SIMT=0 or 1 overrides) (#3073); community-tested only
+  strata generate: memory guard: limit 46.5 GiB (source: meminfo), current 5.4 GiB, reclaimable cache credited 0.0 GiB; available 41.1 GiB (MemAvailable 41.1 GiB), floor 2560 MiB
+  strata generate: layer split across 2 GPUs: CUDA0, then CUDA1 (split auto)
+  strata generate: PCIe probe: 27.9 GB/s host->device (best of 27.9 27.9 27.9 27.9) -> pcie_frac 0.55 (default 0.55)
+  strata generate: CPU expert kernels: AVX-2
+  strata generate: $STRATA_PACK is a native (IQ) pack: it needs --native SHARD1, --spec T (T >= 2) and --prefill CHUNK

@@ -1,0 +1,14 @@
+=== pre-kill 2026-11-17T23:11:05Z
+publisher ok=True missing=[] hottest_c=52.0
+  pub 0000:01:00.0 j=44.0 mem=50.0 edge=40.0 power_w=34.0 busy=0
+  pub 0000:02:00.0 j=45.0 mem=52.0 edge=43.0 power_w=41.0 busy=0
+  hwmon 0000:01:00.0 edge=41 junction=44 mem=50 power_w=30
+  hwmon 0000:02:00.0 edge=42 junction=45 mem=52 power_w=35
+GPU: 0         SOCKET_POWER: 24 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 12913 MB GPU: 1         SOCKET_POWER: 28 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16015 MB 
+=== after kill 2026-11-17T23:11:26Z
+publisher ok=True missing=[] hottest_c=48.0
+  pub 0000:01:00.0 j=39.0 mem=44.0 edge=36.0 power_w=14.0 busy=0
+  pub 0000:02:00.0 j=40.0 mem=48.0 edge=38.0 power_w=14.0 busy=0
+  hwmon 0000:01:00.0 edge=37 junction=39 mem=44 power_w=14
+  hwmon 0000:02:00.0 edge=38 junction=40 mem=48 power_w=14
+GPU: 0         SOCKET_POWER: 14 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB GPU: 1         SOCKET_POWER: 14 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB 

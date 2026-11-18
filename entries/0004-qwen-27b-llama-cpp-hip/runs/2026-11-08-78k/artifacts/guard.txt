@@ -1,0 +1,8 @@
+== guard_before.txt
+guard mem=43G margin=64.0C 01:02:39
+== guard_runs.txt
+guard mem=41G margin=62.0C 01:02:56
+guard mem=41G margin=46.0C 01:08:04
+guard mem=38G margin=42.0C 01:12:53
+== guard_after.txt
+guard mem=43G margin=48.0C 01:18:02

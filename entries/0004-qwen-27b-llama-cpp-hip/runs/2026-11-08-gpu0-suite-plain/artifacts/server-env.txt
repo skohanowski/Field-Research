@@ -1,0 +1,5 @@
+== server_env.txt
+ROCR_VISIBLE_DEVICES=<gpu-id>
+HIP_VISIBLE_DEVICES=<gpu-id>
+== server_env.NOTE.txt
+restored from operator transcript of live-server read (original overwritten by mistaken rerun)

@@ -1,0 +1,23 @@
+# Client timeouts and server cancels of the aider run of the earlier SDMA-off run. Lines are verbatim from the raw files; line numbers are those of the source files.
+
+## Quality report, line 122 (verbatim)
+REPORT.md:122: - **Timeouts and cancels.** 3 client timeout messages (`run.log:13800,31487,45730`) and 9 server cancels (`server.log:4067` to `:18015`), against 3 and 18 for SDMA-on. All 9: slot 2, the same 4787-token prompt, 599.1 to 601.0 s after launch (5.4k request-seconds). Decode ran steadily (task 5039: n_gen 7242 at 12.28 t/s, `server.log:4017`), so the replies outlasted 600 s; this is not the stall. The tenth attempt was released without a cancel (task 68724, `:18711`). go/connect took 5817 s and failed; the mapping is inferred from timing.
+
+## Aider client log: litellm timeout lines
+run.log:13800: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Request timed 
+run.log:31487: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Request timed 
+run.log:45730: litellm.Timeout: APITimeoutError - Request timed out. Error_str: Request timed 
+
+## Server log: cancelled requests (server time since launch, minutes.seconds)
+server.log:4067:21.14.102.107 W srv          stop: cancel task, id_task = 5039
+server.log:5836:31.13.638.764 W srv          stop: cancel task, id_task = 12349
+server.log:7487:41.15.515.790 W srv          stop: cancel task, id_task = 19046
+server.log:9104:51.14.883.153 W srv          stop: cancel task, id_task = 25369
+server.log:10812:61.15.424.640 W srv          stop: cancel task, id_task = 33019
+server.log:12320:71.17.297.758 W srv          stop: cancel task, id_task = 40176
+server.log:14264:81.17.914.957 W srv          stop: cancel task, id_task = 47858
+server.log:16169:91.17.418.818 W srv          stop: cancel task, id_task = 54519
+server.log:18015:101.18.208.915 W srv          stop: cancel task, id_task = 61653
+
+## Server log: decode of the first cancelled task
+server.log:4017: 21.08.880.093 I slot print_timing: id  2 | task 5039 | n_gen =   7242, tg =  12.28 t/s, tg_3s =  14.41 t/s

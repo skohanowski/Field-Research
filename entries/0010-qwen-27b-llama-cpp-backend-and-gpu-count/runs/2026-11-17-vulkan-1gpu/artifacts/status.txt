@@ -1,0 +1,4 @@
+status: ok
+reason: all 6 cells complete with valid rows: single12k_cold single12k_warm single12k_exact_repeat x4_cold x4_warm interference_2x40k
+label: v27-1gpu
+written_utc: 2026-11-17T22:35:48Z

@@ -1,0 +1,74 @@
+0.00.041.635 I cmn  common_param:   - ROCm0   : AMD Radeon Pro V620 (30704 MiB, 30676 MiB free)
+0.00.041.641 I cmn  common_param:   - ROCm1   : AMD Radeon Pro V620 (30704 MiB, 30676 MiB free)
+0.00.620.377 I common_memory_breakdown_print: |   - ROCm0 (Pro V620)   | 30704 = 30530 + (21655 = 18034 +    1652 +    1968) +      -21481 |
+0.00.620.378 I common_memory_breakdown_print: |   - ROCm1 (Pro V620)   | 30704 = 30530 + (29264 = 26044 +    1639 +    1581) +      -29090 |
+0.00.682.605 I common_params_fit_impl:   - ROCm0 (AMD Radeon Pro V620):  30704 total,  21655 used,   8874 free vs. target of   1024
+0.00.682.606 I common_params_fit_impl:   - ROCm1 (AMD Radeon Pro V620):  30704 total,  29264 used,   1265 free vs. target of   1024
+0.00.747.446 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+0.00.747.453 I llama_model_loader: - kv   0:                       general.architecture str              = qwen4exp
+0.00.747.463 I llama_model_loader: - kv   8:                       qwen4exp.block_count u32              = 48
+0.00.747.464 I llama_model_loader: - kv   9:                    qwen4exp.context_length u32              = 262144
+0.00.747.465 I llama_model_loader: - kv  10:                  qwen4exp.embedding_length u32              = 2560
+0.00.747.466 I llama_model_loader: - kv  11:              qwen4exp.attention.head_count u32              = 24
+0.00.747.466 I llama_model_loader: - kv  12:           qwen4exp.attention.head_count_kv u32              = 2
+0.00.747.469 I llama_model_loader: - kv  13:           qwen4exp.rope.dimension_sections arr[i32,4]       = [11, 11, 10, 0]
+0.00.747.470 I llama_model_loader: - kv  14:                    qwen4exp.rope.freq_base f32              = 10000000.000000
+0.00.747.471 I llama_model_loader: - kv  15:  qwen4exp.attention.layer_norm_rms_epsilon f32              = 0.000001
+0.00.747.472 I llama_model_loader: - kv  16:                      qwen4exp.expert_count u32              = 512
+0.00.747.472 I llama_model_loader: - kv  17:                 qwen4exp.expert_used_count u32              = 10
+0.00.747.473 I llama_model_loader: - kv  18:              qwen4exp.attention.key_length u32              = 256
+0.00.747.473 I llama_model_loader: - kv  19:            qwen4exp.attention.value_length u32              = 256
+0.00.747.474 I llama_model_loader: - kv  20:        qwen4exp.expert_feed_forward_length u32              = 640
+0.00.747.474 I llama_model_loader: - kv  21: qwen4exp.expert_shared_feed_forward_length u32              = 640
+0.00.747.475 I llama_model_loader: - kv  22:                   qwen4exp.ssm.conv_kernel u32              = 4
+0.00.747.476 I llama_model_loader: - kv  23:                    qwen4exp.ssm.state_size u32              = 128
+0.00.747.477 I llama_model_loader: - kv  24:                   qwen4exp.ssm.group_count u32              = 16
+0.00.747.478 I llama_model_loader: - kv  25:                qwen4exp.ssm.time_step_rank u32              = 48
+0.00.747.479 I llama_model_loader: - kv  26:                    qwen4exp.ssm.inner_size u32              = 6144
+0.00.747.479 I llama_model_loader: - kv  27:           qwen4exp.full_attention_interval u32              = 4
+0.00.747.480 I llama_model_loader: - kv  28:              qwen4exp.rope.dimension_count u32              = 64
+0.00.747.480 I llama_model_loader: - kv  29:            qwen4exp.hyper_connection.count u32              = 4
+0.00.747.480 I llama_model_loader: - kv  30:         qwen4exp.hyper_connection.low_rank u32              = 320
+0.00.747.481 I llama_model_loader: - kv  31:      qwen4exp.attention.indexer.head_count u32              = 4
+0.00.747.481 I llama_model_loader: - kv  32:      qwen4exp.attention.indexer.key_length u32              = 128
+0.00.747.482 I llama_model_loader: - kv  33:           qwen4exp.attention.indexer.top_k u32              = 2048
+0.00.747.484 I llama_model_loader: - kv  34:         qwen4exp.attention.compress_ratios arr[i32,48]      = [0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, ...
+0.00.747.485 I llama_model_loader: - kv  35:                        qwen4exp.ple.layers arr[i32,1]       = [1]
+0.00.747.485 I llama_model_loader: - kv  36:                    qwen4exp.ple.ngram_size u32              = 3
+0.00.747.486 I llama_model_loader: - kv  37:               qwen4exp.ple.heads_per_ngram u32              = 8
+0.00.747.486 I llama_model_loader: - kv  38:                   qwen4exp.ple.conv_kernel u32              = 4
+0.00.747.487 I llama_model_loader: - kv  39:                  qwen4exp.ple.eos_token_id u32              = 248044
+0.00.747.487 I llama_model_loader: - kv  40:  qwen4exp.embedding_length_per_layer_input u32              = 160
+0.00.747.489 I llama_model_loader: - kv  41:             qwen4exp.ple.layer_multipliers arr[u64,3]       = [23703573157769, 20109073645365, 8052...
+0.00.747.490 I llama_model_loader: - kv  42:                  qwen4exp.ple.head_offsets arr[u64,16]      = [0, 20000003, 40000026, 60000059, 800...
+0.00.747.492 I llama_model_loader: - kv  43:              qwen4exp.ple.head_vocab_sizes arr[u64,16]      = [20000003, 20000023, 20000033, 200000...
+0.00.747.504 I llama_model_loader: - kv  54:                qwen4exp.ple.image_token_id u32              = 248056
+0.00.747.555 I llama_prepare_model_devices: using device ROCm0 (AMD Radeon Pro V620) (0000:01:00.0) - 30530 MiB free
+0.00.747.556 I llama_prepare_model_devices: using device ROCm1 (AMD Radeon Pro V620) (0000:02:00.0) - 30530 MiB free
+0.00.974.102 I print_info: arch                  = qwen4exp
+0.00.974.191 I load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+0.00.974.617 I add: tensor per_layer_token_embd.weight (size = 27465 MiB) lazy read enabled
+0.00.975.296 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.01.023.603 I load_tensors: enabling prefetch for 'per_layer_token_embd.weight'
+0.38.971.429 I load_tensors: offloading output layer to GPU
+0.38.971.438 I load_tensors: offloading 47 repeating layers to GPU
+0.38.971.438 I load_tensors: offloaded 49/49 layers to GPU
+0.38.971.443 I load_tensors:   CPU_Mapped model buffer size =   497.31 MiB
+0.38.971.444 I load_tensors:   CPU_Mapped model buffer size =  7700.00 MiB
+0.38.971.445 I load_tensors:        ROCm0 model buffer size = 18034.66 MiB
+0.38.971.446 I load_tensors:        ROCm1 model buffer size = 26044.00 MiB
+0.38.971.446 I load_tensors:   CPU_Mapped model buffer size = 27465.95 MiB
+3.00.663.359 I llama_context:  ROCm_Host  output buffer size =     1.89 MiB
+3.00.676.222 I llama_kv_cache:      ROCm0 KV buffer size =  1224.00 MiB
+3.00.684.562 I llama_kv_cache:      ROCm1 KV buffer size =  1224.00 MiB
+3.00.685.056 I init_rotation:      ROCm0 rotation buffer size =     1.59 MiB
+3.00.685.228 I init_rotation:      ROCm1 rotation buffer size =     1.59 MiB
+3.00.687.191 I llama_memory_recurrent:      ROCm0 RS buffer size =   119.16 MiB
+3.00.687.665 I llama_memory_recurrent:      ROCm1 RS buffer size =   105.98 MiB
+3.00.691.078 I llama_kv_cache:      ROCm0 KV buffer size =   306.00 MiB
+3.00.692.359 I llama_kv_cache:      ROCm1 KV buffer size =   306.00 MiB
+3.00.692.506 I init_rotation:      ROCm0 rotation buffer size =     1.50 MiB
+3.00.692.587 I init_rotation:      ROCm1 rotation buffer size =     1.50 MiB
+3.00.853.943 I sched_reserve:      ROCm0 compute buffer size =  1968.73 MiB
+3.00.853.955 I sched_reserve:      ROCm1 compute buffer size =  1581.40 MiB
+3.00.853.956 I sched_reserve:  ROCm_Host compute buffer size =   247.88 MiB

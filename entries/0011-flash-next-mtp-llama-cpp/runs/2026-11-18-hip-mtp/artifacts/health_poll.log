@@ -1,0 +1,7 @@
+00:20:40 el=2.0s health=503 memavail_kb=42337596 thermal_margin=66.0
+00:20:50 el=12.1s health=503 memavail_kb=42401360 thermal_margin=66.0
+00:21:00 el=22.2s health=503 memavail_kb=42443136 thermal_margin=66.0
+00:21:10 el=32.2s health=503 memavail_kb=42450716 thermal_margin=66.0
+00:21:20 el=42.3s health=503 memavail_kb=42453276 thermal_margin=66.0
+00:21:30 el=52.4s health=000 memavail_kb=42860760 thermal_margin=62.0
+00:21:40 el=62.4s EXIT14 server died

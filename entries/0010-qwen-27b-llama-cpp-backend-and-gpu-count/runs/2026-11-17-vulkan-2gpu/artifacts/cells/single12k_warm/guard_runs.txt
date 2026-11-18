@@ -1,0 +1,4 @@
+guard mem=37G margin=44.0C 22:39:05 dmesg=ok
+guard mem=37G margin=44.0C 22:40:02 dmesg=ok
+guard mem=37G margin=44.0C 22:40:25 dmesg=ok
+guard mem=37G margin=44.0C 22:40:48 dmesg=ok

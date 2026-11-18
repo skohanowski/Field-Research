@@ -1,0 +1,3 @@
+start.time: 2026-11-07T23:47:11Z launching cell D_ngrammod_mtp_n3_b4096_ub1024_INFERRED
+healthy.time: 2026-11-07T23:47:18Z healthy after ~10 s
+stopped.time: 2026-11-07T23:49:23Z server gone

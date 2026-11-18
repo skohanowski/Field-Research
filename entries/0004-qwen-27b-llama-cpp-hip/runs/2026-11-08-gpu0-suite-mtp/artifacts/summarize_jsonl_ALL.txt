@@ -1,0 +1,8 @@
+Rows with run=ALL are POOLED over all runs of (file, mode, conc): decode/ttft = median over all streams of all runs, agg = mean of per-run agg_tps.
+| bench/S1_rocm10B.jsonl | cold | 1 | **ALL** | **31.58** | 30.08 | 8.98 | 32.33 | 12071 | 3 | 0 |
+| bench/S2_rocm10B.jsonl | cold | 3 | **ALL** | **11.93** | 12.15 | 9.80 | 88.70 | 12070 | 6 | 0 |
+| bench/S3_rocm10B.jsonl | warm | 3 | **ALL** | **17.47** | 18.39 | 26.67 | 10.56 | 1032 | 9 | 0 |
+| bench/S4_rocm10B.jsonl | cold | 2 | **ALL** | **8.62** | - | 2.89 | 150.19 | 40344 | 2 | 0 |
+| bench/S5_rocm10B.jsonl | cold | 2 | **ALL** | **13.52** | 14.14 | 8.05 | 67.57 | 12072 | 4 | 0 |
+
+Rows of the other suite (spec none, another exploration) are omitted from this copy.

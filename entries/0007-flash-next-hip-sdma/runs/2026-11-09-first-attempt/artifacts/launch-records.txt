@@ -1,0 +1,37 @@
+# Launch records of the run (UTC, 2026-11-09). Source files named per block.
+
+== start.time
+2026-11-09T04:28:15Z launching AXS
+
+== healthy.time
+2026-11-09T04:29:10Z healthy after 55.1 s
+
+== stopped.time
+2026-11-09T05:14:57Z server gone
+
+== launch_epoch.txt
+1794198495.594468851
+
+== guard_before.txt
+guard mem=43G margin=66.0C 04:28:15
+
+== guard_after.txt
+guard mem=43G margin=62.0C 05:15:17
+
+== after_kill.txt
+after kill: vram_mb gpu0=16 gpu1=16 power_w gpu0=9 gpu1=9
+
+== meminfo_at_launch.txt
+MemFree:         4541380 kB
+MemAvailable:   45274932 kB
+Cached:         39914968 kB
+
+== vram_before.txt
+16 16 9 9
+
+== health_poll.log (first and last lines)
+04:28:20 el=4.8s health=503 memavail_kb=44647184 thermal_margin=66.0
+04:28:30 el=14.9s health=503 memavail_kb=44648352 thermal_margin=66.0
+...
+04:29:00 el=45.0s health=503 memavail_kb=44636912 thermal_margin=64.0
+04:29:10 el=55.1s health=200 memavail_kb=43844020 thermal_margin=66.0

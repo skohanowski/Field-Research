@@ -1,0 +1,15 @@
+2026-11-17T23:35:34Z run start label=vllm-27b-tp2 cap_epoch=1794963934
+2026-11-17T23:35:38Z run_vllm.sh rc=0
+2026-11-17T23:37:35Z poll_vllm.sh rc=0
+2026-11-17T23:37:36Z cell single12k_cold start
+2026-11-17T23:38:51Z cell single12k_cold rc=0
+2026-11-17T23:38:51Z cell single12k_warm start
+2026-11-17T23:39:48Z cell single12k_warm rc=0
+2026-11-17T23:39:48Z cell single12k_exact_repeat start
+2026-11-17T23:39:59Z cell single12k_exact_repeat rc=0
+2026-11-17T23:39:59Z cell x4_cold start
+2026-11-17T23:43:53Z cell x4_cold rc=0
+2026-11-17T23:43:53Z cell x4_warm start
+2026-11-17T23:45:26Z cell x4_warm rc=0
+2026-11-17T23:45:51Z stop_vllm.sh rc=0
+2026-11-17T23:45:51Z run end outcome=ok (script rc=0)

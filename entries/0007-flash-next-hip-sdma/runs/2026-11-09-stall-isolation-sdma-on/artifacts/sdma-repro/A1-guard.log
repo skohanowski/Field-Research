@@ -1,0 +1,7 @@
+# Source: A1/guard.log.
+guard mem=43G margin=68.0C 15:59:46
+pre rc=0
+guard mem=42G margin=40.0C 16:05:12
+guard mem=42G margin=40.0C 16:10:17
+guard mem=43G margin=44.0C 16:14:53
+post rc=0

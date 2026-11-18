@@ -1,0 +1,6 @@
+count 2
+can_access 0->1 False 1->0 False
+hipDeviceCanAccessPeer 0 1 rc 0 val 0
+hipDeviceEnablePeerAccess 0 -> 1 rc 101 b'invalid device ordinal'
+hipDeviceCanAccessPeer 1 0 rc 0 val 0
+hipDeviceEnablePeerAccess 1 -> 0 rc 101 b'invalid device ordinal'

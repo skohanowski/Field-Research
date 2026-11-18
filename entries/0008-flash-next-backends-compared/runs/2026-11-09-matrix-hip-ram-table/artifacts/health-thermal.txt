@@ -1,0 +1,12 @@
+# Health, kernel and thermal summary derived from the arm's source files (values copied or counted, none edited).
+
+last sampler line (fields: time, seconds since launch, /health code, resident set):
+t=23:43:46 el_s=8263 health=200 rss_kb=31458552 rssfile_kb=231720
+
+kernel messages other than routine ones since launch (dmesg_other_since_launch.txt):
+[91221.368699] workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+[95861.109053] workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 8 times, consider switching to WQ_UNBOUND
+
+guard calls listed in guard_before.txt, guard_runs.txt, guard_runs.txt: 14; smallest margin to a critical limit: 48.0 C
+highest publisher hottest reading in the thermal logs: 71.0 C
+THROTTLE_STATUS read THROTTLED in 9 of 82 per-GPU readings (the field's meaning and effect were not analysed)

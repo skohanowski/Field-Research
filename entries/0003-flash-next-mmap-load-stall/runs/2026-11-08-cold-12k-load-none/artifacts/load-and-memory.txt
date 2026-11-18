@@ -1,0 +1,84 @@
+# Load, memory and guard records of the cell (UTC, 2026-11-08). Source files named per block.
+
+
+== start.time
+2026-11-08T20:28:30Z launching L0_none
+
+== healthy.time
+2026-11-08T20:29:28Z healthy after 57.7 s
+
+== stopped.time
+2026-11-08T20:32:12Z server gone
+
+== launch_epoch.txt
+1794169710.875205068
+
+== bench_rc.txt
+seed0 rc=0
+seed1 rc=0
+seed2 rc=0
+
+== meminfo_at_launch.txt
+MemFree:        45222796 kB
+MemAvailable:   45578472 kB
+Cached:           789032 kB
+
+== guard_before.txt
+guard mem=43G margin=70.0C 20:28:30
+
+== guard_runs.txt
+guard mem=42G margin=68.0C 20:29:46
+guard mem=41G margin=64.0C 20:30:31
+guard mem=41G margin=61.0C 20:31:15
+
+== guard_after.txt
+guard mem=43G margin=60.0C 20:32:32
+
+== after_kill.txt
+after kill: vram_mb gpu0=16 gpu1=16 power_w gpu0=9 gpu1=9
+
+== health_poll.log
+20:28:38 el=7.4s health=503 memavail_kb=44902376 thermal_margin=68.0
+20:28:48 el=17.4s health=503 memavail_kb=44891868 thermal_margin=68.0
+20:28:58 el=27.5s health=503 memavail_kb=44862724 thermal_margin=68.0
+20:29:08 el=37.5s health=503 memavail_kb=44854888 thermal_margin=68.0
+20:29:18 el=47.6s health=503 memavail_kb=44850676 thermal_margin=68.0
+20:29:28 el=57.7s health=200 memavail_kb=44436816 thermal_margin=68.0
+
+== meminfo_post.txt
+== post-healthy 20:29:34
+MemAvailable:   44441612 kB
+Cached:         45297656 kB
+AnonPages:        894168 kB
+VmRSS:	 1614928 kB
+RssAnon:	  576936 kB
+RssFile:	  222648 kB
+RssShmem:	  815344 kB
+sda sectors delta=107174016 bytes=54873096192
+
+== meminfo_prestop.txt
+== pre-stop 20:32:11
+MemAvailable:   43909320 kB
+Cached:         44771140 kB
+AnonPages:       1315348 kB
+VmRSS:	 2637260 kB
+RssAnon:	 1001552 kB
+RssFile:	  781440 kB
+sda delta bytes=55477653504
+
+== monitor_c3.log
+t=20:28:33 el_s=2 health=503 rss_kb=1056712 rssfile_kb=210868 memavail_kb=44892920 cached_kb=1594452 sda_read_B_cum=1104652288 sda_read_B_since_launch=260759552 vram_mb_g0_g1_w_g0_g1="25988 26274 24 17" svm_so_far=0
+t=20:29:03 el_s=32 health=503 rss_kb=1099312 rssfile_kb=210868 memavail_kb=44868376 cached_kb=35688780 sda_read_B_cum=36008052736 sda_read_B_since_launch=35164160000 vram_mb_g0_g1_w_g0_g1="25988 26298 9 15" svm_so_far=0
+t=20:29:33 el_s=63 health=200 rss_kb=1614928 rssfile_kb=222648 memavail_kb=44439500 cached_kb=45297616 sda_read_B_cum=55716947968 sda_read_B_since_launch=54873055232 vram_mb_g0_g1_w_g0_g1="26987 27441 8 9" svm_so_far=0
+t=20:30:03 el_s=93 health=200 rss_kb=2569880 rssfile_kb=727244 memavail_kb=43897192 cached_kb=44715716 sda_read_B_cum=56264701952 sda_read_B_since_launch=55420809216 vram_mb_g0_g1_w_g0_g1="27159 27612 54 64" svm_so_far=0
+t=20:30:33 el_s=123 health=200 rss_kb=2369252 rssfile_kb=750560 memavail_kb=44114140 cached_kb=44739116 sda_read_B_cum=56288774144 sda_read_B_since_launch=55444881408 vram_mb_g0_g1_w_g0_g1="27160 27613 249 250" svm_so_far=0
+t=20:31:03 el_s=153 health=200 rss_kb=2616084 rssfile_kb=766892 memavail_kb=43883484 cached_kb=44755540 sda_read_B_cum=56305498112 sda_read_B_since_launch=55461605376 vram_mb_g0_g1_w_g0_g1="27160 27613 58 59" svm_so_far=0
+t=20:31:33 el_s=183 health=200 rss_kb=2626944 rssfile_kb=771124 memavail_kb=43898232 cached_kb=44760032 sda_read_B_cum=56310208512 sda_read_B_since_launch=55466315776 vram_mb_g0_g1_w_g0_g1="27160 27613 60 61" svm_so_far=0
+t=20:32:04 el_s=213 health=200 rss_kb=2637260 rssfile_kb=781440 memavail_kb=43908588 cached_kb=44770876 sda_read_B_cum=56321284096 sda_read_B_since_launch=55477391360 vram_mb_g0_g1_w_g0_g1="27161 27615 9 10" svm_so_far=0
+
+== dmesg_other_since_launch.txt and svm_ts.txt
+(both files empty: no kernel-log line stamped after the launch, no SVM failure)
+
+== dmesg_first_line_latest.txt and dmesg_lines_latest.txt (kernel log read after the benches)
+[    0.000000] Linux version 6.8.0-149-g
+kernel log lines: 1263

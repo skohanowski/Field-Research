@@ -1,0 +1,8 @@
+== pre-stop 20:46:31
+MemAvailable:   43877468 kB
+Cached:         44661088 kB
+AnonPages:       1338240 kB
+VmRSS:	 2642764 kB
+RssAnon:	 1001556 kB
+RssFile:	  786940 kB
+sda delta bytes=54874771456

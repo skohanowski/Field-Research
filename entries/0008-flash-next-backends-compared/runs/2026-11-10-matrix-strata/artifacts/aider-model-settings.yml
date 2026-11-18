@@ -1,0 +1,9 @@
+# Aider model settings for this arm (loaded via benchmark.py --read-model-settings): the entry for the served alias only.
+# Source: the Strata arm's settings file (strata-aider/model-settings.yml), entry for this alias, copied unchanged.
+- name: openai/strata-ud-iq3_xxs-smoke
+  edit_format: whole
+  use_repo_map: false
+  use_temperature: 0.0
+  streaming: false
+  use_system_prompt: true
+  reminder: user

@@ -1,0 +1,11 @@
+label=v27-1gpu backend=vulkan gpus=1 mtp=on sdma=default alias=local-qwen-27b-vulkan-1gpu
+env: LD_LIBRARY_PATH=$LLAMA_VK_SRC/build/bin GGML_VK_VISIBLE_DEVICES=1
+binary=$LLAMA_VK_SRC/build/bin/llama-server sha256=8f88bf1eb00350af83332c5bd6a1bae0a32e2bcec0b274d7721f5250a20bff9e
+git_head=6ef57cca0890d25e883a918bfc047ce42743434f dirty_entries=0
+model=$MODEL_DIR/Qwen3.8-27B-UD-Q4_K_XL.gguf model_key=27b
+model_file 17559178144 bytes mtime=2026-11-06 22:48:46.179594052 +0000 $MODEL_DIR/Qwen3.8-27B-UD-Q4_K_XL.gguf
+model_sha256=not re-hashed
+core_pattern=$CORE_DIR/core.%e.%p.%t ulimit_c=0 (core dumps not enabled by this script)
+GGML_VK_VISIBLE_DEVICES=1
+props: n_ctx_per_slot=49152 total_slots=4 model_alias=local-qwen-27b-vulkan-1gpu temperature=0.0 top_k=20 top_p=0.949999988079071 build_info=b12191-6ef57cca0 model_path=$MODEL_DIR/Qwen3.8-27B-UD-Q4_K_XL.gguf
+props_check=OK

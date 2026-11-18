@@ -1,0 +1,8 @@
+[30952.168085] amdgpu: User Buffer Address: 0x7c72c2800000 already allocated by SVM
+[30952.729105] amdgpu: User Buffer Address: 0x7c74d4310000 already allocated by SVM
+[30952.732092] amdgpu: User Buffer Address: 0x7c74d3b1c000 already allocated by SVM
+[30952.734813] amdgpu: User Buffer Address: 0x7c74d3c1c000 already allocated by SVM
+[30952.760140] amdgpu: User Buffer Address: 0x7c74d8606000 already allocated by SVM
+[30952.831698] amdgpu: User Buffer Address: 0x7c74d5524000 already allocated by SVM
+[30952.911723] amdgpu: User Buffer Address: 0x7c72c6840000 already allocated by SVM
+[31313.644238] workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 256 times, consider switching to WQ_UNBOUND

@@ -1,0 +1,21 @@
+== start.time
+2026-11-08T02:56:02Z launching suite A
+== healthy.time
+2026-11-08T02:56:24Z healthy after ~25 s
+== suite_start.time
+2026-11-08T02:56:52Z
+== suite_end.time
+2026-11-08T03:13:44Z
+== stopped.time
+2026-11-08T03:13:45Z server gone
+== after_kill.txt
+after kill: vram_mb gpu0=16 gpu1=16 power_w gpu0=10 gpu1=10
+== vram_before.txt
+16 16 8 10
+== vram_after_load.txt
+post-load vram_mb gpu0=27779 gpu1=16 power_w gpu0=37 gpu1=10
+== corpus_sha.txt
+router.json: OK
+router.py: OK
+tests/conftest.py: OK
+tests/test_disconnect.py: OK

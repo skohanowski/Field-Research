@@ -1,0 +1,14 @@
+# Lines of E2b/AXS/server.log that contain 'cancel task': 12. The server logs of E1 and E2 contain none.
+# Format: source line number, then the line.
+364:1.04.060.911 W srv          stop: cancel task, id_task = 0
+456:2.01.104.986 W srv          stop: cancel task, id_task = 42
+648:2.58.151.034 W srv          stop: cancel task, id_task = 443
+836:3.55.199.698 W srv          stop: cancel task, id_task = 861
+1014:4.52.247.033 W srv          stop: cancel task, id_task = 1279
+1130:5.50.139.863 W srv          stop: cancel task, id_task = 1604
+1306:6.46.337.608 W srv          stop: cancel task, id_task = 1737
+1497:7.43.384.945 W srv          stop: cancel task, id_task = 2132
+1677:8.40.437.115 W srv          stop: cancel task, id_task = 2549
+1856:9.37.484.296 W srv          stop: cancel task, id_task = 2966
+1966:10.34.657.099 W srv          stop: cancel task, id_task = 3288
+2146:11.31.574.439 W srv          stop: cancel task, id_task = 3462

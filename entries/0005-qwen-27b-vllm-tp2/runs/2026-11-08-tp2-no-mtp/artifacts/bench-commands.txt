@@ -1,0 +1,18 @@
+Client commands of the cells in this run. The per-cell command lines were not saved; the flags below are the ones
+stated in the session report (report-excerpts.txt) and are consistent with the fields of the saved client rows
+(client-rows.jsonl: prompt_tokens_est 11999, max_tokens 600 and 400, conc 1 and 4, mode cold and warm, seed 0 to 2).
+The wrapper called the benchmark client once per cell with a fixed prefix:
+
+  BENCH_PREFIX: python3 $BENCH_CONC --url http://localhost:8300 --vllm --no-think --model local-qwen-3.8-27b --tokens-per-char 0.27
+
+Cells (the client defaults to temperature 0; --tokens-per-char sizes the prompt by characters because the client's
+exact tokeniser option targets the llama.cpp server only; the server counted 11402 to 11412 prompt tokens per request):
+
+  V2a_cold12k_c1_s0   $BENCH_PREFIX --prompt-tokens 12000 --conc 1 --runs 1 --max-tokens 600 --cold --seed 0 --out V2a_cold12k_c1_s0.jsonl
+  V2a_cold12k_c1_s1   $BENCH_PREFIX --prompt-tokens 12000 --conc 1 --runs 1 --max-tokens 600 --cold --seed 1 --out V2a_cold12k_c1_s1.jsonl
+  V2a_cold12k_c1_s2   $BENCH_PREFIX --prompt-tokens 12000 --conc 1 --runs 1 --max-tokens 600 --cold --seed 2 --out V2a_cold12k_c1_s2.jsonl
+  V2b_warm12k_c4      $BENCH_PREFIX --prompt-tokens 12000 --conc 4 --runs 2 --max-tokens 400 --warm --out V2b_warm12k_c4.jsonl
+
+The wrapper ran a thermal guard before each cell, took amd-smi snapshots before and after (thermal-snapshots.txt) and
+ran the client under a watchdog (the watchdog log of the run is empty). The wrapper, guard and watchdog scripts are not
+in this repository.

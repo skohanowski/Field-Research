@@ -1,0 +1,2 @@
+llama.cpp source commit: 70cf1e718b0e10576a474d03779f989635f30975
+Binary sha256 and source state: see artifacts/B/invariants.txt.

@@ -1,0 +1,9 @@
+arm: strata (Strata HIP engine 0.1.59.1, 2x Radeon Pro V620, layer split auto)
+wrapper_pid: 696498   (python strata.py serve; engine child pid 696513)
+port: 8500   (http://localhost:8500/v1)
+model_alias: strata-ud-iq3_xxs-smoke   (from /v1/models; unchanged from smoke config)
+start_epoch: 1794275040   (shared marker $WORK_DIR/LAST_START)
+slots: 4 (config "parallel": 4 -> --batch 4, --batch-groups auto = 2 groups of 2); max-context 49152
+config: $RUN_DIR/config.json ; launcher: $STRATA_MATRIX_DIR/start_strata_matrix.sh
+server log: $RESULTS_DIR/strata/launch/server.log ; engine log: $RUN_DIR/strata-engine.log
+pid file copy: $RESULTS_DIR/strata/server.pid

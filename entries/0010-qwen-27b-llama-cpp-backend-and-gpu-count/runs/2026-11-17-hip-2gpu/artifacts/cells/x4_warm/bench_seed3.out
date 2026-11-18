@@ -1,0 +1,8 @@
+mode=warm body chars=47034 est/real tokens=12002 (tokenize-url)
+conc=4 run=0 wall=34.3s ok=4/4 agg=44.5 t/s (sum tokens/wall) sum-of-streams=61.8 t/s tok/chunk=1.00 chunks reasoning/content=0/1526 decode-during-neighbour-prefill=2.4 t/s
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   4   0  4/4      34.3     44.5     61.8        15.3      8.38      8.59                              2.4
+
+per-conc medians across runs:
+  conc=4: agg 44.5 t/s, med decode 15.3 t/s, TTFT p50 8.38 s

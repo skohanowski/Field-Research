@@ -1,0 +1,19 @@
+Verbatim lines (paths replaced) of the original report of this run, cited where no other artifact holds the statement.
+
+REPORT.md:15:   - `/props` `speculative.types` reads `none` even for suite B. The validated step-3 MTP cell L2 showed the same. The spec type is verified from `cmdline.txt` and the server-log line "creating MTP draft context", and from `draft_n` in every row.
+
+REPORT.md:17:   - The server log has no n_ubatch line, so `-ub 1024` is evidenced by `cmdline.txt` only.
+REPORT.md:18:   - Both logs carry the warning "Flash Attention over K/V rows not supported, set to disabled" (resolve_fused_ops). I do not know whether the old VM logged it.
+REPORT.md:19: - **Invariants that held:** HEAD 70cf1e71, tree clean, patch commit present, binary sha256 1bbc6b98…. One ROCm device (ROCm0). VRAM on GPU0 only (A 27779 MB, B 27297 MB, GPU1 16 MB). Corpus sha256 verified. Publisher ok. Environment was `HIP_VISIBLE_DEVICES` and `ROCR_VISIBLE_DEVICES` set to ${GPU_UUID}. The step-4 reference table is HANDOFF lines 113-126.
+
+REPORT.md:63: - **dmesg:**
+REPORT.md:64:   - SVM mapping failures: 3243 lines, all from before this run (last at uptime 22257 s; the run began around 23120 s).
+REPORT.md:65:   - New during the run: one kernel "workqueue hogged CPU" notice at uptime 23151 s (30 s after server A started), plus a second at 23151 s (`amdgpu_amdkfd_restore_userptr_worker`). No amdgpu errors, resets or ring failures.
+REPORT.md:66: - **Timeline (UTC):**
+REPORT.md:67: 
+REPORT.md:68:   | Suite | Server start | Healthy | Suite start | Suite end |
+REPORT.md:69:   |---|---|---|---|---|
+REPORT.md:70:   | A | 02:56:02 | 02:56:24 | 02:56:52 | 03:13:35 |
+REPORT.md:71:   | B | 03:14:11 | 03:14:18 | 03:15:01 | 03:33:23 |
+REPORT.md:72: 
+REPORT.md:73:   - Server B started 18 minutes after server A, so the 15-minute spacing held.

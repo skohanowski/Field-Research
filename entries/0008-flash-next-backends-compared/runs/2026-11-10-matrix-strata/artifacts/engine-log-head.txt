@@ -1,0 +1,56 @@
+# First 55 lines of the Strata engine log (lines 1-55 of $RUN_DIR/strata-engine.log; the log has 1164 lines)
+[strata] 2026-11-10 01:44:01 engine started: $STRATA_SRC/build-hip/strata --serve --pack $STRATA_PACK --native $MODEL_DIR/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf --mmap-experts --ple-io ram --kv int8 --max-context 49152 --expert-profile $EXPERT_PROFILE --expert-cache auto --prefill 512 --spec 4 --layer-split auto --batch 4
+strata: AMD community tuning (STRATA_AMD_COMMUNITY_TUNING=0 turns it off): on: community rocBLAS tables for gfx1030 are loaded when the running rocBLAS is exactly 5.4.0.ad84daa81c or 5.2.0.dabb6df2b98-dirty and STRATA_ROCBLAS_TUNING points at them (#3343/#3924); the simt2 QSA selector is the default (STRATA_SELECT_SIMT=0 or 1 overrides) (#3073); community-tested only
+strata generate: memory guard: limit 46.5 GiB (source: meminfo), current 5.3 GiB, reclaimable cache credited 0.0 GiB; available 41.2 GiB (MemAvailable 41.2 GiB), floor 2560 MiB
+strata generate: layer split across 2 GPUs: CUDA0, then CUDA1 (split auto)
+strata generate: PCIe probe: 28.0 GB/s host->device (best of 28.0 28.0 28.0 28.0) -> pcie_frac 0.55 (default 0.55)
+strata generate: CPU expert kernels: AVX-2
+strata generate: native pack: $STRATA_PACK experts (largest blob 2.66 MB), token embedding Q6_K in mapped host memory (497 MiB, 0.3 s)
+strata generate: 1416 MiB of weights loaded from $STRATA_PACK in 1.1 s (303 canonical tensors skipped: served natively)
+strata generate: 301 native projection matrices, 2331.54 MiB of weights, in 0.6 s
+strata: the PLE table (26.8 GiB) was not locked in RAM: this program may lock only 5.8 GiB (RLIMIT_MEMLOCK). It still works, with the table's pages faulted in but reclaimable; the lock was measured up to 6% faster in decode (#4671). In a systemd service set LimitMEMLOCK=infinity, elsewhere run `ulimit -l unlimited`
+strata generate: PLE table loaded (not locked) (--ple-io ram) in 20.2 s
+strata generate: layer split: CUDA1 PCIe probe 27.9 GB/s (best of 27.9 27.9 27.9 27.9) -> pcie_frac 0.55
+strata generate: layer split: CUDA1 holds its weights; 25.84 GiB free (its session follows the split search)
+strata generate: profile $EXPERT_PROFILE: 24576 ranked pairs, built for 24576 slots
+strata generate: layer split auto: CUDA0 36 SMs at 2.57 GHz -> 0.78 ms per layer, 25.15 GiB free before its session carve
+strata generate: layer split auto: CUDA1 36 SMs at 2.57 GHz -> 0.78 ms per layer, 23.83 GiB free before its session carve
+strata generate: layer split auto: CUDA0 link 27.9 GB/s -> miss cost x1.00
+strata generate: layer split auto: CUDA1 link 27.9 GB/s -> miss cost x1.00
+strata prefill: HIP device 0 gfx1030 - tip: STRATA_HIP_PROMPT_F16=1 reads long prompts about 2x faster here (FP16 prompt GEMMs, rocBLAS is tuned only for FP16 on gfx103x; the numbers differ slightly, see docs/AMD_HIP.md)
+strata generate: layer split auto: K=25 - predicted 37.6 ms per decode window; the caches hold 24576 of 24576 profiled pairs (~100.0% of the routed mass), best of 46 placements
+strata generate: PLE on, table 320001536 rows of $MODEL_DIR/Qwen3.8-Flash-Next-UD-IQ3_XXS-00004-of-00004.gguf
+strata generate: layer split: CUDA1 holds its weights, session [25, 48) and the head; 24.95 GiB free
+strata generate: --batch-groups auto: 2 groups of 2 slots
+strata generate: --batch: 4 slot sessions on CUDA0 (0.40 GiB each); 23.82 GiB free
+strata generate: --batch: 4 slot sessions on CUDA1 (0.40 GiB each); 23.36 GiB free
+strata generate: --batch 4: the slot sessions take 1.62 GiB of VRAM on CUDA0 that the expert cache would otherwise hold
+strata generate: GPU 0: AMD Radeon Pro V620 (gfx1030)
+strata generate: experts via mmap (--mmap-experts; the GGUF shards in place, no experts.bin)
+strata generate: file tier (Linux defaults, the GGUF read in place): page-cached experts computed from the mapping (STRATA_COLD_OVERLAP=4), io prefetch with whole-blob preads on 8 I/O threads, the decode's read-ahead only while the page cache has room for it and it pays (STRATA_IO_PF_GATE=1); off: STRATA_COLD_OVERLAP=0, STRATA_IO_PREFETCH=0, STRATA_IO_PF_GATE=0
+strata generate: GPU host-callback thread started before host-core pinning
+strata generate: CPU pool tasks/phase: 48 (automatic), participating threads: 16
+strata generate: CPU pool: 15 workers by default (16 physical cores, 16 logical processors; bounded by every physical core but the host's)
+strata generate: 15 pool workers on logical processors 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15, the host thread on 0 (draining too) (--host-core first)
+strata generate: CPU workers on logical processors 1-15 (15 workers, one per physical core; host on 0)
+strata aux cpus: threads that are neither pool workers nor the host go to CPUs none spare (every CPU is the host's, a worker's or shares a core with a worker or has no known core) (off at start; a request's aux_cpus=1 turns it on)
+strata generate: expert cache auto: 23.78 GiB free, 700 MiB reserved (+0 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 9214 slots
+strata generate: expert cache 12480 slots, 22.84 GiB of VRAM; policy is
+strata generate: the GPU computes the experts in the cache; it rounds differently from the CPU,
+                 so a reply can differ slightly from a run without the cache (same quality:
+                 bench/results/2026-09-27-cache-parity).
+                 PROFILE, ranked by routing frequency, no eviction.
+strata generate: the profile fill asks for 256 pairs ahead (STRATA_FILL_AHEAD)
+strata prefill: warmed the BF16 and FP16 GEMM libraries on GPU 0 in 451 ms (STRATA_PREFILL_WARM=0 skips)
+strata generate: pre-filled 12480 of 12480 slots from the profile in 16.3 s (1504 MB/s); slot 0 verified
+strata generate: layer split, CUDA1: 23.36 GiB free of 29.98, room for experts 22.33 GiB
+strata generate: layer split: CUDA1 runs layers 25-47, expert cache 11233 slots (22.33 GiB), 11233 of its 11776 profiled pairs; slot 0 verified
+strata generate: layer split: CUDA0 runs layers 0-24
+strata prefill: HIP device 1 gfx1030 - tip: STRATA_HIP_PROMPT_F16=1 reads long prompts about 2x faster here (FP16 prompt GEMMs, rocBLAS is tuned only for FP16 on gfx103x; the numbers differ slightly, see docs/AMD_HIP.md)
+strata generate: layer split auto: L2 probe: the split is startable on the live free figures
+strata generate: routing-aware prefetch on (the next layer's router, file tier)
+strata generate: R4 hit path ON - resident experts are computed on the GPU
+strata generate: 15 expert-pool workers + the host thread
+strata generate: session is up (engine 0.1.59.1)
+strata generate: token graph hit path: 23713 resident experts, decided on the device
+strata serve: layer split: 96% of the experts resident, the prompt path's streamed ring 96 slots

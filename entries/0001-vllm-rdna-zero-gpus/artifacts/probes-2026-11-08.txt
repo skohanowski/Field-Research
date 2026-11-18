@@ -1,0 +1,179 @@
+# Step probes, 2026-11-08 from 03:37 UTC, container image 0.31.0+rdna. Outputs verbatim except that the device-node listing, and the user id line are removed from case D1. The extra docker arguments of each case were not recorded.
+== case D1
+== rocminfo
+rc=0
+  Marketing Name:          AMD Ryzen Threadripper PRO 3945WX 12-Cores
+  Name:                    gfx1030                           
+  Marketing Name:          AMD Radeon Pro V620                
+      Name:                    amdgcn-amd-amdhsa--gfx1030         
+      Name:                    amdgcn-amd-amdhsa--gfx10-3-generic 
+  Name:                    gfx1030                            
+  Marketing Name:          AMD Radeon Pro V620                
+      Name:                    amdgcn-amd-amdhsa--gfx1030         
+      Name:                    amdgcn-amd-amdhsa--gfx10-3-generic 
+== smi
+/opt/rocm/bin/rocm-smi
+/opt/rocm/bin/amd-smi
+== amdgpu ver
+7.1.9.31600000
+== env
+ROCR_VISIBLE_DEVICES=0,1
+HIP_VISIBLE_DEVICES=0,1
+HSA_ENABLE_SDMA=0
+HIP_FORCE_DEV_KERNARG=1
+HSA_NO_SCRATCH_RECLAIM=1
+HSA_FORCE_FINE_GRAIN_PCIE=1
+HSA_OVERRIDE_GFX_VERSION=10.3.0
+== torch
+2.12.0+rocm7.14.0 7.14.60850 True 0
+== hip
+0 2
+exit=0
+== case D2a
+== torch
+2.12.0+rocm7.14.0 7.14.60850 True 0
+C getDeviceCount 2
+init ok
+cur 0
+tensor ok 2.0
+== hip
+0 2
+exit=0
+== case D2b
+== torch
+2.12.0+rocm7.14.0 7.14.60850 True device_count 0 visible 0,1 0,1
+amdsmi handles 0
+C getDeviceCount 2
+init ok
+cur 0
+tensor ok 2.0
+== hip
+0 2
+exit=0
+== case D2c
+== torch
+2.12.0+rocm7.14.0 7.14.60850 True device_count 0 visible 0,1 0,1
+amdsmi handles 0
+C getDeviceCount 2
+init ok
+cur 0
+tensor ok 2.0
+== hip
+0 2
+exit=0
+== case D2d
+== torch
+2.12.0+rocm7.14.0 7.14.60850 True device_count 0 visible 0,1 0,1
+amdsmi handles 0
+C getDeviceCount 2
+init ok
+cur 0
+tensor ok 2.0
+== hip
+0 2
+exit=0
+== case D2e
+== torch
+2.12.0+rocm7.14.0 7.14.60850 True device_count 0 visible 0,1 0,1
+amdsmi handles 0
+C getDeviceCount 2
+init ok
+cur 0
+tensor ok 2.0
+== hip
+0 2
+exit=0
+== case D2h
+== torch
+2.12.0+rocm7.14.0 7.14.60850 True device_count 0 visible 0,1 None
+amdsmi handles 0
+C getDeviceCount 2
+init ok
+cur 0
+tensor ok 2.0
+== hip
+0 2
+exit=0
+== case D2n
+== torch
+2.12.0+rocm7.14.0 7.14.60850 True device_count 0 visible None None
+amdsmi handles 0
+C getDeviceCount 2
+init ok
+cur 0
+tensor ok 2.0
+== hip
+0 2
+exit=0
+== case D2r
+== torch
+2.12.0+rocm7.14.0 7.14.60850 True device_count 0 visible None 0,1
+amdsmi handles 0
+C getDeviceCount 2
+init ok
+cur 0
+tensor ok 2.0
+== hip
+0 2
+exit=0
+== case F1
+== torch
+2.12.0+rocm7.14.0 7.14.60850 True device_count 2 visible None None
+amdsmi handles 2
+C getDeviceCount 2
+init ok
+cur 0
+tensor ok 2.0
+== hip
+0 2
+exit=0
+== case F2
+== torch
+2.12.0+rocm7.14.0 7.14.60850 True device_count 0 visible None None
+amdsmi handles 0
+C getDeviceCount 2
+init ok
+cur 0
+tensor ok 2.0
+== hip
+0 2
+exit=0
+== case F3
+== torch
+2.12.0+rocm7.14.0 7.14.60850 True device_count 2 visible 0,1 0,1
+amdsmi handles 2
+C getDeviceCount 2
+init ok
+cur 0
+tensor ok 2.0
+== hip
+0 2
+exit=0
+== amdsmi load order
+### smi_first
+smi first handles 2
+then torch count 2
+['/opt/rocm/core-7.14/lib/libamd_smi.so.26.5.0', '/usr/local/lib/python3.12/dist-packages/_rocm_sdk_core/lib/libamdhip64.so.7', '/usr/local/lib/python3.12/dist-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1']
+### torch_import
+after torch import handles 0
+['/opt/rocm/core-7.14/lib/libamd_smi.so.26.5.0', '/usr/local/lib/python3.12/dist-packages/_rocm_sdk_core/lib/libamd_smi.so.26', '/usr/local/lib/python3.12/dist-packages/_rocm_sdk_core/lib/libamdhip64.so.7', '/usr/local/lib/python3.12/dist-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1']
+### torch_avail
+after is_available handles 0
+['/opt/rocm/core-7.14/lib/libamd_smi.so.26.5.0', '/usr/local/lib/python3.12/dist-packages/_rocm_sdk_core/lib/libamd_smi.so.26', '/usr/local/lib/python3.12/dist-packages/_rocm_sdk_core/lib/libamdhip64.so.7', '/usr/local/lib/python3.12/dist-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1']
+== libamd_smi copies (md5 and size)
+lrwxrwxrwx 1 1004 1005       16 Jul  9 23:46 /opt/rocm/core-7.14/lib/libamd_smi.so -> libamd_smi.so.26
+lrwxrwxrwx 1 1004 1005       20 Jul  9 23:46 /opt/rocm/core-7.14/lib/libamd_smi.so.26 -> libamd_smi.so.26.5.0
+-rw-r--r-- 1 1004 1005  5803976 Jul  9 22:07 /opt/rocm/core-7.14/lib/libamd_smi.so.26.5.0
+-rw-r--r-- 1 1004 1005 13675574 Jul  9 22:07 /opt/rocm/core-7.14/lib/libamd_smi_static.a
+-rwxr-xr-x 1 root root  5866505 Aug 14 20:48 /usr/local/lib/python3.12/dist-packages/_rocm_sdk_core/lib/libamd_smi.so.26
+-rw-r--r-- 1 root root 13675574 Aug 14 20:48 /usr/local/lib/python3.12/dist-packages/_rocm_sdk_core/lib/libamd_smi_static.a
+991c7b37af2fbf1661ab4513da37f3dd  /usr/local/lib/python3.12/dist-packages/_rocm_sdk_core/lib/libamd_smi.so.26
+1e5620729cb61ea4667dcca012ba29f6  /opt/rocm/core-7.14/lib/libamd_smi.so.26.5.0
+6bd60a8ac7ec7d156ff7e120b2b10dbb  /usr/local/lib/python3.12/dist-packages/amdsmi/libamd_smi.so
+== peer access
+count 2
+can_access 0->1 False 1->0 False
+hipDeviceCanAccessPeer 0 1 rc 0 val 0
+hipDeviceEnablePeerAccess 0 -> 1 rc 101 b'invalid device ordinal'
+hipDeviceCanAccessPeer 1 0 rc 0 val 0
+hipDeviceEnablePeerAccess 1 -> 0 rc 101 b'invalid device ordinal'

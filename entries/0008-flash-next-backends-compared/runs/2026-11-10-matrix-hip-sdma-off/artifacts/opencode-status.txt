@@ -1,0 +1,1 @@
+Documented. sdma0/opencode/NOT_RUN.txt (written 2026-11-10 07:30:30Z): "probes NOT_RUN: OpenCode binary and probe harness/prompts not on this host (live on another machine, unresolvable from here; no opencode in PATH or find); server stopped by recorded pid".

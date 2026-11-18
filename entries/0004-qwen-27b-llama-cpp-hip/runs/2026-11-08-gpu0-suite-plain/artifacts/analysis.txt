@@ -1,0 +1,25 @@
+== suite A analysis (${RUN_DIR})
+S1: rows=3 expected=3 status_ok=3 finish_reason={'length': 3} length_rows_hit_max_tokens=True reasoning_chunks_sum=0 prompt_sha256_distinct=3
+S2: rows=6 expected=6 status_ok=6 finish_reason={'length': 6} length_rows_hit_max_tokens=True reasoning_chunks_sum=0 prompt_sha256_distinct=6
+S3: rows=9 expected=9 status_ok=9 finish_reason={'length': 6, 'stop': 3} length_rows_hit_max_tokens=True reasoning_chunks_sum=0 prompt_sha256_distinct=9
+S4: rows=2 expected=2 status_ok=2 finish_reason={'stop': 2} length_rows_hit_max_tokens=True reasoning_chunks_sum=0 prompt_sha256_distinct=2
+-- cells vs HANDOFF 113-126 (values from jsonl)
+solo cold decode (S1 n=3): values [19.38, 18.7, 18.08]
+  solo cold: 18.70 vs ref 16.8: +11.3% -> DRIVER GAIN (>+8%) (provisional, not same-day)
+3 cold (S2 n=6): per-stream values [4.49, 7.62, 13.5, 4.48, 13.48, 7.61]; per-run agg [8.46, 8.4]
+  3 cold per stream: 7.62 vs ref 7.5: +1.5% -> within +-8% (provisional, not same-day)
+  3 cold agg (mean of runs): 8.43 vs ref 8.3: +1.6% -> within +-8% (provisional, not same-day)
+3 warm (S3 runs>=1 n=6): per-stream [13.43, 13.75, 13.75, 13.33, 13.4, 13.33]; per-run agg [32.92, 33.81]; TTFT [5.72, 5.5, 5.5, 5.42, 5.64, 5.41]; cache_n [11552, 11552, 11554, 11556, 11554, 11557]
+  3 warm per stream: 13.41 vs ref 13.5: -0.6% -> within +-8% (provisional, not same-day)
+  3 warm agg: 33.37 vs ref 33.9: -1.6% -> within +-8% (provisional, not same-day)
+  3 warm TTFT (s): 5.50 vs ref 5.7: -3.5% -> within +-8% (provisional, not same-day)
+40k interference: stream0 status=ok decode_tps=2.71 overlap_decode_tps=0.14 window_s=170.4 coverage=1.00 neighbour_prefill_s=170.4; stream1 ttft_s=170.4 decode_tps=14.14 total_s stream0=346.0
+  (HANDOFF row 123 'decoding stream' = whole-stream decode_tps of stream 0 and 'other TTFT' = stream 1 ttft_s: matches old S4*.jsonl 2.29/2.52/2.86 and 181.6/174.6/166.0)
+  40k decoding stream (whole-stream decode_tps): 2.71 vs ref 2.5: +8.3% -> DRIVER GAIN (>+8%) (provisional, not same-day)
+  40k other TTFT (s): 170.44 vs ref 175.0: -2.6% -> within +-8% (provisional, not same-day)
+-- prefill (server timings.prompt_per_second, median of ok rows; cold concurrent cells share the GPU so only S1 is a clean single-stream prefill)
+  S1: n=3 median 382.7 t/s range 337.8-441.2
+  S2: n=6 median 234.7 t/s range 207.4-295.0
+  S3: n=3 median 235.0 t/s range 207.5-294.3 (S3: run 0 cold primer rows only)
+  S4: n=2 median 265.9 t/s range 237.7-294.1
+ROW-LEVEL FLAGS: none

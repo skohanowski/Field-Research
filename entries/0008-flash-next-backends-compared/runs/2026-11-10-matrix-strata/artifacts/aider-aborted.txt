@@ -1,0 +1,9 @@
+Abort note written by the operator (strata/aider/ABORTED.txt):
+ABORTED by operator at Tue Nov 10 05:23:15 UTC 2026: livelock, 7/60 done in 3h14m, timeouts repeating
+
+start_epoch 1794276516 and abort_epoch 1794288195 (strata/aider/start_epoch, abort_epoch): 11679 s = 3 h 14 min 39 s
+exercises with a result file: 7 of 60; passed within two tries: 3; passed on the first try: 0 (aider-per-exercise.tsv)
+client log (strata/aider/run.log): 19 "The API provider timed out" messages and 19 "Retrying in" messages; the log was last written at 05:10:04Z, 13 min before the abort
+server log (strata/launch/server.log): 73 completions ended with cancel=True (duration 143 to 601 s, 69 of them 595 to 605 s); 140 "[strata] done" lines in total
+reasoning: the server log carries "[strata] thinking: N of budget B (max M) tokens" progress lines during the aider run, with budgets of about 35000 tokens; all timed cells ran with the client flag --no-think and recorded zero reasoning chunks
+process state at abort: wrapper and engine child alive (health-thermal.txt)

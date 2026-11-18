@@ -1,0 +1,13 @@
+Device facts recorded before the first cell of this run (2026-11-07, 22:46Z), excerpted from the pre-run sanity output and from the stderr of the llama-bench call that preceded the cells. Both source files are not copied.
+
+pre-run sanity output, "rocminfo gfx1030 count (expect 2)": 2
+
+pre-run sanity output, "amd-smi static --bus" (identical for both cards except the address):
+  GPU 0: BDF 0000:01:00.0, MAX_PCIE_WIDTH 16, MAX_PCIE_SPEED 16 GT/s, PCIE_INTERFACE_VERSION Gen 4, SLOT_TYPE CEM
+  GPU 1: BDF 0000:02:00.0, MAX_PCIE_WIDTH 16, MAX_PCIE_SPEED 16 GT/s, PCIE_INTERFACE_VERSION Gen 4, SLOT_TYPE CEM
+
+llama-bench stderr (the same build as the cells; one card selected):
+  ggml_cuda_init: found 1 ROCm devices (Total VRAM: 30704 MiB):
+    Device 0: AMD Radeon Pro V620, gfx1030 (0x1030), VMM: no, Wave Size: 32, VRAM: 30704 MiB
+
+pre-run sanity output, "model size" (bytes): 17559178144 for the 27B Q4_K_XL file

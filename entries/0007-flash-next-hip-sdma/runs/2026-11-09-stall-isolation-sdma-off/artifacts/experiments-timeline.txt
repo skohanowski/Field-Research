@@ -1,0 +1,16 @@
+# Server starts of the stall-isolation experiments E2 and E2b (UTC, 2026-11-09). Sources: start.time, healthy.time, stopped.time, env_seen.txt and argv_launched.txt of each experiment.
+
+
+== E2
+2026-11-09T12:07:53Z launching E2
+2026-11-09T12:08:42Z health=200
+12:21:57 stopped
+env_seen: HIP_VISIBLE_DEVICES=0,1 HSA_ENABLE_SDMA=0
+argv extra env: EXTRA_ENV=HSA_ENABLE_SDMA=0
+
+== E2b
+2026-11-09T12:38:06Z launching E2b
+2026-11-09T12:38:58Z health=200
+12:50:48 stopped
+env_seen: HIP_VISIBLE_DEVICES=0,1 HSA_ENABLE_SDMA=0
+argv extra env: EXTRA_ENV=HSA_ENABLE_SDMA=0

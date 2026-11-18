@@ -1,0 +1,4 @@
+Failed to import Triton kernels. Please make sure your triton version is compatible. Error: cannot import name 'is_hip_gfx1250' from 'triton.language.target_info' (/usr/local/lib/python3.12/dist-packages/triton/language/target_info.py)
+Failed to import Triton kernels. Please make sure your triton version is compatible. Error: cannot import name 'is_hip_gfx1250' from 'triton.language.target_info' (/usr/local/lib/python3.12/dist-packages/triton/language/target_info.py)
+usage: vllm serve [model_tag] [options]
+vllm serve: error: argument --kv-cache-dtype: invalid choice: 'int8' (choose from auto, bfloat16, float16, fp8, fp8_ds_mla, fp8_e4m3, fp8_e5m2, fp8_inc, fp8_per_token_head, int4_per_token_head, int8_per_token_head, nvfp4, nvfp4_4over6, nvfp4_ds_mla, turboquant_3bit_nc, turboquant_4bit_nc, turboquant_k3v4_nc, turboquant_k8v4)

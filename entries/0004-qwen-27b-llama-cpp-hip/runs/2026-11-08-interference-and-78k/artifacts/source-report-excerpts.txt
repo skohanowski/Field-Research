@@ -1,0 +1,17 @@
+Verbatim lines (paths replaced) of the original report of this run, cited where no other artifact holds the statement.
+
+REPORT.md:3 (last sentence only): Concurrent confound: an 84 GB HF download to <models>/flash-next ran during Part 1 (disk I/O only).
+REPORT.md:19: - **Starvation:** stream 1 produced only about 29-63 tokens during 132-190 s of neighbour prefill.
+REPORT.md:20: - **Stream 2:** decoded at 14.8-16.1 t/s, with acceptance 0.51-0.70.
+REPORT.md:21: - **Finish and reasoning:** every row has finish_reason stop, predicted_n 393-562 (below the 1500 cap) and reasoning_chunks 0.
+REPORT.md:22: - **Prefill rate:** stream 1 prefilled at 358-363 t/s in seed 0 of every cell. In seed 1 it fell to 215-217 t/s in both -ub 512 cells and 253-254 t/s in both -ub 1024 cells. The cause is unexplained; my untested guess is retained KV from the idle slot in the unified cache. This does not change the overlap numbers.
+
+REPORT.md:39: - **Single-run bench calls:** each server got one `bench_conc.py` call per run (`--runs 1`, seeds 0 and 1; 0, 1 and 2 for Part 2) because a foreground Bash call is capped at 600 s and `--runs 2` would take about 11 minutes. Everything else matches HANDOFF.md:380-381. Part 2 added `--no-think`, as in step 2.
+REPORT.md:40: - **Reasoning check:** Part 1 had no `--no-think`. A warmup request without `chat_template_kwargs` returned no reasoning_content, and reasoning_chunks was 0.
+REPORT.md:41: - **Spec type:** `draft-mtp` only, as cells B and C used (no ngram-mod). Nothing was missing from `start_up.sh`'s command, and the `-ctk q8_0 -ctv q8_0` flags were used.
+REPORT.md:42: - **Flag edits:** I1-I4 changed `-np 1` to 2 and `-cram 16384` to 0, with `-c 196608` unchanged. Part 2 used `-c 98304` (96Ki, matching the 2x96k convention) and `-cram 16384`, as in step 2.
+REPORT.md:43: - **`/props`:** it reports `speculative.types=none` even for MTP cells, plain ones included, so it cannot confirm spec mode. I used the process command line, the MTP init line in the server log, and `draft_n` > 0 instead.
+REPORT.md:44: - **Log gaps:** the server log shows no KV size or ubatch line. ubatch is confirmed from the command line only. KV is confirmed by `n_ctx_slot` 196608 and `kv_unified` true, with VRAM at 25.9-26.7 GB on GPU1 and 16 MB on GPU0.
+REPORT.md:45: - **Concurrent HF download:** limited effect. The model was already in the page cache (health in about 10 s) and GPU-resident.
+REPORT.md:46: 
+REPORT.md:47: **Thermals:** GPU1 junction peaked at 77 C, memory at 70 C, power 252 W against the 250 W cap. The lowest junction margin the guard printed was 42 C. The publisher was ok in every snapshot. Starts were at 00:02:16, 00:17:22, 00:32:28, 00:47:34, 01:02:39 and 01:18:03 UTC (at least 15 minutes apart).

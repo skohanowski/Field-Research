@@ -1,0 +1,2 @@
+vram_mb_sysfs=16 16 power_w=7 7
+16 16 9 9

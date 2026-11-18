@@ -1,0 +1,5 @@
+start.time: 2026-11-08T03:14:11Z launching suite B
+healthy.time: 2026-11-08T03:14:18Z healthy after ~10 s
+suite_start.time: 2026-11-08T03:15:00Z
+suite_end.time: 2026-11-08T03:33:30Z
+stopped.time: 2026-11-08T03:33:32Z server gone

@@ -1,0 +1,58 @@
+# Source: x4/analysis.txt of the run, without its trailing comparison block (which compares with another engine's reference values and names files outside this entry).
+
+=== COLD x4  arm=AXS  (12k-token prompt, conc 4, max_tokens 400, temp 0, no-think)
+seeds present: [0, 1, 2]   rows: 12
+per-row (seed stream status finish_reason completion_tokens predicted_n decode_tps ttft_s cache_n prompt_n draft_acc tag):
+  seed=0 s0 ok finish='length' ct=400 predicted_n=400 dec=12.7 ttft=151.29 cache_n=0 prompt_n=12066 draft=- 
+  seed=0 s1 ok finish='length' ct=400 predicted_n=400 dec=14.4 ttft=155.19 cache_n=0 prompt_n=12072 draft=- 
+  seed=0 s2 ok finish='length' ct=400 predicted_n=400 dec=4.9 ttft=101.20 cache_n=0 prompt_n=12070 draft=- 
+  seed=0 s3 ok finish='length' ct=400 predicted_n=400 dec=2.4 ttft=17.32 cache_n=0 prompt_n=12072 draft=- 
+  seed=1 s0 ok finish='length' ct=400 predicted_n=400 dec=5.2 ttft=144.92 cache_n=0 prompt_n=12064 draft=- 
+  seed=1 s1 ok finish='length' ct=400 predicted_n=400 dec=3.5 ttft=107.69 cache_n=0 prompt_n=12073 draft=- 
+  seed=1 s2 ok finish='length' ct=400 predicted_n=400 dec=14.4 ttft=194.79 cache_n=0 prompt_n=12067 draft=- 
+  seed=1 s3 ok finish='length' ct=400 predicted_n=400 dec=2.5 ttft=61.99 cache_n=0 prompt_n=12074 draft=- 
+  seed=2 s0 ok finish='length' ct=400 predicted_n=400 dec=2.5 ttft=62.03 cache_n=0 prompt_n=12065 draft=- 
+  seed=2 s1 ok finish='length' ct=400 predicted_n=400 dec=14.4 ttft=195.06 cache_n=0 prompt_n=12074 draft=- 
+  seed=2 s2 ok finish='length' ct=400 predicted_n=400 dec=5.2 ttft=146.08 cache_n=0 prompt_n=12072 draft=- 
+  seed=2 s3 ok finish='length' ct=400 predicted_n=400 dec=3.5 ttft=107.94 cache_n=0 prompt_n=12073 draft=- 
+
+rows used for medians: 12 ok of 12 (non-ok excluded: [])
+runs with all 4 streams ok (used for wall aggregate): seeds [0, 1, 2]
+per-stream decode median (t/s, decode_tps = completion_tokens/(end-first token)): 5.0
+wall aggregate (t/s) = sum completion_tokens / wall of the conc run incl. prefill (bench_conc run_agg_tps), per seed ['8.7', '7.2', '7.2'], median 7.2
+TTFT p50 (s): pooled rows 126.43 ; median of per-run p50 126.30
+wall_s per run: ['182.9', '222.5', '222.8']
+completion_tokens per row: [400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400]
+predicted_n per row:       [400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400]
+finish_reason distribution (all rows incl. primer/non-ok): {'length': 12}
+
+=== WARM x4  arm=AXS  (12k-token prompt, conc 4, max_tokens 400, temp 0, no-think)
+seeds present: [0, 1, 2, 3]   rows: 16
+per-row (seed stream status finish_reason completion_tokens predicted_n decode_tps ttft_s cache_n prompt_n draft_acc tag):
+  seed=0 s0 ok finish='length' ct=400 predicted_n=400 dec=2.8 ttft=61.44 cache_n=0 prompt_n=12068 draft=- PRIMER (excluded from medians)
+  seed=0 s1 ok finish='length' ct=400 predicted_n=400 dec=6.6 ttft=146.05 cache_n=0 prompt_n=12074 draft=- PRIMER (excluded from medians)
+  seed=0 s2 ok finish='length' ct=400 predicted_n=400 dec=14.4 ttft=178.85 cache_n=0 prompt_n=12070 draft=- PRIMER (excluded from medians)
+  seed=0 s3 ok finish='length' ct=400 predicted_n=400 dec=3.9 ttft=104.68 cache_n=0 prompt_n=12068 draft=- PRIMER (excluded from medians)
+  seed=1 s0 ok finish='length' ct=400 predicted_n=400 dec=14.4 ttft=20.63 cache_n=11046 prompt_n=1017 draft=- 
+  seed=1 s1 ok finish='length' ct=400 predicted_n=400 dec=14.4 ttft=20.63 cache_n=11040 prompt_n=1031 draft=- 
+  seed=1 s2 ok finish='length' ct=400 predicted_n=400 dec=14.4 ttft=20.63 cache_n=11040 prompt_n=1028 draft=- 
+  seed=1 s3 ok finish='length' ct=400 predicted_n=400 dec=14.5 ttft=20.78 cache_n=11042 prompt_n=1029 draft=- 
+  seed=2 s0 ok finish='length' ct=400 predicted_n=400 dec=13.9 ttft=3.85 cache_n=11040 prompt_n=1027 draft=- 
+  seed=2 s1 ok finish='stop' ct=347 predicted_n=347 dec=14.4 ttft=5.38 cache_n=11043 prompt_n=1027 draft=- 
+  seed=2 s2 ok finish='length' ct=400 predicted_n=400 dec=14.6 ttft=5.38 cache_n=11046 prompt_n=1025 draft=- 
+  seed=2 s3 ok finish='length' ct=400 predicted_n=400 dec=14.7 ttft=5.53 cache_n=11043 prompt_n=1029 draft=- 
+  seed=3 s0 ok finish='length' ct=400 predicted_n=400 dec=14.3 ttft=4.69 cache_n=11040 prompt_n=1025 draft=- 
+  seed=3 s1 ok finish='length' ct=400 predicted_n=400 dec=14.3 ttft=4.69 cache_n=11043 prompt_n=1028 draft=- 
+  seed=3 s2 ok finish='length' ct=400 predicted_n=400 dec=14.3 ttft=4.69 cache_n=11044 prompt_n=1026 draft=- 
+  seed=3 s3 ok finish='length' ct=400 predicted_n=400 dec=14.4 ttft=4.87 cache_n=11046 prompt_n=1027 draft=- 
+
+rows used for medians: 12 ok of 12 (non-ok excluded: [])
+runs with all 4 streams ok (used for wall aggregate): seeds [1, 2, 3]
+per-stream decode median (t/s, decode_tps = completion_tokens/(end-first token)): 14.4
+wall aggregate (t/s) = sum completion_tokens / wall of the conc run incl. prefill (bench_conc run_agg_tps), per seed ['33.0', '47.1', '49.0'], median 47.1
+TTFT p50 (s): pooled rows 5.38 ; median of per-run p50 5.38
+wall_s per run: ['48.4', '32.8', '32.6']
+completion_tokens per row: [400, 400, 400, 400, 400, 347, 400, 400, 400, 400, 400, 400]
+predicted_n per row:       [400, 400, 400, 400, 400, 347, 400, 400, 400, 400, 400, 400]
+finish_reason distribution (all rows incl. primer/non-ok): {'length': 15, 'stop': 1}
+warm cache: cache_n median 11043.0, prompt_n (uncached tokens processed) median 1027.0

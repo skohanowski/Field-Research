@@ -1,0 +1,5 @@
+HIP_VISIBLE_DEVICES=0,1 LD_LIBRARY_PATH=$LLAMA_HIP_SRC/build/bin $LLAMA_HIP_SRC/build/bin/llama-server -m $MODEL_DIR/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf --host localhost --port 8400 --alias local-flash-next -ngl 99 --split-mode layer --tensor-split 1,1 --lazy-mode on -c 32768 -np 1 -b 4096 -ub 1024 -t 8 -tb 8 -ctk q8_0 -ctv q8_0 -fa on --spec-type none --no-cache-idle-slots -cram 0 --ctx-checkpoints 4 --no-context-shift --metrics --slots --jinja --reasoning off --reasoning-budget 0 --reasoning-format none --temp 0 -lv 4 --load-mode none
+# Source: cmdline.txt of the cell (read from the process command line after launch, 2026-11-08 20:28:30Z).
+# The environment prefix is taken from the launcher text; no process environment was captured.
+# Scrubbed: binary directory -> $LLAMA_HIP_SRC/build/bin, model directory -> $MODEL_DIR.
+# The bind address of the original line is the numeric loopback address; it is written localhost here.

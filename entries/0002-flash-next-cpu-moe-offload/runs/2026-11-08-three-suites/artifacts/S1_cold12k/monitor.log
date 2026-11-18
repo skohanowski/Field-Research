@@ -1,0 +1,40 @@
+=== 02:07:43 svm_since_launch=0 (ring-capped ~3275) health=503
+MemFree:          383152 kB MemAvailable:   45373516 kB Cached:         45391548 kB 
+VmRSS:	 1270100 kB RssAnon:	  212136 kB RssFile:	 1055760 kB 
+sda sectors_read=3179328062 ms_reading=6705813
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 204 204 10 10
+=== 02:08:43 svm_since_launch=0 (ring-capped ~3275) health=503
+MemFree:          353824 kB MemAvailable:   45143580 kB Cached:         45226564 kB 
+VmRSS:	45393412 kB RssAnon:	  277924 kB RssFile:	45078452 kB 
+sda sectors_read=3252320662 ms_reading=6783797
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 18299 26278 10 13
+=== 02:09:43 svm_since_launch=0 (ring-capped ~3275) health=503
+MemFree:          394852 kB MemAvailable:   45076636 kB Cached:         45119212 kB 
+VmRSS:	45340140 kB RssAnon:	  278120 kB RssFile:	45024984 kB 
+sda sectors_read=3316143094 ms_reading=6856345
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 18299 26323 11 16
+=== 02:10:44 svm_since_launch=818 (ring-capped ~3275) health=503
+MemFree:          463492 kB MemAvailable:   45067240 kB Cached:         45040420 kB 
+VmRSS:	45208632 kB RssAnon:	  278124 kB RssFile:	44893472 kB 
+sda sectors_read=3365365366 ms_reading=6918550
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 18299 26323 10 12
+=== 02:11:45 svm_since_launch=867 (ring-capped ~3275) health=200
+MemFree:          424380 kB MemAvailable:   44639904 kB Cached:         44846224 kB 
+VmRSS:	 9678244 kB RssAnon:	  758644 kB RssFile:	 8687968 kB 
+sda sectors_read=3403725934 ms_reading=7360521
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 19949 27171 24 11
+=== 02:12:45 svm_since_launch=867 (ring-capped ~3275) health=200
+MemFree:          471424 kB MemAvailable:   44344732 kB Cached:         44491488 kB 
+VmRSS:	12963708 kB RssAnon:	  989208 kB RssFile:	11742300 kB 
+sda sectors_read=3408389494 ms_reading=10030640
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 19955 27290 9 9
+=== 02:13:45 svm_since_launch=867 (ring-capped ~3275) health=200
+MemFree:          443488 kB MemAvailable:   44333180 kB Cached:         44507632 kB 
+VmRSS:	12989172 kB RssAnon:	  995784 kB RssFile:	11761188 kB 
+sda sectors_read=3408421750 ms_reading=10038896
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 19954 27289 45 56
+=== 02:14:45 svm_since_launch=867 (ring-capped ~3275) health=200
+MemFree:          409516 kB MemAvailable:   44318264 kB Cached:         44526196 kB 
+VmRSS:	13016720 kB RssAnon:	 1002344 kB RssFile:	11782176 kB 
+sda sectors_read=3408458558 ms_reading=10046559
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 19954 27289 46 53

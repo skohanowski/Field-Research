@@ -1,0 +1,9 @@
+# Output of the same script on the first attempt's launch_epoch.txt, server.log and sampler.log (gaps before the stall at about 04:49:54Z; script in the second attempt's artifacts/analysis/).
+stall ends (gap>15s, main-thread line): 20
+residual stall_end - sampler t= stamp (s): median 1.41 p10 -5.36 p90 12.85; |r|<1.5s: 7
+synthetic grid period 30.000: best hits (10, 26.4)
+synthetic grid period 30.141: best hits (10, 28.0)
+synthetic grid period 30.300: best hits (6, 1.7)
+first half 20 best (hits,offset) (8, -1.1)
+second half 0 best (hits,offset) (0, 14.95)
+gap / 30.14 s rounded: [(1, 20)]

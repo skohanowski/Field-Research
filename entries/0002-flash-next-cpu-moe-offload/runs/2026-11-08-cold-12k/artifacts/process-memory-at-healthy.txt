@@ -1,0 +1,6 @@
+VmPeak:	141410784 kB
+VmHWM:	45500804 kB
+VmRSS:	 4153196 kB
+RssAnon:	  573040 kB
+RssFile:	 3386880 kB
+RssShmem:	  193276 kB

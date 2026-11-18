@@ -1,0 +1,120 @@
+=== 22:35:48
+MemFree:          478384 kB MemAvailable:   44369580 kB Cached:         44506532 kB 
+VmRSS:	14201252 kB RssAnon:	  994596 kB RssFile:	12972744 kB 
+sda reads_completed=7284073 sectors_read=2091229069 ms_reading=5546426
+temps 0000:01:00.0:j=32.0,m=30.0 0000:02:00.0:j=32.0,m=30.0 ok= True
+GPU: 0         SOCKET_POWER: 8 W         USED_VRAM: 22807 MB GPU: 1         SOCKET_POWER: 9 W         USED_VRAM: 28983 MB 
+=== 22:35:53
+MemFree:          688488 kB MemAvailable:   44583540 kB Cached:         44510380 kB 
+VmRSS:	13981084 kB RssAnon:	  770608 kB RssFile:	12976564 kB 
+sda reads_completed=7284524 sectors_read=2091236117 ms_reading=5548757
+temps 0000:01:00.0:j=56.0,m=34.0 0000:02:00.0:j=34.0,m=32.0 ok= True
+GPU: 0         SOCKET_POWER: 250 W         USED_VRAM: 22807 MB GPU: 1         SOCKET_POWER: 42 W         USED_VRAM: 28983 MB 
+=== 22:35:58
+MemFree:          684904 kB MemAvailable:   44580892 kB Cached:         44511232 kB 
+VmRSS:	13983144 kB RssAnon:	  770608 kB RssFile:	12978624 kB 
+sda reads_completed=7284530 sectors_read=2091237821 ms_reading=5548760
+temps 0000:01:00.0:j=36.0,m=34.0 0000:02:00.0:j=54.0,m=34.0 ok= True
+GPU: 0         SOCKET_POWER: 76 W         USED_VRAM: 22805 MB GPU: 1         SOCKET_POWER: 125 W         USED_VRAM: 28983 MB 
+=== 22:36:03
+MemFree:          680836 kB MemAvailable:   44578484 kB Cached:         44512872 kB 
+VmRSS:	13987236 kB RssAnon:	  770608 kB RssFile:	12982716 kB 
+sda reads_completed=7284539 sectors_read=2091241093 ms_reading=5548773
+temps 0000:01:00.0:j=42.0,m=36.0 0000:02:00.0:j=35.0,m=32.0 ok= True
+GPU: 0         SOCKET_POWER: 149 W         USED_VRAM: 22805 MB GPU: 1         SOCKET_POWER: 62 W         USED_VRAM: 28981 MB 
+=== 22:36:08
+MemFree:          422076 kB MemAvailable:   44320588 kB Cached:         44513732 kB 
+VmRSS:	14218648 kB RssAnon:	 1001160 kB RssFile:	12983576 kB 
+sda reads_completed=7284749 sectors_read=2091242813 ms_reading=5549265
+temps 0000:01:00.0:j=37.0,m=36.0 0000:02:00.0:j=37.0,m=34.0 ok= True
+GPU: 0         SOCKET_POWER: 48 W         USED_VRAM: 22807 MB GPU: 1         SOCKET_POWER: 49 W         USED_VRAM: 28983 MB 
+=== 22:36:14
+MemFree:          430588 kB MemAvailable:   44332400 kB Cached:         44516904 kB 
+VmRSS:	14221620 kB RssAnon:	 1001160 kB RssFile:	12986548 kB 
+sda reads_completed=7285474 sectors_read=2091248901 ms_reading=5550521
+temps 0000:01:00.0:j=37.0,m=36.0 0000:02:00.0:j=36.0,m=36.0 ok= True
+GPU: 0         SOCKET_POWER: 46 W         USED_VRAM: 22807 MB GPU: 1         SOCKET_POWER: 53 W         USED_VRAM: 28983 MB 
+=== 22:36:19
+MemFree:          431572 kB MemAvailable:   44336772 kB Cached:         44520252 kB 
+VmRSS:	14224608 kB RssAnon:	 1001160 kB RssFile:	12989536 kB 
+sda reads_completed=7286162 sectors_read=2091255597 ms_reading=5551825
+temps 0000:01:00.0:j=36.0,m=36.0 0000:02:00.0:j=36.0,m=36.0 ok= True
+GPU: 0         SOCKET_POWER: 49 W         USED_VRAM: 22807 MB GPU: 1         SOCKET_POWER: 47 W         USED_VRAM: 28983 MB 
+=== 22:36:24
+MemFree:          414396 kB MemAvailable:   44323952 kB Cached:         44524640 kB 
+VmRSS:	14230260 kB RssAnon:	 1001160 kB RssFile:	12995188 kB 
+sda reads_completed=7287036 sectors_read=2091264509 ms_reading=5553192
+temps 0000:01:00.0:j=37.0,m=36.0 0000:02:00.0:j=36.0,m=36.0 ok= True
+GPU: 0         SOCKET_POWER: 49 W         USED_VRAM: 22807 MB GPU: 1         SOCKET_POWER: 47 W         USED_VRAM: 28983 MB 
+=== 22:36:29
+MemFree:          425040 kB MemAvailable:   44338472 kB Cached:         44528404 kB 
+VmRSS:	14233864 kB RssAnon:	 1001160 kB RssFile:	12998792 kB 
+sda reads_completed=7287873 sectors_read=2091271901 ms_reading=5554574
+temps 0000:01:00.0:j=37.0,m=38.0 0000:02:00.0:j=38.0,m=36.0 ok= True
+GPU: 0         SOCKET_POWER: 49 W         USED_VRAM: 22807 MB GPU: 1         SOCKET_POWER: 47 W         USED_VRAM: 28983 MB 
+=== 22:36:34
+MemFree:          419336 kB MemAvailable:   44337808 kB Cached:         44533472 kB 
+VmRSS:	14243056 kB RssAnon:	 1001160 kB RssFile:	13007984 kB 
+sda reads_completed=7288641 sectors_read=2091282037 ms_reading=5555823
+temps 0000:01:00.0:j=38.0,m=38.0 0000:02:00.0:j=37.0,m=36.0 ok= True
+GPU: 0         SOCKET_POWER: 45 W         USED_VRAM: 22807 MB GPU: 1         SOCKET_POWER: 51 W         USED_VRAM: 28983 MB 
+=== 22:36:39
+MemFree:          424004 kB MemAvailable:   44346056 kB Cached:         44536972 kB 
+VmRSS:	14246488 kB RssAnon:	 1001160 kB RssFile:	13011416 kB 
+sda reads_completed=7289446 sectors_read=2091288997 ms_reading=5557157
+temps 0000:01:00.0:j=37.0,m=36.0 0000:02:00.0:j=36.0,m=36.0 ok= True
+GPU: 0         SOCKET_POWER: 25 W         USED_VRAM: 22808 MB GPU: 1         SOCKET_POWER: 29 W         USED_VRAM: 28984 MB 
+=== 22:36:44
+MemFree:          647568 kB MemAvailable:   44573076 kB Cached:         44540288 kB 
+VmRSS:	14028312 kB RssAnon:	  777172 kB RssFile:	13017228 kB 
+sda reads_completed=7289835 sectors_read=2091295613 ms_reading=5559310
+temps 0000:01:00.0:j=59.0,m=40.0 0000:02:00.0:j=37.0,m=34.0 ok= True
+GPU: 0         SOCKET_POWER: 133 W         USED_VRAM: 22808 MB GPU: 1         SOCKET_POWER: 118 W         USED_VRAM: 28984 MB 
+=== 22:36:50
+MemFree:          633256 kB MemAvailable:   44559644 kB Cached:         44541016 kB 
+VmRSS:	14030364 kB RssAnon:	  777172 kB RssFile:	13019280 kB 
+sda reads_completed=7289840 sectors_read=2091297069 ms_reading=5559320
+temps 0000:01:00.0:j=48.0,m=38.0 0000:02:00.0:j=39.0,m=36.0 ok= True
+GPU: 0         SOCKET_POWER: 116 W         USED_VRAM: 22808 MB GPU: 1         SOCKET_POWER: 97 W         USED_VRAM: 28984 MB 
+=== 22:36:55
+MemFree:          645596 kB MemAvailable:   44572000 kB Cached:         44541020 kB 
+VmRSS:	14030364 kB RssAnon:	  777172 kB RssFile:	13019280 kB 
+sda reads_completed=7289841 sectors_read=2091297077 ms_reading=5559322
+temps 0000:01:00.0:j=55.0,m=38.0 0000:02:00.0:j=37.0,m=36.0 ok= True
+GPU: 0         SOCKET_POWER: 235 W         USED_VRAM: 22805 MB GPU: 1         SOCKET_POWER: 52 W         USED_VRAM: 28981 MB 
+=== 22:37:00
+MemFree:          395908 kB MemAvailable:   44322312 kB Cached:         44541012 kB 
+VmRSS:	14260916 kB RssAnon:	 1007724 kB RssFile:	13019280 kB 
+sda reads_completed=7289841 sectors_read=2091297077 ms_reading=5559322
+temps 0000:01:00.0:j=39.0,m=38.0 0000:02:00.0:j=39.0,m=38.0 ok= True
+GPU: 0         SOCKET_POWER: 48 W         USED_VRAM: 22807 MB GPU: 1         SOCKET_POWER: 53 W         USED_VRAM: 28983 MB 
+=== 22:37:05
+MemFree:          401712 kB MemAvailable:   44328172 kB Cached:         44541072 kB 
+VmRSS:	14260916 kB RssAnon:	 1007724 kB RssFile:	13019280 kB 
+sda reads_completed=7289845 sectors_read=2091297181 ms_reading=5559350
+temps 0000:01:00.0:j=38.0,m=40.0 0000:02:00.0:j=38.0,m=38.0 ok= True
+GPU: 0         SOCKET_POWER: 49 W         USED_VRAM: 22807 MB GPU: 1         SOCKET_POWER: 49 W         USED_VRAM: 28983 MB 
+=== 22:37:10
+MemFree:          408576 kB MemAvailable:   44335040 kB Cached:         44541072 kB 
+VmRSS:	14260980 kB RssAnon:	 1007724 kB RssFile:	13019344 kB 
+sda reads_completed=7289861 sectors_read=2091297309 ms_reading=5559355
+temps 0000:01:00.0:j=38.0,m=40.0 0000:02:00.0:j=38.0,m=38.0 ok= True
+GPU: 0         SOCKET_POWER: 46 W         USED_VRAM: 22807 MB GPU: 1         SOCKET_POWER: 50 W         USED_VRAM: 28983 MB 
+=== 22:37:15
+MemFree:          407548 kB MemAvailable:   44334676 kB Cached:         44541748 kB 
+VmRSS:	14261112 kB RssAnon:	 1007724 kB RssFile:	13019476 kB 
+sda reads_completed=7289899 sectors_read=2091298533 ms_reading=5559402
+temps 0000:01:00.0:j=39.0,m=38.0 0000:02:00.0:j=38.0,m=38.0 ok= True
+GPU: 0         SOCKET_POWER: 46 W         USED_VRAM: 22807 MB GPU: 1         SOCKET_POWER: 55 W         USED_VRAM: 28983 MB 
+=== 22:37:20
+MemFree:          403992 kB MemAvailable:   44331680 kB Cached:         44542312 kB 
+VmRSS:	14261408 kB RssAnon:	 1007724 kB RssFile:	13019772 kB 
+sda reads_completed=7289957 sectors_read=2091299653 ms_reading=5559565
+temps 0000:01:00.0:j=39.0,m=40.0 0000:02:00.0:j=39.0,m=38.0 ok= True
+GPU: 0         SOCKET_POWER: 50 W         USED_VRAM: 22807 MB GPU: 1         SOCKET_POWER: 48 W         USED_VRAM: 28983 MB 
+=== 22:37:25
+MemFree:          400768 kB MemAvailable:   44331284 kB Cached:         44545072 kB 
+VmRSS:	14264228 kB RssAnon:	 1007724 kB RssFile:	13022592 kB 
+sda reads_completed=7290629 sectors_read=2091305173 ms_reading=5560965
+temps 0000:01:00.0:j=40.0,m=40.0 0000:02:00.0:j=40.0,m=38.0 ok= True
+GPU: 0         SOCKET_POWER: 50 W         USED_VRAM: 22807 MB GPU: 1         SOCKET_POWER: 48 W         USED_VRAM: 28983 MB 

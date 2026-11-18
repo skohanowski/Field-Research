@@ -1,0 +1,18 @@
+Crash evidence of the earlier run, verbatim from its raw files (scrubbed: process id replaced by [PID]).
+
+From the kernel log tail captured after the crash (last 5 of 10 lines):
+[Sun Nov  8 20:21:22 2026] amdgpu 0000:02:00.0: [drm] Cannot find any crtc or sizes
+[Mon Nov  9 08:17:40 2026] workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+[Mon Nov  9 11:53:39 2026] workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 8 times, consider switching to WQ_UNBOUND
+[Mon Nov  9 12:38:22 2026] workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 16 times, consider switching to WQ_UNBOUND
+[Mon Nov  9 14:50:06 2026] llama-server[PID]: segfault at 0 ip 00007b79a861bdc4 sp 00007ffc42366e80 error 6 in libamdhip64.so.7.16.26385-0000000[7b79a8124000+51f000] likely on CPU 9 (core 9, socket 0)
+
+From the last lines of the aider run log (the final two lines):
+Retrying in 128.0 seconds...
+WALL_SECONDS=6352 EXIT=137
+
+From the last line of the captured server log tail (a normal decode print, 110 min after server start):
+110.12.787.545 I slot print_timing: id  1 | task 72812 | n_gen =   2296, tg =  12.14 t/s, tg_3s =  14.42 t/s
+
+Server launch: 2026-11-09T12:59:54Z (launch epoch 1794229194). Aider start: 2026-11-09T13:08:08Z. Last watcher reading with container present and 55 exercises done: 14:49:21Z. Segfault: 14:50:06Z, 110.2 min after launch.
+No core file, backtrace or debugger output was captured for this run.

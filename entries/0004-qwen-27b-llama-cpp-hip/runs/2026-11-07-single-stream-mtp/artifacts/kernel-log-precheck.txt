@@ -1,0 +1,10 @@
+Kernel-log check made before the first server of the source run (2026-11-07, about 22:46Z).
+Derived by counting lines of the pre-run sanity output, which is not copied (about 260 KB, 3276 near-identical lines).
+
+check: dmesg lines matching amdgpu error, fail or reset
+matching lines: 3276
+text of every matching line: "amdgpu: SVM mapping failed, exceeds resident system memory limit"
+first line time: Sat Nov  7 22:27:04 2026
+last line time:  Sat Nov  7 22:33:25 2026
+other matching lines: 0
+lines at or after the first server launch of the run (23:17:00Z): not captured; the check was made once, before the run.

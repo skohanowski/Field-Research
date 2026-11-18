@@ -1,0 +1,45 @@
+label=fn-vulkan-base backend=vulkan gpus=2 mtp=off sdma=default
+vram_before_mb (pci order GPU0=01:00.0 GPU1=02:00.0) = ['16', '16']
+vram_after_load_mb = ['28517', '29013']
+growth_mb = [28501, 28997]
+model_loaded_on = GPU0,GPU1
+expected = 2 GPU(s); MATCH
+--- invariants.txt env lines:
+env: LD_LIBRARY_PATH=$LLAMA_VK_SRC/build/bin GGML_VK_VISIBLE_DEVICES=0,1
+GGML_VK_VISIBLE_DEVICES=0,1
+--- vk_devices.txt:
+vulkaninfo map (idx bus name):
+0 1 AMD Radeon Pro V620 (RADV NAVI21)
+1 2 AMD Radeon Pro V620 (RADV NAVI21)
+2 - llvmpipe (LLVM 20.1.2, 256 bits)
+GGML_VK_VISIBLE_DEVICES=0,1 -dev Vulkan0,Vulkan1
+--list-devices:
+Available devices:
+  Vulkan0: AMD Radeon Pro V620 (RADV NAVI21) (30704 MiB, 30687 MiB free)
+  Vulkan1: AMD Radeon Pro V620 (RADV NAVI21) (30704 MiB, 30687 MiB free)
+--- server.log device/mtp lines:
+0.00.033.924 I cmn  common_param:   - Vulkan0 : AMD Radeon Pro V620 (RADV NAVI21) (30704 MiB, 30687 MiB free)
+0.00.034.066 I cmn  common_param:   - Vulkan1 : AMD Radeon Pro V620 (RADV NAVI21) (30704 MiB, 30687 MiB free)
+0.00.419.703 I common_memory_breakdown_print: |   - Vulkan0 (Pro V620 (RADV NAVI21)) | 30704 = 30687 + (28494 = 25734 +    1771 +     987) +      -28477 |
+0.00.419.704 I common_memory_breakdown_print: |   - Vulkan1 (Pro V620 (RADV NAVI21)) | 30704 = 30687 + (28990 = 26043 +    1745 +    1201) +      -28974 |
+0.00.467.287 I common_params_fit_impl:   - Vulkan0 (AMD Radeon Pro V620 (RADV NAVI21)):  30704 total,  28494 used,   2193 free vs. target of   1024
+0.00.467.288 I common_params_fit_impl:   - Vulkan1 (AMD Radeon Pro V620 (RADV NAVI21)):  30704 total,  28990 used,   1696 free vs. target of   1024
+0.00.522.661 I llama_prepare_model_devices: using device Vulkan0 (AMD Radeon Pro V620 (RADV NAVI21)) (0000:01:00.0) - 30687 MiB free
+0.00.522.797 I llama_prepare_model_devices: using device Vulkan1 (AMD Radeon Pro V620 (RADV NAVI21)) (0000:02:00.0) - 30687 MiB free
+0.00.727.307 I load_tensors:      Vulkan0 model buffer size = 25734.63 MiB
+0.00.727.308 I load_tensors:      Vulkan1 model buffer size = 26043.97 MiB
+1.01.298.347 I llama_kv_cache:    Vulkan0 KV buffer size =  1224.00 MiB
+1.01.308.654 I llama_kv_cache:    Vulkan1 KV buffer size =  1224.00 MiB
+1.01.309.055 I init_rotation:    Vulkan0 rotation buffer size =     1.59 MiB
+1.01.309.335 I init_rotation:    Vulkan1 rotation buffer size =     1.59 MiB
+1.01.312.026 I llama_memory_recurrent:    Vulkan0 RS buffer size =   238.31 MiB
+1.01.313.146 I llama_memory_recurrent:    Vulkan1 RS buffer size =   211.97 MiB
+1.01.315.337 I llama_kv_cache:    Vulkan0 KV buffer size =   306.00 MiB
+1.01.316.733 I llama_kv_cache:    Vulkan1 KV buffer size =   306.00 MiB
+1.01.317.009 I init_rotation:    Vulkan0 rotation buffer size =     1.50 MiB
+1.01.317.227 I init_rotation:    Vulkan1 rotation buffer size =     1.50 MiB
+1.01.361.463 W resolve_fused_ops: layer 3 is assigned to device Vulkan0 but fused top-k mask is assigned to device CPU (usually due to missing support)
+1.01.462.789 I sched_reserve:    Vulkan0 compute buffer size =   987.97 MiB
+1.01.462.800 I sched_reserve:    Vulkan1 compute buffer size =  1201.93 MiB
+1.01.625.957 I srv    load_model: speculative decoding will use checkpoints
+1.01.626.009 I spec common_specu: no implementations specified for speculative decoding

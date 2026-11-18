@@ -1,0 +1,30 @@
+--- seed0 before 02:11:39
+MemAvailable:   44590716 kB Cached:         44838532 kB 
+VmRSS:	 7046752 kB RssAnon:	  867208 kB RssFile:	 5947912 kB 
+sda sectors_read=3398424686 reads=10913728
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 19821 27171 16 16
+--- seed0 after 02:12:40
+MemAvailable:   44364500 kB Cached:         44491320 kB 
+VmRSS:	12963696 kB RssAnon:	  989196 kB RssFile:	11742300 kB 
+sda sectors_read=3408389326 reads=11059248
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 19955 27290 30 36
+--- seed1 before 02:13:00
+MemAvailable:   44334852 kB Cached:         44491704 kB 
+VmRSS:	12963708 kB RssAnon:	  989208 kB RssFile:	11742300 kB 
+sda sectors_read=3408389918 reads=11059258
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 19955 27290 14 13
+--- seed1 after 02:13:50
+MemAvailable:   44340512 kB Cached:         44511104 kB 
+VmRSS:	12992560 kB RssAnon:	  995784 kB RssFile:	11764576 kB 
+sda sectors_read=3408428438 reads=11063314
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 19955 27290 31 35
+--- seed2 before 02:14:01
+MemAvailable:   44329248 kB Cached:         44511588 kB 
+VmRSS:	12992560 kB RssAnon:	  995784 kB RssFile:	11764576 kB 
+sda sectors_read=3408429366 reads=11063322
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 19955 27290 14 14
+--- seed2 after 02:14:51
+MemAvailable:   44324372 kB Cached:         44529568 kB 
+VmRSS:	13020232 kB RssAnon:	 1002344 kB RssFile:	11785688 kB 
+sda sectors_read=3408465302 reads=11067052
+vram_mb_gpu0_gpu1_w_gpu0_gpu1: 19955 27290 32 37

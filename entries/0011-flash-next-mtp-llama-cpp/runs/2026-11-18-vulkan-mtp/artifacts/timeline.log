@@ -1,0 +1,5 @@
+2026-11-18T00:05:36Z run start label=fn-vulkan-mtp cap_epoch=1794966096
+2026-11-18T00:05:39Z start_llama.sh rc=0
+2026-11-18T00:06:39Z wait_llama.sh rc=14
+2026-11-18T00:07:21Z stop_llama.sh rc=0
+2026-11-18T00:07:21Z run end outcome=failed (script rc=0)

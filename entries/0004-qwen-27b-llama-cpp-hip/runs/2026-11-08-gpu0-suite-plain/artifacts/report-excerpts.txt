@@ -1,0 +1,3 @@
+Lines of the run's summary report that record facts not held in the raw files above (line numbers are the report's).
+
+  - For suite A, `/props` `n_ctx` is 262144. The log shows `n_ctx_seq (294912) > n_ctx_train (262144)`, so the `-c 294912` flag is as intended.

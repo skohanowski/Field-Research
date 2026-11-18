@@ -1,0 +1,13 @@
+# Source: run.log of the aider run, last 12 lines. Model and file names only.
+Repo-map: disabled
+Added hangman.py to the chat.
+Git repo: none
+Model: openai/local-flash-next-iq3 with whole edit format
+Added forth.py to the chat.
+Repo-map: disabled
+Git repo: none
+Repo-map: disabled
+Added linked_list.cpp to the chat.
+Added connect.py to the chat.
+Added linked_list.h to the chat.
+WALL_SECONDS=1431 EXIT=137

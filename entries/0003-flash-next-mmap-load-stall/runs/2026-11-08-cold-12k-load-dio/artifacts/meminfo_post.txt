@@ -1,0 +1,9 @@
+== post-healthy 20:44:17
+MemAvailable:   44393024 kB
+Cached:         44746228 kB
+AnonPages:        914920 kB
+VmRSS:	 1615416 kB
+RssAnon:	  576856 kB
+RssFile:	  223216 kB
+RssShmem:	  815344 kB
+sda delta bytes=54831845376

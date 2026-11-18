@@ -1,0 +1,24 @@
+# Source: E1b/samples.log: controller samples every 10 s.
+12:23:52.1 nmain=4 idle_s=0 last_srv=b'0'.b'47'.b'446' p0p1b0b1=[7, 8, 0, 0] main=[426950 39.8 S futex_wait_queue] stall=n
+12:23:52.2 HTTP llamacpp:prompt_tokens_total 0 llamacpp:tokens_predicted_total 0 llamacpp:n_decode_total 0 llamacpp:requests_processing 0 llamacpp:requests_deferred 0 | s0:i/? s1:i/? s2:i/? s3:i/?
+12:24:02.2 nmain=44 idle_s=3 last_srv=b'0'.b'59'.b'093' p0p1b0b1=[210, 248, 99, 99] main=[426950 47.6 R -] stall=n
+12:24:12.2 nmain=59 idle_s=3 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[7, 9, 0, 0] main=[426950 54.8 R -] stall=n
+12:24:22.2 nmain=59 idle_s=13 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[6, 7, 0, 0] main=[426950 60.3 R -] stall=n
+12:24:32.2 nmain=59 idle_s=23 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[7, 7, 0, 0] main=[426950 64.6 R -] stall=n
+12:24:42.3 nmain=59 idle_s=33 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[6, 8, 0, 0] main=[426950 68.1 R -] stall=Y
+12:24:52.4 nmain=59 idle_s=43 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[6, 7, 0, 0] main=[426950 70.9 R -] stall=Y
+12:25:02.4 nmain=59 idle_s=53 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[7, 7, 0, 0] main=[426950 73.3 R -] stall=Y
+12:25:12.4 nmain=59 idle_s=63 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[7, 7, 0, 0] main=[426950 75.3 R -] stall=Y
+12:25:22.5 nmain=59 idle_s=73 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[7, 7, 0, 0] main=[426950 77.0 R -] stall=Y
+12:25:32.5 nmain=59 idle_s=83 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[6, 7, 0, 0] main=[426950 78.5 R -] stall=Y
+12:25:42.5 nmain=59 idle_s=93 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[6, 7, 0, 0] main=[426950 79.9 R -] stall=Y
+12:25:52.6 nmain=59 idle_s=103 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[6, 7, 0, 0] main=[426950 81.0 R -] stall=Y
+12:26:02.6 nmain=59 idle_s=113 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[6, 8, 0, 0] main=[426950 82.1 R -] stall=Y
+12:26:12.6 nmain=59 idle_s=123 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[6, 7, 0, 0] main=[426950 83.0 R -] stall=Y
+12:26:22.7 nmain=59 idle_s=133 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[7, 7, 0, 0] main=[426950 83.8 R -] stall=Y
+12:26:32.7 nmain=59 idle_s=143 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[7, 7, 0, 0] main=[426950 84.6 R -] stall=Y
+12:27:31.6 nmain=59 idle_s=202 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[7, 8, 0, 0] main=[426950 87.9 R -] stall=Y
+12:28:11.7 nmain=59 idle_s=242 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[7, 7, 0, 0] main=[426950 89.5 R -] stall=Y
+12:28:51.7 nmain=59 idle_s=282 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[6, 8, 0, 0] main=[426950 90.7 R -] stall=Y
+12:29:31.8 nmain=59 idle_s=322 last_srv=b'1'.b'09'.b'584' p0p1b0b1=[6, 7, 0, 0] main=[426950 91.6 R -] stall=Y
+12:29:36.9 HTTP llamacpp:prompt_tokens_total 20480 llamacpp:tokens_predicted_total 0 llamacpp:n_decode_total 5 llamacpp:requests_processing 4 llamacpp:requests_deferred 0 | s0:P/1 s1:P/0 s2:P/0 s3:P/0

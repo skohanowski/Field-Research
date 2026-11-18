@@ -1,0 +1,5 @@
+# server.log lines 192-195 (load_tensors buffer sizes), copied verbatim
+0.00.980.809 I load_tensors:        ROCm0 model buffer size = 25734.67 MiB
+0.00.980.811 I load_tensors:        ROCm1 model buffer size = 26044.00 MiB
+0.00.980.812 I load_tensors:    ROCm_Host model buffer size =   497.31 MiB
+0.00.980.813 I load_tensors:   CPU_Mapped model buffer size = 27465.95 MiB

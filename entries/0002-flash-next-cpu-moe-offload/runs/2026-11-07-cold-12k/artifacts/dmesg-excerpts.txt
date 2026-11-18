@@ -1,0 +1,23 @@
+Excerpts of three kernel-log dumps taken during the session (each source file is about 300 KB, 3275 to 3276 lines; the full dumps are not kept).
+Source names: dmesg_during_start1.txt, dmesg_at_kill1.txt, dmesg_final.txt. Times are as printed by the dump (dmesg -T, UTC).
+Counts are by line pattern "amdgpu: SVM mapping failed, exceeds resident system memory limit".
+
+dump taken 22:16:06 (file time), during the first start (no --n-cpu-moe)
+  lines: 3276, matching: 3276, other: 0
+  first: [Sat Nov  7 22:06:44 2026] amdgpu: SVM mapping failed, exceeds resident system memory limit
+  last:  [Sat Nov  7 22:16:06 2026] amdgpu: SVM mapping failed, exceeds resident system memory limit
+
+dump taken 22:21:43 (file time), when the first start was stopped
+  lines: 3275, matching: 3271, other: 4
+  first: [Sat Nov  7 22:10:51 2026] amdgpu: SVM mapping failed, exceeds resident system memory limit
+  last:  [Sat Nov  7 22:21:32 2026] amdgpu: SVM mapping failed, exceeds resident system memory limit
+  other lines:
+    [Sat Nov  7 22:17:11 2026] workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 32 times, consider switching to WQ_UNBOUND
+    [Sat Nov  7 22:18:36 2026] amdgpu: User Buffer Address: <addr> already allocated by SVM   (3 lines, three different addresses)
+
+dump taken 22:37:45 (file time), after the benchmark of the second start (--n-cpu-moe 8)
+  lines: 3276, matching: 3276, other: 0
+  first: [Sat Nov  7 22:27:04 2026] amdgpu: SVM mapping failed, exceeds resident system memory limit
+  last:  [Sat Nov  7 22:33:25 2026] amdgpu: SVM mapping failed, exceeds resident system memory limit
+
+The cap of 3275 to 3276 lines per dump is not explained by the sources (the command that produced the dumps was not saved). The count of matching lines in the second start is therefore a lower bound, and the first occurrence in that start is unknown.

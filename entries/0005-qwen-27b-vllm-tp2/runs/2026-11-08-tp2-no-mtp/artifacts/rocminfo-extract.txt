@@ -1,0 +1,9 @@
+# Excerpt of the container's rocminfo listing (file time 03:37Z, same session): the two GPU agents only; UUIDs and the CPU agent omitted. Prefix is the line number in the full listing.
+88:  Name:                    gfx1030                            
+90:  Marketing Name:          AMD Radeon Pro V620                
+105:  Chip ID:                 29601(0x73a1)                      
+111:  Compute Unit:            72                                 
+210:  Name:                    gfx1030                            
+212:  Marketing Name:          AMD Radeon Pro V620                
+227:  Chip ID:                 29601(0x73a1)                      
+233:  Compute Unit:            72                                 

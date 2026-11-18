@@ -1,0 +1,17 @@
+# Excerpt of the first server log (launch with -c 262144), source lines 2 and 244-256. The model path is replaced by ${MODEL_DIR}.
+0.00.033.191 I cmn  common_param: common_params_print_info: build 12190 (f7591a6a0) with GNU 13.3.0 for Linux x86_64
+...
+0.45.732.993 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 4152.36 MiB on device 0: cudaMalloc failed: out of memory
+0.45.733.007 E ggml_gallocr_reserve_n_impl: failed to allocate ROCm0 buffer of size 4354070016
+0.45.733.010 E graph_reserve: failed to allocate compute buffers
+0.45.733.033 W sched_reserve: compute buffer allocation failed, retrying without pipeline parallelism
+0.45.788.345 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 2400.80 MiB on device 1: cudaMalloc failed: out of memory
+0.45.788.356 E ggml_gallocr_reserve_n_impl: failed to allocate ROCm1 buffer of size 2517423616
+0.45.788.359 E graph_reserve: failed to allocate compute buffers
+0.45.793.615 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+0.45.793.622 E cmn  common_init_: failed to create context with model '${MODEL_DIR}/flash-next/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf'
+0.45.793.626 E cmn  common_init_: failed to create context with model '${MODEL_DIR}/flash-next/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf'
+0.45.793.630 E srv    load_model: failed to create_context with model '${MODEL_DIR}/flash-next/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf'
+0.45.793.632 I srv    operator(): operator(): cleaning up before exit...
+0.45.794.542 E srv  server_run_i: exiting due to model loading error
+# Health poll of the same launch (source health_poll.log): health 503 at 5.9 s, 16.0 s, 26.0 s, 36.1 s after launch; at 46.1 s "EXIT14 server died".

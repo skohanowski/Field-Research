@@ -1,0 +1,1 @@
+[836434.343583] workqueue: amdgpu_gfx_profile_idle_work_handler [amdgpu] hogged CPU for >10000us 256 times, consider switching to WQ_UNBOUND

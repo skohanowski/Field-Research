@@ -1,0 +1,9 @@
+# Excerpt of the boot-1 container log. Line numbers are those of the original log (original line: this file's line prefix).
+5: (APIServer pid=1) INFO 11-07 21:39:36 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.31.0+rdna
+63: (Worker pid=126) WARNING 11-07 21:40:19 [rdna_all_reduce.py:226] rdna_ar: disabled for this group -- init failed on some rank: ['rdna_ar: peer access to device 1: invalid device ordinal']
+64: (Worker pid=125) WARNING 11-07 21:40:19 [rdna_all_reduce.py:226] rdna_ar: disabled for this group -- init failed on some rank: ['rdna_ar: peer access to device 1: invalid device ordinal']
+105: (Worker pid=126) ERROR 11-07 21:40:19 [multiproc_executor.py:952] torch.AcceleratorError: CUDA error: invalid device ordinal
+149: (Worker pid=125) ERROR 11-07 21:40:19 [multiproc_executor.py:952] torch.AcceleratorError: CUDA error: invalid device ordinal
+102: (Worker pid=126) ERROR 11-07 21:40:19 [multiproc_executor.py:952]   File "/src/vllm/vllm/distributed/device_communicators/pynccl.py", line 189, in _init_comm
+103: (Worker pid=126) ERROR 11-07 21:40:19 [multiproc_executor.py:952]     data = torch.zeros(1, device=device)
+104: (Worker pid=126) ERROR 11-07 21:40:19 [multiproc_executor.py:952]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

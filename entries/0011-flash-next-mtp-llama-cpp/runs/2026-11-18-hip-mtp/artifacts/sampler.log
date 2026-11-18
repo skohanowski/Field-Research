@@ -1,0 +1,2 @@
+t=00:20:40 el_s=2 health=503 rss_kb=1044632 memavail_kb=42343732 vram_mb_sysfs="25989 26275" power_w="16 9"
+t=00:21:10 el_s=32 health=503 rss_kb=1070348 memavail_kb=42454664 vram_mb_sysfs="25989 26299" power_w="7 16"

@@ -1,0 +1,51 @@
+=== idle_before 2026-11-08T03:40:31Z
+gpu 0 edge {'value': 26, 'unit': 'C'} hotspot {'value': 29, 'unit': 'C'} mem_t {'value': 28, 'unit': 'C'} pwr {'value': 8, 'unit': 'W'} vram_used {'value': 16, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+gpu 1 edge {'value': 25, 'unit': 'C'} hotspot {'value': 28, 'unit': 'C'} mem_t {'value': 28, 'unit': 'C'} pwr {'value': 9, 'unit': 'W'} vram_used {'value': 16, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+=== pre_V1_boot 2026-11-08T03:56:55Z
+gpu 0 edge {'value': 23, 'unit': 'C'} hotspot {'value': 27, 'unit': 'C'} mem_t {'value': 26, 'unit': 'C'} pwr {'value': 8, 'unit': 'W'} vram_used {'value': 16, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+gpu 1 edge {'value': 24, 'unit': 'C'} hotspot {'value': 28, 'unit': 'C'} mem_t {'value': 28, 'unit': 'C'} pwr {'value': 9, 'unit': 'W'} vram_used {'value': 16, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+=== pre_V1_boot4 2026-11-08T04:12:00Z
+gpu 0 edge {'value': 23, 'unit': 'C'} hotspot {'value': 28, 'unit': 'C'} mem_t {'value': 24, 'unit': 'C'} pwr {'value': 9, 'unit': 'W'} vram_used {'value': 16, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+gpu 1 edge {'value': 25, 'unit': 'C'} hotspot {'value': 28, 'unit': 'C'} mem_t {'value': 28, 'unit': 'C'} pwr {'value': 9, 'unit': 'W'} vram_used {'value': 16, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+=== V1_booted 2026-11-08T04:23:40Z
+gpu 0 edge {'value': 27, 'unit': 'C'} hotspot {'value': 31, 'unit': 'C'} mem_t {'value': 28, 'unit': 'C'} pwr {'value': 8, 'unit': 'W'} vram_used {'value': 27675, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+gpu 1 edge {'value': 28, 'unit': 'C'} hotspot {'value': 31, 'unit': 'C'} mem_t {'value': 30, 'unit': 'C'} pwr {'value': 10, 'unit': 'W'} vram_used {'value': 27675, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+=== V1a_cold12k_c1_s0_before 2026-11-08T04:23:50Z
+gpu 0 edge {'value': 26, 'unit': 'C'} hotspot {'value': 30, 'unit': 'C'} mem_t {'value': 28, 'unit': 'C'} pwr {'value': 8, 'unit': 'W'} vram_used {'value': 27675, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+gpu 1 edge {'value': 27, 'unit': 'C'} hotspot {'value': 31, 'unit': 'C'} mem_t {'value': 30, 'unit': 'C'} pwr {'value': 9, 'unit': 'W'} vram_used {'value': 27675, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+=== V1a_cold12k_c1_s0_after 2026-11-08T04:24:15Z
+gpu 0 edge {'value': 39, 'unit': 'C'} hotspot {'value': 42, 'unit': 'C'} mem_t {'value': 42, 'unit': 'C'} pwr {'value': 69, 'unit': 'W'} vram_used {'value': 28990, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+gpu 1 edge {'value': 40, 'unit': 'C'} hotspot {'value': 42, 'unit': 'C'} mem_t {'value': 42, 'unit': 'C'} pwr {'value': 71, 'unit': 'W'} vram_used {'value': 28990, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+=== V1a_cold12k_c1_s1_before 2026-11-08T04:24:15Z
+gpu 0 edge {'value': 38, 'unit': 'C'} hotspot {'value': 41, 'unit': 'C'} mem_t {'value': 40, 'unit': 'C'} pwr {'value': 23, 'unit': 'W'} vram_used {'value': 28990, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+gpu 1 edge {'value': 38, 'unit': 'C'} hotspot {'value': 41, 'unit': 'C'} mem_t {'value': 38, 'unit': 'C'} pwr {'value': 24, 'unit': 'W'} vram_used {'value': 28990, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+=== V1a_cold12k_c1_s1_after 2026-11-08T04:24:40Z
+gpu 0 edge {'value': 43, 'unit': 'C'} hotspot {'value': 46, 'unit': 'C'} mem_t {'value': 46, 'unit': 'C'} pwr {'value': 65, 'unit': 'W'} vram_used {'value': 28990, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+gpu 1 edge {'value': 44, 'unit': 'C'} hotspot {'value': 46, 'unit': 'C'} mem_t {'value': 46, 'unit': 'C'} pwr {'value': 67, 'unit': 'W'} vram_used {'value': 28990, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+=== V1a_cold12k_c1_s2_before 2026-11-08T04:24:40Z
+gpu 0 edge {'value': 42, 'unit': 'C'} hotspot {'value': 46, 'unit': 'C'} mem_t {'value': 44, 'unit': 'C'} pwr {'value': 22, 'unit': 'W'} vram_used {'value': 28990, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+gpu 1 edge {'value': 43, 'unit': 'C'} hotspot {'value': 45, 'unit': 'C'} mem_t {'value': 44, 'unit': 'C'} pwr {'value': 23, 'unit': 'W'} vram_used {'value': 28990, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+=== V1a_cold12k_c1_s2_after 2026-11-08T04:25:06Z
+gpu 0 edge {'value': 46, 'unit': 'C'} hotspot {'value': 49, 'unit': 'C'} mem_t {'value': 54, 'unit': 'C'} pwr {'value': 116, 'unit': 'W'} vram_used {'value': 28990, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+gpu 1 edge {'value': 48, 'unit': 'C'} hotspot {'value': 50, 'unit': 'C'} mem_t {'value': 52, 'unit': 'C'} pwr {'value': 117, 'unit': 'W'} vram_used {'value': 28990, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+=== V1b_warm12k_c4_before 2026-11-08T04:25:12Z
+gpu 0 edge {'value': 40, 'unit': 'C'} hotspot {'value': 43, 'unit': 'C'} mem_t {'value': 42, 'unit': 'C'} pwr {'value': 9, 'unit': 'W'} vram_used {'value': 28990, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+gpu 1 edge {'value': 40, 'unit': 'C'} hotspot {'value': 43, 'unit': 'C'} mem_t {'value': 44, 'unit': 'C'} pwr {'value': 10, 'unit': 'W'} vram_used {'value': 28990, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+=== V1b_warm12k_c4_after 2026-11-08T04:26:09Z
+gpu 0 edge {'value': 48, 'unit': 'C'} hotspot {'value': 51, 'unit': 'C'} mem_t {'value': 56, 'unit': 'C'} pwr {'value': 73, 'unit': 'W'} vram_used {'value': 28990, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+gpu 1 edge {'value': 49, 'unit': 'C'} hotspot {'value': 52, 'unit': 'C'} mem_t {'value': 56, 'unit': 'C'} pwr {'value': 75, 'unit': 'W'} vram_used {'value': 28990, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+=== V1c_interf40k_c2_s0_before 2026-11-08T04:26:09Z
+gpu 0 edge {'value': 47, 'unit': 'C'} hotspot {'value': 50, 'unit': 'C'} mem_t {'value': 54, 'unit': 'C'} pwr {'value': 24, 'unit': 'W'} vram_used {'value': 28990, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+gpu 1 edge {'value': 48, 'unit': 'C'} hotspot {'value': 51, 'unit': 'C'} mem_t {'value': 52, 'unit': 'C'} pwr {'value': 25, 'unit': 'W'} vram_used {'value': 28990, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+=== V1c_interf40k_c2_s0_after 2026-11-08T04:29:01Z
+gpu 0 edge {'value': 49, 'unit': 'C'} hotspot {'value': 51, 'unit': 'C'} mem_t {'value': 62, 'unit': 'C'} pwr {'value': 105, 'unit': 'W'} vram_used {'value': 29003, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+gpu 1 edge {'value': 50, 'unit': 'C'} hotspot {'value': 53, 'unit': 'C'} mem_t {'value': 62, 'unit': 'C'} pwr {'value': 108, 'unit': 'W'} vram_used {'value': 29003, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+=== V1c_interf40k_c2_s1_before 2026-11-08T04:29:10Z
+gpu 0 edge {'value': 41, 'unit': 'C'} hotspot {'value': 44, 'unit': 'C'} mem_t {'value': 52, 'unit': 'C'} pwr {'value': 9, 'unit': 'W'} vram_used {'value': 29003, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+gpu 1 edge {'value': 43, 'unit': 'C'} hotspot {'value': 45, 'unit': 'C'} mem_t {'value': 54, 'unit': 'C'} pwr {'value': 10, 'unit': 'W'} vram_used {'value': 29003, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+=== V1c_interf40k_c2_s1_after 2026-11-08T04:31:56Z
+gpu 0 edge {'value': 49, 'unit': 'C'} hotspot {'value': 51, 'unit': 'C'} mem_t {'value': 64, 'unit': 'C'} pwr {'value': 79, 'unit': 'W'} vram_used {'value': 29003, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+gpu 1 edge {'value': 51, 'unit': 'C'} hotspot {'value': 53, 'unit': 'C'} mem_t {'value': 62, 'unit': 'C'} pwr {'value': 81, 'unit': 'W'} vram_used {'value': 29003, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+=== V1_end 2026-11-08T04:32:04Z
+gpu 0 edge {'value': 42, 'unit': 'C'} hotspot {'value': 45, 'unit': 'C'} mem_t {'value': 54, 'unit': 'C'} pwr {'value': 9, 'unit': 'W'} vram_used {'value': 29003, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}
+gpu 1 edge {'value': 43, 'unit': 'C'} hotspot {'value': 46, 'unit': 'C'} mem_t {'value': 54, 'unit': 'C'} pwr {'value': 10, 'unit': 'W'} vram_used {'value': 29003, 'unit': 'MB'} vram_total {'value': 30704, 'unit': 'MB'}

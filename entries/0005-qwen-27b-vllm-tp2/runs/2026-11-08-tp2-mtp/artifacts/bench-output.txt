@@ -1,0 +1,62 @@
+=== V1a_cold12k_c1_s0.txt
+mode=cold body chars=44444 est/real tokens=11999 (tpc=0.27)
+conc=1 run=0 wall=24.8s ok=1/1 agg=17.2 t/s (sum tokens/wall) sum-of-streams=44.4 t/s tok/chunk=2.35 chunks reasoning/content=0/181
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   1   0  1/1      24.8     17.2     44.4        44.4     15.17     15.17                              n/a
+
+per-conc medians across runs:
+  conc=1: agg 17.2 t/s, med decode 44.4 t/s, TTFT p50 15.17 s
+
+=== V1a_cold12k_c1_s1.txt
+mode=cold body chars=44444 est/real tokens=11999 (tpc=0.27)
+conc=1 run=0 wall=24.2s ok=1/1 agg=16.6 t/s (sum tokens/wall) sum-of-streams=44.8 t/s tok/chunk=2.39 chunks reasoning/content=0/168
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   1   0  1/1      24.2     16.6     44.8        44.8     15.20     15.20                              n/a
+
+per-conc medians across runs:
+  conc=1: agg 16.6 t/s, med decode 44.8 t/s, TTFT p50 15.20 s
+
+=== V1a_cold12k_c1_s2.txt
+mode=cold body chars=44444 est/real tokens=11999 (tpc=0.27)
+conc=1 run=0 wall=26.1s ok=1/1 agg=18.3 t/s (sum tokens/wall) sum-of-streams=43.8 t/s tok/chunk=2.34 chunks reasoning/content=0/204
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   1   0  1/1      26.1     18.3     43.8        43.8     15.22     15.22                              n/a
+
+per-conc medians across runs:
+  conc=1: agg 18.3 t/s, med decode 43.8 t/s, TTFT p50 15.22 s
+
+=== V1b_warm12k_c4.txt
+mode=warm body chars=44444 est/real tokens=11999 (tpc=0.27)
+conc=4 run=0 wall=35.1s ok=4/4 agg=42.4 t/s (sum tokens/wall) sum-of-streams=99.5 t/s tok/chunk=2.41 chunks reasoning/content=0/615 decode-during-neighbour-prefill=6280.7 t/s
+conc=4 run=1 wall=21.8s ok=4/4 agg=68.7 t/s (sum tokens/wall) sum-of-streams=96.7 t/s tok/chunk=2.50 chunks reasoning/content=0/598 decode-during-neighbour-prefill=11290.2 t/s
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   4   0  4/4      35.1     42.4     99.5        25.2     19.74     19.74                           6280.7
+   4   1  4/4      21.8     68.7     96.7        24.7      4.88      6.54                          11290.2
+
+per-conc medians across runs:
+  conc=4: agg 55.5 t/s, med decode 25.0 t/s, TTFT p50 12.31 s
+
+=== V1c_interf40k_c2_s0.txt
+mode=cold body chars=148148 est/real tokens=39999 (tpc=0.27)
+conc=2 run=0 wall=171.2s ok=2/2 agg=6.1 t/s (sum tokens/wall) sum-of-streams=33.6 t/s tok/chunk=2.37 chunks reasoning/content=0/439 decode-during-neighbour-prefill=0.3 t/s
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   2   0  2/2     171.2      6.1     33.6        16.8     75.96     76.48                              0.3
+
+per-conc medians across runs:
+  conc=2: agg 6.1 t/s, med decode 16.8 t/s, TTFT p50 75.96 s
+
+=== V1c_interf40k_c2_s1.txt
+mode=cold body chars=148148 est/real tokens=39999 (tpc=0.27)
+conc=2 run=0 wall=165.7s ok=2/2 agg=4.7 t/s (sum tokens/wall) sum-of-streams=32.1 t/s tok/chunk=2.36 chunks reasoning/content=0/333 decode-during-neighbour-prefill=0.3 t/s
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   2   0  2/2     165.7      4.7     32.1        16.0     75.59     75.80                              0.3
+
+per-conc medians across runs:
+  conc=2: agg 4.7 t/s, med decode 16.0 t/s, TTFT p50 75.59 s
+

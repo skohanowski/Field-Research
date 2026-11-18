@@ -1,0 +1,21 @@
+# Launch command lines of the starts discussed in README.md.
+# Paths are replaced: <build> is the llama.cpp build directory, <models> the model root.
+# Environment of every start: HIP_VISIBLE_DEVICES=0,1 and LD_LIBRARY_PATH=<build>. The launchers set no HSA_* variable (process environments were not captured).
+# Build: llama.cpp commit f7591a6a01f9273de03331732bdc0b39721168be (build 12190), GNU 13.3.0.
+
+## Q3_K_XL, start 1 (never healthy)
+# The source folder holds no saved command line for this start. The run report states it as the start-2 line
+# below without "--n-cpu-moe 8". Reconstructed accordingly; not a captured line.
+<build>/llama-server -m <models>/flash-next/UD-Q3_K_XL/Qwen3.8-Flash-Next-UD-Q3_K_XL-00001-of-00004.gguf --host <bind-address> --port 8400 --alias local-flash-next -ngl 99 --split-mode layer --tensor-split 1,1 --lazy-mode on --fit on --fit-target 2048 -c 32768 -np 1 -b 4096 -ub 1024 -t 8 -tb 8 -ctk q8_0 -ctv q8_0 -fa on --spec-type none --no-cache-idle-slots -cram 0 --ctx-checkpoints 4 --no-context-shift --metrics --slots --jinja --reasoning off --reasoning-budget 0 --reasoning-format none --temp 0
+
+## Q3_K_XL, start 2 (healthy after 11 min 27 s): start 1 plus
+#   --n-cpu-moe 8
+
+## IQ3_XXS, no --n-cpu-moe (never healthy in 1202 s; the 10.6 min start used the identical line). Captured from the process.
+<build>/llama-server -m <models>/flash-next/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf --host <bind-address> --port 8400 --alias local-flash-next -ngl 99 --split-mode layer --tensor-split 1,1 --lazy-mode on -c 32768 -np 1 -b 4096 -ub 1024 -t 8 -tb 8 -ctk q8_0 -ctv q8_0 -fa on --spec-type none --no-cache-idle-slots -cram 0 --ctx-checkpoints 4 --no-context-shift --metrics --slots --jinja --reasoning off --reasoning-budget 0 --reasoning-format none --temp 0 -lv 4
+
+## IQ3_XXS variants: the line above with the following appended
+#   --n-cpu-moe 4      (healthy after 802.5 s)
+#   --n-cpu-moe 8      (healthy after 215 s)
+#   --load-mode none   (healthy after 57.7 s)
+#   --load-mode dio    (healthy after 35.4 s)

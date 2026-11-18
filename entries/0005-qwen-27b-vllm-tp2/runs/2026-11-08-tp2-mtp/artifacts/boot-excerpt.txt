@@ -1,0 +1,21 @@
+5:(APIServer pid=1) INFO 11-08 04:12:33 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.31.0+rdna
+14:(APIServer pid=1) INFO 11-08 04:12:33 [model.py:699] Resolved architecture: Qwen3_5ForConditionalGeneration
+20:(APIServer pid=1) INFO 11-08 04:12:35 [model.py:699] Resolved architecture: Qwen3_5MTP
+23:(APIServer pid=1) WARNING 11-08 04:12:35 [speculative.py:1375] Enabling num_speculative_tokens > 1 will run multiple times of forward on same MTP layer,which may result in lower acceptance rate
+26:(APIServer pid=1) INFO 11-08 04:12:35 [config.py:643] Mamba cache mode is set to 'align' for Qwen3_5ForConditionalGeneration by default when prefix caching is enabled
+49:(Worker_TP0 pid=102) INFO 11-08 04:12:58 [__init__.py:889] Using RDNA2W4A16LinearKernel for mixed-precision linear
+50:(Worker_TP0 pid=102) INFO 11-08 04:12:58 [auto_gptq.py:352] Using RDNA2W4A16LinearKernel for AutoGPTQLinearMethod
+54:(Worker_TP1 pid=103) INFO 11-08 04:12:58 [auto_gptq.py:352] Using RDNA2W4A16LinearKernel for AutoGPTQLinearMethod
+55:(Worker_TP0 pid=102) INFO 11-08 04:12:58 [rocm.py:766] Using RDNA_ATTN backend (selected via --attention-backend).
+76:(Worker_TP0 pid=102) INFO 11-08 04:13:24 [model_runner.py:466] Model loading took 10.62 GiB memory and 27.708631 seconds
+77:(Worker_TP1 pid=103) INFO 11-08 04:13:24 [model_runner.py:466] Model loading took 10.62 GiB memory and 27.697051 seconds
+84:(EngineCore pid=67) INFO 11-08 04:13:24 [utils.py:343] Using LBHNC KV cache layout.
+91:(Worker_TP0 pid=102) INFO 11-08 04:13:53 [monitor.py:53] torch.compile took 26.59 s in total
+105:(Worker_TP0 pid=102) INFO 11-08 04:21:54 [monitor.py:81] Initial profiling/warmup run took 480.49 s
+111:(Worker_TP0 pid=102) INFO 11-08 04:22:06 [monitor.py:53] torch.compile took 11.68 s in total
+113:(Worker_TP0 pid=102) INFO 11-08 04:22:07 [monitor.py:81] Initial profiling/warmup run took 1.46 s
+124:(Worker_TP0 pid=102) INFO 11-08 04:22:13 [gpu_worker.py:817] Available KV cache memory: 13.79 GiB
+127:(EngineCore pid=67) INFO 11-08 04:22:13 [kv_cache_utils.py:2464] GPU KV cache size: 395,450 tokens, Maximum concurrency for 131,072 tokens per request: 3.02x
+155:(EngineCore pid=67) INFO 11-08 04:23:17 [core.py:377] init engine (profile, create kv cache, warmup model) took 592.40 s (compilation: 38.27 s)
+167:(APIServer pid=1) INFO 11-08 04:23:20 [entry.py:136] Starting vLLM server on http://localhost:8300
+197:INFO:     Application startup complete.

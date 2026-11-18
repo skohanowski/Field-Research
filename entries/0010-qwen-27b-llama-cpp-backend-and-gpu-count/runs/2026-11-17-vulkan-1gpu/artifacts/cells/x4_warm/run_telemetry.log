@@ -1,0 +1,32 @@
+--- seed0 PRIMER before 22:16:29
+MemAvailable:   41127480 kB Cached:         39884360 kB 
+VmRSS:	 2874508 kB RssAnon:	 2083860 kB RssFile:	  790648 kB 
+vram_mb_sysfs: 16 26669 power_w: 14 26
+--- seed0 PRIMER after 22:19:59
+MemAvailable:   41145600 kB Cached:         39884516 kB 
+VmRSS:	 2874976 kB RssAnon:	 2084328 kB RssFile:	  790648 kB 
+vram_mb_sysfs: 16 26669 power_w: 6 171
+--- seed1 before 22:19:59
+MemAvailable:   41103320 kB Cached:         39884524 kB 
+VmRSS:	 2874976 kB RssAnon:	 2084328 kB RssFile:	  790648 kB 
+vram_mb_sysfs: 16 26669 power_w: 13 26
+--- seed1 after 22:20:53
+MemAvailable:   40945344 kB Cached:         39884732 kB 
+VmRSS:	 3069064 kB RssAnon:	 2278416 kB RssFile:	  790648 kB 
+vram_mb_sysfs: 16 26670 power_w: 6 175
+--- seed2 before 22:20:54
+MemAvailable:   40916000 kB Cached:         39884776 kB 
+VmRSS:	 3069064 kB RssAnon:	 2278416 kB RssFile:	  790648 kB 
+vram_mb_sysfs: 16 26670 power_w: 14 25
+--- seed2 after 22:21:46
+MemAvailable:   40806888 kB Cached:         39884808 kB 
+VmRSS:	 3222544 kB RssAnon:	 2431896 kB RssFile:	  790648 kB 
+vram_mb_sysfs: 16 26670 power_w: 6 189
+--- seed3 before 22:21:47
+MemAvailable:   40768184 kB Cached:         39884856 kB 
+VmRSS:	 3222544 kB RssAnon:	 2431896 kB RssFile:	  790648 kB 
+vram_mb_sysfs: 16 26670 power_w: 13 27
+--- seed3 after 22:22:38
+MemAvailable:   40647912 kB Cached:         39701524 kB 
+VmRSS:	 3376064 kB RssAnon:	 2585416 kB RssFile:	  790648 kB 
+vram_mb_sysfs: 16 26670 power_w: 7 196

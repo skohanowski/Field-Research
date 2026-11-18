@@ -1,0 +1,4 @@
+status: failed
+reason: watchdog server_died: server process/container gone while the run was active; MTP not supported or rejected (server died during load, wait exit 14; log lines kept in mtp_log_lines.txt)
+label: fn-hip-mtp
+written_utc: 2026-11-18T00:22:22Z

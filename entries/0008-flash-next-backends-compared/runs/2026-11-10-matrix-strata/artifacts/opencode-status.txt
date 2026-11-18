@@ -1,0 +1,1 @@
+Documented. strata/opencode/NOT_RUN.txt (written 2026-11-10 05:26:05Z): "probes NOT_RUN: OpenCode+probe harness not on this host (lives on another machine); server stopped by recorded pid".

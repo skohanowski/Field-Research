@@ -1,0 +1,14 @@
+## start.time
+2026-11-09T08:47:44Z launching A27
+## launch_epoch.txt
+1794214064.094451963
+## healthy.time
+2026-11-09T08:48:11Z healthy after 27.1 s
+## meminfo_at_launch.txt
+MemFree:        10499592 kB
+MemAvailable:   45266020 kB
+Cached:         33923060 kB
+## aider_start.time
+2026-11-09T09:00:46Z
+## stopped.time
+2026-11-09T11:27:47Z server gone

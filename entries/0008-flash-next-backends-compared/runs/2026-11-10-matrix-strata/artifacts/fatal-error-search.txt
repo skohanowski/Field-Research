@@ -1,0 +1,16 @@
+# Search of the Strata engine and server logs for fatal-error indicators
+
+Pattern (case-insensitive, whole words): \b(fatal|segfault|segmentation|panic|assert(ion)?|core dumped|traceback|exception|killed|SIGSEGV|SIGABRT|SIGKILL|oom|out of memory|hipError|hip error|device lost|GPU reset|abort(ed)?)\b
+Second pattern: the word "error" on lines that do not contain "no error" (the engine prints "upload no error, sync no error" in routine verify lines)
+
+server log (strata/launch/server.log): 46461 lines; pattern matches: 0; "error" matches outside "no error": 0
+engine log (strata/matrix/strata-engine.log): 1164 lines; pattern matches: 0; "error" matches outside "no error": 0
+stall-diag engine tail (100 lines): 100 lines; pattern matches: 0; "error" matches outside "no error": 0
+stall-diag server tail (100 lines): 100 lines; pattern matches: 0; "error" matches outside "no error": 0
+
+Non-fatal warnings found in the server log (not matched by the patterns above, listed because they are anomalies):
+- "the reply reached max tokens while still thinking": 5 occurrences
+- "the reply repeated one token": 2 occurrences (the server ended the reply as length; the server text advises a restart if a short prompt does the same)
+
+Result: no fatal-error indicator, crash or abort message in any of the four logs. The server log ends with "[strata] stopping" and "[strata] stopped", the operator-requested stop after the aider abort.
+Limits: a text search finds only what the program prints. A hang or livelock that prints nothing would not match, and the logs were not read line by line.

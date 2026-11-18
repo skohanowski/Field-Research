@@ -1,0 +1,9 @@
+# Aider model settings for this arm (loaded via benchmark.py --read-model-settings): the entry for the served alias only.
+# Source: the run mounted a multi-entry settings file from the aider-bench directory, which was not re-read for this folder. The entry below is identical in the two multi-entry settings files that were read (the Vulkan and Strata arms' files); for this arm it is therefore unverified.
+- name: openai/local-flash-next-iq3
+  edit_format: whole
+  use_repo_map: false
+  use_temperature: 0.0
+  streaming: false
+  use_system_prompt: true
+  reminder: user

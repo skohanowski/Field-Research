@@ -1,0 +1,9 @@
+# Kernel-log records of the second attempt. Sources: dmesg_first_line_latest.txt, dmesg_lines_latest.txt, dmesg_other_since_launch.txt and svm_ts.txt.
+
+== dmesg_first_line_latest.txt
+[    0.000000] Linux version 6.8.0-149-g
+
+== dmesg_lines_latest.txt
+1368
+
+== dmesg_other_since_launch.txt: 0 bytes; svm_ts.txt: 0 bytes

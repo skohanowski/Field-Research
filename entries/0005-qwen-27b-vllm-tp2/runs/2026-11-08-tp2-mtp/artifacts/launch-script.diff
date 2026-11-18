@@ -1,0 +1,8 @@
+> # FIXED copy of ../vllm/run-tp2-v031.sh (diff vs original printed to stderr at run time). Env-only changes:
+> #  1) LD_PRELOAD=core-7.14 libamd_smi: torch loads a 2nd pip-bundled libamd_smi that returns 0 processors on this host's KFD, so the amdsmi-based device_count = 0.
+> #  2) VLLM_RDNA_AR=0: HIP reports no peer access between the two V620s (hipDeviceCanAccessPeer=0); rdna_ar init throws and leaves a sticky 'invalid device ordinal' that kills the next torch call. RC
+> # KVD default 'int8' is not a valid --kv-cache-dtype in 0.31; pass KVD=fp8 (the script's own documented fallback) from the caller.
+<   -e HIP_VISIBLE_DEVICES=0,1 -e ROCR_VISIBLE_DEVICES=0,1 -e HSA_OVERRIDE_GFX_VERSION=10.3.0 \
+>   -e LD_PRELOAD=/opt/rocm/core-7.14/lib/libamd_smi.so.26.5.0 -e HIP_VISIBLE_DEVICES=0,1 -e ROCR_VISIBLE_DEVICES=0,1 -e HSA_OVERRIDE_GFX_VERSION=10.3.0 \
+<   -e VLLM_RDNA_AR=1 -e VLLM_RDNA_AR_MAX_KB=64 -e VLLM_RDNA_AR_ONESHOT_KB=64 \
+>   -e VLLM_RDNA_AR=0 -e VLLM_RDNA_AR_MAX_KB=64 -e VLLM_RDNA_AR_ONESHOT_KB=64 \

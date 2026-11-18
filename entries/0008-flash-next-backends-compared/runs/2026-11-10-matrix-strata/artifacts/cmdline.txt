@@ -1,0 +1,1 @@
+$STRATA_PYTHON $STRATA_SRC/strata.py serve --profile $RUN_DIR/config.json --host localhost --port 8500 

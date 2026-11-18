@@ -1,0 +1,3 @@
+start.time: 2026-11-08T01:18:03Z launching cell L2_mtp_n3_b4096_ub1024_78k
+healthy.time: 2026-11-08T01:18:10Z healthy after ~10 s
+stopped.time: 2026-11-08T01:32:46Z server gone

@@ -1,0 +1,61 @@
+# Source: server.log of the run, lines 15652-15711 (server time minutes.seconds.ms.us from launch; wall time = 05:15:23.0Z + server time).
+15652: 173.41.199.558 I slot   operator(): id  2 | task 58514 | new prompt, n_ctx_slot = 49152, n_keep = 0, task.n_tokens = 28815
+15653: 173.41.199.570 I slot   operator(): id  2 | task 58514 | checking checkpoint with [3220, 3220] against 3...
+15654: 173.41.199.571 I slot   operator(): id  2 | task 58514 | checking checkpoint with [2196, 2196] against 3...
+15655: 173.41.199.572 I slot   operator(): id  2 | task 58514 | checking checkpoint with [187, 187] against 3...
+15656: 173.41.199.572 I slot   operator(): id  2 | task 58514 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+15657: 173.41.199.576 I slot   operator(): id  2 | task 58514 | erased invalidated context checkpoint (pos_min = 187, pos_max = 187, n_tokens = 188, n_swa = 0, pos_next = 0, size = 112.571 MiB)
+15658: 173.41.207.794 I slot   operator(): id  2 | task 58514 | erased invalidated context checkpoint (pos_min = 2196, pos_max = 2196, n_tokens = 2197, n_swa = 0, pos_next = 0, size = 112.571 MiB)
+15659: 173.41.214.541 I slot   operator(): id  2 | task 58514 | erased invalidated context checkpoint (pos_min = 3220, pos_max = 3220, n_tokens = 3221, n_swa = 0, pos_next = 0, size = 112.571 MiB)
+15660: 173.41.220.612 I slot   operator(): id  2 | task 58514 | cached n_tokens = 0, memory_seq_rm [0, end)
+15661: 173.41.893.679 I slot   operator(): id  2 | task 58514 | cached n_tokens = 284, memory_seq_rm [284, end)
+15662: 173.41.933.811 I slot create_check: id  2 | task 58514 | created context checkpoint 1 of 4 (pos_min = 283, pos_max = 283, n_tokens = 284, size = 112.571 MiB)
+15663: 173.42.350.086 I slot   operator(): id  2 | task 58514 | cached n_tokens = 369, memory_seq_rm [369, end)
+15664: 174.52.571.180 I slot print_timing: id  0 | task 57509 | n_gen =    990, tg =   4.26 t/s, tg_3s =   0.21 t/s
+15665: 174.52.571.577 I slot print_timing: id  1 | task 57973 | n_gen =    535, tg =   4.47 t/s, tg_3s =   0.21 t/s
+15666: 174.52.571.961 I slot print_timing: id  3 | task 57377 | n_gen =   1127, tg =   3.82 t/s, tg_3s =   0.21 t/s
+15667: 174.52.572.066 I slot print_timing: id  2 | task 58514 | prompt processing, n_tokens =   4462, progress = 0.15, t =  71.37 s / 62.52 tokens per second
+15668: 174.52.572.070 I slot   operator(): id  2 | task 58514 | cached n_tokens = 4462, memory_seq_rm [4462, end)
+15669: 174.55.958.722 I slot print_timing: id  0 | task 57509 | n_gen =    991, tg =   4.21 t/s, tg_3s =   0.30 t/s
+15670: 174.55.959.073 I slot print_timing: id  1 | task 57973 | n_gen =    536, tg =   4.35 t/s, tg_3s =   0.30 t/s
+15671: 174.55.959.428 I slot print_timing: id  3 | task 57377 | n_gen =   1128, tg =   3.78 t/s, tg_3s =   0.30 t/s
+15672: 174.55.959.568 I slot print_timing: id  2 | task 58514 | prompt processing, n_tokens =   8555, progress = 0.30, t =  74.76 s / 114.43 tokens per second
+15673: 174.55.959.572 I slot   operator(): id  2 | task 58514 | cached n_tokens = 8555, memory_seq_rm [8555, end)
+15674: 176.23.689.446 I slot print_timing: id  0 | task 57509 | n_gen =    992, tg =   3.07 t/s, tg_3s =   0.01 t/s
+15675: 176.23.689.790 I slot print_timing: id  1 | task 57973 | n_gen =    537, tg =   2.54 t/s, tg_3s =   0.01 t/s
+15676: 176.23.690.134 I slot print_timing: id  3 | task 57377 | n_gen =   1129, tg =   2.92 t/s, tg_3s =   0.01 t/s
+15677: 176.23.690.202 I slot print_timing: id  2 | task 58514 | prompt processing, n_tokens =  12648, progress = 0.44, t = 162.49 s / 77.84 tokens per second
+15678: 176.23.690.206 I slot   operator(): id  2 | task 58514 | cached n_tokens = 12648, memory_seq_rm [12648, end)
+15679: 176.27.488.549 I slot print_timing: id  0 | task 57509 | n_gen =    993, tg =   3.03 t/s, tg_3s =   0.26 t/s
+15680: 176.27.488.894 I slot print_timing: id  1 | task 57973 | n_gen =    538, tg =   2.50 t/s, tg_3s =   0.26 t/s
+15681: 176.27.489.240 I slot print_timing: id  3 | task 57377 | n_gen =   1130, tg =   2.90 t/s, tg_3s =   0.26 t/s
+15682: 176.27.489.401 I slot print_timing: id  2 | task 58514 | prompt processing, n_tokens =  16741, progress = 0.58, t = 166.29 s / 100.67 tokens per second
+15683: 176.27.489.405 I slot   operator(): id  2 | task 58514 | cached n_tokens = 16741, memory_seq_rm [16741, end)
+15684: 178.24.415.119 I slot print_timing: id  0 | task 57509 | n_gen =    994, tg =   2.24 t/s, tg_3s =   0.01 t/s
+15685: 178.24.415.473 I slot print_timing: id  1 | task 57973 | n_gen =    539, tg =   1.62 t/s, tg_3s =   0.01 t/s
+15686: 178.24.415.805 I slot print_timing: id  3 | task 57377 | n_gen =   1131, tg =   2.23 t/s, tg_3s =   0.01 t/s
+15687: 178.24.415.878 I slot print_timing: id  2 | task 58514 | prompt processing, n_tokens =  20834, progress = 0.72, t = 283.22 s / 73.56 tokens per second
+15688: 178.24.415.881 I slot   operator(): id  2 | task 58514 | cached n_tokens = 20834, memory_seq_rm [20834, end)
+15689: 178.28.629.395 I slot print_timing: id  0 | task 57509 | n_gen =    995, tg =   2.22 t/s, tg_3s =   0.24 t/s
+15690: 178.28.629.744 I slot print_timing: id  1 | task 57973 | n_gen =    540, tg =   1.61 t/s, tg_3s =   0.24 t/s
+15691: 178.28.630.078 I slot print_timing: id  3 | task 57377 | n_gen =   1132, tg =   2.21 t/s, tg_3s =   0.24 t/s
+15692: 178.28.630.230 I slot print_timing: id  2 | task 58514 | prompt processing, n_tokens =  24927, progress = 0.87, t = 287.43 s / 86.72 tokens per second
+15693: 178.28.630.234 I slot   operator(): id  2 | task 58514 | cached n_tokens = 24927, memory_seq_rm [24927, end)
+15694: 178.29.902.526 I slot print_timing: id  2 | task 58514 | prompt processing, n_tokens =  25598, progress = 0.89, t = 288.70 s / 88.67 tokens per second
+15695: 178.29.902.534 I slot   operator(): id  2 | task 58514 | cached n_tokens = 25598, memory_seq_rm [25598, end)
+15696: 178.29.940.569 I slot create_check: id  2 | task 58514 | created context checkpoint 2 of 4 (pos_min = 25597, pos_max = 25597, n_tokens = 25598, size = 112.571 MiB)
+15697: 178.53.247.155 I slot print_timing: id  0 | task 57509 | n_gen =    997, tg =   2.11 t/s, tg_3s =   0.08 t/s
+15698: 178.53.247.583 I slot print_timing: id  1 | task 57973 | n_gen =    542, tg =   1.50 t/s, tg_3s =   0.08 t/s
+15699: 178.53.247.924 I slot print_timing: id  3 | task 57377 | n_gen =   1134, tg =   2.11 t/s, tg_3s =   0.08 t/s
+15700: 178.53.248.074 I slot print_timing: id  2 | task 58514 | prompt processing, n_tokens =  25619, progress = 0.89, t = 312.05 s / 82.10 tokens per second
+15701: 178.53.248.078 I slot   operator(): id  2 | task 58514 | cached n_tokens = 25619, memory_seq_rm [25619, end)
+15702: 178.53.869.825 W srv          stop: cancel task, id_task = 57377
+15703: 178.54.104.759 I srv  server_strea: conv_id= (empty=1)
+15704: 179.21.793.567 W srv          stop: cancel task, id_task = 57509
+15705: 179.22.112.312 W srv          stop: cancel task, id_task = 58533
+15706: 179.22.160.704 W srv          stop: cancel task, id_task = 58514
+15707: 179.22.263.925 W srv          stop: cancel task, id_task = 57973
+15708: 179.25.050.207 I slot print_timing: id  0 | task 57509 | n_gen =    998, tg =   1.98 t/s, tg_3s =   0.03 t/s
+15709: 179.25.050.566 I slot print_timing: id  1 | task 57973 | n_gen =    543, tg =   1.38 t/s, tg_3s =   0.03 t/s
+15710: 179.25.050.899 I slot print_timing: id  3 | task 57377 | n_gen =   1135, tg =   2.00 t/s, tg_3s =   0.03 t/s
+15711: 179.25.051.008 I srv    operator(): operator(): cleaning up before exit...

@@ -1,0 +1,14 @@
+# Kernel-log records of the first attempt. Sources: dmesg_first_line_latest.txt, dmesg_lines_latest.txt, dmesg_other_since_launch.txt, svm_ts.txt and hang/dmesg_amdgpu_tail.txt (selected lines).
+
+== dmesg_first_line_latest.txt
+[    0.000000] Linux version 6.8.0-149-g
+
+== dmesg_lines_latest.txt
+1368
+
+== dmesg_other_since_launch.txt: 0 bytes; svm_ts.txt: 0 bytes (empty: no kernel-log line stamped after the launch, no SVM failure)
+
+== hang/dmesg_amdgpu_tail.txt, lines 2-4
+[    8.315968] amdgpu: HMM registered 30704MB device memory
+[    8.319188] amdgpu 0000:02:00.0: Runtime PM not available
+[    8.320006] [drm] Initialized amdgpu 3.65.0 20150101 for 0000:02:00.0 on minor 1

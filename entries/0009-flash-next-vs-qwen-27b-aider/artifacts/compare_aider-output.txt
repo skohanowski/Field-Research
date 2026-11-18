@@ -1,0 +1,32 @@
+finished: {'on': 49, 'off': 55, 'qwen': 59, 'rerun': 60}
+shared 48 (on, qwen): 48  shared 43 (on, off, qwen): 43
+columns: passed within 2 tries, passed first try, mean seconds per exercise
+own on (35, 20, 704)
+own off (41, 18, 422)
+own qwen (31, 10, 345)
+own rerun (40, 18, 413)
+48 on (35, 20, 672)
+48 qwen (29, 10, 316)
+43 on (31, 18, 634)
+43 off (35, 15, 274)
+43 qwen (25, 9, 289)
+rerun on the 55 the earlier off run finished: (35, 16, 398) earlier run: (41, 18, 422)
+rerun vs earlier on those 55 (passed only in rerun, only in earlier):  (3, 9)
+McNemar (first passes and second fails : second passes and first fails, p)
+on vs qwen 48 (9, 3, 0.146)
+on vs qwen 43 (8, 2, 0.109)
+off vs qwen 43 (11, 1, 0.006)
+off vs on 43 (5, 1, 0.219)
+per language (exercises, passes by run)
+48 cpp 7 {'on': 7, 'qwen': 6}
+48 go 5 {'on': 4, 'qwen': 2}
+48 java 10 {'on': 5, 'qwen': 4}
+48 javascript 10 {'on': 7, 'qwen': 7}
+48 python 8 {'on': 6, 'qwen': 3}
+48 rust 8 {'on': 6, 'qwen': 7}
+43 cpp 5 {'on': 5, 'off': 5, 'qwen': 5}
+43 go 5 {'on': 4, 'off': 4, 'qwen': 2}
+43 java 10 {'on': 5, 'off': 6, 'qwen': 4}
+43 javascript 9 {'on': 7, 'off': 8, 'qwen': 6}
+43 python 8 {'on': 6, 'off': 7, 'qwen': 3}
+43 rust 6 {'on': 4, 'off': 5, 'qwen': 5}

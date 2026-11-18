@@ -1,0 +1,6 @@
+t=20:43:40 el_s=2 health=503 rss_kb=1315012 rssfile_kb=211360 memavail_kb=44511496 cached_kb=44740248 sda_read_B_cum=58420221952 sda_read_B_since_launch=2095276032 vram_mb_g0_g1_w_g0_g1="25989 26275 23 10" svm_so_far=0
+t=20:44:10 el_s=32 health=200 rss_kb=1615380 rssfile_kb=223216 memavail_kb=44396136 cached_kb=44746040 sda_read_B_cum=111156701184 sda_read_B_since_launch=54831755264 vram_mb_g0_g1_w_g0_g1="26988 27442 10 11" svm_so_far=0
+t=20:44:41 el_s=62 health=200 rss_kb=2586080 rssfile_kb=743528 memavail_kb=43864944 cached_kb=44650232 sda_read_B_cum=111188604928 sda_read_B_since_launch=54863659008 vram_mb_g0_g1_w_g0_g1="27159 27613 59 61" svm_so_far=0
+t=20:45:11 el_s=93 health=200 rss_kb=2377260 rssfile_kb=758564 memavail_kb=44094668 cached_kb=44650268 sda_read_B_cum=111188604928 sda_read_B_since_launch=54863659008 vram_mb_g0_g1_w_g0_g1="27158 27612 187 111" svm_so_far=0
+t=20:45:41 el_s=123 health=200 rss_kb=2621004 rssfile_kb=771744 memavail_kb=43852484 cached_kb=44650112 sda_read_B_cum=111188604928 sda_read_B_since_launch=54863659008 vram_mb_g0_g1_w_g0_g1="27161 27614 9 10" svm_so_far=0
+t=20:46:11 el_s=153 health=200 rss_kb=2630984 rssfile_kb=775160 memavail_kb=43849768 cached_kb=44651344 sda_read_B_cum=111189764096 sda_read_B_since_launch=54864818176 vram_mb_g0_g1_w_g0_g1="27162 27615 60 57" svm_so_far=0

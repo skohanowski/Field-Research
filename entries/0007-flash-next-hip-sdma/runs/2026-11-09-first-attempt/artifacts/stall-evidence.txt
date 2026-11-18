@@ -1,0 +1,73 @@
+# Evidence of the stall in this run (about 04:49:54Z onward). Each block names its source file in the run's hang/ folder unless stated.
+
+
+== metrics_t0.txt and metrics_t1.txt (snapshots at 05:11:44Z and 05:12:47Z; selected counters, identical in both)
+llamacpp:n_decode_total 2881
+llamacpp:prompt_tokens_total 205460
+llamacpp:requests_processing 4
+llamacpp:tokens_predicted_total 11163
+
+== slots_t0.json and slots_t1.json (id, is_processing, n_prompt_tokens, n_prompt_tokens_processed); t0 and t1 are equal: True
+slot 0 processing=True n_prompt_tokens=1083 processed=1079
+slot 1 processing=True n_prompt_tokens=510 processed=450
+slot 2 processing=True n_prompt_tokens=532 processed=477
+slot 3 processing=True n_prompt_tokens=1316 processed=596
+
+== threads.txt (top, per thread; 05:11:56Z; user column omitted)
+Mon Nov  9 05:11:56 UTC 2026
+top - 05:11:56 up  8:50,  4 users,  load average: 1.07, 1.03, 1.00
+Threads:  22 total,   1 running,  21 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  6.2 us,  0.0 sy,  0.0 ni, 93.8 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :  47593.9 total,    458.6 free,   6678.0 used,  42225.3 buff/cache     
+PID PR NI VIRT RES SHR S %CPU %MEM TIME+ COMMAND
+272395 20 0 149.1g 4.2g 2.2g R 99.9 9.1 38:19.39 llama-s+
+272398 20 0 149.1g 4.2g 2.2g S 0.0 9.1 0:00.01 llama-s+
+272399 20 0 149.1g 4.2g 2.2g S 0.0 9.1 0:00.00 llama-s+
+
+== sampler.log lines 41-50 and 90-93 (30 s sampler; columns trimmed to time, health, vram_mb g0/g1 and watts g0/g1)
+t=04:48:23 health=200 vram_mb_g0_g1_w_g0_g1="29479 29910 9 9"
+t=04:48:53 health=200 vram_mb_g0_g1_w_g0_g1="29479 29910 9 9"
+t=04:49:23 health=200 vram_mb_g0_g1_w_g0_g1="29479 29910 9 9"
+t=04:49:53 health=200 vram_mb_g0_g1_w_g0_g1="29472 29895 9 16"
+t=04:50:24 health=200 vram_mb_g0_g1_w_g0_g1="29464 29896 8 18"
+t=04:50:54 health=200 vram_mb_g0_g1_w_g0_g1="29464 29896 8 18"
+t=04:51:24 health=200 vram_mb_g0_g1_w_g0_g1="29464 29896 8 18"
+t=04:51:54 health=200 vram_mb_g0_g1_w_g0_g1="29464 29896 8 18"
+t=04:52:24 health=200 vram_mb_g0_g1_w_g0_g1="29464 29896 8 18"
+t=04:52:54 health=200 vram_mb_g0_g1_w_g0_g1="29464 29896 8 18"
+t=05:13:00 health=200 vram_mb_g0_g1_w_g0_g1="29464 29896 8 18"
+t=05:13:30 health=200 vram_mb_g0_g1_w_g0_g1="29464 29896 8 18"
+t=05:14:00 health=200 vram_mb_g0_g1_w_g0_g1="29464 29896 9 18"
+t=05:14:30 health=200 vram_mb_g0_g1_w_g0_g1="29464 29896 8 18"
+
+== server.log lines 1665-1681 (numbering of the source file, one less than in artifacts/server.log; last lines before the stall; server time minutes.seconds.ms.us from launch)
+1665: 21.28.293.694 I slot   operator(): id  1 | task 2909 | cached n_tokens = 369, memory_seq_rm [369, end)
+1666: 21.28.293.792 I slot   operator(): id  2 | task 2911 | cached n_tokens = 369, memory_seq_rm [369, end)
+1667: 21.28.293.882 I slot   operator(): id  3 | task 2910 | cached n_tokens = 292, memory_seq_rm [292, end)
+1668: 21.28.325.724 I slot create_check: id  3 | task 2910 | created context checkpoint 2 of 4 (pos_min = 291, pos_max = 291, n_tokens = 292, size = 112.571 MiB)
+1669: 21.38.611.515 I slot print_timing: id  0 | task 2907 | prompt processing, n_tokens =   1079, progress = 1.00, t =  12.96 s / 83.26 tokens per second
+1670: 21.38.611.534 I slot   operator(): id  0 | task 2907 | cached n_tokens = 1079, memory_seq_rm [1079, end)
+1671: 21.38.611.810 I slot init_sampler: id  0 | task 2907 | init sampler, took 0.14 ms, tokens: text = 1083, total = 1083
+1672: 21.38.863.537 I slot create_check: id  0 | task 2907 | created context checkpoint 4 of 4 (pos_min = 1078, pos_max = 1078, n_tokens = 1079, size = 112.571 MiB)
+1673: 21.38.863.548 I slot print_timing: id  1 | task 2909 | prompt processing, n_tokens =    450, progress = 0.30, t =  12.60 s / 35.70 tokens per second
+1674: 21.38.863.549 I slot   operator(): id  1 | task 2909 | cached n_tokens = 450, memory_seq_rm [450, end)
+1675: 21.38.893.062 I slot create_check: id  1 | task 2909 | created context checkpoint 2 of 4 (pos_min = 449, pos_max = 449, n_tokens = 450, size = 112.571 MiB)
+1676: 21.38.893.072 I slot print_timing: id  2 | task 2911 | prompt processing, n_tokens =    477, progress = 0.32, t =  12.59 s / 37.89 tokens per second
+1677: 21.38.893.073 I slot   operator(): id  2 | task 2911 | cached n_tokens = 477, memory_seq_rm [477, end)
+1678: 21.38.922.728 I slot create_check: id  2 | task 2911 | created context checkpoint 2 of 4 (pos_min = 476, pos_max = 476, n_tokens = 477, size = 112.571 MiB)
+1679: 21.38.922.738 I slot print_timing: id  3 | task 2910 | prompt processing, n_tokens =    596, progress = 0.45, t =  12.57 s / 47.40 tokens per second
+1680: 21.38.922.739 I slot   operator(): id  3 | task 2910 | cached n_tokens = 596, memory_seq_rm [596, end)
+1681: 21.38.954.556 I slot create_check: id  3 | task 2910 | created context checkpoint 3 of 4 (pos_min = 595, pos_max = 595, n_tokens = 596, size = 112.571 MiB)
+
+== diag_start.time, snap_t0.time, snap_t1.time, docker_stopped.time and stop_arm.out
+Mon Nov  9 05:11:32 UTC 2026
+Mon Nov  9 05:11:44 UTC 2026
+Mon Nov  9 05:12:47 UTC 2026
+Mon Nov  9 05:13:24 UTC 2026
+pid 272395 ignored TERM; KILL
+2026-11-09T05:14:57Z server gone
+after kill: vram_mb gpu0=16 gpu1=16 power_w gpu0=9 gpu1=9
+guard mem=43G margin=62.0C 05:15:17
+
+== perf
+The note written at the time (HYPOTHESIS.txt) records: perf record was refused by the kernel (perf_event_paranoid=4), so no stack was taken in this run.

@@ -1,0 +1,8 @@
+# The stack of the hung main thread rests on perf reports of E1/E1b perf data (file perf_main_dwarf.data, readable by root only). The data files are not copied and were not read for this entry.
+# The figure below is quoted from the later review note (verdict.md, first bullet, which states perf ran under sudo); the call chain is quoted from the experiment report (experiments.md).
+
+verdict.md:4: **Stack: verified.** `sudo -n perf report` on E1b/perf_main_dwarf.data gives 99.33% (not 99.7%) in `rocr::core::BusyWaitSignal::WaitRelaxed`, under ggml_backend_cuda_buffer_set_tensor -> hipStreamSynchronize. (perf ran under sudo.)
+
+experiments.md (call chain of the hung main thread, E1 and E1b):
+  llama_context::process_ubatch -> llama_context::graph_compute -> ggml_backend_sched_graph_compute_async -> ggml_backend_cuda_buffer_set_tensor -> hipStreamSynchronize -> hsa_signal_wait_scacquire -> rocr::core::BusyWaitSignal::WaitRelaxed
+  (ggml-cuda.cu:829-835: cudaMemcpyAsync host-to-device on the per-thread stream, then cudaStreamSynchronize.)

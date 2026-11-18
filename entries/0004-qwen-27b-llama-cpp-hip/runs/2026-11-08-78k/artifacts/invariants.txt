@@ -1,0 +1,21 @@
+PASS server pid 45435 alive
+PASS process exe = $LLAMA_SRC/build/bin/llama-server
+binary_sha256 1bbc6b98f3f4d402090e6c1465e59962a5cb3bd5500455e258976ec7c169adcf
+PASS git HEAD 70cf1e718b0e10576a474d03779f989635f30975
+70cf1e718 Port local patches: tool-arg any-order parsing and json-schema degradation
+186eab1cb ci: fix build-cmake-pkg ccache (#31705)
+PASS source tree clean
+PASS patch commit present (HEAD subject: Port local patches: tool-arg any-order parsing and json-schema degradation)
+PASS binary mtime >= HEAD commit time
+PASS cmdline flags as intended (spec=none nmax=3 batch=[] np=1 c=98304 cram=16384)
+props: total_slots=1 n_ctx=98304 build_info=b12162-70cf1e718 model_alias=$MODEL_DIR/Qwen3.8-27B-UD-Q4_K_XL.gguf temp=0.20000000298023224
+props speculative.types=none
+PASS props total_slots==1 and n_ctx==98304
+PASS device line ROCm0 in server log: 0.03.062.432 W resolve_fused_ops: layer 3 is assigned to device ROCm0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing suppor
+PASS no ROCm1 device in server log
+log-slots: 0.03.740.019 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 98304, kv_unified = 'true'
+log-kv: 0.03.740.019 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 98304, kv_unified = 'true'
+vram_mb gpu0=16 gpu1=20006 power_w gpu0=8 gpu1=10 (before: 16 16 8 9)
+PASS VRAM rose on GPU1 (0000:02:00.0) only: gpu1=20006 MB, gpu0=16 MB
+PASS corpus sha256 verified (prompts/CORPUS_SHA256)
+PASS publisher ok

@@ -1,0 +1,147 @@
+TTFT table (seconds). cold = seeds 0-2; warm = seeds 1-3, primer seed 0 excluded; flagged warm rows excluded from stats.
+
+== fn-vulkan-base
+   status: ok -- all 5 cells complete with valid rows: single12k_cold single12k_warm x4_cold x4_warm interference_2x40k
+  cell single12k_cold           cold: seeds 0,1,2
+    all       ttft_s         med 14.855  min 14.675  max 16.742  (n=3)
+              ttft_content_s med 14.855  min 14.675  max 16.742  (n=3)
+              prompt_n med 12066  prompt_ms med 14825  cache reuse med 0
+      row seed 0 stream 0 ttft_s=16.742 ttft_content_s=16.742 cache_n=0 cached_tokens=0 prompt_n=12068 prompt_ms=16712
+      row seed 1 stream 0 ttft_s=14.675 ttft_content_s=14.675 cache_n=0 cached_tokens=0 prompt_n=12066 prompt_ms=14648
+      row seed 2 stream 0 ttft_s=14.855 ttft_content_s=14.855 cache_n=0 cached_tokens=0 prompt_n=12064 prompt_ms=14825
+  cell single12k_warm           warm: seeds 1,2,3 (seed 0 primer excluded by number)
+    all       ttft_s         med 2.196  min 2.177  max 2.220  (n=3)
+              ttft_content_s med 2.196  min 2.177  max 2.220  (n=3)
+              prompt_n med 1026  prompt_ms med 2165  cache reuse med 11040
+      row seed 1 stream 0 ttft_s=2.220 ttft_content_s=2.220 cache_n=11040 cached_tokens=11040 prompt_n=1027 prompt_ms=2188
+      row seed 2 stream 0 ttft_s=2.177 ttft_content_s=2.177 cache_n=11040 cached_tokens=11040 prompt_n=1026 prompt_ms=2149
+      row seed 3 stream 0 ttft_s=2.196 ttft_content_s=2.196 cache_n=11040 cached_tokens=11040 prompt_n=1025 prompt_ms=2165
+  cell single12k_exact_repeat   not planned for this run
+  cell x4_cold                  cold: seeds 0,1,2
+    stream 0  ttft_s         med 64.600  min 28.959  max 66.117  (n=3)
+              ttft_content_s med 64.600  min 28.959  max 66.117  (n=3)
+              prompt_n med 12065  prompt_ms med 24170  cache reuse med 0
+    stream 1  ttft_s         med 40.652  min 24.481  max 58.240  (n=3)
+              ttft_content_s med 40.652  min 24.481  max 58.240  (n=3)
+              prompt_n med 12073  prompt_ms med 40625  cache reuse med 0
+    stream 2  ttft_s         med 58.255  min 28.115  max 59.754  (n=3)
+              ttft_content_s med 58.255  min 28.115  max 59.754  (n=3)
+              prompt_n med 12070  prompt_ms med 35273  cache reuse med 0
+    stream 3  ttft_s         med 46.532  min 42.132  max 64.656  (n=3)
+              ttft_content_s med 46.532  min 42.132  max 64.656  (n=3)
+              prompt_n med 12073  prompt_ms med 33499  cache reuse med 0
+    pooled    ttft_s         p50 52.386 over 12 stream rows
+    pooled    ttft_content_s p50 52.386
+      row seed 0 stream 0 ttft_s=28.959 ttft_content_s=28.959 cache_n=0 cached_tokens=0 prompt_n=12066 prompt_ms=24418
+      row seed 0 stream 1 ttft_s=40.652 ttft_content_s=40.652 cache_n=0 cached_tokens=0 prompt_n=12072 prompt_ms=40625
+      row seed 0 stream 2 ttft_s=58.255 ttft_content_s=58.255 cache_n=0 cached_tokens=0 prompt_n=12070 prompt_ms=35451
+      row seed 0 stream 3 ttft_s=64.656 ttft_content_s=64.656 cache_n=0 cached_tokens=0 prompt_n=12072 prompt_ms=24006
+      row seed 1 stream 0 ttft_s=64.600 ttft_content_s=64.600 cache_n=0 cached_tokens=0 prompt_n=12064 prompt_ms=24170
+      row seed 1 stream 1 ttft_s=58.240 ttft_content_s=58.240 cache_n=0 cached_tokens=0 prompt_n=12073 prompt_ms=58214
+      row seed 1 stream 2 ttft_s=28.115 ttft_content_s=28.115 cache_n=0 cached_tokens=0 prompt_n=12067 prompt_ms=23552
+      row seed 1 stream 3 ttft_s=46.532 ttft_content_s=46.532 cache_n=0 cached_tokens=0 prompt_n=12074 prompt_ms=34165
+      row seed 2 stream 0 ttft_s=66.117 ttft_content_s=66.117 cache_n=0 cached_tokens=0 prompt_n=12065 prompt_ms=23983
+      row seed 2 stream 1 ttft_s=24.481 ttft_content_s=24.481 cache_n=0 cached_tokens=0 prompt_n=12074 prompt_ms=24455
+      row seed 2 stream 2 ttft_s=59.754 ttft_content_s=59.754 cache_n=0 cached_tokens=0 prompt_n=12072 prompt_ms=35273
+      row seed 2 stream 3 ttft_s=42.132 ttft_content_s=42.132 cache_n=0 cached_tokens=0 prompt_n=12073 prompt_ms=33499
+  cell x4_warm                  warm: seeds 1,2,3 (seed 0 primer excluded by number)
+    stream 0  ttft_s         med 8.748  min 8.543  max 8.823  (n=3)
+              ttft_content_s med 8.748  min 8.543  max 8.823  (n=3)
+              prompt_n med 1022  prompt_ms med 6602  cache reuse med 11042
+    stream 1  ttft_s         med 8.749  min 6.581  max 8.825  (n=3)
+              ttft_content_s med 8.749  min 6.581  max 8.825  (n=3)
+              prompt_n med 1027  prompt_ms med 6525  cache reuse med 11044
+    stream 2  ttft_s         med 6.581  min 6.315  max 8.541  (n=3)
+              ttft_content_s med 6.581  min 6.315  max 8.541  (n=3)
+              prompt_n med 1025  prompt_ms med 6508  cache reuse med 11046
+    stream 3  ttft_s         med 8.970  min 8.825  max 9.008  (n=3)
+              ttft_content_s med 8.970  min 8.825  max 9.008  (n=3)
+              prompt_n med 1031  prompt_ms med 6840  cache reuse med 11040
+    pooled    ttft_s         p50 8.749 over 12 stream rows
+    pooled    ttft_content_s p50 8.749
+      row seed 1 stream 0 ttft_s=8.823 ttft_content_s=8.823 cache_n=11042 cached_tokens=11042 prompt_n=1021 prompt_ms=4677
+      row seed 1 stream 1 ttft_s=6.581 ttft_content_s=6.581 cache_n=11046 cached_tokens=11046 prompt_n=1025 prompt_ms=6553
+      row seed 1 stream 2 ttft_s=6.581 ttft_content_s=6.581 cache_n=11040 cached_tokens=11040 prompt_n=1028 prompt_ms=6508
+      row seed 1 stream 3 ttft_s=9.008 ttft_content_s=9.008 cache_n=11040 cached_tokens=11040 prompt_n=1031 prompt_ms=4707
+      row seed 2 stream 0 ttft_s=8.748 ttft_content_s=8.748 cache_n=11040 cached_tokens=11040 prompt_n=1027 prompt_ms=6602
+      row seed 2 stream 1 ttft_s=8.749 ttft_content_s=8.749 cache_n=11043 cached_tokens=11043 prompt_n=1027 prompt_ms=6525
+      row seed 2 stream 2 ttft_s=6.315 ttft_content_s=6.315 cache_n=11046 cached_tokens=11046 prompt_n=1025 prompt_ms=6288
+      row seed 2 stream 3 ttft_s=8.970 ttft_content_s=8.970 cache_n=11042 cached_tokens=11042 prompt_n=1030 prompt_ms=6840
+      row seed 3 stream 0 ttft_s=8.543 ttft_content_s=8.543 cache_n=11043 cached_tokens=11043 prompt_n=1022 prompt_ms=8455
+      row seed 3 stream 1 ttft_s=8.825 ttft_content_s=8.825 cache_n=11044 cached_tokens=11044 prompt_n=1027 prompt_ms=4599
+      row seed 3 stream 2 ttft_s=8.541 ttft_content_s=8.541 cache_n=11046 cached_tokens=11046 prompt_n=1024 prompt_ms=8515
+      row seed 3 stream 3 ttft_s=8.825 ttft_content_s=8.825 cache_n=11040 cached_tokens=11040 prompt_n=1033 prompt_ms=8756
+
+== fn-vulkan-mtp
+   status: failed -- cell x4_cold rc=5 (per-conc medians across runs: conc=4: agg n/a t/s, med decode n/a t/s, TTFT p50 n/a s); cells complete: single12k_cold single12k_warm; STOP FAILED rc=2 (pid 2759413 is not a llama-server; refusing to kill) -- night aborted
+   WARNING: run status is failed; rows below are whatever was recorded before it ended
+  cell single12k_cold           cold: seeds 0,1,2
+    all       ttft_s         med 55.926  min 55.539  max 57.490  (n=3)
+              ttft_content_s med 55.926  min 55.539  max 57.490  (n=3)
+              prompt_n med 12066  prompt_ms med 55896  cache reuse med 0
+      row seed 0 stream 0 ttft_s=57.490 ttft_content_s=57.490 cache_n=0 cached_tokens=0 prompt_n=12068 prompt_ms=57458
+      row seed 1 stream 0 ttft_s=55.539 ttft_content_s=55.539 cache_n=0 cached_tokens=0 prompt_n=12066 prompt_ms=55512
+      row seed 2 stream 0 ttft_s=55.926 ttft_content_s=55.926 cache_n=0 cached_tokens=0 prompt_n=12064 prompt_ms=55896
+  cell single12k_warm           warm: seeds 1,2,3 (seed 0 primer excluded by number)
+    all       ttft_s         med 5.282  min 5.251  max 5.362  (n=3)
+              ttft_content_s med 5.282  min 5.251  max 5.362  (n=3)
+              prompt_n med 1026  prompt_ms med 5255  cache reuse med 11040
+      row seed 1 stream 0 ttft_s=5.282 ttft_content_s=5.282 cache_n=11040 cached_tokens=11040 prompt_n=1027 prompt_ms=5255
+      row seed 2 stream 0 ttft_s=5.251 ttft_content_s=5.251 cache_n=11040 cached_tokens=11040 prompt_n=1026 prompt_ms=5220
+      row seed 3 stream 0 ttft_s=5.362 ttft_content_s=5.362 cache_n=11040 cached_tokens=11040 prompt_n=1025 prompt_ms=5330
+  cell single12k_exact_repeat   not planned for this run
+  cell x4_cold                  cold: seeds 0,1,2
+    excluded: seed 2 stream 0: status=error
+    excluded: seed 2 stream 1: status=error
+    excluded: seed 2 stream 2: status=error
+    excluded: seed 2 stream 3: status=error
+    stream 0  ttft_s         med 152.167  min 90.755  max 213.580  (n=2)
+              ttft_content_s med 152.167  min 90.755  max 213.580  (n=2)
+              prompt_n med 12065  prompt_ms med 104061  cache reuse med 0
+    stream 1  ttft_s         med 194.925  min 151.591  max 238.259  (n=2)
+              ttft_content_s med 194.925  min 151.591  max 238.259  (n=2)
+              prompt_n med 12072  prompt_ms med 115622  cache reuse med 0
+    stream 2  ttft_s         med 195.002  min 152.371  max 237.632  (n=2)
+              ttft_content_s med 195.002  min 152.371  max 237.632  (n=2)
+              prompt_n med 12068  prompt_ms med 101289  cache reuse med 0
+    stream 3  ttft_s         med 162.503  min 110.732  max 214.274  (n=2)
+              ttft_content_s med 162.503  min 110.732  max 214.274  (n=2)
+              prompt_n med 12073  prompt_ms med 107568  cache reuse med 0
+    pooled    ttft_s         p50 182.975 over 8 stream rows
+    pooled    ttft_content_s p50 182.975
+      row seed 0 stream 0 ttft_s=213.580 ttft_content_s=213.580 cache_n=0 cached_tokens=0 prompt_n=12066 prompt_ms=117394
+      row seed 0 stream 1 ttft_s=151.591 ttft_content_s=151.591 cache_n=0 cached_tokens=0 prompt_n=12072 prompt_ms=151563
+      row seed 0 stream 2 ttft_s=237.632 ttft_content_s=237.632 cache_n=0 cached_tokens=0 prompt_n=12070 prompt_ms=79779
+      row seed 0 stream 3 ttft_s=110.732 ttft_content_s=110.732 cache_n=0 cached_tokens=0 prompt_n=12072 prompt_ms=97830
+      row seed 1 stream 0 ttft_s=90.755 ttft_content_s=90.755 cache_n=0 cached_tokens=0 prompt_n=12064 prompt_ms=90728
+      row seed 1 stream 1 ttft_s=238.259 ttft_content_s=238.259 cache_n=0 cached_tokens=0 prompt_n=12073 prompt_ms=79680
+      row seed 1 stream 2 ttft_s=152.371 ttft_content_s=152.371 cache_n=0 cached_tokens=0 prompt_n=12067 prompt_ms=122799
+      row seed 1 stream 3 ttft_s=214.274 ttft_content_s=214.274 cache_n=0 cached_tokens=0 prompt_n=12074 prompt_ms=117306
+  cell x4_warm                  warm: seeds 1,2,3 (seed 0 primer excluded by number)
+    no data (rows file missing)
+
+== fn-hip-base
+   status: skipped -- night aborted: ABORT_NIGHT 2026-11-18T13:04:27Z stop of fn-vulkan-mtp failed rc=2: check GPUs/processes before anything else
+   WARNING: run status is skipped; rows below are whatever was recorded before it ended
+  cell single12k_cold           cold: seeds 0,1,2
+    no data (rows file missing)
+  cell single12k_warm           warm: seeds 1,2,3 (seed 0 primer excluded by number)
+    no data (rows file missing)
+  cell single12k_exact_repeat   not planned for this run
+  cell x4_cold                  cold: seeds 0,1,2
+    no data (rows file missing)
+  cell x4_warm                  warm: seeds 1,2,3 (seed 0 primer excluded by number)
+    no data (rows file missing)
+
+== fn-hip-mtp
+   status: skipped -- night aborted: ABORT_NIGHT 2026-11-18T13:04:27Z stop of fn-vulkan-mtp failed rc=2: check GPUs/processes before anything else
+   WARNING: run status is skipped; rows below are whatever was recorded before it ended
+  cell single12k_cold           cold: seeds 0,1,2
+    no data (rows file missing)
+  cell single12k_warm           warm: seeds 1,2,3 (seed 0 primer excluded by number)
+    no data (rows file missing)
+  cell single12k_exact_repeat   not planned for this run
+  cell x4_cold                  cold: seeds 0,1,2
+    no data (rows file missing)
+  cell x4_warm                  warm: seeds 1,2,3 (seed 0 primer excluded by number)
+    no data (rows file missing)

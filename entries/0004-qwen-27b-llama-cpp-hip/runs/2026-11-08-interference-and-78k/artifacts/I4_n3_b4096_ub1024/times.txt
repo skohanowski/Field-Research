@@ -1,0 +1,3 @@
+start.time: 2026-11-08T00:47:34Z launching cell I4_n3_b4096_ub1024
+healthy.time: 2026-11-08T00:47:41Z healthy after ~10 s
+stopped.time: 2026-11-08T00:58:25Z server gone

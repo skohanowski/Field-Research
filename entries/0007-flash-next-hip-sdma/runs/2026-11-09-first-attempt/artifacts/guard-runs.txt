@@ -1,0 +1,8 @@
+# Source: x4/guard_runs.txt.
+guard mem=41G margin=64.0C 04:29:19
+guard mem=40G margin=60.0C 04:32:35
+guard mem=40G margin=60.0C 04:36:36
+guard mem=40G margin=60.0C 04:41:23
+guard mem=40G margin=62.0C 04:46:00
+guard mem=40G margin=58.0C 04:46:52
+guard mem=40G margin=56.0C 04:47:29

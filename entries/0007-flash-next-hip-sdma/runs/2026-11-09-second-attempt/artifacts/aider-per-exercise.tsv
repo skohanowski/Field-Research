@@ -1,0 +1,62 @@
+# exercise	outcome (P1 = passed first try, P2 = passed second try, F = failed both tries, - = no result file)	duration_s	malformed_responses	source: .aider.results.json of each exercise in the aider result folder of this run (49 files read)
+# All 49 files record harness commit_hash 5dc9490, model openai/local-flash-next-iq3 and edit_format whole.
+cpp/allergies	P1	1421	0
+cpp/circular-buffer	P2	2594	1
+cpp/crypto-square	P2	1583	0
+cpp/diamond	P2	1632	0
+cpp/dnd-character	P1	1299	0
+cpp/kindergarten-garden	-
+cpp/linked-list	P1	1143	0
+cpp/parallel-letter-frequency	-
+cpp/perfect-numbers	P1	221	0
+cpp/queen-attack	-
+go/connect	-
+go/dnd-character	P1	109	0
+go/food-chain	P1	88	0
+go/forth	P2	827	0
+go/hexadecimal	F	381	0
+go/poker	-
+go/pov	F	2232	0
+go/react	P2	830	0
+go/robot-simulator	-
+go/say	-
+java/bank-account	P2	471	0
+java/bottle-song	P2	355	0
+java/circular-buffer	P1	144	0
+java/connect	F	992	0
+java/dominoes	P2	501	0
+java/food-chain	P1	177	0
+java/hangman	F	1303	0
+java/palindrome-products	F	63	0
+java/rational-numbers	F	2504	0
+java/sgf-parsing	F	1996	0
+javascript/bowling	F	1147	0
+javascript/forth	P1	145	0
+javascript/grep	P1	245	0
+javascript/ocr-numbers	P1	72	0
+javascript/palindrome-products	P2	257	0
+javascript/pig-latin	P1	187	0
+javascript/rectangles	P2	355	0
+javascript/rest-api	P2	416	0
+javascript/twelve-days	F	338	0
+javascript/wordy	F	617	0
+python/affine-cipher	P1	129	0
+python/bottle-song	-
+python/bowling	F	684	0
+python/connect	P2	639	0
+python/forth	F	867	0
+python/grade-school	P1	41	0
+python/hangman	-
+python/pov	P2	1191	0
+python/wordy	P2	595	0
+python/zipper	P1	160	0
+rust/bowling	F	1541	0
+rust/decimal	-
+rust/forth	F	810	0
+rust/gigasecond	P1	35	0
+rust/grade-school	P2	199	0
+rust/macros	P1	59	0
+rust/nucleotide-codons	P1	283	0
+rust/pig-latin	P1	484	0
+rust/react	-
+rust/word-count	P1	133	0

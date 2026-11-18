@@ -1,0 +1,15 @@
+# Excerpts of the 2026-11-08 launch attempts of the 27B GPTQ model. Original line numbers prefix each line; lines 76, 79 and 80 of attempt 2 are the call chain that raised the error.
+## attempt 1 (03:40:39), V1_attempt1_int8.log, last line
+vllm serve: error: argument --kv-cache-dtype: invalid choice: 'int8' (choose from auto, bfloat16, float16, fp8, fp8_ds_mla, fp8_e4m3, fp8_e5m2, fp8_inc, fp8_per_token_head, int4_per_token_head, int8_p
+## attempt 2 (03:41:46), V1_attempt2_fp8.log
+44: (Worker pid=178) WARNING 11-08 03:43:02 [rdna_all_reduce.py:226] rdna_ar: disabled for this group -- init failed on some rank: ['rdna_ar: peer access to device 1: invalid device ordinal']
+45: (Worker pid=177) WARNING 11-08 03:43:02 [rdna_all_reduce.py:226] rdna_ar: disabled for this group -- init failed on some rank: ['rdna_ar: peer access to device 1: invalid device ordinal']
+46: (Worker pid=177) INFO 11-08 03:43:02 [cuda_communicator.py:356] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['RDNA_ONESHOT', 'FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+76: (Worker pid=177) ERROR 11-08 03:43:02 [multiproc_executor.py:952]   File "/src/vllm/vllm/v1/worker/gpu/spec_decode/speculator.py", line 147, in __init__
+79: (Worker pid=177) ERROR 11-08 03:43:02 [multiproc_executor.py:952]   File "/src/vllm/vllm/v1/worker/gpu/input_batch.py", line 25, in __init__
+80: (Worker pid=177) ERROR 11-08 03:43:02 [multiproc_executor.py:952]     self.input_ids = torch.zeros(max_num_tokens, dtype=torch.int32, device=device)
+82: (Worker pid=177) ERROR 11-08 03:43:02 [multiproc_executor.py:952] torch.AcceleratorError: CUDA error: invalid device ordinal
+120: (Worker pid=178) ERROR 11-08 03:43:02 [multiproc_executor.py:952] torch.AcceleratorError: CUDA error: invalid device ordinal
+## attempt 3 (03:56:55), V1_attempt3_rdnaar0.log
+126: (Worker_TP0 pid=102) ERROR 11-08 03:57:53 [multiproc_executor.py:952] ValueError: Selected backend AttentionBackendEnum.RDNA_ATTN is not valid for this configuration. Reason: ['kv_cache_dtype not supported']
+198: (Worker_TP1 pid=103) ERROR 11-08 03:57:53 [multiproc_executor.py:952] ValueError: Selected backend AttentionBackendEnum.RDNA_ATTN is not valid for this configuration. Reason: ['kv_cache_dtype not supported']

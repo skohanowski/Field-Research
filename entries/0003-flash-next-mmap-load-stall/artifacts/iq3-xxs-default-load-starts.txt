@@ -1,0 +1,69 @@
+# UD-IQ3_XXS starts with the default load mode (the server log prints "load_mode = mmap"), 2x V620, layer split 1:1.
+# Build f7591a6a0 (b12190). Model: 77.87 GiB file size (server log), 83.63 GB as used for the ratios below.
+# Excerpts of the files recorded for each start; sda counters are whole-disk counters of the machine's disk.
+
+## Device and load lines common to the starts (server log, -lv 4)
+0.00.045.563 I cmn  common_param:   - ROCm0   : AMD Radeon Pro V620 (30704 MiB, 30676 MiB free)
+0.00.045.571 I cmn  common_param:   - ROCm1   : AMD Radeon Pro V620 (30704 MiB, 30676 MiB free)
+0.00.045.576 I cmn  common_param:   - CPU     : AMD Ryzen Threadripper PRO 3945WX 12-Cores (47593 MiB, 47593 MiB free)
+0.00.738.542 I load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+0.00.746.682 I load_tensors: enabling prefetch for 'per_layer_token_embd.weight'
+
+## Start without --n-cpu-moe (launch 2026-11-08 04:42:50)
+0.00.492.599 I common_fit_params: successfully fit params to free device memory
+0.54.466.184 I load_tensors: offloading output layer to GPU
+0.54.466.193 I load_tensors: offloaded 49/49 layers to GPU
+0.54.466.622 I load_tensors:   CPU_Mapped model buffer size =   497.31 MiB
+0.54.466.627 I load_tensors:        ROCm0 model buffer size = 25734.67 MiB
+0.54.466.628 I load_tensors:        ROCm1 model buffer size = 26044.00 MiB
+0.54.466.629 I load_tensors:   CPU_Mapped model buffer size = 27465.95 MiB
+# No further server-log line until the process was killed at 05:03:11 (the log is 17531 bytes, last written 04:43:45).
+health 503 at every poll; last poll el=1202.4s; "did not become healthy in 20 min"
+state at 05:03:00: State R, 100.0 %CPU, TIME+ 16:51.47, RES 43.0g, SHR 42.8g
+  VmRSS 45281524 kB, RssAnon 278132 kB, RssFile 44966356 kB, Threads 21
+  read_bytes 107582402560 (process), VRAM 26015 / 26308 MB
+Cached at launch 36414420 kB, MemAvailable at launch 45330536 kB
+monitor rows (t, el_s, rssfile_kb, sda_read_B_since_launch, svm_so_far):
+  04:42:52     2  803988     753278976  0
+  04:43:23    32  30982628   30705303552  0
+  04:43:53    63  44787096   59140227072  0
+  04:44:23    93  44756356   85781663744  0
+  04:44:53   123  44802828  109554274304  656
+  05:01:31  1121  44966648   531548413952  8027
+  05:02:01  1151  44719748   541064380416  8119
+  05:02:31  1181  44968200   550986465280  8253
+  05:03:01  1211  44923776   560583512064  8487
+VRAM MB (ROCm0 / ROCm1) in the monitor rows: 25974 / 26274 at 63 s, 26015 / 26283 at 93 s, 26015 / 26308 from 123 s to the kill
+summary: peak RSS 43.3 GiB (RssFile 43.0), min MemAvailable 42.8 GiB, max Cached 43.1 GiB, sda read 560.6 GB (6.7x 83.63 GB)
+SVM failures per minute from launch (counted from stamps accumulated every 30 s):
+  m0=0 m1=655 m2=737 m3=635 m4=316 m5=645 m6=756 m7=235 m8=647 m9=365 m10=510 m11=225 m12=547 m13=214 m14=437 m15=210 m16=321 m17=509 m18=96 m19=364 m20=63   total 8487
+
+## Same line, earlier start (launch 2026-11-08 01:37:23)
+Cached at 01:37:25: 35777420 kB. Process killed by the harness rule "SVM failures since launch above a threshold" (script default 100; the count was ring-capped); ps ELAPSED 10:36 at 01:47:59; server gone 01:48:08.
+monitor rows: 01:37:25 sda sectors_read=2299577590;  01:47:28 sda sectors_read=2994682958, RssFile 44822040 kB, VRAM 26015 / 26308 MB, health 503
+  (2994682958 - 2299577590) * 512 = 355.9 GB in 10 min 3 s; at the 01:47:59 abort sectors_read=3022880470, i.e. 370.3 GB
+dmesg ring at abort: 3275 lines, 3274 of them SVM lines stamped after launch (ring-capped; 3269 stale SVM lines were already present at launch)
+
+## --n-cpu-moe 4
+Earlier start (launch 2026-11-08 01:52:31): health 503 at every poll to 142 s; 488 SVM failures counted by 142 s; killed by the SVM rule, server gone 01:55:04.
+  buffers: CPU_Mapped 497.31 MiB, CPU_Mapped 3850.00 MiB, ROCm0 21884.66 MiB, ROCm1 26044.00 MiB, CPU_Mapped 27465.95 MiB
+Later start (launch 05:04:00, no kill rule): healthy at 802.5 s (05:17:23). Cached at launch 44952716 kB.
+  monitor rows (t, el_s, health, rssfile_kb, sda_read_B_since_launch):
+    05:15:37  697  503  44972504  253856100352
+    05:17:08  787  503  44906980  279412064256
+    05:17:38  817  200    3386880  286450974720
+    05:18:08  848  200    7589676  290968547328
+  at healthy: 286.5 GB read (3.4x 83.63 GB); last monitor row 291.0 GB. RssFile fell from about 43 GiB to 3.4 GB at healthy.
+  SVM failures per minute: m0=0 m1=0 m2=761 m3=105 m4=718 m5=216 m6=636 m7=0 m8=861 m9=0 m10=823 m11=0 m12=391 m13=247   total 4758
+  the last SVM line came at 798 s.
+
+## --n-cpu-moe 8
+Launch 2026-11-08 02:07:41: healthy at 215 s (02:11:16). SVM failures since launch: 818 at 205 s, 867 at 215 s.
+  buffers: CPU_Mapped 497.31 MiB, CPU_Mapped 7700.00 MiB, ROCm0 18034.66 MiB, ROCm1 26044.00 MiB, CPU_Mapped 27465.95 MiB
+  (the SVM kill rule was not applied to this start; the count stays at 867 in the monitor rows through 02:14:45)
+  monitor rows (minute, svm_since_launch, health, RssFile kB, sda sectors_read):
+    02:07:43    0  503  1055760   3179328062
+    02:09:43    0  503  45024984  3316143094
+    02:10:44  818  503  44893472  3365365366
+    02:11:45  867  200  8687968   3403725934
+  (3403725934 - 3179328062) * 512 = 114.9 GB read by 02:11:45 (1.37 times 83.63 GB); 95.3 GB by 02:10:44

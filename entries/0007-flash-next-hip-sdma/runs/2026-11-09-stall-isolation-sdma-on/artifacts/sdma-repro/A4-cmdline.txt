@@ -1,0 +1,2 @@
+# Source: A4/cmdline.txt.
+env= ./repro --ggml --mmap-pressure $MODEL_DIR/Qwen3.8-Flash-Next-UD-IQ3_XXS-00004-of-00004.gguf --max-size 1G --duration 900 --hold-on-hang

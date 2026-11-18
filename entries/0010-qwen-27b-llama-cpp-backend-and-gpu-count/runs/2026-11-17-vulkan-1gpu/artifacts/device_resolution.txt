@@ -1,0 +1,32 @@
+label=v27-1gpu backend=vulkan gpus=1 mtp=on sdma=default
+vram_before_mb (pci order GPU0=01:00.0 GPU1=02:00.0) = ['16', '16']
+vram_after_load_mb = ['16', '26463']
+growth_mb = [0, 26447]
+model_loaded_on = GPU1
+expected = 1 GPU(s); MATCH
+--- invariants.txt env lines:
+env: LD_LIBRARY_PATH=$LLAMA_VK_SRC/build/bin GGML_VK_VISIBLE_DEVICES=1
+GGML_VK_VISIBLE_DEVICES=1
+--- vk_devices.txt:
+vulkaninfo map (idx bus name):
+0 1 AMD Radeon Pro V620 (RADV NAVI21)
+1 2 AMD Radeon Pro V620 (RADV NAVI21)
+2 - llvmpipe (LLVM 20.1.2, 256 bits)
+GGML_VK_VISIBLE_DEVICES=1 -dev Vulkan0
+--list-devices:
+Available devices:
+  Vulkan0: AMD Radeon Pro V620 (RADV NAVI21) (30704 MiB, 30687 MiB free)
+--- server.log device/mtp lines:
+0:00.035.889 I cmn  common_param:   - Vulkan0 : AMD Radeon Pro V620 (RADV NAVI21) (30704 MiB, 30687 MiB free)
+0:00.118.534 I llama_prepare_model_devices: using device Vulkan0 (AMD Radeon Pro V620 (RADV NAVI21)) (0000:02:00.0) - 30687 MiB free
+0:20.607.377 I load_tensors:      Vulkan0 model buffer size = 16053.22 MiB
+0:25.335.922 I llama_kv_cache:    Vulkan0 KV buffer size =  6528.00 MiB
+0:25.336.333 I init_rotation:    Vulkan0 rotation buffer size =     4.25 MiB
+0:25.344.560 I llama_memory_recurrent:    Vulkan0 RS buffer size =  2394.00 MiB
+0:25.404.931 I sched_reserve:    Vulkan0 compute buffer size =   400.04 MiB
+0:25.821.779 I common_speculative_init_result: creating MTP draft context against the target model '$MODEL_DIR/Qwen3.8-27B-UD-Q4_K_XL.gguf'
+0:25.827.916 I llama_kv_cache:    Vulkan0 KV buffer size =   768.00 MiB
+0:25.858.904 I sched_reserve:    Vulkan0 compute buffer size =   292.03 MiB
+0:25.859.489 I spec common_specu: adding speculative implementation 'draft-mtp'
+0:25.902.516 I sched_reserve:    Vulkan0 compute buffer size =   292.03 MiB
+0:25.933.526 I srv    load_model: speculative decoding context initialized

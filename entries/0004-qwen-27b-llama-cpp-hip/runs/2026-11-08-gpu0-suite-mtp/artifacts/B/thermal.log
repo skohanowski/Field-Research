@@ -1,0 +1,28 @@
+=== B post-load 2026-11-08T03:14:18Z
+publisher ok=True missing=[] hottest_c=48.0
+  pub 0000:01:00.0 j=39.0 mem=48.0 edge=36.0 power_w=15.0 busy=0
+  pub 0000:02:00.0 j=26.0 mem=26.0 edge=23.0 power_w=13.0 busy=0
+  hwmon 0000:01:00.0 edge=36 junction=39 mem=48 power_w=16
+  hwmon 0000:02:00.0 edge=23 junction=26 mem=26 power_w=13
+GPU: 0         SOCKET_POWER: 17 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 27297 MB GPU: 1         SOCKET_POWER: 13 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB 
+=== B post-load 2026-11-08T03:14:35Z
+publisher ok=True missing=[] hottest_c=44.0
+  pub 0000:01:00.0 j=37.0 mem=44.0 edge=34.0 power_w=11.0 busy=0
+  pub 0000:02:00.0 j=26.0 mem=26.0 edge=23.0 power_w=10.0 busy=0
+  hwmon 0000:01:00.0 edge=34 junction=37 mem=44 power_w=12
+  hwmon 0000:02:00.0 edge=23 junction=26 mem=26 power_w=11
+GPU: 0         SOCKET_POWER: 14 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 27297 MB GPU: 1         SOCKET_POWER: 13 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB 
+=== B end 2026-11-08T03:33:30Z
+publisher ok=True missing=[] hottest_c=54.0
+  pub 0000:01:00.0 j=47.0 mem=54.0 edge=44.0 power_w=7.0 busy=0
+  pub 0000:02:00.0 j=26.0 mem=26.0 edge=23.0 power_w=8.0 busy=0
+  hwmon 0000:01:00.0 edge=45 junction=47 mem=54 power_w=7
+  hwmon 0000:02:00.0 edge=22 junction=26 mem=26 power_w=8
+GPU: 0         SOCKET_POWER: 10 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 27504 MB GPU: 1         SOCKET_POWER: 10 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB 
+=== B after kill 2026-11-08T03:33:52Z
+publisher ok=True missing=[] hottest_c=48.0
+  pub 0000:01:00.0 j=41.0 mem=48.0 edge=39.0 power_w=14.0 busy=0
+  pub 0000:02:00.0 j=26.0 mem=26.0 edge=23.0 power_w=13.0 busy=0
+  hwmon 0000:01:00.0 edge=39 junction=41 mem=48 power_w=14
+  hwmon 0000:02:00.0 edge=23 junction=26 mem=26 power_w=13
+GPU: 0         SOCKET_POWER: 15 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB GPU: 1         SOCKET_POWER: 13 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB 

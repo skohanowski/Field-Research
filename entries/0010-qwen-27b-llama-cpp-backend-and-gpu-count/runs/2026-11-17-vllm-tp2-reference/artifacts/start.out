@@ -1,0 +1,7 @@
+RESOLVED_IMAGE_DIGEST docker.io/blivioniag/vllm-rdna:v0.31.0-extras blivioniag/vllm-rdna@sha256:16cbf6a09c879b2c69012c60bed4eb935e3029839bc641d1a9574931e8b9f127 2026-11-17T23:35:34Z
+guard mem=39G margin=42.0C 23:35:34 dmesg=ok
+vram_mb_sysfs=16 16
+power_w_publisher=11 14
+vram.sh(amd-smi): 16 16 12 14
+2026-11-17T23:35:35Z launching vllm-27b-tp2
+container d15e794b7d46ec41ead595cf89949e9919f252a1767b75bd9060c023ff8597a8

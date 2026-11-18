@@ -1,0 +1,21 @@
+# Client calls of this run, reconstructed. No command log was saved. The flags below are the ones
+# stated in the run's written report (REPORT.md "Commands") and in the wrapper script cell.sh, which builds
+# the base command; the headers of bench-output.txt confirm the mode, prompt size and tokens-per-char.
+# BENCH_CONC is the benchmark client (bench_conc.py), which is not stored in this repository.
+
+BASE="python3 $BENCH_CONC --url http://localhost:8300 --vllm --no-think --model local-qwen-3.8-27b --tokens-per-char 0.27"
+
+# single12k_cold, one call per seed (SEED = 0, 1, 2), each with --runs 1
+$BASE --prompt-tokens 12000 --conc 1 --runs 1 --max-tokens 600 --cold --seed $SEED --out V1a_cold12k_c1_s$SEED.jsonl
+
+# x4_warm, one call (seed 0; run 0 carries the priming stream, run 1 is the warm measurement)
+$BASE --prompt-tokens 12000 --conc 4 --runs 2 --max-tokens 400 --warm --out V1b_warm12k_c4.jsonl
+
+# interference40k_conc2, one call per seed (SEED = 0, 1)
+$BASE --prompt-tokens 40000 --conc 2 --runs 1 --max-tokens 1500 --cold --stagger-on-first-token --seed $SEED --out V1c_interf40k_c2_s$SEED.jsonl
+
+# Not recorded: the exact argument order, and whether --runs 1 and --seed were passed explicitly on the
+# interference and x4_warm calls (the rows carry seed 0 for x4_warm and seeds 0 and 1 for the interference
+# calls; bench-output.txt shows one run per interference call).
+# The wrapper ran a thermal guard before each call, took a thermal snapshot before and after, and ran the
+# client under a watchdog in the foreground (cell.sh; the guard, watchdog and library it sources are not included).

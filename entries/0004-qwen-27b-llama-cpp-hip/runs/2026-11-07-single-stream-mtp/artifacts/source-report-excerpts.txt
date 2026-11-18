@@ -1,0 +1,18 @@
+Verbatim lines (paths replaced) of the original report of this run, cited where no other artifact holds the statement.
+
+REPORT.md:11: ## Protocol
+REPORT.md:12: 12k cold prompt from the frozen corpus (CORPUS_SHA256 verified), temp 0, 600-token output, n=3 (fresh seed per run), one server
+REPORT.md:13: start per cell, starts >= 15 min apart (23:01:47, 23:17:00, 23:32:05, 23:47:11 UTC), `-t 8 -tb 8`, GPU1 flag template from
+REPORT.md:14: `bench/start_up.sh` line 6 applied by `${WRAPPER_DIR}/start_cell.sh` (because `check_gpu.sh` needs `rocm-smi`,
+REPORT.md:15: absent in ROCm 10.1; VRAM was checked with amd-smi). Bench tool: `bench_conc.py --conc 1` (same as Phase C), not `bench.py`.
+
+REPORT.md:25: - Cell D is run-order dependent: decode 34.75, 41.08, 130.49 t/s in order; accepted tokens per step 2.80, 3.66, 31.40. ngram-mod
+REPORT.md:26:   learns across requests on the same server and the three runs share the same instruction line. Run 0 on the fresh server matches
+REPORT.md:27:   cell C exactly (552 drafted, 332 accepted, 517 predicted). Do not quote D's median as a gain. Not confirmed by dumping the ngram
+REPORT.md:28:   pool or generated text.
+
+REPORT.md:43: ## Incidents
+REPORT.md:44: - dmesg step-1 check not clean: 3276 "SVM mapping failed" lines, all from the Phase C start-1 stall earlier that evening, none new
+REPORT.md:45:   during Phase D. No other amdgpu error/fail/reset/ring/lost lines (`dmesg_errfail_all.txt`).
+REPORT.md:46: - Root disk went from 33 GB to 202 GB free during the run: the owner-approved deletion of the vLLM AWQ checkpoint by a parallel
+REPORT.md:47:   operator. An IQ3_XXS download (~60 MB/s) ran concurrently; the 27B model was GPU-resident, so the confound is limited to disk I/O.

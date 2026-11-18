@@ -1,0 +1,21 @@
+NOTE: invariants.txt for suite A was overwritten by an operator mistake (inv_gpu0.sh A re-run after server A was killed). This file is the
+operator's transcript copy of the output seen while server A was live (all checks PASS; the 13 PASS lines below, with the n_ctx expectation
+corrected to the clamped 262144 after the first run reported FAIL on n_ctx==294912). props.json restored from props_after.json (taken at suite end).
+PASS server pid 64419 alive
+PASS process exe = $LLAMA_SRC/build/bin/llama-server
+binary_sha256 1bbc6b98f3f4d402090e6c1465e59962a5cb3bd5500455e258976ec7c169adcf
+PASS git HEAD 70cf1e718b0e10576a474d03779f989635f30975
+PASS source tree clean
+PASS patch commit present (HEAD subject: Port local patches: tool-arg any-order parsing and json-schema degradation)
+PASS server env ROCR_VISIBLE_DEVICES=<gpu-id> HIP_VISIBLE_DEVICES=<gpu-id>
+PASS cmdline flags as intended (spec=none nmax=4 ub='' c=294912 np=3)
+props: total_slots=3 n_ctx=262144 speculative.types='none' build_info=b12162-70cf1e718
+PASS props total_slots==3, n_ctx==262144, speculative.types==none
+PASS server log shows pool/slot ctx (n_ctx_seq (294912) > n_ctx_train (262144) warning present)
+PASS device line ROCm0 in server log
+PASS no ROCm1 in server log
+log-slots: n_slots = 3, n_ctx_slot = 262144, kv_unified = 'true'
+vram_mb gpu0=27779 gpu1=16 power_w gpu0=13 gpu1=9
+PASS VRAM on GPU0 (0000:01:00.0) only: gpu0=27779 MB gpu1=16 MB
+PASS corpus sha256 verified
+PASS publisher ok

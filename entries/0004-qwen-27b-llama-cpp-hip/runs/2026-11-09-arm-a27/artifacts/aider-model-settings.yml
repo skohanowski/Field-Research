@@ -1,0 +1,9 @@
+# Excerpt: the entry of the shared aider model-settings file that applies to this run (--read-model-settings). The file also holds entries for other model aliases.
+# The file pins behaviour so name-based generic matching in aider cannot differ between arms.
+- name: openai/local-qwen-27b
+  edit_format: whole
+  use_repo_map: false
+  use_temperature: 0.0
+  streaming: false
+  use_system_prompt: true
+  reminder: user

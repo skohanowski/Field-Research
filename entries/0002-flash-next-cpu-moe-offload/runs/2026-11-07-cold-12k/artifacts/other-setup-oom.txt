@@ -1,0 +1,19 @@
+Out-of-memory failures of UD-Q3_K_XL in a different setup. They are not part of this run and are kept as evidence for the note in the entry README.
+Setup of the failing starts: llama.cpp source commit 6ef57cca0890d25e883a918bfc047ce42743434f (clean tree, binary sha256 9f0a8c1da76e9b36a4e85e2a5fe65a10ab7c20ba58621c8f6c20a1bf46bcc0d3), 2026-11-09, command line below with --n-cpu-moe 6 (first start) or --n-cpu-moe 8 (second start); everything else identical.
+
+$LLAMA_HIP_SRC/build/bin/llama-server -m $MODEL_DIR/Qwen3.8-Flash-Next-UD-Q3_K_XL-00001-of-00004.gguf --alias local-flash-next-q3 -ngl 99 --split-mode layer --tensor-split 1,1 --lazy-mode on --load-mode none --spec-type none --n-cpu-moe <6|8> --host 0.0.0.0 --port 8400 -np 4 -c 196608 -b 4096 -ub 1024 -t 8 -tb 8 -ctk q8_0 -ctv q8_0 -fa on --no-cache-idle-slots -cram 0 --ctx-checkpoints 4 --no-context-shift --metrics --slots --jinja --reasoning off --reasoning-budget 0 --reasoning-format none --temp 0 -lv 4
+(HIP_VISIBLE_DEVICES=0,1)
+
+Start with --n-cpu-moe 6: launched 2026-11-09 08:17:34 UTC (launch_epoch.txt 1794212254.889); server.log lines 242-245:
+0.54.801.726 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 1002.15 MiB on device 1: cudaMalloc failed: out of memory
+0.54.801.739 E ggml_gallocr_reserve_n_impl: failed to allocate ROCm1 buffer of size 1050826240
+0.54.801.742 E graph_reserve: failed to allocate compute buffers
+0.54.805.508 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+
+Start with --n-cpu-moe 8: launched 2026-11-09 08:32:41 UTC (launch_epoch.txt 1794213161.520; health poll ended "server died" at 08:33:39, 58.2 s after launch); server.log lines 242-245:
+0.55.055.861 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 1002.15 MiB on device 1: cudaMalloc failed: out of memory
+0.55.055.873 E ggml_gallocr_reserve_n_impl: failed to allocate ROCm1 buffer of size 1050826240
+0.55.055.876 E graph_reserve: failed to allocate compute buffers
+0.55.059.858 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers
+
+In both starts the failure follows the allocation of the KV cache (server.log lines 217-218: 1224.00 MiB on each of ROCm0 and ROCm1 in the --n-cpu-moe 6 start; lines 228-229: the 306.00 MiB indexer cache on each) and of the recurrent-state buffers, and occurs while the compute buffers are reserved, before the server reports ready. The health poll of the --n-cpu-moe 6 start ends "server died" at 65.1 s after launch. No request was served in either start.

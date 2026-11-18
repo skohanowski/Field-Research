@@ -1,0 +1,3 @@
+# server.log lines 5-6, copied verbatim
+0.00.039.708 I cmn  common_param:   - ROCm0   : AMD Radeon Pro V620 (30704 MiB, 30676 MiB free)
+0.00.039.715 I cmn  common_param:   - ROCm1   : AMD Radeon Pro V620 (30704 MiB, 30676 MiB free)

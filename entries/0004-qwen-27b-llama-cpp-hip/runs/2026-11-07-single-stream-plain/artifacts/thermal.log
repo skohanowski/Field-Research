@@ -1,0 +1,56 @@
+=== A_plain post-load 2026-11-07T23:02:00Z
+publisher ok=True missing=[] hottest_c=28.0
+  pub 0000:01:00.0 j=27.0 mem=24.0 edge=23.0 power_w=10.0 busy=0
+  pub 0000:02:00.0 j=28.0 mem=28.0 edge=25.0 power_w=11.0 busy=0
+  hwmon 0000:01:00.0 edge=23 junction=27 mem=24 power_w=11
+  hwmon 0000:02:00.0 edge=25 junction=28 mem=28 power_w=12
+GPU: 0         SOCKET_POWER: 13 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB GPU: 1         SOCKET_POWER: 14 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 23743 MB 
+=== A_plain run0 pre 2026-11-07T23:02:14Z
+publisher ok=True missing=[] hottest_c=36.0
+  pub 0000:01:00.0 j=27.0 mem=24.0 edge=23.0 power_w=7.0 busy=0
+  pub 0000:02:00.0 j=36.0 mem=34.0 edge=32.0 power_w=187.0 busy=30
+  hwmon 0000:01:00.0 edge=23 junction=27 mem=24 power_w=7
+  hwmon 0000:02:00.0 edge=31 junction=32 mem=34 power_w=141
+GPU: 0         SOCKET_POWER: 9 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB GPU: 1         SOCKET_POWER: 88 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 23753 MB 
+=== A_plain run0 post 2026-11-07T23:03:07Z
+publisher ok=True missing=[] hottest_c=54.0
+  pub 0000:01:00.0 j=25.0 mem=24.0 edge=21.0 power_w=7.0 busy=0
+  pub 0000:02:00.0 j=53.0 mem=54.0 edge=50.0 power_w=176.0 busy=6
+  hwmon 0000:01:00.0 edge=21 junction=25 mem=24 power_w=7
+  hwmon 0000:02:00.0 edge=49 junction=51 mem=52 power_w=138
+GPU: 0         SOCKET_POWER: 8 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB GPU: 1         SOCKET_POWER: 97 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 23801 MB 
+=== A_plain run1 pre 2026-11-07T23:03:07Z
+publisher ok=True missing=[] hottest_c=50.0
+  pub 0000:01:00.0 j=25.0 mem=24.0 edge=21.0 power_w=10.0 busy=0
+  pub 0000:02:00.0 j=49.0 mem=50.0 edge=46.0 power_w=82.0 busy=0
+  hwmon 0000:01:00.0 edge=21 junction=25 mem=24 power_w=10
+  hwmon 0000:02:00.0 edge=46 junction=48 mem=50 power_w=66
+GPU: 0         SOCKET_POWER: 12 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB GPU: 1         SOCKET_POWER: 39 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 23801 MB 
+=== A_plain run1 post 2026-11-07T23:04:01Z
+publisher ok=True missing=[] hottest_c=62.0
+  pub 0000:01:00.0 j=25.0 mem=24.0 edge=21.0 power_w=7.0 busy=0
+  pub 0000:02:00.0 j=57.0 mem=62.0 edge=53.0 power_w=186.0 busy=12
+  hwmon 0000:01:00.0 edge=21 junction=25 mem=24 power_w=7
+  hwmon 0000:02:00.0 edge=51 junction=53 mem=60 power_w=140
+GPU: 0         SOCKET_POWER: 9 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB GPU: 1         SOCKET_POWER: 95 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 23801 MB 
+=== A_plain run2 pre 2026-11-07T23:04:01Z
+publisher ok=True missing=[] hottest_c=56.0
+  pub 0000:01:00.0 j=25.0 mem=24.0 edge=21.0 power_w=10.0 busy=0
+  pub 0000:02:00.0 j=52.0 mem=56.0 edge=49.0 power_w=78.0 busy=0
+  hwmon 0000:01:00.0 edge=21 junction=25 mem=24 power_w=11
+  hwmon 0000:02:00.0 edge=49 junction=51 mem=56 power_w=64
+GPU: 0         SOCKET_POWER: 12 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB GPU: 1         SOCKET_POWER: 38 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 23801 MB 
+=== A_plain run2 post 2026-11-07T23:04:53Z
+publisher ok=True missing=[] hottest_c=66.0
+  pub 0000:01:00.0 j=25.0 mem=24.0 edge=21.0 power_w=7.0 busy=0
+  pub 0000:02:00.0 j=57.0 mem=66.0 edge=53.0 power_w=185.0 busy=8
+  hwmon 0000:01:00.0 edge=21 junction=25 mem=24 power_w=7
+  hwmon 0000:02:00.0 edge=51 junction=53 mem=64 power_w=132
+GPU: 0         SOCKET_POWER: 8 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB GPU: 1         SOCKET_POWER: 92 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 23800 MB 
+=== A_plain after kill 2026-11-07T23:05:19Z
+publisher ok=True missing=[] hottest_c=48.0
+  pub 0000:01:00.0 j=25.0 mem=24.0 edge=21.0 power_w=12.0 busy=0
+  pub 0000:02:00.0 j=41.0 mem=48.0 edge=38.0 power_w=14.0 busy=0
+  hwmon 0000:01:00.0 edge=21 junction=25 mem=24 power_w=12
+  hwmon 0000:02:00.0 edge=38 junction=41 mem=48 power_w=14
+GPU: 0         SOCKET_POWER: 12 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB GPU: 1         SOCKET_POWER: 14 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB 

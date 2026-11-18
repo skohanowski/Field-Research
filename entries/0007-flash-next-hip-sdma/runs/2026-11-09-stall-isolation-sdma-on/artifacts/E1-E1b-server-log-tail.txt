@@ -1,0 +1,28 @@
+# Last 12 lines of server.log of E1 and E1b (both files have 373 lines; the main thread logged nothing after line 373 while the experiment continued for 5 to 7 minutes).
+# Server time is minutes.seconds.ms.us from launch. Source: E1/AXS/server.log, E1b/AXS/server.log.
+== E1 (373 lines)
+362: 1.10.152.226 I slot print_timing: id  1 | task 4 | prompt processing, n_tokens =   1244, progress = 0.10, t =   3.32 s / 375.23 tokens per second
+363: 1.10.152.227 I slot   operator(): id  1 | task 4 | cached n_tokens = 1244, memory_seq_rm [1244, end)
+364: 1.12.918.570 I slot print_timing: id  0 | task 3 | prompt processing, n_tokens =  12068, progress = 1.00, t =  13.62 s / 885.82 tokens per second
+365: 1.12.918.576 I slot   operator(): id  0 | task 3 | cached n_tokens = 12068, memory_seq_rm [12068, end)
+366: 1.12.920.301 I slot init_sampler: id  0 | task 3 | init sampler, took 1.62 ms, tokens: text = 12072, total = 12072
+367: 1.13.479.421 I slot create_check: id  0 | task 3 | created context checkpoint 2 of 4 (pos_min = 12067, pos_max = 12067, n_tokens = 12068, size = 112.571 MiB)
+368: 1.13.479.431 I slot print_timing: id  1 | task 4 | prompt processing, n_tokens =   4316, progress = 0.36, t =   6.55 s / 659.35 tokens per second
+369: 1.13.479.432 I slot   operator(): id  1 | task 4 | cached n_tokens = 4316, memory_seq_rm [4316, end)
+370: 1.16.844.862 I slot print_timing: id  1 | task 4 | prompt processing, n_tokens =   8408, progress = 0.70, t =  10.47 s / 802.96 tokens per second
+371: 1.16.844.872 I slot   operator(): id  1 | task 4 | cached n_tokens = 8408, memory_seq_rm [8408, end)
+372: 1.16.845.047 I slot   operator(): id  2 | task 2 | new prompt, n_ctx_slot = 49152, n_keep = 0, task.n_tokens = 12072
+373: 1.16.845.071 I slot   operator(): id  2 | task 2 | cached n_tokens = 0, memory_seq_rm [0, end)
+== E1b (373 lines)
+362: 1.02.874.217 I slot print_timing: id  1 | task 4 | prompt processing, n_tokens =   1250, progress = 0.10, t =   3.30 s / 378.73 tokens per second
+363: 1.02.874.218 I slot   operator(): id  1 | task 4 | cached n_tokens = 1250, memory_seq_rm [1250, end)
+364: 1.05.634.775 I slot print_timing: id  0 | task 2 | prompt processing, n_tokens =  12062, progress = 1.00, t =  13.49 s / 894.39 tokens per second
+365: 1.05.634.783 I slot   operator(): id  0 | task 2 | cached n_tokens = 12062, memory_seq_rm [12062, end)
+366: 1.05.636.493 I slot init_sampler: id  0 | task 2 | init sampler, took 1.61 ms, tokens: text = 12066, total = 12066
+367: 1.06.199.182 I slot create_check: id  0 | task 2 | created context checkpoint 2 of 4 (pos_min = 12061, pos_max = 12061, n_tokens = 12062, size = 112.571 MiB)
+368: 1.06.199.191 I slot print_timing: id  1 | task 4 | prompt processing, n_tokens =   4322, progress = 0.36, t =   6.54 s / 660.71 tokens per second
+369: 1.06.199.192 I slot   operator(): id  1 | task 4 | cached n_tokens = 4322, memory_seq_rm [4322, end)
+370: 1.09.583.904 I slot print_timing: id  1 | task 4 | prompt processing, n_tokens =   8414, progress = 0.70, t =  10.49 s / 802.11 tokens per second
+371: 1.09.583.911 I slot   operator(): id  1 | task 4 | cached n_tokens = 8414, memory_seq_rm [8414, end)
+372: 1.09.584.054 I slot   operator(): id  2 | task 5 | new prompt, n_ctx_slot = 49152, n_keep = 0, task.n_tokens = 12072
+373: 1.09.584.073 I slot   operator(): id  2 | task 5 | cached n_tokens = 0, memory_seq_rm [0, end)

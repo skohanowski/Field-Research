@@ -1,0 +1,17 @@
+# Forbidden strings for tools/check.py. One entry per line.
+#   plain text      case-insensitive substring match
+#   re:<regex>      regular expression (case-insensitive)
+#   # ...           comment
+# Built-in checks (always on): home-directory paths, private IPv4 ranges,
+# email addresses. This file adds repository-specific entries.
+#
+# Private entries (real hostnames, personal names) belong in
+# tools/scrub-patterns.local.txt, which is git-ignored and read in addition
+# to this file. Do not commit them here: this file is public.
+
+re:\bubuntu-\d+-[a-z0-9-]+\b
+re:/va[r]/lib/
+re:/etc/[^\s"']*(token|secret|credential)
+token.env
+re:\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b
+re:(api[_-]?key|secret|passwd|password|token)\s*[=:]\s*\S{8,}

@@ -1,0 +1,61 @@
+# exercise	outcome (P1 = passed first try, P2 = passed second try, F = failed both tries, - = not run)	duration_s	malformed_responses	source: .aider.results.json of each exercise in the earlier run's aider result folder (55 files read; recomputed for this file); columns 5 to 8 (finished exercises only) are user_asks, error_outputs, prompt_tokens, completion_tokens from the same files
+cpp/allergies	P1	463	0	5	0	13803	4132
+cpp/circular-buffer	-
+cpp/crypto-square	P2	1161	0	9	0	64767	9419
+cpp/diamond	-
+cpp/dnd-character	P1	475	0	4	0	14769	4572
+cpp/kindergarten-garden	F	1228	0	11	0	100947	10227
+cpp/linked-list	P1	637	0	4	0	22451	6040
+cpp/parallel-letter-frequency	F	729	0	6	0	35035	7431
+cpp/perfect-numbers	P2	497	0	4	0	16490	4134
+cpp/queen-attack	P2	858	0	8	0	57174	7302
+go/connect	F	5817	0	0	3	5871	4812
+go/dnd-character	P1	104	0	0	0	1644	850
+go/food-chain	P1	69	0	0	0	1466	648
+go/forth	P2	301	0	0	0	5528	3209
+go/hexadecimal	F	289	0	0	0	4886	3048
+go/poker	F	353	0	0	0	8854	4127
+go/pov	P1	193	0	0	0	1872	2177
+go/react	P2	497	0	0	0	6295	5437
+go/robot-simulator	F	779	0	0	0	8105	8762
+go/say	P2	152	0	0	0	3719	1326
+java/bank-account	P2	128	0	0	0	17729	1051
+java/bottle-song	P2	220	0	0	0	6460	2271
+java/circular-buffer	P2	214	0	0	0	5417	1791
+java/connect	F	298	0	2	0	5756	3561
+java/dominoes	P1	83	0	0	0	1069	853
+java/food-chain	P1	83	0	0	0	1466	611
+java/hangman	F	431	0	0	0	7581	5332
+java/palindrome-products	P2	86	0	0	0	8201	805
+java/rational-numbers	F	465	0	0	0	6955	4594
+java/sgf-parsing	F	609	0	0	0	5846	7213
+javascript/bowling	P2	470	0	0	0	8237	5019
+javascript/forth	P2	339	0	0	0	12133	3884
+javascript/grep	P1	119	0	0	0	1881	1385
+javascript/ocr-numbers	F	202	0	0	0	5809	1561
+javascript/palindrome-products	P2	121	0	0	0	4030	1049
+javascript/pig-latin	P1	88	0	0	0	1476	848
+javascript/rectangles	P2	177	0	0	0	5579	1595
+javascript/rest-api	P2	308	0	0	0	5877	2670
+javascript/twelve-days	-
+javascript/wordy	P2	227	0	0	0	4324	2232
+python/affine-cipher	P1	57	0	0	0	1894	654
+python/bottle-song	P1	57	0	0	0	1207	468
+python/bowling	P2	247	0	0	0	5696	2866
+python/connect	P2	385	0	2	0	4004	4720
+python/forth	F	284	0	0	0	19420	2684
+python/grade-school	P1	64	0	0	0	1169	385
+python/hangman	P1	54	0	0	0	1320	468
+python/pov	P2	455	0	2	0	8742	5039
+python/wordy	P2	203	0	0	0	8167	2078
+python/zipper	P1	80	0	0	0	1216	816
+rust/bowling	P2	284	0	0	0	6880	3142
+rust/decimal	P2	693	0	0	0	9611	7104
+rust/forth	F	277	0	0	0	5744	2931
+rust/gigasecond	P1	40	0	0	0	1362	211
+rust/grade-school	P2	97	0	0	0	3547	917
+rust/macros	P1	43	0	1	0	1352	563
+rust/nucleotide-codons	-
+rust/pig-latin	P1	102	0	0	0	1440	965
+rust/react	F	510	0	0	0	9121	5765
+rust/word-count	-

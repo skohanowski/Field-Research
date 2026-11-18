@@ -1,0 +1,11 @@
+# Page cache at the launch of the two starts that preceded this run on the same files (other flags; not runs of this entry).
+# First monitor rows, verbatim. Meminfo values are kB (KiB).
+## start at 01:37 (default flags)
+=== 01:37:25 svm_total=3269 svm_delta=0 health=503
+MemFree:         9600580 kB MemAvailable:   45250248 kB Cached:         35777420 kB 
+## start at 01:52 (--n-cpu-moe 4)
+=== 01:52:33 svm_since_launch=0 (ring-capped ~3275) health=503
+MemFree:          543308 kB MemAvailable:   45308348 kB Cached:         45164448 kB 
+## Cached, minimum and maximum over all monitor rows, kB
+01:37 start: 35777420 45068672 
+01:52 start: 44992448 45164448 

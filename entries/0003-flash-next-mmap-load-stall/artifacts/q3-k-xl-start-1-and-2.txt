@@ -1,0 +1,52 @@
+# Q3_K_XL starts on 2026-11-07 (UTC). Build f7591a6a0 (b12190). Excerpts of the files recorded for the start.
+# Start 1 launched 21:51:04 (--ngl 99 --fit on, no --n-cpu-moe). Start 2 launched 22:22:00 (adds --n-cpu-moe 8).
+
+## Model files (listing taken before the starts; sizes in bytes)
+10946618       Qwen3.8-Flash-Next-UD-Q3_K_XL-00001-of-00004.gguf
+49742117248    Qwen3.8-Flash-Next-UD-Q3_K_XL-00002-of-00004.gguf
+10911746208    Qwen3.8-Flash-Next-UD-Q3_K_XL-00003-of-00004.gguf
+28800138432    Qwen3.8-Flash-Next-UD-Q3_K_XL-00004-of-00004.gguf
+# sum 89464948506 bytes (89.46 GB)
+
+## Start 1 server log (complete, 5 lines; load_model path scrubbed)
+0.00.052.461 I srv  llama_server: initializing ...
+0.00.052.476 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.053.890 W srv  server_setup: security: no API key is set and CORS allows all origins
+0.00.055.875 I srv    load_model: loading model '<models>/flash-next/UD-Q3_K_XL/Qwen3.8-Flash-Next-UD-Q3_K_XL-00001-of-00004.gguf'
+0.01.071.360 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+
+## Start 1 state at 22:16:30 (25 min 26 s after launch)
+health=503
+VmRSS:	45353940 kB
+RssAnon:	  280644 kB
+RssFile:	45036260 kB
+read_bytes: 118991421440
+MemAvailable:   45104900 kB
+Cached:         45218820 kB
+GPU 0 USED_VRAM: 30066 MB
+GPU 1 USED_VRAM: 27998 MB
+# 118991421440 / 89464948506 = 1.33 (process read_bytes against the sum of the shard sizes)
+
+## Kernel log, "amdgpu: SVM mapping failed, exceeds resident system memory limit"
+# Each dump holds 3275 to 3276 lines of the kernel ring buffer. All lines are this one message except in the second dump (see below).
+# Per-minute counts below were derived by counting stamped lines in each dump (stamp format: [Sat Nov  7 HH:MM:SS 2026]).
+dump taken ~22:16:06 (during start 1): 3276 lines, first 22:06:44, last 22:16:06
+  per minute 22:06=30 22:07=693 22:08=206 22:09=274 22:10=513 22:11=294 22:12=395 22:13=254 22:14=237 22:15=342 22:16=38
+dump taken ~22:21:43 (at kill of start 1): 3275 lines, of which 3271 are this message and 4 are others (one workqueue line and three "User Buffer Address ... already allocated by SVM" lines at 22:18:36); first 22:10:51, last 22:21:32. Per-minute counts below are of the 3271 SVM lines.
+  per minute 22:10=37 22:11=294 22:12=395 22:13=254 22:14=237 22:15=342 22:16=317 22:17=459 22:18=163 22:19=285 22:20=333 22:21=155
+  workqueue line: [Sat Nov  7 22:17:11 2026] workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 32 times, consider switching to WQ_UNBOUND
+  other lines: [Sat Nov  7 22:18:36 2026] amdgpu: User Buffer Address: <addr> already allocated by SVM   (3 lines, three different addresses)
+dump taken ~22:37:45 (after start 2 became healthy): 3276 lines, first 22:27:04, last 22:33:25
+  per minute 22:27=718 22:28=442 22:29=435 22:30=532 22:31=409 22:32=347 22:33=393
+# The 22:10 to 22:16 minutes of the first two dumps agree (294, 395, 254, 237, 342). The third dump shares no minute with them.
+
+## Start 2 server log (complete up to the first request; path scrubbed)
+0.00.063.947 I srv    load_model: loading model '<models>/flash-next/UD-Q3_K_XL/Qwen3.8-Flash-Next-UD-Q3_K_XL-00001-of-00004.gguf'
+0.00.938.219 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+11.25.688.450 I cmn          init: llama threadpool init, n_threads = 8
+11.27.408.498 I srv  server_run_i: model loaded
+11.27.408.506 I srv  server_on_li: listening on http://<bind-address>:8400
+
+## Start 2 memory after load (22:33:39)
+VmRSS: 4614672 kB   RssAnon: 573052 kB   RssFile: 3848344 kB   MemAvailable: 44947832 kB   Cached: 45144156 kB
+GPU 0 USED_VRAM: 22617 MB   GPU 1 USED_VRAM: 28812 MB

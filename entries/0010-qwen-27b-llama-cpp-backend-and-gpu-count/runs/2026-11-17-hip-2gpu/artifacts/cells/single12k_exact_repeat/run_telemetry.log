@@ -1,0 +1,8 @@
+--- seed3 before 23:54:14
+MemAvailable:   40543552 kB Cached:         40732464 kB 
+VmRSS:	 4684352 kB RssAnon:	 2450716 kB RssFile:	  925176 kB 
+vram_mb_sysfs: 13729 16704 power_w: 20 23
+--- seed3 after 23:54:27
+MemAvailable:   40581640 kB Cached:         40732616 kB 
+VmRSS:	 4684648 kB RssAnon:	 2451012 kB RssFile:	  925176 kB 
+vram_mb_sysfs: 13730 16707 power_w: 73 122

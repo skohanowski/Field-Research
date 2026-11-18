@@ -1,0 +1,59 @@
+margin 66.0
+guard mem=41G margin=66.0C 02:56:52
+== S1 02:56:52
+mode=cold body chars=47034 est/real tokens=12002 (tokenize-url)
+conc=1 run=0 wall=48.0s ok=1/1 agg=8.3 t/s (sum tokens/wall) sum-of-streams=19.4 t/s tok/chunk=1.00 chunks reasoning/content=0/400
+conc=1 run=1 wall=53.0s ok=1/1 agg=7.6 t/s (sum tokens/wall) sum-of-streams=18.7 t/s tok/chunk=1.00 chunks reasoning/content=0/400
+conc=1 run=2 wall=57.9s ok=1/1 agg=6.9 t/s (sum tokens/wall) sum-of-streams=18.1 t/s tok/chunk=1.00 chunks reasoning/content=0/400
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   1   0  1/1      48.0      8.3     19.4        19.4     27.39     27.39                              n/a
+   1   1  1/1      53.0      7.6     18.7        18.7     31.57     31.57                              n/a
+   1   2  1/1      57.9      6.9     18.1        18.1     35.77     35.77                              n/a
+
+per-conc medians across runs:
+  conc=1: agg 7.6 t/s, med decode 18.7 t/s, TTFT p50 31.57 s
+== done S1 02:59:31 rc=0
+margin 36.0
+guard mem=40G margin=36.0C 02:59:31
+== S2 02:59:31
+mode=cold body chars=47034 est/real tokens=12002 (tokenize-url)
+conc=3 run=0 wall=141.8s ok=3/3 agg=8.5 t/s (sum tokens/wall) sum-of-streams=25.6 t/s tok/chunk=1.00 chunks reasoning/content=0/1200 decode-during-neighbour-prefill=0.2 t/s
+conc=3 run=1 wall=142.8s ok=3/3 agg=8.4 t/s (sum tokens/wall) sum-of-streams=25.6 t/s tok/chunk=1.00 chunks reasoning/content=0/1200 decode-during-neighbour-prefill=0.2 t/s
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   3   0  3/3     141.8      8.5     25.6         7.6     88.98    109.88                              0.2
+   3   1  3/3     142.8      8.4     25.6         7.6     89.90    110.80                              0.2
+
+per-conc medians across runs:
+  conc=3: agg 8.4 t/s, med decode 7.6 t/s, TTFT p50 89.44 s
+== done S2 03:04:16 rc=0
+margin 30.0
+guard mem=35G margin=34.0C 03:04:16
+== S3 03:04:16
+mode=warm body chars=47034 est/real tokens=12002 (tokenize-url)
+conc=3 run=0 wall=141.7s ok=3/3 agg=8.1 t/s (sum tokens/wall) sum-of-streams=25.4 t/s tok/chunk=1.00 chunks reasoning/content=0/1140 decode-during-neighbour-prefill=0.2 t/s
+conc=3 run=1 wall=34.6s ok=3/3 agg=32.9 t/s (sum tokens/wall) sum-of-streams=40.9 t/s tok/chunk=1.00 chunks reasoning/content=0/1138 decode-during-neighbour-prefill=1872.5 t/s
+conc=3 run=2 wall=35.5s ok=3/3 agg=33.8 t/s (sum tokens/wall) sum-of-streams=40.1 t/s tok/chunk=1.00 chunks reasoning/content=0/1200 decode-during-neighbour-prefill=8.8 t/s
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   3   0  3/3     141.7      8.1     25.4         7.2     89.94    110.83                              0.2
+   3   1  3/3      34.6     32.9     40.9        13.7      5.50      5.69                           1872.5
+   3   2  3/3      35.5     33.8     40.1        13.3      5.42      5.62                              8.8
+
+per-conc medians across runs:
+  conc=3: agg 32.9 t/s, med decode 13.3 t/s, TTFT p50 5.50 s
+== done S3 03:07:48 rc=0
+margin 28.0
+guard mem=32G margin=28.0C 03:07:48
+== S4 03:07:48
+mode=cold body chars=158536 est/real tokens=40277 (tokenize-url)
+conc=2 run=0 wall=346.0s ok=2/2 agg=3.0 t/s (sum tokens/wall) sum-of-streams=16.8 t/s tok/chunk=1.00 chunks reasoning/content=0/1028 decode-during-neighbour-prefill=0.1 t/s
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   2   0  2/2     346.0      3.0     16.8         8.4    154.08    168.80                              0.1
+
+per-conc medians across runs:
+  conc=2: agg 3.0 t/s, med decode 8.4 t/s, TTFT p50 154.08 s
+== done S4 03:13:35 rc=0
+ALLDONE

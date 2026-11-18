@@ -1,0 +1,22 @@
+captured_utc=2026-11-18T00:20:37Z epoch=1794961237 host=<host> label=fn-hip-mtp backend=hip
+uptime:  00:20:37 up 9 days,  3:59,  9 users,  load average: 0.09, 0.13, 0.69
+kernel: Linux 6.8.0-149-generic #149-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:21:10 UTC 2026 x86_64
+uptime_s=791963.54
+gpu_performance_level (left as found, NOT changed by this night's scripts):
+  card0 pci=0000:01:00.0 power_dpm_force_performance_level=auto pp_dpm_sclk_active=S: 0Mhz *;
+  card1 pci=0000:02:00.0 power_dpm_force_performance_level=auto pp_dpm_sclk_active=S: 0Mhz *;
+gpu_vram_mb_sysfs(pci order)=16 16 gpu_power_w_publisher=6 7
+publisher: {"schema": 1, "host": "<host>", "timestamp": 1794961237.7096703, "monotonic": 791963.599, "ok": true, "missing_gpus": [], "hottest_c": 32.0, "gpus": [{"pci": "0000:01:00.0", "temps_c": {"edge": 27.0, "junction": 31.0, "mem": 28.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 7.0, "busy_pct": 0}, {"pci": "0000:02:00.0", "temps_c": {"edge": 28.0, "junction": 31.0, "mem": 32.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 7.0, "busy_pct": 0}]}
+sudo_n_dmesg: available
+vram.sh(sudo -n amd-smi): 16 16 9 9
+meminfo: MemTotal: 48736140 kB MemAvailable: 43072000 kB Cached: 41024348 kB 
+core_pattern=$CORE_DIR/core.%e.%p.%t ulimit_c=0
+binary=$LLAMA_HIP_SRC/build/bin/llama-server sha256=9f0a8c1da76e9b36a4e85e2a5fe65a10ab7c20ba58621c8f6c20a1bf46bcc0d3
+git_head=6ef57cca0890d25e883a918bfc047ce42743434f dirty_entries=0
+cmake_backend: GGML_HIP:BOOL=ON GGML_VULKAN:BOOL=OFF 
+model_file[fn]: 10946618 bytes mtime=2026-11-07 23:50:18.702777551 +0000 $MODEL_DIR/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf
+  shard  
+  shard 10946618 Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf
+  shard 49946027488 Qwen3.8-Flash-Next-UD-IQ3_XXS-00002-of-00004.gguf
+  shard 4869325888 Qwen3.8-Flash-Next-UD-IQ3_XXS-00003-of-00004.gguf
+  shard 28800138432 Qwen3.8-Flash-Next-UD-IQ3_XXS-00004-of-00004.gguf

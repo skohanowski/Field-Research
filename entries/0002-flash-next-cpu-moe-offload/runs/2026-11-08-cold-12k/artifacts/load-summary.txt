@@ -1,0 +1,6 @@
+SVM total (accumulated 30 s, ring-wrap-proof): 4758
+SVM per minute since launch: m0=0 m1=0 m2=761 m3=105 m4=718 m5=216 m6=636 m7=0 m8=861 m9=0 m10=823 m11=0 m12=391 m13=247
+monitor rows: 35 first el_s 2 last el_s 1029
+peak RSS GB=43.3 peak RssFile GB=43.0 min MemAvailable GB=42.3 max Cached GB=43.1
+sda read since launch (last monitor row) GB=291.0
+health codes seen: ['200', '503']

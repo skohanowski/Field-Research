@@ -1,0 +1,1 @@
+post-load vram_mb gpu0=27297 gpu1=16 power_w gpu0=9 gpu1=9

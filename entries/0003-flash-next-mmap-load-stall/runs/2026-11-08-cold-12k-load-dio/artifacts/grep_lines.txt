@@ -1,0 +1,14 @@
+0.00.031.472 I srv    load_model: loading model '$MODEL_DIR/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf'
+0.00.031.477 I srv    load_model: local path '$MODEL_DIR/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf'
+0.00.700.569 I load_tensors: loading model tensors, this can take a while... (load_mode = dio)
+0.00.700.679 I add: tensor per_layer_token_embd.weight (size = 27465 MiB) lazy read enabled
+0.00.709.463 I load_tensors: enabling prefetch for 'per_layer_token_embd.weight'
+0.00.862.400 I load_tensors:        ROCm0 model buffer size = 25734.67 MiB
+0.00.862.401 I load_tensors:        ROCm1 model buffer size = 26044.00 MiB
+0.00.862.402 I load_tensors:   CPU_Mapped model buffer size = 27465.95 MiB
+0.30.694.824 I srv    load_model: speculative decoding will use checkpoints
+0.30.694.837 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.30.694.882 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 32768
+0.30.694.929 I srv    load_model: prompt cache is disabled - use `--cache-ram N` to enable it
+0.30.694.934 I srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+0.30.694.935 I srv    load_model: context checkpoints enabled, max = 4, min spacing = 8192

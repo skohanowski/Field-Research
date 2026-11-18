@@ -1,0 +1,17 @@
+captured_utc=2026-11-17T23:50:35Z epoch=1794959435 host=<host> label=h27-2gpu backend=hip
+uptime:  23:50:35 up 9 days,  3:29,  9 users,  load average: 0.05, 2.14, 2.58
+kernel: Linux 6.8.0-149-generic #149-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:21:10 UTC 2026 x86_64
+uptime_s=790161.77
+gpu_performance_level (left as found, NOT changed by this night's scripts):
+  card0 pci=0000:01:00.0 power_dpm_force_performance_level=auto pp_dpm_sclk_active=S: 0Mhz *;
+  card1 pci=0000:02:00.0 power_dpm_force_performance_level=auto pp_dpm_sclk_active=S: 0Mhz *;
+gpu_vram_mb_sysfs(pci order)=16 16 gpu_power_w_publisher=6 7
+publisher: {"schema": 1, "host": "<host>", "timestamp": 1794959435.9599645, "monotonic": 790161.849, "ok": true, "missing_gpus": [], "hottest_c": 38.0, "gpus": [{"pci": "0000:01:00.0", "temps_c": {"edge": 30.0, "junction": 33.0, "mem": 34.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 6.0, "busy_pct": 0}, {"pci": "0000:02:00.0", "temps_c": {"edge": 32.0, "junction": 34.0, "mem": 38.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 7.0, "busy_pct": 0}]}
+sudo_n_dmesg: available
+vram.sh(sudo -n amd-smi): 16 16 8 9
+meminfo: MemTotal: 48736140 kB MemAvailable: 44076268 kB Cached: 35696004 kB 
+core_pattern=$CORE_DIR/core.%e.%p.%t ulimit_c=0
+binary=$LLAMA_HIP_SRC/build/bin/llama-server sha256=9f0a8c1da76e9b36a4e85e2a5fe65a10ab7c20ba58621c8f6c20a1bf46bcc0d3
+git_head=6ef57cca0890d25e883a918bfc047ce42743434f dirty_entries=0
+cmake_backend: GGML_HIP:BOOL=ON GGML_VULKAN:BOOL=OFF 
+model_file[27b]: 17559178144 bytes mtime=2026-11-06 22:48:46.179594052 +0000 $MODEL_DIR/Qwen3.8-27B-UD-Q4_K_XL.gguf

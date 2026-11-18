@@ -1,0 +1,9 @@
+2026-11-18T12:29:13Z download_sidecar.sh --execute
+verified: $HEAD_DIR/mtp-Qwen3.8-Flash-Next-Q4_K_M.gguf 2786204800 B sha256 8087dbb39fc73f79ac069b1debe4069a44b73ada900c8bd761569d43a5a90231
+2026-11-18T12:29:15Z starting fn-vulkan-base (run_fn_vulkan_base.sh ) cap 96 min
+2026-11-18T12:46:40Z fn-vulkan-base -> ok: all 5 cells complete with valid rows: single12k_cold single12k_warm x4_cold x4_warm interference_2x40k
+2026-11-18T12:46:40Z fn-vulkan-base memory record: complete
+2026-11-18T12:46:40Z starting fn-vulkan-mtp (run_fn_vulkan_mtp.sh ) cap 96 min
+2026-11-18T13:04:27Z fn-vulkan-mtp -> failed: cell x4_cold rc=5 (per-conc medians across runs: conc=4: agg n/a t/s, med decode n/a t/s, TTFT p50 n/a s); cells complete: single12k_cold single12k_warm; STOP FAILED rc=2 (pid 2759413 is not a llama-server; refusing to kill) -- night aborted
+2026-11-18T13:04:27Z fn-vulkan-mtp memory record: complete
+run_all finished 2026-11-18T13:04:27Z; see $SIDECAR_RUN_DIR/SUMMARY.md

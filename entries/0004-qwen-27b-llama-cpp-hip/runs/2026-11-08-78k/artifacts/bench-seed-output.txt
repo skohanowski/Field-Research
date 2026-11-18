@@ -1,0 +1,27 @@
+== bench_seed0.out
+mode=cold body chars=305606 est/real tokens=77441 (tokenize-url)
+conc=1 run=0 wall=284.9s ok=1/1 agg=2.0 t/s (sum tokens/wall) sum-of-streams=16.0 t/s tok/chunk=1.00 chunks reasoning/content=0/569
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   1   0  1/1     284.9      2.0     16.0        16.0    249.29    249.29                              n/a
+
+per-conc medians across runs:
+  conc=1: agg 2.0 t/s, med decode 16.0 t/s, TTFT p50 249.29 s
+== bench_seed1.out
+mode=cold body chars=305606 est/real tokens=77441 (tokenize-url)
+conc=1 run=0 wall=277.6s ok=1/1 agg=1.6 t/s (sum tokens/wall) sum-of-streams=16.0 t/s tok/chunk=1.00 chunks reasoning/content=0/437
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   1   0  1/1     277.6      1.6     16.0        16.0    250.23    250.23                              n/a
+
+per-conc medians across runs:
+  conc=1: agg 1.6 t/s, med decode 16.0 t/s, TTFT p50 250.23 s
+== bench_seed2.out
+mode=cold body chars=305606 est/real tokens=77441 (tokenize-url)
+conc=1 run=0 wall=277.4s ok=1/1 agg=1.6 t/s (sum tokens/wall) sum-of-streams=16.0 t/s tok/chunk=1.00 chunks reasoning/content=0/431
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   1   0  1/1     277.4      1.6     16.0        16.0    250.46    250.46                              n/a
+
+per-conc medians across runs:
+  conc=1: agg 1.6 t/s, med decode 16.0 t/s, TTFT p50 250.46 s

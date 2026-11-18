@@ -1,0 +1,2 @@
+# Source: A3/cmdline.txt.
+env= ./repro --ggml --copy-threads 4 --duration 900 --hold-on-hang

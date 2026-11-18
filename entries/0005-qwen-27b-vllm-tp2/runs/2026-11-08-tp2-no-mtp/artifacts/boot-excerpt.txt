@@ -1,0 +1,27 @@
+(APIServer pid=1) INFO 11-08 04:32:57 [api_utils.py:286] non-default args: {'model_tag': '/model', 'enable_prompt_tokens_details': True, 'host': 'localhost', 'port': 8300, 'model': '/model', 'dtype': 'float16', 'max_model_len': 131072, 'quantization': 'gptq', 'served_model_name': ['local-qwen-3.8-27b'], 'attention_backend': 'RDNA_ATTN', 'tensor_parallel_size': 2, 'enable_prefix_caching': True, 'la
+(APIServer pid=1) WARNING 11-08 04:32:57 [interface.py:1363] Unknown vLLM environment variable detected: VLLM_RDNA_AR_MAX_KB
+(APIServer pid=1) WARNING 11-08 04:32:57 [interface.py:1363] Unknown vLLM environment variable detected: VLLM_RDNA_FORCE_FP16
+(APIServer pid=1) WARNING 11-08 04:32:57 [interface.py:1363] Unknown vLLM environment variable detected: VLLM_FA_RDNA2_GQA_DECODE
+(APIServer pid=1) WARNING 11-08 04:32:57 [interface.py:1363] Unknown vLLM environment variable detected: VLLM_RDNA_AR_ONESHOT_KB
+(APIServer pid=1) INFO 11-08 04:32:57 [model.py:699] Resolved architecture: Qwen3_5ForConditionalGeneration
+(APIServer pid=1) WARNING 11-08 04:32:57 [model.py:2442] Casting torch.bfloat16 to torch.float16.
+(APIServer pid=1) INFO 11-08 04:32:59 [config.py:643] Mamba cache mode is set to 'align' for Qwen3_5ForConditionalGeneration by default when prefix caching is enabled
+(EngineCore pid=67) INFO 11-08 04:33:10 [core.py:130] Initializing a V1 LLM engine (v0.31.0+rdna) with config: model='/model', speculative_config=None, tokenizer='/model', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_para
+(Worker pid=102) INFO 11-08 04:33:18 [pynccl.py:148] vLLM is using nccl==2.30.4
+(Worker pid=102) INFO 11-08 04:33:20 [cuda_communicator.py:356] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['RDNA_ONESHOT', 'FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=102) INFO 11-08 04:33:20 [gpu_worker.py:594] Using V2 Model Runner
+(Worker_TP1 pid=103) INFO 11-08 04:33:22 [auto_gptq.py:352] Using RDNA2W4A16LinearKernel for AutoGPTQLinearMethod
+(Worker_TP0 pid=102) INFO 11-08 04:33:22 [__init__.py:889] Using RDNA2W4A16LinearKernel for mixed-precision linear
+(Worker_TP0 pid=102) INFO 11-08 04:33:22 [auto_gptq.py:352] Using RDNA2W4A16LinearKernel for AutoGPTQLinearMethod
+(Worker_TP0 pid=102) INFO 11-08 04:33:22 [rocm.py:766] Using RDNA_ATTN backend (selected via --attention-backend).
+(Worker_TP0 pid=102) INFO 11-08 04:33:27 [default_loader.py:484] Loading weights took 4.35 seconds
+(Worker_TP0 pid=102) INFO 11-08 04:33:27 [model_runner.py:466] Model loading took 9.61 GiB memory and 7.299091 seconds
+(Worker_TP1 pid=103) INFO 11-08 04:33:28 [model_runner.py:466] Model loading took 9.61 GiB memory and 7.630971 seconds
+(Worker_TP0 pid=102) INFO 11-08 04:33:51 [monitor.py:53] torch.compile took 22.12 s in total
+(Worker_TP0 pid=102) INFO 11-08 04:34:03 [gpu_worker.py:817] Available KV cache memory: 15.83 GiB
+(EngineCore pid=67) INFO 11-08 04:34:03 [kv_cache_utils.py:2464] GPU KV cache size: 497,922 tokens, Maximum concurrency for 131,072 tokens per request: 3.80x
+(Worker_TP0 pid=102) INFO 11-08 04:34:04 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+(Worker_TP1 pid=103) INFO 11-08 04:34:04 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+(EngineCore pid=67) INFO 11-08 04:34:09 [core.py:377] init engine (profile, create kv cache, warmup model) took 41.40 s (compilation: 22.12 s)
+(EngineCore pid=67) INFO 11-08 04:34:10 [scheduler.py:434] Mamba prefix checkpoints: aligned_split=True state_block=784 scheduler_block=784 hash_block=784
+(APIServer pid=1) INFO 11-08 04:34:12 [entry.py:136] Starting vLLM server on http://localhost:8300

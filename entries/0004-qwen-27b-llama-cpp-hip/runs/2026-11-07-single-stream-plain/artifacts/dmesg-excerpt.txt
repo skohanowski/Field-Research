@@ -1,0 +1,10 @@
+Source: kernel-log filter for amdgpu error, fail and reset lines taken before the first cell (3276 lines).
+Excerpt: first 3 lines, last 3 lines, and the count of lines other than 'SVM mapping failed'.
+[Sat Nov  7 22:27:04 2026] amdgpu: SVM mapping failed, exceeds resident system memory limit
+[Sat Nov  7 22:27:04 2026] amdgpu: SVM mapping failed, exceeds resident system memory limit
+[Sat Nov  7 22:27:04 2026] amdgpu: SVM mapping failed, exceeds resident system memory limit
+...
+[Sat Nov  7 22:33:25 2026] amdgpu: SVM mapping failed, exceeds resident system memory limit
+[Sat Nov  7 22:33:25 2026] amdgpu: SVM mapping failed, exceeds resident system memory limit
+[Sat Nov  7 22:33:25 2026] amdgpu: SVM mapping failed, exceeds resident system memory limit
+lines other than 'SVM mapping failed': 0

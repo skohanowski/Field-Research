@@ -1,0 +1,3 @@
+vram_mb_sysfs=16 16 power_w_publisher=6 8
+vram.sh(amd-smi): 16 16 9 10
+guard mem=39G margin=50.0C 23:11:26 dmesg=ok

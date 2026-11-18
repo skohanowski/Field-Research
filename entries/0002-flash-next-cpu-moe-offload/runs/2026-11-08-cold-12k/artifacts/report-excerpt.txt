@@ -1,0 +1,60 @@
+**C3 report: full-offload retest of Flash-Next UD-IQ3_XXS (no SVM kill rule)**
+**Result:** F0 (`--n-cpu-moe` unset) did not become healthy in 20 min. F4 (`--n-cpu-moe 4`) became healthy at 802.5 s. F6 was skipped because F4 was healthy.
+
+**Per start**
+
+| | F0 (no `--n-cpu-moe`) | F4 (`--n-cpu-moe 4`) |
+|---|---|---|
+| Launch (UTC) | 04:42:50 | 05:04:00 |
+| Healthy | No. /health was 503 at 1202.4 s, killed at 05:03:11 | Yes, 802.5 s (05:17:23) |
+| Placement (MiB) | ROCm0 25734.67, ROCm1 26044.00, CPU_Mapped 27465.95 (engram) + 497.31 | ROCm0 21884.66, ROCm1 26044.00, CPU_Mapped 27465.95 + 3850.00 + 497.31 |
+| Engram lines | `lazy read enabled`, `enabling prefetch for 'per_layer_token_embd.weight'` | same |
+| SVM total | 8487 | 4758 |
+| SVM per minute from launch | m1-m20: 655 737 635 316 645 756 235 647 365 510 225 547 214 437 210 321 509 96 364 63 | m2-m13: 761 105 718 216 636 0 861 0 823 0 391 247 (m0, m1, m7, m9, m11 = 0) |
+| sda read at end of load | 560.5 GB at the 20 min snapshot (6.7x the 83.63 GB model) | 286.5 GB at healthy (3.4x) |
+| Peak RSS | 43.3 GiB (RssFile 43.0, RssAnon 0.27) | 43.3 GiB (RssFile 43.0) |
+| Min MemAvailable | 42.8 GiB | 42.3 GiB |
+
+- **F0 stall:** the last server.log line was the buffer-size block at 54 s, with nothing after it. The server process sat in state R at 100% CPU (16:51 CPU-min at 20 min). VRAM stayed flat at 26015/26308 MB.
+- **F4 timing:** the last SVM line came at 798 s, just before healthy. RSS fell to 4.15 GiB at healthy.
+- **Ring wrap:** the dmesg ring wrapped in both starts (3285 lines; its oldest entry was newer than launch). `monitor_c3.sh` accumulated SVM timestamps every 30 s, so the counts above are not capped. The largest burst was 861 per minute, well under the ring size.
+
+**Page-cache thrash hypothesis**
+- **For:** in both starts RSS was almost entirely file-backed, flat at about 43 GiB, and Cached was 43.1 GiB. That equals the page cache on a 46.5 GiB host.
+- **For:** disk reads far exceeded the model size (6.7x in F0, 3.4x in F4), so pages were re-read.
+- **For:** C2 start 1 read about 356 GB in 10.6 min. F0 read at about the same rate (about 470 MB/s over 20 min).
+- **Against / limits:** MemAvailable never fell below 42 GiB, because file pages count as available. There was no OOM and no amdgpu ring/reset/lost line.
+- **Against / limits:** F4 shows the SVM count does not predict failure (4758 failures, yet healthy).
+- **Not shown:** I did not measure the cause directly, such as per-page re-fault counts. The stall is consistent with the hypothesis but not proven.
+- **C2 correction:** 1b (`--n-cpu-moe 4`) was healthy given 13.4 min. C2's 2.4 min kill was premature.
+- **Page cache at F4 launch:** Cached was 44.95 GB, left over from F0, so F4's disk reads were not from a cold cache.
+
+**S1 12k cold (F4 only), temp 0, 600 max tokens, seeds 0, 1, 2**
+
+| seed | prefill t/s | decode t/s | TTFT s | out tokens | finish |
+|---|---|---|---|---|---|
+| 0 | 515.0 | 18.18 | 23.46 | 505 | stop |
+| 1 | 743.2 | 18.34 | 16.26 | 486 | stop |
+| 2 | 743.5 | 18.46 | 16.25 | 517 | stop |
+| median (range) | 743.2 (515.0 to 743.5) | 18.34 (18.18 to 18.46) | 16.26 (16.25 to 23.46) | | |
+
+- **C2 8-layer figures:** 664.9 prefill / 16.25 decode / 18.17 s TTFT. F4 is faster on all three at the median.
+- **Disk reads per run:** seed 0 read 2.86 GB from sda (C2: 5.10 GB). Seeds 1 and 2 read 0.02 and 0.01 GB, so first-touch reads explain the slow seed 0.
+- **Warm repeat of seed 0:** decode 18.71 t/s, 0.00 GB read, 505 tokens, finish stop. It hit the prompt cache (`cache_n`=12064, `prompt_n`=4, TTFT 0.17 s), so its prefill figure (27.4) is meaningless and I do not use it.
+- **Fresh-prompt warm figure:** seeds 1 and 2, 743 t/s prefill.
+- **Order change:** I ran the repeat right after seed 0, as asked, so seeds 1 and 2 followed it.
+
+**Invariants:** F4 passed all 10 invariants (0 FAIL), and all 4 rows have status ok with reasoning_chunks 0. No INVALID cells. F0 never became healthy, so no invariants or S1 were run for it. The model sha256 was not re-hashed.
+
+**Thermals:** the minimum guard margin was 64 C in the F0 load, 68 C in the F4 load, and 62 C in the F4 bench. F4's peak hwmon junction was 53 C, memory 42 C, power 215 W. F0's thermal.log has idle snapshots only. No throttling was observed.
+
+**Incidents**
+- The wait script used a fixed 20 min deadline, as specified. There was no SVM kill.
+- F4's dmesg shows one `svm_range_restore_work hogged CPU` workqueue warning.
+- `dmesg_other_since_launch.txt` also holds "already allocated by SVM" lines (11 in F0, 8 in F4 files).
+- There were no amdgpu ring/reset/lost lines.
+- F0's cmdline.txt is identical to C2 start1, and F4's is identical to C2 start1b (diffs saved).
+
+**Final state:** both servers killed. GPUs at 16/16 MB and 9/9 W. `pgrep -x llama-server` is empty. Guard margin 62 C at 05:22:22.
+
+**Commands:** `start_c3.sh ${RUN_DIR} F0_ncmoe0 32768 1 ""`, then `wait_c3.sh` repeated until exit 17. After that, `start_c3.sh ${RUN_DIR} F4_ncmoe4 32768 1 "--n-cpu-moe 4"`, `wait_c3.sh`, `inv_c2.sh ${RUN_DIR} F4_ncmoe4 32768 1 4`, and `bench_c3.sh ${RUN_DIR} F4_ncmoe4 {0, 0 rep, 1, 2} len12`. `stop_c2.sh` stopped each server. New scripts are in `<scripts>/`: `start_c3.sh`, `monitor_c3.sh`, `wait_c3.sh`, `bench_c3.sh`, `analyze_c3.py`, `load_summary_c3.py`.

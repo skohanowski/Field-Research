@@ -1,0 +1,13 @@
+# Health, kernel and thermal summary derived from the arm's source files (values copied or counted, none edited).
+
+last sampler line (fields: time, seconds since launch, /health code, resident set):
+t=01:43:03 el_s=7087 health=200 rss_kb=7424600 rssfile_kb=5544408
+
+kernel messages other than routine ones since launch (dmesg_other_since_launch.txt):
+[98928.926869] workqueue: amdgpu_gfx_profile_idle_work_handler [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+[100529.403446] workqueue: amdgpu_gfx_profile_idle_work_handler [amdgpu] hogged CPU for >10000us 8 times, consider switching to WQ_UNBOUND
+[102199.134837] workqueue: amdgpu_gfx_profile_idle_work_handler [amdgpu] hogged CPU for >10000us 16 times, consider switching to WQ_UNBOUND
+
+guard calls listed in guard_before.txt, guard_runs.txt, guard_runs.txt: 15; smallest margin to a critical limit: 48.0 C
+highest publisher hottest reading in the thermal logs: 71.0 C
+THROTTLE_STATUS read THROTTLED in 13 of 102 per-GPU readings (the field's meaning and effect were not analysed)

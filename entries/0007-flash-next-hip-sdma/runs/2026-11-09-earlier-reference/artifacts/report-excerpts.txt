@@ -1,0 +1,30 @@
+Verbatim excerpts from the quality comparison report (REPORT.md), with the report's own line numbers.
+Cuts are marked [...]. Scrubbing: a process id in line 124 is replaced by [PID]. Nothing else is altered.
+In the report, AXS is the Flash-Next IQ3_XXS arm and "SDMA-off" is the earlier run recorded in this folder.
+
+REPORT.md:10: - **Coverage.** Quality: aider 60-exercise subset (sections 3, 5b); OpenCode probes on A27 only (addendum). Performance: x4 concurrency (sections 4, 5b), aider wall time, the C4 12k bench for AXS only (section 7). Haiku 5.5: not measured here.
+
+REPORT.md:17: - `HSA_ENABLE_SDMA=0` ran 102 min under aider load (110 min server uptime) with no stall and no measurable warm-throughput cost (decode 13.8 vs 14.4 t/s per stream, 0.96x, inside noise). The server then died with a segfault in `libamdhip64.so.7.16.26385`, cause untested.
+
+REPORT.md:26: - The SDMA-off run: identical `cmdline.txt`, binary sha256 9f0a8c1d... and commit 6ef57cca0 (`arms-20261109-sdma0/AXS/invariants.txt`), plus `HSA_ENABLE_SDMA=0` (`sdma_env.txt`).
+
+REPORT.md:27: - Completion: [...] SDMA-off 55/60, killed after the segfault (`aider-AXS-sdma0-20261109/run.log:51440`, WALL_SECONDS=6352 EXIT=137; that wall includes about 4 min of post-crash connection-error retries, see 5b); [...]
+
+REPORT.md:43: Own finished sets, pass2 / pass1: AXS SDMA-on 35/49 (71.4%) / 20 (40.8%); SDMA-off 41/55 (74.5%) / 18 (32.7%); A27 31/59 (52.5%) / 10 (16.9%).
+
+REPORT.md:109: Same binary, flags and aider command as the SDMA-on runs, sampler on (`arms-20261109-sdma0/AXS`, `aider-AXS-sdma0-20261109`).
+
+REPORT.md:113-116:
+| Cell | SDMA-on | SDMA-off | Ratio off/on |
+|---|---|---|---|
+| cold | 5.0 / 7.2 / 126.4 s | 10.9 / 23.0 / 31.2 s | 2.18x / 3.19x / 0.25x |
+| warm | 14.4 / 47.1 / 5.4 s | 13.8 / 47.0 / 4.8 s | 0.96x / 1.00x / 0.89x |
+(Cells are per-stream decode t/s / wall aggregate t/s / TTFT p50. Table rows are lines 115 and 116 of the report.)
+
+REPORT.md:118: Run wall (`analysis.txt:23,53`): cold 69.6/68.9/67.9 s off vs 182.9/222.5/222.8 s on; warm 34.6/34.0/33.8 vs 48.4/32.8/32.6. Different instances, 3 seeds: no warm cost measurable. [...]
+
+REPORT.md:120: - **Run length.** Aider load began 13:08:08Z (`aider_start.time`), the last exercise completed 14:49:21Z (`aider_watch.log:111`, done=55), 101.2 min later, and the server crashed at 14:50:06Z (102.0 min of aider load; 110.2 min server uptime, which includes the x4 bench). The aider wall of 6352 s (106 min, `run.log:51440`) includes about 4 min of post-crash retries. So: 55 exercises in 101 min.
+
+REPORT.md:124: - **Segfault.** `hang/dmesg_tail.txt`, last line: `[Mon Nov 9 14:50:06 2026] llama-server[PID]: segfault at 0 ip 00007b79a861bdc4 ... error 6 in libamdhip64.so.7.16.26385` [...] 110.2 min after server start, pid as in `server.pid`. The last `server.log` line is a normal decode print at about 14:50:07Z (`launch_epoch.txt`); aider then logged 40 connection-error retries (`run.log:51280` on). No core or backtrace was captured; cause untested. One run, so any effect of SDMA off on crash frequency is unknown.
+
+REPORT.md:137: [...] Unrun: 5 exercises (SDMA-off), go/pov (A27).

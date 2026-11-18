@@ -1,0 +1,37 @@
+# Excerpt of the second server log (launch with -c 196608). Source lines 2, 5-6, 85, 204, 245-246, 249-250 and 262-287.
+0.00.031.221 I cmn  common_param: common_params_print_info: build 12190 (f7591a6a0) with GNU 13.3.0 for Linux x86_64
+0.00.031.243 I cmn  common_param:   - ROCm0   : AMD Radeon Pro V620 (30704 MiB, 30676 MiB free)
+0.00.031.250 I cmn  common_param:   - ROCm1   : AMD Radeon Pro V620 (30704 MiB, 30676 MiB free)
+0.00.453.497 I llama_model_loader: - kv  53:                    tokenizer.chat_template str              = {%- set image_count = namespace(value...
+0.45.155.068 I llama_context: n_ctx                 = 196608
+...
+0.45.221.791 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 3208.61 MiB on device 0: cudaMalloc failed: out of memory
+0.45.221.803 E ggml_gallocr_reserve_n_impl: failed to allocate ROCm0 buffer of size 3364476416
+0.45.395.131 I sched_reserve:      ROCm0 compute buffer size =  1851.06 MiB
+0.45.395.142 I sched_reserve:      ROCm1 compute buffer size =  1852.30 MiB
+...
+0.45.853.876 I slot   load_model: id  2 | task -1 | new slot, n_ctx = 196608
+0.45.853.880 I slot   load_model: id  3 | task -1 | new slot, n_ctx = 196608
+0.45.862.286 I srv          init: init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+'
+0.45.863.042 I srv          init: init: chat template, thinking = 0
+0.45.863.065 I srv          init: preserve_reasoning kwarg: true
+0.45.863.071 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.45.863.111 I srv  server_run_i: model loaded
+# Health poll of the same launch (source health_poll.log): health 503 until 42.2 s after launch; "health=200" at 52.3 s.

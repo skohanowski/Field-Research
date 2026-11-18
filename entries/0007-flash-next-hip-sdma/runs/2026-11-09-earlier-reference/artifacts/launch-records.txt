@@ -1,0 +1,14 @@
+## start.time
+2026-11-09T12:59:54Z launching AXS
+## launch_epoch.txt
+1794229194.814332425
+## healthy.time
+2026-11-09T13:00:50Z healthy after 55.6 s
+## meminfo_at_launch.txt
+MemFree:         3101700 kB
+MemAvailable:   45225316 kB
+Cached:         41377036 kB
+## aider_start.time
+2026-11-09T13:08:08Z
+## aider_watch.log (last line)
+2026-11-09T14:54:21Z container gone

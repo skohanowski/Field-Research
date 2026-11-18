@@ -1,0 +1,2 @@
+vram_mb_sysfs=16 16 power_w_publisher=7 7
+vram.sh(amd-smi): 16 16 9 9

@@ -1,0 +1,15 @@
+2026-11-17T23:50:35Z run start label=h27-2gpu cap_epoch=1794965435
+2026-11-17T23:50:38Z start_llama.sh rc=0
+2026-11-17T23:50:48Z wait_llama.sh rc=0
+2026-11-17T23:50:50Z cell single12k_cold start
+2026-11-17T23:52:46Z cell single12k_cold rc=0
+2026-11-17T23:52:46Z cell single12k_warm start
+2026-11-17T23:54:13Z cell single12k_warm rc=0
+2026-11-17T23:54:13Z cell single12k_exact_repeat start
+2026-11-17T23:54:27Z cell single12k_exact_repeat rc=0
+2026-11-17T23:54:27Z cell x4_cold start
+2026-11-17T23:59:43Z cell x4_cold rc=0
+2026-11-17T23:59:43Z cell x4_warm start
+2026-11-18T00:03:15Z cell x4_warm rc=0
+2026-11-18T00:03:36Z stop_llama.sh rc=0
+2026-11-18T00:03:36Z run end outcome=ok (script rc=0)

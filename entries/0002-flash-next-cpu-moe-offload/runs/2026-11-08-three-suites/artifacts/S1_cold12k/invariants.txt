@@ -1,0 +1,14 @@
+PASS server pid 55631 alive
+PASS process exe = $LLAMA_SRC/build/bin/llama-server
+PASS git HEAD f7591a6a01f9273de03331732bdc0b39721168be
+version: version: 0.9.0-dev (build 12190, commit f7591a6a0)
+PASS cmdline flags as intended (c=32768 np=1 n-cpu-moe=8)
+props: total_slots=1 n_ctx=32768 build_info=b12190-f7591a6a0 model_alias=local-flash-next temp=0.0
+PASS props total_slots==1 and n_ctx==32768
+PASS device line ROCm0 in server log: 0.00.058.496 I cmn  common_param:   - ROCm0   : AMD Radeon Pro V620 (30704 MiB, 30676 MiB free)
+PASS device line ROCm1 in server log: 0.00.058.876 I cmn  common_param:   - ROCm1   : AMD Radeon Pro V620 (30704 MiB, 30676 MiB free)
+vram_mb gpu0=19767 gpu1=27119 power_w gpu0=9 gpu1=9 (before: 16 16 8 9)
+PASS VRAM used on BOTH GPUs: gpu0=19767 MB gpu1=27119 MB
+PASS corpus sha256 verified (prompts/CORPUS_SHA256)
+PASS publisher ok
+placement_extract lines: 74

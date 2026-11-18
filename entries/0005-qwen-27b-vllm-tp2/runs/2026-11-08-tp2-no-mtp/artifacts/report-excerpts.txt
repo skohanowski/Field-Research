@@ -1,0 +1,27 @@
+Excerpts of the session report written after the run (the report is a secondary source; every figure used in the
+entry is also in client-rows.jsonl, bench-output.txt, boot-excerpt.txt, metrics-excerpt.txt or thermal-snapshots.txt).
+Lines are verbatim apart from the removal of local paths.
+
+[report, header] KV cache is fp16 here (`KVD=auto`) because int8 is invalid in 0.31 and fp8 is rejected by RDNA_ATTN; 0.27.1 used int8. Not same-day, different image: all comparisons provisional.
+
+[report, Part 1] Fix 1: `-e LD_PRELOAD=/opt/rocm/core-7.14/lib/libamd_smi.so.26.5.0` gives device_count 2. Fix 2: `-e VLLM_RDNA_AR=0`. HIP reports no peer access between the two GPUs; the `rdna_ar` init throws before it clears HIP's last-error slot, and the next torch call then dies with "invalid device ordinal". With the flag off, all-reduce uses RCCL.
+
+[report, Part 1] `--privileged` was never needed. No refusals or denials occurred.
+
+[report, cells] Image digest `sha256:16cbf6a09c87...f127`, vllm 0.31.0+rdna, model `/model` (Qwen3.8-27B-GPTQ-4bit) served as `local-qwen-3.8-27b`. There were no INVALID cells.
+
+[report, cells] V2 MTP0 solo, same cell (12k cold, seeds 0/1/2, decode t/s): 24.7 / 24.7 / 24.7. V2 x4 warm, run 1 wall agg (per-stream median): 59.2 (18.9). V2 x4 warm, bench median agg: 49.5.
+
+[report, solo cells] TTFT was 15.2 s for MTP2 and 15.0 s for MTP0. Every solo row ended with finish_reason `stop`.
+
+[report, warm cells] Run 0 includes the cache-priming stream, so run 1 is the true warm run. Cached tokens were about 10.4k for MTP2 and 10.98k for MTP0.
+
+[report, boot and memory] MTP0 took 121 s to boot. KV cache held 497,922 tokens for MTP0. VRAM was 27.3 GB during MTP0.
+
+[report, thermal] MTP0: max junction 49 C, memory 58 C, 75 W per GPU. Snapshots after each cell; throttle flags were not captured.
+
+[report, thermal] Guard margin: the smallest at any guard check was 44 C. The watchdog never fired. There were no dmesg alerts. Earlier SVM/userptr lines from 02:41 predate this run.
+
+[report, incidents] Four container starts: 03:41:46, 03:56:55, 04:12:00 and 04:32:21, >=15 min apart. (The digest file records five starts, 03:40:39 to 04:32:21; the first, at 03:40:39, is not listed in the report.) The prompt sizing used `--tokens-per-char 0.27` plus `--no-think`, as the old drivers did, because `--tokenize-url` is a llama.cpp-only option. Corpus sha256 verification is bench-internal (exit 4 on mismatch; every cell returned rc 0). Containers were removed. GPUs were idle at 9 W and 16 MB, and no llama-server or docker containers remained.
+
+[report, commands] Launch: `MTP=2 KVD=auto RUN_DIR=$RD ./run-tp2-v031-fixed.sh` for V1; the same with `MTP=0` for V2.

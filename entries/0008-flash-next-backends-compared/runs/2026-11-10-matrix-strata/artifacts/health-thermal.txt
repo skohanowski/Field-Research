@@ -1,0 +1,10 @@
+# Health, kernel and thermal summary derived from the arm's source files (values copied or counted, none edited).
+
+no sampler log for this arm; process state at abort (stall-diag/ps.txt):
+    PID STAT     ELAPSED %CPU
+ 696498 Ssl     03:39:07  1.8
+ 696513 Rl      03:39:06 1090
+
+guard calls listed in guard_runs.txt, guard_runs.txt: 14; smallest margin to a critical limit: 42.0 C
+highest publisher hottest reading in the thermal logs: 72.0 C
+THROTTLE_STATUS read THROTTLED in 10 of 148 per-GPU readings (the field's meaning and effect were not analysed)

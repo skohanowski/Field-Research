@@ -1,0 +1,15 @@
+Sun Nov  8 02:11:34 UTC 2026
+MemFree:          379224 kB
+MemAvailable:   44914696 kB
+Cached:         45128416 kB
+VmRSS:	 4677168 kB
+RssAnon:	  573048 kB
+RssFile:	 3910844 kB
+19767 27119 8 9
+sda sectors_read=3392807926
+GPU: 0
+        TOTAL_VRAM: 30704 MB
+        USED_VRAM: 19767 MB
+GPU: 1
+        TOTAL_VRAM: 30704 MB
+        USED_VRAM: 27119 MB

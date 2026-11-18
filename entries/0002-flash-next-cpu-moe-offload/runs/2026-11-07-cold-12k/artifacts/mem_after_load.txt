@@ -1,0 +1,12 @@
+== after load 22:33:39
+VmRSS:	 4614672 kB
+RssAnon:	  573052 kB
+RssFile:	 3848344 kB
+MemAvailable:   44947832 kB
+Cached:         45144156 kB
+GPU: 0
+        USED_VRAM: 22617 MB
+        FREE_VRAM: 8087 MB
+GPU: 1
+        USED_VRAM: 28812 MB
+        FREE_VRAM: 1892 MB

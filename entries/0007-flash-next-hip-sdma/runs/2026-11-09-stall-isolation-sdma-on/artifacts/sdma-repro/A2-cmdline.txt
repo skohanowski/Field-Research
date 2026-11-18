@@ -1,0 +1,2 @@
+# Source: A2/cmdline.txt.
+env=HSA_ENABLE_SDMA=0 ./repro --ggml --mmap-pressure $MODEL_DIR/Qwen3.8-Flash-Next-UD-IQ3_XXS-00004-of-00004.gguf --duration 900 --hold-on-hang
