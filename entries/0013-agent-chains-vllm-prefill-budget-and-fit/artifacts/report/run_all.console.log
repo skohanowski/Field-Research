@@ -1,0 +1,73 @@
+2026-11-19T02:56:28Z starting ch-b2048 (run_ch_b2048.sh) cap 70 min
+2026-11-19T03:25:25Z ch-b2048 -> ok: all 1 cells complete with valid rows: agentic_chains; MTP verified from the log: drafted=43375 accepted=29450; kernel GPU events: none
+2026-11-19T03:25:25Z ch-b2048 - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27434] memory record: complete 
+2026-11-19T03:25:25Z starting ch-b512 (run_ch_b512.sh) cap 70 min
+2026-11-19T03:56:03Z ch-b512 -> ok: all 1 cells complete with valid rows: agentic_chains; MTP verified from the log: drafted=44565 accepted=30524; kernel GPU events: none
+2026-11-19T03:56:03Z ch-b512 - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27481] memory record: complete 
+2026-11-19T03:56:03Z starting vllm-tp2-mnbt8192 (run_v2_mnbt8192.sh) cap 40 min
+2026-11-19T04:05:23Z vllm-tp2-mnbt8192 -> ok: all 1 cells complete with valid rows: interference_2x40k; MTP verified from the log: drafted=5104 accepted=3406; kernel GPU events: none
+2026-11-19T04:05:23Z vllm-tp2-mnbt8192 - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[29386, 29386] memory record: complete 
+2026-11-19T04:05:23Z vllm-tp2-mnbt2048: waiting 341s for the 900 s spacing
+2026-11-19T04:06:23Z vllm-tp2-mnbt2048: waiting 281s for the 900 s spacing
+2026-11-19T04:07:23Z vllm-tp2-mnbt2048: waiting 221s for the 900 s spacing
+2026-11-19T04:08:23Z vllm-tp2-mnbt2048: waiting 161s for the 900 s spacing
+2026-11-19T04:09:23Z vllm-tp2-mnbt2048: waiting 101s for the 900 s spacing
+2026-11-19T04:10:23Z vllm-tp2-mnbt2048: waiting 41s for the 900 s spacing
+2026-11-19T04:11:04Z starting vllm-tp2-mnbt2048 (run_v2_mnbt2048.sh) cap 50 min
+2026-11-19T04:20:45Z vllm-tp2-mnbt2048 -> ok: all 1 cells complete with valid rows: interference_2x40k; MTP verified from the log: drafted=5106 accepted=3298; kernel GPU events: none
+2026-11-19T04:20:45Z vllm-tp2-mnbt2048 - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[27537, 27537] memory record: complete 
+2026-11-19T04:20:45Z vllm-tp1-len12800: waiting 320s for the 900 s spacing
+2026-11-19T04:21:45Z vllm-tp1-len12800: waiting 260s for the 900 s spacing
+2026-11-19T04:22:45Z vllm-tp1-len12800: waiting 200s for the 900 s spacing
+2026-11-19T04:23:45Z vllm-tp1-len12800: waiting 140s for the 900 s spacing
+2026-11-19T04:24:45Z vllm-tp1-len12800: waiting 80s for the 900 s spacing
+2026-11-19T04:25:45Z vllm-tp1-len12800: waiting 20s for the 900 s spacing
+2026-11-19T04:26:05Z starting vllm-tp1-len12800 (run_v1_len12800.sh) cap 40 min
+2026-11-19T04:30:41Z vllm-tp1-len12800 -> ok: all 1 cells complete with valid rows: single12k_cold; MTP verified from the log: drafted=992 accepted=687; kernel GPU events: none
+2026-11-19T04:30:41Z vllm-tp1-len12800 - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27448] memory record: complete 
+2026-11-19T04:30:41Z vllm-tp1-len49152-mnbt2048: waiting 624s for the 900 s spacing
+2026-11-19T04:31:41Z vllm-tp1-len49152-mnbt2048: waiting 564s for the 900 s spacing
+2026-11-19T04:32:41Z vllm-tp1-len49152-mnbt2048: waiting 504s for the 900 s spacing
+2026-11-19T04:33:41Z vllm-tp1-len49152-mnbt2048: waiting 444s for the 900 s spacing
+2026-11-19T04:34:41Z vllm-tp1-len49152-mnbt2048: waiting 384s for the 900 s spacing
+2026-11-19T04:35:41Z vllm-tp1-len49152-mnbt2048: waiting 324s for the 900 s spacing
+2026-11-19T04:36:41Z vllm-tp1-len49152-mnbt2048: waiting 264s for the 900 s spacing
+2026-11-19T04:37:41Z vllm-tp1-len49152-mnbt2048: waiting 204s for the 900 s spacing
+2026-11-19T04:38:41Z vllm-tp1-len49152-mnbt2048: waiting 144s for the 900 s spacing
+2026-11-19T04:39:41Z vllm-tp1-len49152-mnbt2048: waiting 84s for the 900 s spacing
+2026-11-19T04:40:41Z vllm-tp1-len49152-mnbt2048: waiting 24s for the 900 s spacing
+2026-11-19T04:41:05Z starting vllm-tp1-len49152-mnbt2048 (run_v1_len49152_mnbt2048.sh) cap 40 min
+2026-11-19T04:43:04Z vllm-tp1-len49152-mnbt2048 -> failed: DOES NOT FIT at max-model-len 49152: (EngineCore pid=67) ERROR 11-19 04:42:35 [core.py:1472] ValueError: To serve at least one request with the model's max seq len (49152), (3.84 GiB KV cache is needed, which is larger than the available KV cache memory (2.2 GiB). Based on the available memory, the estimated maximum model length is 240; container died or run aborted during boot (poll exit 1): ValueError: To serve at least one request with the model's max seq len (49152), (3.84 GiB KV cache is needed, which is larger than the available KV cache memory (2.2 GiB). Based on the available memory, t
+2026-11-19T04:43:04Z vllm-tp1-len49152-mnbt2048 - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 21769] memory record: incomplete (3 samples but none taken while the server was healthy) 
+2026-11-19T04:43:04Z vllm-tp1-len49152-nomtp: waiting 782s for the 900 s spacing
+2026-11-19T04:44:04Z vllm-tp1-len49152-nomtp: waiting 722s for the 900 s spacing
+2026-11-19T04:45:04Z vllm-tp1-len49152-nomtp: waiting 662s for the 900 s spacing
+2026-11-19T04:46:04Z vllm-tp1-len49152-nomtp: waiting 602s for the 900 s spacing
+2026-11-19T04:47:04Z vllm-tp1-len49152-nomtp: waiting 542s for the 900 s spacing
+2026-11-19T04:48:04Z vllm-tp1-len49152-nomtp: waiting 482s for the 900 s spacing
+2026-11-19T04:49:04Z vllm-tp1-len49152-nomtp: waiting 422s for the 900 s spacing
+2026-11-19T04:50:04Z vllm-tp1-len49152-nomtp: waiting 362s for the 900 s spacing
+2026-11-19T04:51:04Z vllm-tp1-len49152-nomtp: waiting 302s for the 900 s spacing
+2026-11-19T04:52:04Z vllm-tp1-len49152-nomtp: waiting 242s for the 900 s spacing
+2026-11-19T04:53:04Z vllm-tp1-len49152-nomtp: waiting 182s for the 900 s spacing
+2026-11-19T04:54:04Z vllm-tp1-len49152-nomtp: waiting 122s for the 900 s spacing
+2026-11-19T04:55:04Z vllm-tp1-len49152-nomtp: waiting 62s for the 900 s spacing
+2026-11-19T04:56:04Z vllm-tp1-len49152-nomtp: waiting 2s for the 900 s spacing
+2026-11-19T04:56:06Z starting vllm-tp1-len49152-nomtp (run_v1_len49152_nomtp.sh) cap 40 min
+2026-11-19T05:00:58Z vllm-tp1-len49152-nomtp -> ok: all 1 cells complete with valid rows: single12k_cold; MTP absent verified from the log (speculative_config=None); kernel GPU events: none
+2026-11-19T05:00:58Z vllm-tp1-len49152-nomtp - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27978] memory record: complete 
+2026-11-19T05:00:58Z kvf16-b2048: waiting 609s for the 900 s spacing
+2026-11-19T05:01:58Z kvf16-b2048: waiting 549s for the 900 s spacing
+2026-11-19T05:02:58Z kvf16-b2048: waiting 489s for the 900 s spacing
+2026-11-19T05:03:58Z kvf16-b2048: waiting 429s for the 900 s spacing
+2026-11-19T05:04:58Z kvf16-b2048: waiting 369s for the 900 s spacing
+2026-11-19T05:05:58Z kvf16-b2048: waiting 309s for the 900 s spacing
+2026-11-19T05:06:58Z kvf16-b2048: waiting 249s for the 900 s spacing
+2026-11-19T05:07:58Z kvf16-b2048: waiting 189s for the 900 s spacing
+2026-11-19T05:08:58Z kvf16-b2048: waiting 129s for the 900 s spacing
+2026-11-19T05:09:58Z kvf16-b2048: waiting 69s for the 900 s spacing
+2026-11-19T05:10:58Z kvf16-b2048: waiting 9s for the 900 s spacing
+2026-11-19T05:11:07Z starting kvf16-b2048 (run_kvf16_b2048.sh) cap 60 min
+2026-11-19T05:11:41Z kvf16-b2048 -> failed: DOES NOT FIT (allocation failure in the server log: 0.08.188.698 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 2394.00 MiB on device 0: cudaMalloc failed: out of memory); server died during load (wait exit 14): 0.08.198.528 E srv load_model: failed to create_context with model '$MODEL_DIR/qwen38-27b/Qwen3.8-27B-UD-Q4_K_XL.gguf' 0.08.198.531 I srv operator(): operator(): cleaning up before exit... 0.08.200.611 E srv server_run_i: exiting due to model loading error; kernel GPU events: none
+2026-11-19T05:11:41Z kvf16-b2048 - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 16] memory record: incomplete (1 samples but none taken while the server was healthy) 
+run_all finished 2026-11-19T05:11:41Z; see $RESULTS_NIGHT2/SUMMARY.md and $RESULTS_NIGHT2/SUMMARY_TABLE.txt

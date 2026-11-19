@@ -1,0 +1,7 @@
+2026-11-19T03:56:03Z run start label=vllm-tp2-mnbt8192 cap_epoch=1795062963
+2026-11-19T03:56:07Z run_vllm.sh rc=0
+2026-11-19T03:57:59Z poll_vllm.sh rc=0
+2026-11-19T03:58:00Z cell interference_2x40k start
+2026-11-19T04:04:56Z cell interference_2x40k rc=0
+2026-11-19T04:05:23Z stop_vllm.sh rc=0
+2026-11-19T04:05:23Z run end outcome=ok (script rc=0)

@@ -1,0 +1,24 @@
+(APIServer pid=1) INFO 11-19 04:11:40 [api_utils.py:286] non-default args: {'model_tag': '/model', 'enable_prompt_tokens_details': True, 'host': 'localhost', 'port': 8300, 'model': '/model', 'dtype': 'float16', 'max_model_len': 131072, 'quantization': 'gptq', 'served_model_name': ['local-qwen-3.8-27b'], 'attention_backend': 'RDNA_ATTN', 'tensor_parallel_size': 2, 'enable_prefix_caching': True, 'la
+(APIServer pid=1) WARNING 11-19 04:11:42 [vllm.py:2380] max_num_scheduled_tokens is set to 2048 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(Worker_TP0 pid=102) INFO 11-19 04:12:13 [model_runner.py:466] Model loading took 10.62 GiB memory and 9.640035 seconds
+(Worker_TP1 pid=103) INFO 11-19 04:12:13 [model_runner.py:466] Model loading took 10.62 GiB memory and 9.908746 seconds
+(Worker_TP0 pid=102) INFO 11-19 04:12:37 [monitor.py:53] torch.compile took 22.51 s in total
+(Worker_TP0 pid=102) INFO 11-19 04:12:45 [monitor.py:53] torch.compile took 5.33 s in total
+
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL):  50%|█████     | 1/2 [00:00<00:00,  1.18it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:01<00:00,  1.25it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:01<00:00,  1.24it/s]
+(Worker_TP1 pid=103) INFO 11-19 04:12:51 [gpu_worker.py:832] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.8982 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9418. To disable, set VLLM_MEMORY_PROFILER_ESTIMAT
+(Worker_TP0 pid=102) INFO 11-19 04:12:51 [gpu_worker.py:817] Available KV cache memory: 14.42 GiB
+(Worker_TP0 pid=102) INFO 11-19 04:12:51 [gpu_worker.py:832] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.8982 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9418. To disable, set VLLM_MEMORY_PROFILER_ESTIMAT
+(EngineCore pid=67) INFO 11-19 04:12:51 [kv_cache_utils.py:2464] GPU KV cache size: 413,323 tokens, Maximum concurrency for 131,072 tokens per request: 3.15x
+
+Capturing CUDA graphs (FULL):   0%|          | 0/4 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL):  25%|██▌       | 1/4 [00:00<00:02,  1.36it/s]
+Capturing CUDA graphs (FULL):  50%|█████     | 2/4 [00:01<00:01,  1.38it/s]
+Capturing CUDA graphs (FULL):  75%|███████▌  | 3/4 [00:02<00:00,  1.34it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 4/4 
+(Worker_TP0 pid=102) INFO 11-19 04:12:57 [gpu_worker.py:1080] Free memory on device (29.58/29.98 GiB) on startup. Desired GPU memory utilization is (0.92, 27.59 GiB). Actual usage is 11.28 GiB for consumed memory (weights + non-torch), 1.88 GiB for peak activation, and 0.31 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=14991143240` (13.96 GiB) to fit into 
+(Worker_TP1 pid=103) INFO 11-19 04:12:57 [gpu_worker.py:1080] Free memory on device (29.58/29.98 GiB) on startup. Desired GPU memory utilization is (0.92, 27.59 GiB). Actual usage is 11.28 GiB for consumed memory (weights + non-torch), 1.88 GiB for peak activation, and 0.31 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=14991143240` (13.96 GiB) to fit into 
+(EngineCore pid=67) WARNING 11-19 04:12:59 [vllm.py:2380] max_num_scheduled_tokens is set to 2048 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.

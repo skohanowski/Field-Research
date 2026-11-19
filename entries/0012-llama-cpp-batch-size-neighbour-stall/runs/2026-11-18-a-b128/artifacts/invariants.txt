@@ -1,0 +1,13 @@
+label=a-b128 backend=hip gpus=1 mtp=on alias=local-qwen-27b batch=128 ubatch=128
+env: LD_LIBRARY_PATH=$LLAMA_HIP_SRC/build/bin HIP_VISIBLE_DEVICES=1
+binary=$LLAMA_HIP_SRC/build/bin/llama-server sha256=9f0a8c1da76e9b36a4e85e2a5fe65a10ab7c20ba58621c8f6c20a1bf46bcc0d3
+git_head=6ef57cca0890d25e883a918bfc047ce42743434f dirty_entries=0
+model=$MODEL_DIR/qwen38-27b/Qwen3.8-27B-UD-Q4_K_XL.gguf
+model_file 17559178144 bytes mtime=2026-11-06 22:48:46.179594052 +0000 $MODEL_DIR/qwen38-27b/Qwen3.8-27B-UD-Q4_K_XL.gguf
+model_sha256=not re-hashed
+core_pattern=$PERF_WORK/matrix-20261109/cores/core.%e.%p.%t ulimit_c=0 (core dumps not enabled by this script)
+HIP_VISIBLE_DEVICES=1
+props: n_ctx_per_slot=49152 total_slots=4 model_alias=local-qwen-27b temperature=0.0 top_k=20 top_p=0.949999988079071 build_info=b12191-6ef57cca0 model_path=$MODEL_DIR/qwen38-27b/Qwen3.8-27B-UD-Q4_K_XL.gguf
+props_check=OK
+server_log_batch: n_batch lines=[128, 128] n_ubatch lines=[128, 128] expected 128/128
+batch_check=OK

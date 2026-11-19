@@ -1,0 +1,17 @@
+captured_utc=2026-11-18T23:53:51Z epoch=1795046031 host=<host> label=a-b128 backend=hip
+uptime:  23:53:51 up 10 days,  3:32,  9 users,  load average: 0.84, 0.98, 0.99
+kernel: Linux 6.8.0-149-generic #149-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:21:10 UTC 2026 x86_64
+uptime_s=876757.28
+gpu_performance_level (left as found, NOT changed by this night's scripts):
+  device pci=0000:01:00.0 power_dpm_force_performance_level=auto
+  device pci=0000:02:00.0 power_dpm_force_performance_level=auto
+gpu_vram_mb_sysfs(pci order)=16 16 gtt=12 12 gpu_power_w_publisher=11 13
+publisher: {"schema": 1, "host": "<host>", "timestamp": 1795046031.4707716, "monotonic": 876757.36, "ok": true, "missing_gpus": [], "hottest_c": 56.0, "gpus": [{"pci": "0000:01:00.0", "temps_c": {"edge": 25.0, "junction": 29.0, "mem": 28.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 10.0, "busy_pct": 0}, {"pci": "0000:02:00.0", "temps_c": {"edge": 42.0, "junction": 44.0, "mem": 56.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 13.0, "busy_pct": 0}]}
+sudo_n_dmesg: available
+journalctl_k: available
+vram.sh(sudo -n amd-smi): 16 16 11 14
+meminfo: MemTotal: 48736140 kB MemAvailable: 38596392 kB Cached: 34678696 kB 
+core_pattern=$PERF_WORK/matrix-20261109/cores/core.%e.%p.%t ulimit_c=0
+binary=$LLAMA_HIP_SRC/build/bin/llama-server sha256=9f0a8c1da76e9b36a4e85e2a5fe65a10ab7c20ba58621c8f6c20a1bf46bcc0d3 pinned=9f0a8c1da76e9b36a4e85e2a5fe65a10ab7c20ba58621c8f6c20a1bf46bcc0d3
+git_head=6ef57cca0890d25e883a918bfc047ce42743434f dirty_entries=0
+model_file: 17559178144 bytes mtime=2026-11-06 22:48:46.179594052 +0000 $MODEL_DIR/qwen38-27b/Qwen3.8-27B-UD-Q4_K_XL.gguf

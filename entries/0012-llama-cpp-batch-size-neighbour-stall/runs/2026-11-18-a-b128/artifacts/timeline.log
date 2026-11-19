@@ -1,0 +1,13 @@
+2026-11-18T23:53:51Z run start label=a-b128 cap_epoch=1795049631
+2026-11-18T23:53:54Z start_llama.sh rc=0
+2026-11-18T23:54:04Z wait_llama.sh rc=0
+2026-11-18T23:54:05Z cell single12k_cold start
+2026-11-18T23:56:35Z cell single12k_cold rc=0
+2026-11-18T23:56:35Z cell single12k_warm start
+2026-11-18T23:58:08Z cell single12k_warm rc=0
+2026-11-18T23:58:08Z cell x4_warm start
+2026-11-19T00:02:19Z cell x4_warm rc=0
+2026-11-19T00:02:19Z cell interference_2x40k start
+2026-11-19T00:12:39Z cell interference_2x40k rc=26
+2026-11-19T00:13:01Z stop_llama.sh rc=0
+2026-11-19T00:13:01Z run end outcome=partial (script rc=0)

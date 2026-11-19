@@ -1,0 +1,4 @@
+status: failed
+reason: DOES NOT FIT at max-model-len 49152: (EngineCore pid=67) ERROR 11-19 00:29:46 [core.py:1472] ValueError: To serve at least one request with the model's max seq len (49152), (3.84 GiB KV cache is needed, which is larger than the available KV cache memory (2.0 GiB). Based on the available memory, the estimated maximum model length is 208; container died or run aborted during boot (poll exit 1): ValueError: To serve at least one request with the model's max seq len (49152), (3.84 GiB KV cache is needed, which is larger than the available KV cache memory (2.0 GiB). Based on the available memory, t
+label: vllm-tp1-ctx49152
+written_utc: 2026-11-19T00:30:15Z

@@ -1,0 +1,22 @@
+vram_before_mb (pci order GPU0=01:00.0 GPU1=02:00.0) = ['16', '16']
+vram_after_load_mb = ['16', '27086']
+growth_mb = [0, 27070]
+model_loaded_on = GPU1
+DEVICE_CHECK=OK
+--- invariants.txt env lines:
+env: LD_LIBRARY_PATH=$LLAMA_HIP_SRC/build/bin HIP_VISIBLE_DEVICES=1
+HIP_VISIBLE_DEVICES=1
+--- server.log device/mtp lines:
+0:00.032.809 I cmn  common_param:   - ROCm0   : AMD Radeon Pro V620 (30704 MiB, 30676 MiB free)
+0:00.109.974 I llama_prepare_model_devices: using device ROCm0 (AMD Radeon Pro V620) (0000:02:00.0) - 30676 MiB free
+0:01.106.632 I load_tensors:        ROCm0 model buffer size = 16053.22 MiB
+0:03.158.714 I llama_kv_cache:      ROCm0 KV buffer size =  6528.00 MiB
+0:03.159.071 I init_rotation:      ROCm0 rotation buffer size =     4.25 MiB
+0:03.168.176 I llama_memory_recurrent:      ROCm0 RS buffer size =  2394.00 MiB
+0:03.222.859 I sched_reserve:      ROCm0 compute buffer size =   916.02 MiB
+0:03.434.386 I common_speculative_init_result: creating MTP draft context against the target model '$MODEL_DIR/qwen38-27b/Qwen3.8-27B-UD-Q4_K_XL.gguf'
+0:03.441.935 I llama_kv_cache:      ROCm0 KV buffer size =   768.00 MiB
+0:03.471.346 I sched_reserve:      ROCm0 compute buffer size =   146.02 MiB
+0:03.471.719 I spec common_specu: adding speculative implementation 'draft-mtp'
+0:03.505.166 I sched_reserve:      ROCm0 compute buffer size =   146.02 MiB
+0:03.531.935 I srv    load_model: speculative decoding context initialized

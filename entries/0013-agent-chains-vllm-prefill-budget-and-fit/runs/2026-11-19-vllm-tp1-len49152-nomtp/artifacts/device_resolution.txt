@@ -1,0 +1,22 @@
+vram_before_mb (pci order GPU0=01:00.0 GPU1=02:00.0) = ['16', '16']
+vram_after_load_mb = ['16', '25602']
+growth_mb = [0, 25586]
+model_loaded_on = GPU1
+DEVICE_CHECK=OK
+healthy: 2026-11-19T04:57:46Z healthy after 100 s
+--- vllm_config.txt:
+tp=1 visible_gpu=GPU1 (PCI 02:00.0) (-e HIP_VISIBLE_DEVICES=0 -e ROCR_VISIBLE_DEVICES=1) maxlen=49152 max_num_batched_tokens=8192 mtp=0 kv_cache_dtype=auto
+--- boot log lines (speculative/attention/backend/kv/quant):
+(APIServer pid=1) INFO 11-19 04:56:40 [api_utils.py:286] non-default args: {'model_tag': '/model', 'enable_prompt_tokens_details': True, 'host': 'localhost', 'port': 8300, 'model': '/model', 'dtype': 'float16', 'max_model_len': 49152, 'quantization': 'gptq', '
+(APIServer pid=1) INFO 11-19 04:56:41 [model.py:974] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(APIServer pid=1) INFO 11-19 04:56:42 [compilation.py:331] Enabled custom fusions: norm_quant
+(EngineCore pid=67) INFO 11-19 04:56:52 [core.py:130] Initializing a V1 LLM engine (v0.31.0+rdna) with config: model='/model', speculative_config=None, tokenizer='/model', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, 
+(EngineCore pid=67) INFO 11-19 04:57:00 [model_runner.py:466] Model loading took 19.02 GiB memory and 6.583137 seconds
+(EngineCore pid=67) INFO 11-19 04:57:00 [utils.py:343] Using LBHNC KV cache layout.
+(EngineCore pid=67) INFO 11-19 04:57:39 [gpu_worker.py:817] Available KV cache memory: 4.8 GiB
+(EngineCore pid=67) INFO 11-19 04:57:39 [gpu_worker.py:832] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.8952 without CUDA graph memory profiling. To mai
+(EngineCore pid=67) INFO 11-19 04:57:39 [kv_cache_utils.py:2464] GPU KV cache size: 71,234 tokens, Maximum concurrency for 49,152 tokens per request: 1.45x
+(EngineCore pid=67) INFO 11-19 04:57:42 [gpu_worker.py:1080] Free memory on device (29.96/29.98 GiB) on startup. Desired GPU memory utilization is (0.92, 27.59 GiB). Actual usage is 19.62 GiB for consumed memory (weights + non-torch), 3.16 GiB for peak activat
+(EngineCore pid=67) INFO 11-19 04:57:43 [core.py:377] init engine (profile, create kv cache, warmup model) took 42.31 s (compilation: 21.56 s)
+(EngineCore pid=67) INFO 11-19 04:57:43 [kv_cache_utils.py:772] kv cache group sizes [784, 784, 784, 784]
+(EngineCore pid=67) INFO 11-19 04:57:43 [compilation.py:331] Enabled custom fusions: norm_quant

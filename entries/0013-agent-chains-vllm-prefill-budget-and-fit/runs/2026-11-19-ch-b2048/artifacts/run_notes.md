@@ -1,0 +1,31 @@
+# Run ch-b2048
+
+- started: 2026-11-19T02:56:28Z  cap: 70 min (2 x 35 min estimate)  deadline: 2026-11-19T12:00:00Z
+- config: llama.cpp HIP (llama.cpp-quality, sha256 pinned) GPU1 mtp=3 -np 4 -c 196608 -b 2048 -ub 512 -ctk/-ctv q8_0 alias=local-qwen-27b model=$MODEL_DIR/qwen38-27b/Qwen3.8-27B-UD-Q4_K_XL.gguf
+- planned cells: warmup agentic_chains
+- GPU performance level is left as found; the value is in env_capture.txt
+
+- healthy: 2026-11-19T02:56:41Z healthy after 12.1 s; model_loaded_on = GPU1 DEVICE_CHECK=OK 
+
+## What the server log and the result rows show (counts, not the request)
+- server.log: 'adding speculative implementation draft-mtp' lines=1; 'creating MTP draft context' lines=1; 'speculative decoding context initialized' lines=1; MTP error lines=0
+- MTP created (derived from the log lines above): yes
+- last server statistics line: 28.34.028.461 I spec common_specu: statistics        draft-mtp: #calls(b,g,a) =   97   4629  14468, #gen drafts =  14468, #acc drafts = 12240, #gen tokens =  43375, #acc tokens = 29450, #mean acc len = 3.04, #acc rate/pos = (0.846, 0.668, 0.522), dur(b,g,a) = 0.950, 93998.358, 34.591 ms
+- drafted / accepted tokens from the server log (llama: last cumulative statistics line; vLLM: sum of the SpecDecoding lines, includes warm-up and primer requests): drafted=43375 accepted=29450
+- result rows (cells/*/bench.jsonl): 96 rows, 96 with draft_n > 0 (agentic_chains 96/96)
+
+## Memory record (amdgpu sysfs mem_info_vram_used / mem_info_gtt_used per card, MiB, PCI order; read before launch and every 30 s; no pass/fail rule, no effect on the status)
+- VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27434]
+- GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[18, 12]
+- sampler: 57 samples (56 healthy), coverage 2..1695 s of 1714 s, max gap 31 s
+memory record: complete
+
+## Kernel GPU events (kernel_events.txt: ring timeouts, resets, wedged, device lost; wall time from journald is APPROXIMATE)
+- 0
+0 event line(s); baseline dmesg_ts=878442.179388 epoch=1795056988.334818422 written_utc=2026-11-19T02:56:28Z
+
+## Outcome (2026-11-19T03:25:25Z)
+status: ok
+reason: all 1 cells complete with valid rows: agentic_chains; MTP verified from the log: drafted=43375 accepted=29450; kernel GPU events: none
+cells:
+  agentic_chains ENGINE=llama rc=0 seeds_done=[0 1] of [0 1]

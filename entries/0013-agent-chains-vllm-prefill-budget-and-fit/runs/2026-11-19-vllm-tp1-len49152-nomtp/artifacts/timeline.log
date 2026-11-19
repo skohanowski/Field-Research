@@ -1,0 +1,7 @@
+2026-11-19T04:56:06Z run start label=vllm-tp1-len49152-nomtp cap_epoch=1795066566
+2026-11-19T04:56:10Z run_vllm.sh rc=0
+2026-11-19T04:57:46Z poll_vllm.sh rc=0
+2026-11-19T04:57:48Z cell single12k_cold start
+2026-11-19T05:00:33Z cell single12k_cold rc=0
+2026-11-19T05:00:58Z stop_vllm.sh rc=0
+2026-11-19T05:00:58Z run end outcome=ok (script rc=0)

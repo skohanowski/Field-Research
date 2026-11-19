@@ -1,0 +1,1 @@
+tp=1 visible_gpu=PCI 02:00.0 (ROCR_VISIBLE_DEVICES=1 HIP_VISIBLE_DEVICES=0) maxlen=131072 mtp=2 kv_cache_dtype=auto

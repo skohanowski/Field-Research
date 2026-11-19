@@ -1,0 +1,1 @@
+tp=2 visible_gpu=GPU0+GPU1 (PCI 01:00.0 + 02:00.0) (-e HIP_VISIBLE_DEVICES=0,1 -e ROCR_VISIBLE_DEVICES=0,1) maxlen=131072 max_num_batched_tokens=2048 mtp=2 kv_cache_dtype=auto

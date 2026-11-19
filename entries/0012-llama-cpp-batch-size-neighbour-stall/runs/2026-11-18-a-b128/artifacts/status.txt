@@ -1,0 +1,4 @@
+status: partial
+reason: cells with missing/invalid rows (e.g. an interference row marked window_partial, see PLAN.md section 5): interference_2x40k; cells complete: single12k_cold single12k_warm x4_warm; kernel GPU events: none
+label: a-b128
+written_utc: 2026-11-19T00:13:01Z

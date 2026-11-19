@@ -1,0 +1,14 @@
+(APIServer pid=1) INFO 11-19 04:41:38 [api_utils.py:286] non-default args: {'model_tag': '/model', 'enable_prompt_tokens_details': True, 'host': 'localhost', 'port': 8300, 'model': '/model', 'dtype': 'float16', 'max_model_len': 49152, 'quantization': 'gptq', 'served_model_name': ['local-qwen-3.8-27b'], 'attention_backend': 'RDNA_ATTN', 'enable_prefix_caching': True, 'language_model_only': True, 's
+(APIServer pid=1) WARNING 11-19 04:41:40 [vllm.py:2380] max_num_scheduled_tokens is set to 2048 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+(EngineCore pid=67) INFO 11-19 04:42:00 [model_runner.py:466] Model loading took 20.98 GiB memory and 8.154785 seconds
+(EngineCore pid=67) INFO 11-19 04:42:22 [monitor.py:53] torch.compile took 20.70 s in total
+(EngineCore pid=67) INFO 11-19 04:42:31 [monitor.py:53] torch.compile took 4.86 s in total
+
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL):  50%|█████     | 1/2 [00:00<00:00,  4.91it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00,  5.64it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00,  5.51it/s]
+(EngineCore pid=67) INFO 11-19 04:42:35 [gpu_worker.py:817] Available KV cache memory: 2.26 GiB
+(EngineCore pid=67) INFO 11-19 04:42:35 [gpu_worker.py:832] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.8816 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9584. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE
+(EngineCore pid=67) ERROR 11-19 04:42:35 [core.py:1472] ValueError: To serve at least one request with the model's max seq len (49152), (3.84 GiB KV cache is needed, which is larger than the available KV cache memory (2.2 GiB). Based on the available memory, the estimated maximum model length is 24000. Try increasing `gpu_memory_utilization` (which also controls CPU memory on the CPU backend) or d
+ValueError: To serve at least one request with the model's max seq len (49152), (3.84 GiB KV cache is needed, which is larger than the available KV cache memory (2.2 GiB). Based on the available memory, the estimated maximum model length is 24000. Try increasing `gpu_memory_utilization` (which also controls CPU memory on the CPU backend) or decreasing `max_model_len` when initializing the engine. 

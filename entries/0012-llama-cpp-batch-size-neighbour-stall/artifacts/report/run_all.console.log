@@ -1,0 +1,24 @@
+2026-11-18T23:03:22Z starting a-b2048 (run_a_b2048.sh) cap 60 min
+2026-11-18T23:20:00Z a-b2048 -> ok: all 4 cells complete with valid rows: single12k_cold single12k_warm x4_warm interference_2x40k; MTP verified from the log: drafted=12270 accepted=7076; kernel GPU events: none
+2026-11-18T23:20:00Z a-b2048 - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27282] memory record: complete 
+2026-11-18T23:20:00Z starting a-b512 (run_a_b512.sh) cap 60 min
+2026-11-18T23:36:35Z a-b512 -> ok: all 4 cells complete with valid rows: single12k_cold single12k_warm x4_warm interference_2x40k; MTP verified from the log: drafted=12522 accepted=7277; kernel GPU events: none
+2026-11-18T23:36:35Z a-b512 - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27281] memory record: complete 
+2026-11-18T23:36:35Z starting a-b256 (run_a_b256.sh) cap 60 min
+2026-11-18T23:53:51Z a-b256 -> ok: all 4 cells complete with valid rows: single12k_cold single12k_warm x4_warm interference_2x40k; MTP verified from the log: drafted=12292 accepted=7148; kernel GPU events: none
+2026-11-18T23:53:51Z a-b256 - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27040] memory record: complete 
+2026-11-18T23:53:51Z starting a-b128 (run_a_b128.sh) cap 60 min
+2026-11-19T00:13:01Z a-b128 -> partial: cells with missing/invalid rows (e.g. an interference row marked window_partial, see PLAN.md section 5): interference_2x40k; cells complete: single12k_cold single12k_warm x4_warm; kernel GPU events: none
+2026-11-19T00:13:01Z a-b128 - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27226] memory record: complete 
+2026-11-19T00:13:01Z starting vllm-tp1 (run_vllm_tp1.sh --label vllm-tp1) cap 100 min
+2026-11-19T00:23:46Z vllm-tp1 -> failed: DOES NOT FIT at max-model-len 131072: (EngineCore pid=67) ERROR 11-19 00:23:16 [core.py:1472] ValueError: To serve at least one request with the model's max seq len (131072), (9.13 GiB KV cache is needed, which is larger than the available KV cache memory (1.58 GiB). Based on the available memory, the estimated maximum model length is 1; container died or run aborted during boot (poll exit 1): ValueError: To serve at least one request with the model's max seq len (131072), (9.13 GiB KV cache is needed, which is larger than the available KV cache memory (1.58 GiB). Based on the available memory
+2026-11-19T00:23:46Z vllm-tp1 - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 28169] memory record: incomplete (21 samples but none taken while the server was healthy) 
+2026-11-19T00:23:47Z vllm-tp1-ctx49152: waiting 255s for the 900 s spacing
+2026-11-19T00:24:47Z vllm-tp1-ctx49152: waiting 195s for the 900 s spacing
+2026-11-19T00:25:47Z vllm-tp1-ctx49152: waiting 135s for the 900 s spacing
+2026-11-19T00:26:47Z vllm-tp1-ctx49152: waiting 75s for the 900 s spacing
+2026-11-19T00:27:47Z vllm-tp1-ctx49152: waiting 15s for the 900 s spacing
+2026-11-19T00:28:02Z starting vllm-tp1-ctx49152 (run_vllm_tp1.sh --label vllm-tp1-ctx49152) cap 100 min
+2026-11-19T00:30:15Z vllm-tp1-ctx49152 -> failed: DOES NOT FIT at max-model-len 49152: (EngineCore pid=67) ERROR 11-19 00:29:46 [core.py:1472] ValueError: To serve at least one request with the model's max seq len (49152), (3.84 GiB KV cache is needed, which is larger than the available KV cache memory (2.0 GiB). Based on the available memory, the estimated maximum model length is 208; container died or run aborted during boot (poll exit 1): ValueError: To serve at least one request with the model's max seq len (49152), (3.84 GiB KV cache is needed, which is larger than the available KV cache memory (2.0 GiB). Based on the available memory, t
+2026-11-19T00:30:15Z vllm-tp1-ctx49152 - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 24701] memory record: incomplete (4 samples but none taken while the server was healthy) 
+run_all finished 2026-11-19T00:30:15Z; see $RESULTS_NIGHT1/SUMMARY.md and $RESULTS_NIGHT1/SUMMARY_TABLE.txt

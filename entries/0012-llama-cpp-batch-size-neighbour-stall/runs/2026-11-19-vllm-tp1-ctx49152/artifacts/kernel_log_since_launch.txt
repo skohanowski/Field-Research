@@ -1,0 +1,1 @@
+# kernel_log_since_launch.txt captured 2026-11-19T00:30:15Z source=dmesg+journald (every kernel line newer than the baseline; format wall_utc|dmesg_ts|message; wall_utc is APPROXIMATE, best-effort)

@@ -1,0 +1,4 @@
+single12k_cold ENGINE=llama rc=0 seeds_done=[0 1 2] of [0 1 2]
+single12k_warm ENGINE=llama rc=0 seeds_done=[0 1 2 3] of [0 1 2 3]
+x4_warm ENGINE=llama rc=0 seeds_done=[0 1 2 3] of [0 1 2 3]
+interference_2x40k ENGINE=llama rc=0 seeds_done=[0 1] of [0 1]

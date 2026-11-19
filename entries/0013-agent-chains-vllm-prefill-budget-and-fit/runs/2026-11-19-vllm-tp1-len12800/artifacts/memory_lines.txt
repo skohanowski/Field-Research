@@ -1,0 +1,20 @@
+(APIServer pid=1) INFO 11-19 04:26:42 [api_utils.py:286] non-default args: {'model_tag': '/model', 'enable_prompt_tokens_details': True, 'host': 'localhost', 'port': 8300, 'model': '/model', 'dtype': 'float16', 'max_model_len': 12800, 'quantization': 'gptq', 'served_model_name': ['local-qwen-3.8-27b'], 'attention_backend': 'RDNA_ATTN', 'enable_prefix_caching': True, 'language_model_only': True, 's
+(APIServer pid=1) INFO 11-19 04:26:44 [scheduler.py:320] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(EngineCore pid=67) INFO 11-19 04:27:05 [model_runner.py:466] Model loading took 20.98 GiB memory and 8.018601 seconds
+(EngineCore pid=67) INFO 11-19 04:27:28 [monitor.py:53] torch.compile took 21.83 s in total
+(EngineCore pid=67) INFO 11-19 04:27:47 [monitor.py:53] torch.compile took 5.39 s in total
+
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL):  50%|█████     | 1/2 [00:00<00:00,  4.70it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00,  5.67it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00,  5.50it/s]
+(EngineCore pid=67) INFO 11-19 04:27:51 [gpu_worker.py:817] Available KV cache memory: 2.04 GiB
+(EngineCore pid=67) INFO 11-19 04:27:51 [gpu_worker.py:832] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.8816 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9584. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE
+(EngineCore pid=67) INFO 11-19 04:27:51 [kv_cache_utils.py:2464] GPU KV cache size: 17,828 tokens, Maximum concurrency for 12,800 tokens per request: 1.39x
+
+Capturing CUDA graphs (FULL):   0%|          | 0/4 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL):  25%|██▌       | 1/4 [00:00<00:00,  6.51it/s]
+Capturing CUDA graphs (FULL):  50%|█████     | 2/4 [00:00<00:00,  6.37it/s]
+Capturing CUDA graphs (FULL):  75%|███████▌  | 3/4 [00:00<00:00,  6.88it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 4/4 
+(EngineCore pid=67) INFO 11-19 04:27:56 [gpu_worker.py:1080] Free memory on device (29.96/29.98 GiB) on startup. Desired GPU memory utilization is (0.92, 27.59 GiB). Actual usage is 21.85 GiB for consumed memory (weights + non-torch), 3.7 GiB for peak activation, and 0.47 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=1529237832` (1.42 GiB) to fit into requ

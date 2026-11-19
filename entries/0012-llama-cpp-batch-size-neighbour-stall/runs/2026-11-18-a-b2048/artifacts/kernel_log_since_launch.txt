@@ -1,0 +1,2 @@
+# kernel_log_since_launch.txt captured 2026-11-18T23:20:00Z source=dmesg+journald (every kernel line newer than the baseline; format wall_utc|dmesg_ts|message; wall_utc is APPROXIMATE, best-effort)
+2026-11-18T23:03:40.728Z|873730.663611|workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND

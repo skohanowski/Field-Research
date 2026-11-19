@@ -1,0 +1,122 @@
+Contention tests (2026-11-19): figures per run (read-only over the raw rows; NO verdict is drawn here)
+root: $RESULTS_NIGHT2
+====================================================================================================
+RUN ch-b2048
+  status.txt: status: ok | reason: all 1 cells complete with valid rows: agentic_chains; MTP verified from the log: drafted=43375 accepted=29450; kernel GPU events: none
+  batch.txt: batch=2048 ubatch=512
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27434]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[18, 12]
+  memory record: complete
+  -- agentic_chains: 96 row(s)
+     seed 0: 48 row(s), 48 ok; plan 6fde00da6257ec0c
+       cold_first (turn 1, cold)                  n=4 ok=4 | first token s 41.51 (39.12 to 41.64, n=4) | prefill tokens 16012.50 (15943.00 to 16206.00, n=4) | cached tokens 0.00 (0.00 to 0.00, n=4) | cached fraction 0.00 (0.00 to 0.00, n=4)
+                                                    neighbours decoding during the prefill: 6 entries over 3 rows | their decode t/s 0.73 (0.36 to 0.80, n=6) | their longest gap s 5.57 (5.54 to 5.63, n=6) (max 5.6)
+       cached_delta (cached prefix + delta)       n=42 ok=42 | first token s 5.02 (2.08 to 35.84, n=42) | prefill tokens 1179.50 (165.00 to 10726.00, n=42) | cached tokens 22490.00 (15939.00 to 39574.00, n=42) | cached fraction 0.95 (0.66 to 1.00, n=42)
+                                                    neighbours decoding during the prefill: 118 entries over 41 rows | their decode t/s 2.66 (0.61 to 7.13, n=118) | their longest gap s 2.04 (0.80 to 7.10, n=118) (max 7.1)
+       cached_delta with the LARGE tool result    n=1 ok=1 | first token s 27.30 (27.30 to 27.30, n=1) | prefill tokens 8009.00 (8009.00 to 8009.00, n=1) | cached tokens 26310.00 (26310.00 to 26310.00, n=1) | cached fraction 0.77 (0.77 to 0.77, n=1)
+                                                    neighbours decoding during the prefill: 3 entries over 1 rows | their decode t/s 0.88 (0.84 to 1.03, n=3) | their longest gap s 6.65 (6.65 to 6.66, n=3) (max 6.7)
+       cache_miss_compaction (prefix rewritten)   n=1 ok=1 | first token s 51.42 (51.42 to 51.42, n=1) | prefill tokens 19270.00 (19270.00 to 19270.00, n=1) | cached tokens 0.00 (0.00 to 0.00, n=1) | cached fraction 0.00 (0.00 to 0.00, n=1)
+                                                    neighbours decoding during the prefill: 3 entries over 1 rows | their decode t/s 0.78 (0.77 to 0.84, n=3) | their longest gap s 5.72 (5.71 to 5.72, n=3) (max 5.7)
+     seed 1: 48 row(s), 48 ok; plan 146fbdd7b8d32164
+       cold_first (turn 1, cold)                  n=4 ok=4 | first token s 40.84 (39.49 to 41.58, n=4) | prefill tokens 15948.50 (15773.00 to 16063.00, n=4) | cached tokens 0.00 (0.00 to 0.00, n=4) | cached fraction 0.00 (0.00 to 0.00, n=4)
+                                                    neighbours decoding during the prefill: 6 entries over 3 rows | their decode t/s 0.68 (0.61 to 0.94, n=6) | their longest gap s 5.50 (5.48 to 5.50, n=6) (max 5.5)
+       cached_delta (cached prefix + delta)       n=42 ok=42 | first token s 4.53 (1.28 to 20.72, n=42) | prefill tokens 891.50 (181.00 to 6323.00, n=42) | cached tokens 24014.00 (15769.00 to 36492.00, n=42) | cached fraction 0.96 (0.72 to 0.99, n=42)
+                                                    neighbours decoding during the prefill: 99 entries over 38 rows | their decode t/s 2.59 (0.28 to 6.85, n=99) | their longest gap s 1.76 (0.76 to 6.22, n=99) (max 6.2)
+       cached_delta with the LARGE tool result    n=1 ok=1 | first token s 28.09 (28.09 to 28.09, n=1) | prefill tokens 8448.00 (8448.00 to 8448.00, n=1) | cached tokens 22693.00 (22693.00 to 22693.00, n=1) | cached fraction 0.73 (0.73 to 0.73, n=1)
+                                                    neighbours decoding during the prefill: 3 entries over 1 rows | their decode t/s 0.68 (0.61 to 0.68, n=3) | their longest gap s 6.50 (6.50 to 6.50, n=3) (max 6.5)
+       cache_miss_compaction (prefix rewritten)   n=1 ok=1 | first token s 54.61 (54.61 to 54.61, n=1) | prefill tokens 19834.00 (19834.00 to 19834.00, n=1) | cached tokens 0.00 (0.00 to 0.00, n=1) | cached fraction 0.00 (0.00 to 0.00, n=1)
+                                                    neighbours decoding during the prefill: 3 entries over 1 rows | their decode t/s 0.55 (0.48 to 0.73, n=3) | their longest gap s 5.72 (5.72 to 5.72, n=3) (max 5.7)
+====================================================================================================
+RUN ch-b512
+  status.txt: status: ok | reason: all 1 cells complete with valid rows: agentic_chains; MTP verified from the log: drafted=44565 accepted=30524; kernel GPU events: none
+  batch.txt: batch=512 ubatch=512
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27481]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[18, 12]
+  memory record: complete
+  -- agentic_chains: 96 row(s)
+     seed 0: 48 row(s), 48 ok; plan 6fde00da6257ec0c
+       cold_first (turn 1, cold)                  n=4 ok=4 | first token s 45.29 (39.33 to 47.17, n=4) | prefill tokens 16012.50 (15943.00 to 16206.00, n=4) | cached tokens 0.00 (0.00 to 0.00, n=4) | cached fraction 0.00 (0.00 to 0.00, n=4)
+                                                    neighbours decoding during the prefill: 6 entries over 3 rows | their decode t/s 2.07 (1.60 to 2.52, n=6) | their longest gap s 1.54 (1.49 to 1.71, n=6) (max 1.7)
+       cached_delta (cached prefix + delta)       n=42 ok=42 | first token s 5.52 (1.84 to 39.01, n=42) | prefill tokens 1198.00 (144.00 to 10499.00, n=42) | cached tokens 22480.00 (15939.00 to 39511.00, n=42) | cached fraction 0.95 (0.66 to 1.00, n=42)
+                                                    neighbours decoding during the prefill: 110 entries over 39 rows | their decode t/s 3.02 (0.87 to 8.26, n=110) | their longest gap s 1.69 (0.69 to 2.04, n=110) (max 2.0)
+       cached_delta with the LARGE tool result    n=1 ok=1 | first token s 30.76 (30.76 to 30.76, n=1) | prefill tokens 8004.00 (8004.00 to 8004.00, n=1) | cached tokens 26310.00 (26310.00 to 26310.00, n=1) | cached fraction 0.77 (0.77 to 0.77, n=1)
+                                                    neighbours decoding during the prefill: 3 entries over 1 rows | their decode t/s 1.50 (1.33 to 2.31, n=3) | their longest gap s 1.95 (1.94 to 1.95, n=3) (max 1.9)
+       cache_miss_compaction (prefix rewritten)   n=1 ok=1 | first token s 56.95 (56.95 to 56.95, n=1) | prefill tokens 19270.00 (19270.00 to 19270.00, n=1) | cached tokens 0.00 (0.00 to 0.00, n=1) | cached fraction 0.00 (0.00 to 0.00, n=1)
+                                                    neighbours decoding during the prefill: 3 entries over 1 rows | their decode t/s 2.14 (2.00 to 2.65, n=3) | their longest gap s 1.57 (1.57 to 1.57, n=3) (max 1.6)
+     seed 1: 48 row(s), 48 ok; plan 146fbdd7b8d32164
+       cold_first (turn 1, cold)                  n=4 ok=4 | first token s 44.29 (39.46 to 46.14, n=4) | prefill tokens 15948.50 (15773.00 to 16063.00, n=4) | cached tokens 0.00 (0.00 to 0.00, n=4) | cached fraction 0.00 (0.00 to 0.00, n=4)
+                                                    neighbours decoding during the prefill: 6 entries over 3 rows | their decode t/s 2.23 (1.97 to 2.77, n=6) | their longest gap s 1.55 (1.55 to 1.57, n=6) (max 1.6)
+       cached_delta (cached prefix + delta)       n=42 ok=42 | first token s 4.22 (1.25 to 22.53, n=42) | prefill tokens 966.00 (181.00 to 6323.00, n=42) | cached tokens 24022.00 (15769.00 to 35933.00, n=42) | cached fraction 0.96 (0.72 to 0.99, n=42)
+                                                    neighbours decoding during the prefill: 97 entries over 37 rows | their decode t/s 3.04 (1.58 to 7.67, n=97) | their longest gap s 1.66 (0.76 to 2.06, n=97) (max 2.1)
+       cached_delta with the LARGE tool result    n=1 ok=1 | first token s 31.58 (31.58 to 31.58, n=1) | prefill tokens 8431.00 (8431.00 to 8431.00, n=1) | cached tokens 22694.00 (22694.00 to 22694.00, n=1) | cached fraction 0.73 (0.73 to 0.73, n=1)
+                                                    neighbours decoding during the prefill: 3 entries over 1 rows | their decode t/s 1.65 (1.46 to 1.93, n=3) | their longest gap s 1.93 (1.93 to 1.93, n=3) (max 1.9)
+       cache_miss_compaction (prefix rewritten)   n=1 ok=1 | first token s 59.30 (59.30 to 59.30, n=1) | prefill tokens 19834.00 (19834.00 to 19834.00, n=1) | cached tokens 0.00 (0.00 to 0.00, n=1) | cached fraction 0.00 (0.00 to 0.00, n=1)
+                                                    neighbours decoding during the prefill: 3 entries over 1 rows | their decode t/s 1.94 (1.65 to 2.31, n=3) | their longest gap s 1.64 (1.64 to 1.64, n=3) (max 1.6)
+====================================================================================================
+RUN vllm-tp2-mnbt8192
+  status.txt: status: ok | reason: all 1 cells complete with valid rows: interference_2x40k; MTP verified from the log: drafted=5104 accepted=3406; kernel GPU events: none
+  vllm_config.txt: tp=2 visible_gpu=GPU0+GPU1 (PCI 01:00.0 + 02:00.0) (-e HIP_VISIBLE_DEVICES=0,1 -e ROCR_VISIBLE_DEVICES=0,1) maxlen=131072 max_num_batched_tokens=8192 mtp=2 kv_cache_dtype=auto
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[29386, 29386]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[29, 12]
+  memory record: complete
+  -- interference_2x40k: 4 row(s)
+     seed 0 stream 0 (already decoding) [ok]: neighbour-prefill window decode 0.24 t/s (18.7 tokens in 76.3 s of a 76.3 s prefill, coverage 1.00), longest gap between its chunks in the window 19.88 s | own first token 75.4 s, own prefill n/a t/s | whole reply decode 11.47 t/s, 1500 tokens
+     seed 0 stream 1 (long prompt beside it) [ok]: first token 76.3 s | prefill n/a t/s, None prompt tokens | decode afterwards 26.30 t/s
+     seed 1 stream 0 (already decoding) [ok]: neighbour-prefill window decode 0.26 t/s (19.6 tokens in 76.0 s of a 76.0 s prefill, coverage 1.00), longest gap between its chunks in the window 19.89 s | own first token 75.5 s, own prefill n/a t/s | whole reply decode 11.73 t/s, 1500 tokens
+     seed 1 stream 1 (long prompt beside it) [ok]: first token 76.0 s | prefill n/a t/s, None prompt tokens | decode afterwards 27.44 t/s
+====================================================================================================
+RUN vllm-tp2-mnbt2048
+  status.txt: status: ok | reason: all 1 cells complete with valid rows: interference_2x40k; MTP verified from the log: drafted=5106 accepted=3298; kernel GPU events: none
+  vllm_config.txt: tp=2 visible_gpu=GPU0+GPU1 (PCI 01:00.0 + 02:00.0) (-e HIP_VISIBLE_DEVICES=0,1 -e ROCR_VISIBLE_DEVICES=0,1) maxlen=131072 max_num_batched_tokens=2048 mtp=2 kv_cache_dtype=auto
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[27537, 27537]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[29, 12]
+  memory record: complete
+  -- interference_2x40k: 4 row(s)
+     seed 0 stream 0 (already decoding) [ok]: neighbour-prefill window decode 0.83 t/s (65.8 tokens in 79.0 s of a 79.0 s prefill, coverage 1.00), longest gap between its chunks in the window 4.68 s | own first token 77.8 s, own prefill n/a t/s | whole reply decode 11.75 t/s, 1500 tokens
+     seed 0 stream 1 (long prompt beside it) [ok]: first token 79.0 s | prefill n/a t/s, None prompt tokens | decode afterwards 25.78 t/s
+     seed 1 stream 0 (already decoding) [ok]: neighbour-prefill window decode 0.78 t/s (61.9 tokens in 79.0 s of a 79.0 s prefill, coverage 1.00), longest gap between its chunks in the window 4.69 s | own first token 78.0 s, own prefill n/a t/s | whole reply decode 11.45 t/s, 1500 tokens
+     seed 1 stream 1 (long prompt beside it) [ok]: first token 79.0 s | prefill n/a t/s, None prompt tokens | decode afterwards 26.23 t/s
+====================================================================================================
+RUN vllm-tp1-len12800
+  status.txt: status: ok | reason: all 1 cells complete with valid rows: single12k_cold; MTP verified from the log: drafted=992 accepted=687; kernel GPU events: none
+  vllm_config.txt: tp=1 visible_gpu=GPU1 (PCI 02:00.0) (-e HIP_VISIBLE_DEVICES=0 -e ROCR_VISIBLE_DEVICES=1) maxlen=12800 max_num_batched_tokens=8192 mtp=2 kv_cache_dtype=auto
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27448]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[22, 12]
+  memory record: complete
+  -- single12k_cold: 3 row(s)
+     first token s  28.70 (28.63 to 28.74, n=3)
+     decode t/s     29.08 (28.71 to 29.75, n=3)
+     prefill t/s    n/a
+====================================================================================================
+RUN vllm-tp1-len49152-mnbt2048
+  status.txt: status: failed | reason: DOES NOT FIT at max-model-len 49152: (EngineCore pid=67) ERROR 11-19 04:42:35 [core.py:1472] ValueError: To serve at least one request with the model's max seq len (49152), (3.84 GiB KV cache is needed, which is larger than the available KV cache memory (2.2 GiB). Based on the available memory, the estimated maximum model length is 240; container died or run aborted during boot (poll exit 1): ValueError: To serve at least one request with the model's max seq len (49152), (3.84 GiB KV cache is needed, which is larger than the available KV cache memory (2.2 GiB). Based on the available memory, t
+  vllm_config.txt: tp=1 visible_gpu=GPU1 (PCI 02:00.0) (-e HIP_VISIBLE_DEVICES=0 -e ROCR_VISIBLE_DEVICES=1) maxlen=49152 max_num_batched_tokens=2048 mtp=2 kv_cache_dtype=auto
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 21769]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[22, 12]
+  memory record: incomplete (3 samples but none taken while the server was healthy)
+====================================================================================================
+RUN vllm-tp1-len49152-nomtp
+  status.txt: status: ok | reason: all 1 cells complete with valid rows: single12k_cold; MTP absent verified from the log (speculative_config=None); kernel GPU events: none
+  vllm_config.txt: tp=1 visible_gpu=GPU1 (PCI 02:00.0) (-e HIP_VISIBLE_DEVICES=0 -e ROCR_VISIBLE_DEVICES=1) maxlen=49152 max_num_batched_tokens=8192 mtp=0 kv_cache_dtype=auto
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27978]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[22, 12]
+  memory record: complete
+  -- single12k_cold: 3 row(s)
+     first token s  28.09 (28.00 to 28.09, n=3)
+     decode t/s     17.40 (17.38 to 17.40, n=3)
+     prefill t/s    n/a
+====================================================================================================
+RUN kvf16-b2048
+  status.txt: status: failed | reason: DOES NOT FIT (allocation failure in the server log: 0.08.188.698 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 2394.00 MiB on device 0: cudaMalloc failed: out of memory); server died during load (wait exit 14): 0.08.198.528 E srv load_model: failed to create_context with model '$MODEL_DIR/qwen38-27b/Qwen3.8-27B-UD-Q4_K_XL.gguf' 0.08.198.531 I srv operator(): operator(): cleaning up before exit... 0.08.200.611 E srv server_run_i: exiting due to model loading error; kernel GPU events: none
+  batch.txt: batch=2048 ubatch=512
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 16]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[16, 12]
+  memory record: incomplete (1 samples but none taken while the server was healthy)

@@ -1,0 +1,6 @@
+vram_mb_sysfs=16 16
+gtt_mb_sysfs=12 12
+vram_total_mb_sysfs=30704 30704
+gtt_total_mb_sysfs=23796 23796
+power_w_publisher=12 15
+vram.sh(amd-smi): 16 16 12 15

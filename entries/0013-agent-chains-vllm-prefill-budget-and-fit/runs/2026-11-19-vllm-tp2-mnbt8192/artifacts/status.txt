@@ -1,0 +1,4 @@
+status: ok
+reason: all 1 cells complete with valid rows: interference_2x40k; MTP verified from the log: drafted=5104 accepted=3406; kernel GPU events: none
+label: vllm-tp2-mnbt8192
+written_utc: 2026-11-19T04:05:23Z

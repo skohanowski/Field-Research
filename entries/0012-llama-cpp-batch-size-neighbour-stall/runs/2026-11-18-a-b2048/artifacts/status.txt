@@ -1,0 +1,4 @@
+status: ok
+reason: all 4 cells complete with valid rows: single12k_cold single12k_warm x4_warm interference_2x40k; MTP verified from the log: drafted=12270 accepted=7076; kernel GPU events: none
+label: a-b2048
+written_utc: 2026-11-18T23:20:00Z

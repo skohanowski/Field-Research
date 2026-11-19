@@ -1,0 +1,9 @@
+t=04:56:10 el_s=3 health=000 rss_kb=na memavail_kb=43437248 vram_mb_sysfs="16 16" gtt_mb_sysfs="12 12" power_w="14 13" kev=0
+t=04:56:40 el_s=34 health=000 rss_kb=na memavail_kb=42811480 vram_mb_sysfs="16 16" gtt_mb_sysfs="16 12" power_w="10 11" kev=0
+t=04:57:11 el_s=64 health=000 rss_kb=na memavail_kb=41263380 vram_mb_sysfs="16 19749" gtt_mb_sysfs="22 12" power_w="6 7" kev=0
+t=04:57:41 el_s=94 health=000 rss_kb=na memavail_kb=40679048 vram_mb_sysfs="16 25569" gtt_mb_sysfs="22 12" power_w="6 39" kev=0
+t=04:58:11 el_s=124 health=200 rss_kb=na memavail_kb=40495260 vram_mb_sysfs="16 27978" gtt_mb_sysfs="22 12" power_w="7 220" kev=0
+t=04:58:41 el_s=155 health=200 rss_kb=na memavail_kb=40512820 vram_mb_sysfs="16 27978" gtt_mb_sysfs="22 12" power_w="6 178" kev=0
+t=04:59:12 el_s=185 health=200 rss_kb=na memavail_kb=40514664 vram_mb_sysfs="16 27978" gtt_mb_sysfs="22 12" power_w="7 231" kev=0
+t=04:59:42 el_s=215 health=200 rss_kb=na memavail_kb=40520292 vram_mb_sysfs="16 27978" gtt_mb_sysfs="22 12" power_w="7 250" kev=0
+t=05:00:12 el_s=245 health=200 rss_kb=na memavail_kb=40485904 vram_mb_sysfs="16 27978" gtt_mb_sysfs="22 12" power_w="7 180" kev=0

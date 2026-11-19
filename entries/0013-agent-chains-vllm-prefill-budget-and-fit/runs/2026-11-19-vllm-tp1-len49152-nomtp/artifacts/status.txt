@@ -1,0 +1,4 @@
+status: ok
+reason: all 1 cells complete with valid rows: single12k_cold; MTP absent verified from the log (speculative_config=None); kernel GPU events: none
+label: vllm-tp1-len49152-nomtp
+written_utc: 2026-11-19T05:00:58Z

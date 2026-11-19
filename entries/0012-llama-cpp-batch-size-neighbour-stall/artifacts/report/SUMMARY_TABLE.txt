@@ -1,0 +1,123 @@
+Contention tests: figures per run (read-only over the raw rows; NO verdict is drawn here)
+root: $RESULTS_NIGHT1
+====================================================================================================
+RUN a-b2048
+  status.txt: status: ok | reason: all 4 cells complete with valid rows: single12k_cold single12k_warm x4_warm interference_2x40k; MTP verified from the log: drafted=12270 accepted=7076; kernel GPU events: none
+  batch.txt: batch=2048 ubatch=512
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27282]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[18, 12]
+  memory record: complete
+  -- single12k_cold: 3 row(s)
+     first token s  29.00 (28.70 to 29.17, n=3)
+     decode t/s     34.80 (34.06 to 35.21, n=3)
+     prefill t/s    416.52 (413.91 to 420.87, n=3)
+  -- single12k_warm: 4 row(s)
+     first token s  1.53 (1.53 to 1.53, n=3)
+     decode t/s     32.52 (31.57 to 33.48, n=3)
+     prefill t/s    342.94 (342.44 to 343.86, n=3)
+  -- x4_warm: 16 row(s)
+     seed 1: aggregate 50.70 t/s | first token per stream ['3.1', '6.4', '6.0', '6.4'] | decode per stream ['14.4', '17.0', '17.5', '20.4'] | call wall 28.8 s
+     seed 2: aggregate 51.69 t/s | first token per stream ['6.2', '6.2', '6.2', '5.9'] | decode per stream ['17.2', '17.0', '16.7', '19.5'] | call wall 30.2 s
+     seed 3: aggregate 40.95 t/s | first token per stream ['12.9', '14.6', '14.6', '14.9'] | decode per stream ['15.9', '16.1', '17.5', '20.1'] | call wall 37.5 s
+     pooled first token s 6.30 (3.07 to 14.89, n=12) ; pooled per-call aggregate 50.70 (40.95 to 51.69, n=3)
+  -- interference_2x40k: 4 row(s)
+     seed 0 stream 0 (already decoding) [ok]: neighbour-prefill window decode 0.50 t/s (58.1 tokens in 116.0 s of a 116.0 s prefill, coverage 1.00) | own first token 113.4 s, own prefill 356 t/s | whole reply decode 3.61 t/s, 514 tokens
+     seed 0 stream 1 (long prompt beside it) [ok]: first token 116.0 s | prefill 348 t/s, 40348 prompt tokens | decode afterwards 16.64 t/s
+     seed 1 stream 0 (already decoding) [ok]: neighbour-prefill window decode 0.54 t/s (62.1 tokens in 116.0 s of a 116.0 s prefill, coverage 1.00) | own first token 113.5 s, own prefill 356 t/s | whole reply decode 3.54 t/s, 532 tokens
+     seed 1 stream 1 (long prompt beside it) [ok]: first token 116.0 s | prefill 348 t/s, 40348 prompt tokens | decode afterwards 14.96 t/s
+====================================================================================================
+RUN a-b512
+  status.txt: status: ok | reason: all 4 cells complete with valid rows: single12k_cold single12k_warm x4_warm interference_2x40k; MTP verified from the log: drafted=12522 accepted=7277; kernel GPU events: none
+  batch.txt: batch=512 ubatch=512
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27281]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[18, 12]
+  memory record: complete
+  -- single12k_cold: 3 row(s)
+     first token s  29.02 (28.90 to 29.03, n=3)
+     decode t/s     34.06 (33.36 to 35.45, n=3)
+     prefill t/s    416.17 (415.99 to 418.08, n=3)
+  -- single12k_warm: 4 row(s)
+     first token s  1.53 (1.52 to 1.53, n=3)
+     decode t/s     34.25 (33.61 to 34.78, n=3)
+     prefill t/s    340.46 (338.74 to 341.18, n=3)
+  -- x4_warm: 16 row(s)
+     seed 1: aggregate 51.66 t/s | first token per stream ['3.3', '6.3', '6.6', '6.8'] | decode per stream ['15.2', '16.1', '17.4', '20.6'] | call wall 29.5 s
+     seed 2: aggregate 51.24 t/s | first token per stream ['6.6', '4.7', '3.2', '6.6'] | decode per stream ['16.6', '15.1', '14.8', '19.5'] | call wall 30.3 s
+     seed 3: aggregate 52.51 t/s | first token per stream ['6.4', '4.6', '2.9', '6.6'] | decode per stream ['17.4', '15.5', '15.1', '20.0'] | call wall 29.3 s
+     pooled first token s 6.32 (2.91 to 6.84, n=12) ; pooled per-call aggregate 51.66 (51.24 to 52.51, n=3)
+  -- interference_2x40k: 4 row(s)
+     seed 0 stream 0 (already decoding) [ok]: neighbour-prefill window decode 1.83 t/s (224.4 tokens in 122.7 s of a 122.7 s prefill, coverage 1.00) | own first token 113.7 s, own prefill 355 t/s | whole reply decode 3.98 t/s, 566 tokens
+     seed 0 stream 1 (long prompt beside it) [ok]: first token 122.7 s | prefill 329 t/s, 40348 prompt tokens | decode afterwards 18.26 t/s
+     seed 1 stream 0 (already decoding) [ok]: neighbour-prefill window decode 1.83 t/s (224.4 tokens in 122.7 s of a 122.7 s prefill, coverage 1.00) | own first token 113.7 s, own prefill 355 t/s | whole reply decode 3.67 t/s, 532 tokens
+     seed 1 stream 1 (long prompt beside it) [ok]: first token 122.7 s | prefill 329 t/s, 40348 prompt tokens | decode afterwards 14.74 t/s
+====================================================================================================
+RUN a-b256
+  status.txt: status: ok | reason: all 4 cells complete with valid rows: single12k_cold single12k_warm x4_warm interference_2x40k; MTP verified from the log: drafted=12292 accepted=7148; kernel GPU events: none
+  batch.txt: batch=256 ubatch=256
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27040]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[18, 12]
+  memory record: complete
+  -- single12k_cold: 3 row(s)
+     first token s  31.11 (30.97 to 31.13, n=3)
+     decode t/s     34.89 (34.28 to 35.62, n=3)
+     prefill t/s    388.11 (387.94 to 390.07, n=3)
+  -- single12k_warm: 4 row(s)
+     first token s  0.94 (0.93 to 0.94, n=3)
+     decode t/s     34.56 (34.42 to 34.97, n=3)
+     prefill t/s    280.84 (278.83 to 281.27, n=3)
+  -- x4_warm: 16 row(s)
+     seed 1: aggregate 58.40 t/s | first token per stream ['1.8', '4.4', '4.4', '2.9'] | decode per stream ['16.1', '17.0', '16.8', '19.1'] | call wall 25.1 s
+     seed 2: aggregate 56.67 t/s | first token per stream ['4.2', '4.8', '3.3', '2.2'] | decode per stream ['17.8', '16.8', '16.7', '18.1'] | call wall 27.2 s
+     seed 3: aggregate 55.39 t/s | first token per stream ['4.3', '3.1', '4.1', '3.1'] | decode per stream ['17.1', '15.5', '15.2', '19.5'] | call wall 26.4 s
+     pooled first token s 3.69 (1.80 to 4.81, n=12) ; pooled per-call aggregate 56.67 (55.39 to 58.40, n=3)
+  -- interference_2x40k: 4 row(s)
+     seed 0 stream 0 (already decoding) [ok]: neighbour-prefill window decode 3.29 t/s (456.9 tokens in 138.7 s of a 138.7 s prefill, coverage 1.00) | own first token 120.4 s, own prefill 335 t/s | whole reply decode 3.70 t/s, 530 tokens
+     seed 0 stream 1 (long prompt beside it) [ok]: first token 138.7 s | prefill 291 t/s, 40348 prompt tokens | decode afterwards 23.91 t/s
+     seed 1 stream 0 (already decoding) [ok]: neighbour-prefill window decode 3.26 t/s (452.8 tokens in 138.8 s of a 138.8 s prefill, coverage 1.00) | own first token 120.4 s, own prefill 335 t/s | whole reply decode 3.79 t/s, 555 tokens
+     seed 1 stream 1 (long prompt beside it) [ok]: first token 138.8 s | prefill 291 t/s, 40348 prompt tokens | decode afterwards 22.23 t/s
+====================================================================================================
+RUN a-b128
+  status.txt: status: partial | reason: cells with missing/invalid rows (e.g. an interference row marked window_partial, see PLAN.md section 5): interference_2x40k; cells complete: single12k_cold single12k_warm x4_warm; kernel GPU events: none
+  batch.txt: batch=128 ubatch=128
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27226]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[18, 12]
+  memory record: complete
+  -- single12k_cold: 3 row(s)
+     first token s  35.33 (35.29 to 35.35, n=3)
+     decode t/s     34.32 (33.37 to 35.63, n=3)
+     prefill t/s    341.76 (341.60 to 342.34, n=3)
+  -- single12k_warm: 4 row(s)
+     first token s  0.65 (0.65 to 0.65, n=3)
+     decode t/s     34.11 (34.06 to 34.24, n=3)
+     prefill t/s    202.64 (202.18 to 204.48, n=3)
+  -- x4_warm: 16 row(s)
+     seed 1: aggregate 56.18 t/s | first token per stream ['2.8', '1.4', '3.0', '2.1'] | decode per stream ['17.0', '15.5', '17.4', '18.9'] | call wall 26.0 s
+     seed 2: aggregate 57.70 t/s | first token per stream ['2.0', '2.9', '1.3', '2.9'] | decode per stream ['16.6', '16.3', '15.6', '19.2'] | call wall 27.3 s
+     seed 3: aggregate 50.05 t/s | first token per stream ['8.3', '6.9', '7.6', '8.5'] | decode per stream ['17.6', '15.9', '17.3', '19.8'] | call wall 30.8 s
+     pooled first token s 2.85 (1.33 to 8.51, n=12) ; pooled per-call aggregate 56.18 (50.05 to 57.70, n=3)
+  -- interference_2x40k: 4 row(s)
+     seed 0 stream 0 (already decoding) [window_partial]: neighbour-prefill window decode 5.53 t/s (531.0 tokens in 96.0 s of a 156.9 s prefill, coverage 0.61) | own first token 134.7 s, own prefill 300 t/s | whole reply decode 5.55 t/s, 533 tokens
+     seed 0 stream 1 (long prompt beside it) [ok]: first token 156.9 s | prefill 257 t/s, 40348 prompt tokens | decode afterwards 27.03 t/s
+     seed 1 stream 0 (already decoding) [window_partial]: neighbour-prefill window decode 5.60 t/s (553.0 tokens in 98.8 s of a 157.8 s prefill, coverage 0.63) | own first token 134.7 s, own prefill 300 t/s | whole reply decode 5.59 t/s, 555 tokens
+     seed 1 stream 1 (long prompt beside it) [ok]: first token 157.8 s | prefill 256 t/s, 40348 prompt tokens | decode afterwards 27.02 t/s
+     rows not ok: seed 0 stream 0 window_partial overlap window partial: window_s=96.0 coverage=0.61 (need window_s>=10, coverage>=0.9); seed 1 stream 0 window_partial overlap window partial: window_s=98.8 coverage=0.63 (need window_s>=10, coverage>=0.9)
+====================================================================================================
+RUN vllm-tp1
+  status.txt: status: failed | reason: DOES NOT FIT at max-model-len 131072: (EngineCore pid=67) ERROR 11-19 00:23:16 [core.py:1472] ValueError: To serve at least one request with the model's max seq len (131072), (9.13 GiB KV cache is needed, which is larger than the available KV cache memory (1.58 GiB). Based on the available memory, the estimated maximum model length is 1; container died or run aborted during boot (poll exit 1): ValueError: To serve at least one request with the model's max seq len (131072), (9.13 GiB KV cache is needed, which is larger than the available KV cache memory (1.58 GiB). Based on the available memory
+  vllm_config.txt: tp=1 visible_gpu=PCI 02:00.0 (ROCR_VISIBLE_DEVICES=1 HIP_VISIBLE_DEVICES=0) maxlen=131072 mtp=2 kv_cache_dtype=auto
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 28169]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[22, 12]
+  memory record: incomplete (21 samples but none taken while the server was healthy)
+====================================================================================================
+RUN vllm-tp1-ctx49152
+  status.txt: status: failed | reason: DOES NOT FIT at max-model-len 49152: (EngineCore pid=67) ERROR 11-19 00:29:46 [core.py:1472] ValueError: To serve at least one request with the model's max seq len (49152), (3.84 GiB KV cache is needed, which is larger than the available KV cache memory (2.0 GiB). Based on the available memory, the estimated maximum model length is 208; container died or run aborted during boot (poll exit 1): ValueError: To serve at least one request with the model's max seq len (49152), (3.84 GiB KV cache is needed, which is larger than the available KV cache memory (2.0 GiB). Based on the available memory, t
+  vllm_config.txt: tp=1 visible_gpu=PCI 02:00.0 (ROCR_VISIBLE_DEVICES=1 HIP_VISIBLE_DEVICES=0) maxlen=49152 mtp=2 kv_cache_dtype=auto
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 24701]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[22, 12]
+  memory record: incomplete (4 samples but none taken while the server was healthy)

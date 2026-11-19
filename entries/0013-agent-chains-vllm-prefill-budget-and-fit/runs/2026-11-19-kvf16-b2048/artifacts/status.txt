@@ -1,0 +1,4 @@
+status: failed
+reason: DOES NOT FIT (allocation failure in the server log: 0.08.188.698 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 2394.00 MiB on device 0: cudaMalloc failed: out of memory); server died during load (wait exit 14): 0.08.198.528 E srv load_model: failed to create_context with model '$MODEL_DIR/qwen38-27b/Qwen3.8-27B-UD-Q4_K_XL.gguf' 0.08.198.531 I srv operator(): operator(): cleaning up before exit... 0.08.200.611 E srv server_run_i: exiting due to model loading error; kernel GPU events: none
+label: kvf16-b2048
+written_utc: 2026-11-19T05:11:41Z

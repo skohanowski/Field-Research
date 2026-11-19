@@ -1,0 +1,33 @@
+vram_before_mb (pci order GPU0=01:00.0 GPU1=02:00.0) = ['16', '16']
+vram_after_load_mb = ['27225', '27225']
+growth_mb = [27209, 27209]
+model_loaded_on = GPU0,GPU1
+DEVICE_CHECK=OK
+healthy: 2026-11-19T04:13:05Z healthy after 120 s
+--- vllm_config.txt:
+tp=2 visible_gpu=GPU0+GPU1 (PCI 01:00.0 + 02:00.0) (-e HIP_VISIBLE_DEVICES=0,1 -e ROCR_VISIBLE_DEVICES=0,1) maxlen=131072 max_num_batched_tokens=2048 mtp=2 kv_cache_dtype=auto
+--- boot log lines (speculative/attention/backend/kv/quant):
+(APIServer pid=1) INFO 11-19 04:11:40 [api_utils.py:286] non-default args: {'model_tag': '/model', 'enable_prompt_tokens_details': True, 'host': 'localhost', 'port': 8300, 'model': '/model', 'dtype': 'float16', 'max_model_len': 131072, 'quantization': 'gptq', 
+(APIServer pid=1) INFO 11-19 04:11:42 [model.py:974] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(APIServer pid=1) INFO 11-19 04:11:42 [model.py:699] Resolved architecture: Qwen3_5MTP
+(APIServer pid=1) WARNING 11-19 04:11:42 [speculative.py:1375] Enabling num_speculative_tokens > 1 will run multiple times of forward on same MTP layer,which may result in lower acceptance rate
+(APIServer pid=1) INFO 11-19 04:11:42 [speculative.py:1663] Overriding draft model max model len from 262144 to 131072
+(APIServer pid=1) WARNING 11-19 04:11:42 [vllm.py:2380] max_num_scheduled_tokens is set to 2048 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft 
+(APIServer pid=1) INFO 11-19 04:11:42 [compilation.py:331] Enabled custom fusions: norm_quant
+(EngineCore pid=67) INFO 11-19 04:11:53 [core.py:130] Initializing a V1 LLM engine (v0.31.0+rdna) with config: model='/model', speculative_config=SpeculativeConfig(method='mtp', model='/model', num_spec_tokens=2), tokenizer='/model', skip_tokenizer_init=False,
+(Worker_TP0 pid=102) INFO 11-19 04:12:13 [model_runner.py:466] Model loading took 10.62 GiB memory and 9.640035 seconds
+(Worker_TP1 pid=103) INFO 11-19 04:12:13 [model_runner.py:466] Model loading took 10.62 GiB memory and 9.908746 seconds
+(EngineCore pid=67) INFO 11-19 04:12:13 [utils.py:343] Using LBHNC KV cache layout.
+(Worker_TP1 pid=103) WARNING 11-19 04:12:47 [kv_cache_utils.py:1574] Add 3 padding layers, may waste at most 6.25% KV cache memory
+(Worker_TP0 pid=102) WARNING 11-19 04:12:47 [kv_cache_utils.py:1574] Add 3 padding layers, may waste at most 6.25% KV cache memory
+(Worker_TP1 pid=103) INFO 11-19 04:12:51 [gpu_worker.py:832] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.8982 without CUDA graph memory profiling. To ma
+(Worker_TP0 pid=102) INFO 11-19 04:12:51 [gpu_worker.py:817] Available KV cache memory: 14.42 GiB
+(Worker_TP0 pid=102) INFO 11-19 04:12:51 [gpu_worker.py:832] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.8982 without CUDA graph memory profiling. To ma
+(EngineCore pid=67) WARNING 11-19 04:12:51 [kv_cache_utils.py:1574] Add 3 padding layers, may waste at most 6.25% KV cache memory
+(EngineCore pid=67) INFO 11-19 04:12:51 [kv_cache_utils.py:2464] GPU KV cache size: 413,323 tokens, Maximum concurrency for 131,072 tokens per request: 3.15x
+(Worker_TP0 pid=102) INFO 11-19 04:12:57 [gpu_worker.py:1080] Free memory on device (29.58/29.98 GiB) on startup. Desired GPU memory utilization is (0.92, 27.59 GiB). Actual usage is 11.28 GiB for consumed memory (weights + non-torch), 1.88 GiB for peak activa
+(Worker_TP1 pid=103) INFO 11-19 04:12:57 [gpu_worker.py:1080] Free memory on device (29.58/29.98 GiB) on startup. Desired GPU memory utilization is (0.92, 27.59 GiB). Actual usage is 11.28 GiB for consumed memory (weights + non-torch), 1.88 GiB for peak activa
+(EngineCore pid=67) INFO 11-19 04:12:58 [core.py:377] init engine (profile, create kv cache, warmup model) took 44.44 s (compilation: 27.85 s)
+(EngineCore pid=67) INFO 11-19 04:12:59 [kv_cache_utils.py:772] kv cache group sizes [800, 800, 800, 800]
+(EngineCore pid=67) WARNING 11-19 04:12:59 [vllm.py:2380] max_num_scheduled_tokens is set to 2048 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draf
+(EngineCore pid=67) INFO 11-19 04:12:59 [compilation.py:331] Enabled custom fusions: norm_quant

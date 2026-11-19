@@ -1,0 +1,5 @@
+2026-11-19T05:11:07Z run start label=kvf16-b2048 cap_epoch=1795068667
+2026-11-19T05:11:10Z start_llama.sh rc=0
+2026-11-19T05:11:20Z wait_llama.sh rc=14
+2026-11-19T05:11:41Z stop_llama.sh rc=0
+2026-11-19T05:11:41Z run end outcome=failed (script rc=0)

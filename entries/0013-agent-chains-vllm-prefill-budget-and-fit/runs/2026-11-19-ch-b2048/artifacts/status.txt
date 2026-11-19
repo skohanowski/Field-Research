@@ -1,0 +1,4 @@
+status: ok
+reason: all 1 cells complete with valid rows: agentic_chains; MTP verified from the log: drafted=43375 accepted=29450; kernel GPU events: none
+label: ch-b2048
+written_utc: 2026-11-19T03:25:25Z

@@ -1,0 +1,10 @@
+# Output of artifacts/analysis/checkpoint_header.py on the vLLM model directory, run on 2026-11-19 after the runs (not at run time).
+# The groups are by tensor name: mtp (names containing 'mtp'), embed_tokens, lm_head, visual (names containing 'visual'), other.
+total GiB 19.543 tensors 2399
+embed_tokens 2.368 GiB {'BF16': 2.368}
+lm_head 2.368 GiB {'BF16': 2.368}
+mtp 0.791 GiB {'BF16': 0.791}
+other 13.158 GiB {'BF16': 0.049, 'I32': 11.693, 'F16': 1.416}
+visual 0.858 GiB {'BF16': 0.858}
+model.language_model.embed_tokens.weight BF16 [248320, 5120] 2.368 GiB
+lm_head.weight BF16 [248320, 5120] 2.368 GiB

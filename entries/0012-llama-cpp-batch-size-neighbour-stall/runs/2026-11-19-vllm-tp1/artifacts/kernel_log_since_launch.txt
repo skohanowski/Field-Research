@@ -1,0 +1,2 @@
+# kernel_log_since_launch.txt captured 2026-11-19T00:23:46Z source=dmesg+journald (every kernel line newer than the baseline; format wall_utc|dmesg_ts|message; wall_utc is APPROXIMATE, best-effort)
+2026-11-19T00:22:12.339Z|878442.179388|workqueue: amdgpu_device_delay_enable_gfx_off [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
