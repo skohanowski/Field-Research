@@ -1,0 +1,4 @@
+status: failed
+reason: container died or run aborted during boot (poll exit 1): frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x71258fe08fad in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so) raise RuntimeError( RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}; config proven from the server log: engine config kv_cache_dtype=fp8 max_seq_len=48000 and every attention-backend selection line names ROCM_ATTN (1 line(s)); kernel GPU events: none
+label: vllm-r3-fp8-len48000
+written_utc: 2026-11-19T23:34:52Z

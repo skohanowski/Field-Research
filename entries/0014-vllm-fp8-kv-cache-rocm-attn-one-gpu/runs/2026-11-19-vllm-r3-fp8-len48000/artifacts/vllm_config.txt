@@ -1,0 +1,1 @@
+tp=1 visible_gpu=GPU1 (PCI 02:00.0) (-e HIP_VISIBLE_DEVICES=0 -e ROCR_VISIBLE_DEVICES=1) maxlen=48000 max_num_batched_tokens=8192 mtp=2 kv_cache_dtype=fp8 attention_backend_flag=none(auto-select expected ROCM_ATTN; VLLM_USE_RDNA2_FA=0)

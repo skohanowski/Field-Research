@@ -1,0 +1,72 @@
+fp8 KV-cache tests (2026-11-19): figures per run (read-only over the raw rows; NO verdict is drawn here)
+root: $RESULTS_NIGHT3
+Like-for-like rule: R2 vs R1 = KV dtype only (both ROCM_ATTN, Triton path, same length, MTP); R3/R4 vs R2 = max-model-len for the single-stream figures only (MTP acceptance is NOT like-for-like there: R3 to R5 add the interference cell to the log); R5 vs R4 = MTP. Against the RDNA_ATTN 16-bit reference run (contention-20261119/vllm-tp1-len12800) R1 changes the attention backend and R2..R5 change backend AND KV dtype: two variables at once.
+====================================================================================================
+RUN vllm-r1-kv16-len12800
+  status.txt: status: failed | reason: container died or run aborted during boot (poll exit 1): frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7ecc64af3fad in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so) raise RuntimeError( RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}; config proven from the server log: engine config kv_cache_dtype=auto max_seq_len=12800 and every attention-backend selection line names ROCM_ATTN (1 line(s)); kernel GPU events: none
+  vllm_config.txt: tp=1 visible_gpu=GPU1 (PCI 02:00.0) (-e HIP_VISIBLE_DEVICES=0 -e ROCR_VISIBLE_DEVICES=1) maxlen=12800 max_num_batched_tokens=8192 mtp=2 kv_cache_dtype=auto attention_backend_flag=none(auto-select expected ROCM_ATTN; VLLM_USE_RDNA2_FA=0)
+  kernel GPU events: 0 line(s)
+  configuration proof: PASS | intent kv:auto backend:ROCM_ATTN maxlen:12800 | engine kv_cache_dtype=auto max_seq_len=12800 | attention backend(s) selected in the log: ROCM_ATTN (1 line(s)), env pin line: no | engine config kv_cache_dtype=auto max_seq_len=12800 and every attention-backend selection line names ROCM_ATTN (1 line(s))
+  server log: Setting attention block size to 800 tokens to ensure that attention page size is >= mamba page size.
+  MTP acceptance: accepted 0 / drafted 0 = n/a (sum of 0 SpecDecoding lines in the server log; includes the warm-up and the sample request)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 24701]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[22, 12]
+  memory record: incomplete (6 samples but none taken while the server was healthy)
+====================================================================================================
+RUN vllm-r2-fp8-len12800
+  status.txt: status: failed | reason: container died or run aborted during boot (poll exit 1): frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7b07b5731fad in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so) raise RuntimeError( RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}; config proven from the server log: engine config kv_cache_dtype=fp8 max_seq_len=12800 and every attention-backend selection line names ROCM_ATTN (1 line(s)); kernel GPU events: none
+  vllm_config.txt: tp=1 visible_gpu=GPU1 (PCI 02:00.0) (-e HIP_VISIBLE_DEVICES=0 -e ROCR_VISIBLE_DEVICES=1) maxlen=12800 max_num_batched_tokens=8192 mtp=2 kv_cache_dtype=fp8 attention_backend_flag=none(auto-select expected ROCM_ATTN; VLLM_USE_RDNA2_FA=0)
+  kernel GPU events: 0 line(s)
+  configuration proof: PASS | intent kv:fp8 backend:ROCM_ATTN maxlen:12800 | engine kv_cache_dtype=fp8 max_seq_len=12800 | attention backend(s) selected in the log: ROCM_ATTN (1 line(s)), env pin line: no | engine config kv_cache_dtype=fp8 max_seq_len=12800 and every attention-backend selection line names ROCM_ATTN (1 line(s))
+  server log: Setting attention block size to 1600 tokens to ensure that attention page size is >= mamba page size.
+  MTP acceptance: accepted 0 / drafted 0 = n/a (sum of 0 SpecDecoding lines in the server log; includes the warm-up and the sample request)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 24701]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[22, 12]
+  memory record: incomplete (7 samples but none taken while the server was healthy)
+====================================================================================================
+RUN vllm-r3-fp8-len48000
+  status.txt: status: failed | reason: container died or run aborted during boot (poll exit 1): frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x71258fe08fad in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so) raise RuntimeError( RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}; config proven from the server log: engine config kv_cache_dtype=fp8 max_seq_len=48000 and every attention-backend selection line names ROCM_ATTN (1 line(s)); kernel GPU events: none
+  vllm_config.txt: tp=1 visible_gpu=GPU1 (PCI 02:00.0) (-e HIP_VISIBLE_DEVICES=0 -e ROCR_VISIBLE_DEVICES=1) maxlen=48000 max_num_batched_tokens=8192 mtp=2 kv_cache_dtype=fp8 attention_backend_flag=none(auto-select expected ROCM_ATTN; VLLM_USE_RDNA2_FA=0)
+  kernel GPU events: 0 line(s)
+  configuration proof: PASS | intent kv:fp8 backend:ROCM_ATTN maxlen:48000 | engine kv_cache_dtype=fp8 max_seq_len=48000 | attention backend(s) selected in the log: ROCM_ATTN (1 line(s)), env pin line: no | engine config kv_cache_dtype=fp8 max_seq_len=48000 and every attention-backend selection line names ROCM_ATTN (1 line(s))
+  server log: Setting attention block size to 1600 tokens to ensure that attention page size is >= mamba page size.
+  MTP acceptance: accepted 0 / drafted 0 = n/a (sum of 0 SpecDecoding lines in the server log; includes the warm-up, the sample request AND the interference_2x40k cell (2 seeds x 2 streams, ~40k context): a different request mix, NOT comparable with the R1/R2 figure)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 24701]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[22, 12]
+  memory record: incomplete (4 samples but none taken while the server was healthy)
+====================================================================================================
+RUN vllm-r4-fp8-len49152
+  status.txt: status: failed | reason: container died or run aborted during boot (poll exit 1): frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7fafd72c5fad in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so) raise RuntimeError( RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}; config proven from the server log: engine config kv_cache_dtype=fp8 max_seq_len=49152 and every attention-backend selection line names ROCM_ATTN (1 line(s)); kernel GPU events: none
+  vllm_config.txt: tp=1 visible_gpu=GPU1 (PCI 02:00.0) (-e HIP_VISIBLE_DEVICES=0 -e ROCR_VISIBLE_DEVICES=1) maxlen=49152 max_num_batched_tokens=8192 mtp=2 kv_cache_dtype=fp8 attention_backend_flag=none(auto-select expected ROCM_ATTN; VLLM_USE_RDNA2_FA=0)
+  kernel GPU events: 0 line(s)
+  configuration proof: PASS | intent kv:fp8 backend:ROCM_ATTN maxlen:49152 | engine kv_cache_dtype=fp8 max_seq_len=49152 | attention backend(s) selected in the log: ROCM_ATTN (1 line(s)), env pin line: no | engine config kv_cache_dtype=fp8 max_seq_len=49152 and every attention-backend selection line names ROCM_ATTN (1 line(s))
+  server log: Setting attention block size to 1600 tokens to ensure that attention page size is >= mamba page size.
+  MTP acceptance: accepted 0 / drafted 0 = n/a (sum of 0 SpecDecoding lines in the server log; includes the warm-up, the sample request AND the interference_2x40k cell (2 seeds x 2 streams, ~40k context): a different request mix, NOT comparable with the R1/R2 figure)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 24937]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[22, 12]
+  memory record: incomplete (7 samples but none taken while the server was healthy)
+====================================================================================================
+RUN vllm-r5-fp8-len49152-nomtp
+  status.txt: status: partial | reason: cell interference_2x40k rc=124 (seed0 rc=124 mode=cold body chars=148148 est/real tokens=39999 (tpc=0.27)); cells complete: single12k_cold sample_t0; 2 cell(s) completed with valid rows before the stop; config proven from the server log: engine config kv_cache_dtype=fp8 max_seq_len=49152 and every attention-backend selection line names ROCM_ATTN (1 line(s)); kernel GPU events: none
+  vllm_config.txt: tp=1 visible_gpu=GPU1 (PCI 02:00.0) (-e HIP_VISIBLE_DEVICES=0 -e ROCR_VISIBLE_DEVICES=1) maxlen=49152 max_num_batched_tokens=8192 mtp=0 kv_cache_dtype=fp8 attention_backend_flag=none(auto-select expected ROCM_ATTN; VLLM_USE_RDNA2_FA=0)
+  kernel GPU events: 0 line(s)
+  configuration proof: PASS | intent kv:fp8 backend:ROCM_ATTN maxlen:49152 | engine kv_cache_dtype=fp8 max_seq_len=49152 | attention backend(s) selected in the log: ROCM_ATTN (1 line(s)), env pin line: no | engine config kv_cache_dtype=fp8 max_seq_len=49152 and every attention-backend selection line names ROCM_ATTN (1 line(s))
+  server log: Setting attention block size to 1568 tokens to ensure that attention page size is >= mamba page size.
+  server log: Available KV cache memory: 4.65 GiB
+  server log: GPU KV cache size: 125,466 tokens, Maximum concurrency for 49,152 tokens per request: 2.55x
+  MTP acceptance: MTP absent by design (speculative_config=None expected; see status.txt)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 29703]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[22, 12]
+  memory record: complete
+  -- single12k_cold: 3 row(s)
+     first token s  44.36 (44.27 to 44.39, n=3)
+     decode t/s     4.51 (4.51 to 4.51, n=3)
+     prefill t/s    n/a
+     prefill t/s (DERIVED: (prompt tokens - cached tokens) / first-token time, lower bound; the server reports none)  257.07 (256.87 to 257.64, n=3)
+  -- sample_t0: 1 row(s)
+     seed 0 [ok]: 94 completion tokens, finish stop, first token 17.17 s, total 30.1 s | prompt sha256 158d1b88218d758b | output sha256 0a8c8ef03d684a65 | output file sample_t0_output_seed0.txt
+     output starts: 'Question 1: 6b25324d\n\nQuestion 2:\n- Record 0010: city=Tartu, tag=coral\n- Record 0011: city=Cork, tag=ivory\n- Record 0012: city=Graz, tag=vio'
+====================================================================================================
+TEMPERATURE-0 OUTPUT SAMPLES (figures only; fixed prompt, greedy; NO verdict). Exact match and common prefix are against vllm-r5-fp8-len49152-nomtp.
+  vllm-r5-fp8-len49152-nomtp     kv=fp8   maxlen=49152  mtp=0 | prompt sha 158d1b88218d | 94 tokens | output sha 0a8c8ef03d684a65 | identical to vllm-r5-fp8-len49152-nomtp: yes | common prefix 251 of 251/251 chars | differs from vllm-r5-fp8-len49152-nomtp in: nothing (same kv dtype, max-model-len, MTP)
+  Notes: R2 against R1 changes the KV dtype only (both on ROCM_ATTN, same length, same MTP); a run that also differs in max-model-len or MTP is NOT a pure KV-dtype comparison. The RDNA_ATTN reference run (contention-20261119/vllm-tp1-len12800) saved no output text, so no sample from it exists.

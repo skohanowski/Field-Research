@@ -1,0 +1,8 @@
+(APIServer pid=1) INFO 11-19 23:03:10 [api_utils.py:286] non-default args: {'model_tag': '/model', 'enable_prompt_tokens_details': True, 'host': 'localhost', 'port': 8300, 'model': '/model', 'dtype': 'float16', 'max_model_len': 12800, 'quantization': 'gptq', 'served_model_name': ['local-qwen-3.8-27b'], 'enable_prefix_caching': True, 'language_model_only': True, 'skip_mm_profiling': True, 'max_num_
+(APIServer pid=1) INFO 11-19 23:03:12 [scheduler.py:320] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(EngineCore pid=67) INFO 11-19 23:03:34 [model_runner.py:466] Model loading took 20.98 GiB memory and 8.199232 seconds
+(EngineCore pid=67) INFO 11-19 23:03:34 [interface.py:989] Setting attention block size to 800 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=67) INFO 11-19 23:03:34 [interface.py:1013] Padding mamba page size by 0.88% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=67) INFO 11-19 23:03:58 [monitor.py:53] torch.compile took 22.03 s in total
+(EngineCore pid=67) INFO 11-19 23:04:16 [monitor.py:53] torch.compile took 5.35 s in total
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  50%|█████     | 1/2 [01:13<01:13, 73.80s/it]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [01:13<00:00, 30.50s/it]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [01:13<00:00, 36.99s/it]

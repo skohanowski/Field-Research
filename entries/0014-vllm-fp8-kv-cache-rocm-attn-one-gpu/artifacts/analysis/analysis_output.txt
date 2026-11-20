@@ -1,0 +1,77 @@
+== boot failures (R1 to R4): line numbers are server.log lines
+R1 engine kv=auto maxlen=12800 | model loading line 67 20.98 GiB | block 800 | speculator capture line 91 | HSA line 106 free_mem_as_printed=5678 MB kernel=_fwd_kernel private_seg=29944 group_seg=65536 | EngineCore failed line 108 | first 'too many resources' line 114 | KV sizing/fit lines 0
+R2 engine kv=fp8 maxlen=12800 | model loading line 68 20.98 GiB | block 1600 | speculator capture line 92 | HSA line 107 free_mem_as_printed=5700 MB kernel=_fwd_kernel private_seg=29444 group_seg=65536 | EngineCore failed line 110 | first 'too many resources' line 115 | KV sizing/fit lines 0
+R3 engine kv=fp8 maxlen=48000 | model loading line 68 20.98 GiB | block 1600 | speculator capture line 92 | HSA line 107 free_mem_as_printed=5700 MB kernel=_fwd_kernel private_seg=29444 group_seg=65536 | EngineCore failed line 110 | first 'too many resources' line 115 | KV sizing/fit lines 0
+R4 engine kv=fp8 maxlen=49152 | model loading line 68 20.98 GiB | block 1600 | speculator capture line 92 | HSA line 107 free_mem_as_printed=5710 MB kernel=_fwd_kernel private_seg=29444 group_seg=65536 | EngineCore failed line 109 | first 'too many resources' line 114 | KV sizing/fit lines 0
+
+== R5 sizing lines
+55 Model loading took 19.02 GiB memory and 6.693686 seconds
+57 Setting attention block size to 1568 tokens to ensure that attention page size is >= mamba page size.
+71 Available KV cache memory: 4.65 GiB
+73 GPU KV cache size: 125,466 tokens, Maximum concurrency for 49,152 tokens per request: 2.55x
+83 CUDA graph pool memory: 0.48 GiB (actual), 0.9 GiB (estimated), difference: 0.42 GiB (87.9%).
+84 Free memory on device (29.96/29.98 GiB) on startup. Desired GPU memory utilization is (0.92, 27.59 GiB). Actual usage is 19.62 GiB for consumed memory (weights + non-torch), 3.32 GiB for peak activation, and 0.48 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=4320303432` (4.02 GiB) to fit into requested memory, or `--kv-cache-memory=6864484352` (6.39 GiB) t
+87 kv cache group sizes [1568, 1568, 1568, 1568]
+
+== KV bytes per token (rounded logged GiB, so about +/- 0.1 percent)
+reference lines 80 82 Available KV cache memory: 4.8 GiB | GPU KV cache size: 71,234 tokens, Maximum concurrency for 49,152 tokens per request: 1.45x
+fp8 38.86 KiB/token, 16-bit 70.66 KiB/token, ratio 0.550, tokens ratio 1.761
+pre-run figures of 34 and 68 KiB per token, the measured figures are 14.3 and 3.9 percent above them
+fp8 KV for one 49152-token request at 38.86 KiB/token: 1.82 GiB (ignores block rounding)
+
+== memory (sampler.log, sysfs MiB per card in PCI order; GiB = MiB / 1024; card total 30704 MiB)
+R1 samples 6 peak GPU1 MiB 24701 = 24.12 GiB (80.4 percent of 30704 MiB, 6003 MiB spare) | max on GPU0 MiB 16
+   samples with health=200: 0
+R2 samples 7 peak GPU1 MiB 24701 = 24.12 GiB (80.4 percent of 30704 MiB, 6003 MiB spare) | max on GPU0 MiB 16
+   samples with health=200: 0
+R3 samples 4 peak GPU1 MiB 24701 = 24.12 GiB (80.4 percent of 30704 MiB, 6003 MiB spare) | max on GPU0 MiB 16
+   samples with health=200: 0
+R4 samples 7 peak GPU1 MiB 24937 = 24.35 GiB (81.2 percent of 30704 MiB, 5767 MiB spare) | max on GPU0 MiB 16
+   samples with health=200: 0
+R5 samples 72 peak GPU1 MiB 29703 = 29.01 GiB (96.7 percent of 30704 MiB, 1001 MiB spare) | max on GPU0 MiB 16
+   samples with health=200: 65
+
+== single12k_cold (one row per seed)
+R5
+  seed 0 prompt 11406 cached 0 ttft 44.272 s derived prefill 257.6 tok/s decode 4.508 t/s completion 447 finish stop
+  seed 1 prompt 11404 cached 0 ttft 44.361 s derived prefill 257.1 tok/s decode 4.508 t/s completion 451 finish stop
+  seed 2 prompt 11402 cached 0 ttft 44.389 s derived prefill 256.9 tok/s decode 4.510 t/s completion 449 finish stop
+ref no-MTP 49152 16-bit RDNA_ATTN (0013)
+  seed 0 prompt 11406 cached 0 ttft 27.999 s derived prefill 407.4 tok/s decode 17.397 t/s completion 466 finish stop
+  seed 1 prompt 11404 cached 0 ttft 28.091 s derived prefill 406.0 tok/s decode 17.399 t/s completion 426 finish stop
+  seed 2 prompt 11402 cached 0 ttft 28.093 s derived prefill 405.9 tok/s decode 17.383 t/s completion 479 finish stop
+ref MTP 12800 16-bit RDNA_ATTN (0013)
+  seed 0 prompt 11406 cached 0 ttft 28.633 s derived prefill 398.4 tok/s decode 28.706 t/s completion 427 finish stop
+  seed 1 prompt 11404 cached 0 ttft 28.702 s derived prefill 397.3 tok/s decode 29.077 t/s completion 478 finish stop
+  seed 2 prompt 11402 cached 0 ttft 28.739 s derived prefill 396.7 tok/s decode 29.749 t/s completion 438 finish stop
+median first token R5 44.36 s, reference 28.09 s, ratio 1.58; median decode 4.508 vs 17.397 t/s, ratio 3.86
+
+== sample_t0 row
+{'seed': 0, 'temperature': 0, 'max_tokens': 300, 'prompt_tokens': 5880, 'prompt_chars': 11752, 'prompt_sha256': '158d1b88218d758b6ce93934271eed3e3284f42de0cf6af450ebb27ca14e3db7', 'completion_tokens': 94, 'finish_reason': 'stop', 'output_chars': 251, 'output_sha256': '0a8c8ef03d684a657fa8e097cc969745fdb68b2ca855b041a2c1cf0147be7c82', 'ttft_s': 17.16738198301755, 'total_s': 30.142837975057773, 'status': 'ok'}
+
+== interference_2x40k, from the server.log stats lines (10 s windows)
+stats lines in the whole log: 145 | lines with Waiting above 0: 0
+lines from 00:13:54 (after the previous cell) to the end: 105 | first 00:13:54 last 00:38:34
+max KV cache usage in the cell: 62.5 percent; Running values: [0, 1, 2]
+prompt-throughput line 00:18:34 = 37481 prompt tokens in 10 s (rate x 10) | generation 0.1 t/s, Running 1, KV 28.1 percent
+prompt-throughput line 00:23:34 = 37486 prompt tokens in 10 s (rate x 10) | generation 0.5 t/s, Running 2, KV 56.2 percent
+stats lines stamped between 00:13:54 and 00:18:34 (exclusive): 0
+generation tokens (rate x 10 s) 00:18:34 to 00:23:34: 13 in 14 lines
+after 00:23:34: 2658 tokens in 90 lines, rate range 2.8 to 3.0 t/s
+from 00:18:34 on: 2671 tokens of 3000 possible (2 streams x 1500); rates are rounded to 0.1 t/s
+first prefill, if the 00:18:34 line marks its end (inferred: 1 request running, 0.1 t/s generation, all 37481 tokens counted in that one window): 282 to 292 s after the cell start at 00:13:42, so about 128 to 133 tok/s (37481 tokens)
+second prefill: between 290 and 310 s, so about 121 to 129 tok/s (37486 tokens)
+bench_rc: seed0 rc=124
+bench.jsonl size in bytes: 0
+
+== amd-smi THROTTLE_STATUS of GPU 1 in the thermal logs of the cells (counts of samples; the label's cause is not recorded)
+R5 single12k_cold GPU1 samples 27, THROTTLED 6 (socket power at those samples [250, 250, 251, 250, 251, 240] W), GPU0 not UNTHROTTLED 0, junction max 72 C
+R5 sample_t0 GPU1 samples 3, THROTTLED 0 (socket power at those samples [] W), GPU0 not UNTHROTTLED 0, junction max 56 C
+R5 interference_2x40k GPU1 samples 76, THROTTLED 11 (socket power at those samples [219, 250, 246, 249, 250, 218, 251, 251, 245, 245, 210] W), GPU0 not UNTHROTTLED 0, junction max 74 C
+reference vllm-tp1-len12800-single12k_cold-thermal.log GPU1 samples 12, THROTTLED 3 (socket power at those samples [251, 247, 240] W), GPU0 not UNTHROTTLED 0, junction max 74 C
+reference vllm-tp1-len49152-nomtp-single12k_cold-thermal.log GPU1 samples 12, THROTTLED 3 (socket power at those samples [251, 245, 240] W), GPU0 not UNTHROTTLED 0, junction max 76 C
+R1 run-level thermal.log: THROTTLED labels 0 | junction max 42 C (hwmon)
+R2 run-level thermal.log: THROTTLED labels 0 | junction max 45 C (hwmon)
+R3 run-level thermal.log: THROTTLED labels 0 | junction max 40 C (hwmon)
+R4 run-level thermal.log: THROTTLED labels 0 | junction max 41 C (hwmon)
+R5 run-level thermal.log: THROTTLED labels 0 | junction max 53 C (hwmon)

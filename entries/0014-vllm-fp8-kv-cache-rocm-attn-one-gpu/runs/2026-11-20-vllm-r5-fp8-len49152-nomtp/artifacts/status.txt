@@ -1,0 +1,4 @@
+status: partial
+reason: cell interference_2x40k rc=124 (seed0 rc=124 mode=cold body chars=148148 est/real tokens=39999 (tpc=0.27)); cells complete: single12k_cold sample_t0; 2 cell(s) completed with valid rows before the stop; config proven from the server log: engine config kv_cache_dtype=fp8 max_seq_len=49152 and every attention-backend selection line names ROCM_ATTN (1 line(s)); kernel GPU events: none
+label: vllm-r5-fp8-len49152-nomtp
+written_utc: 2026-11-20T00:39:09Z

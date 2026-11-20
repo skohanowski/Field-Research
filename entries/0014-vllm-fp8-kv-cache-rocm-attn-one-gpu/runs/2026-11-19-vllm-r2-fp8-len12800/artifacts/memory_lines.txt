@@ -1,0 +1,9 @@
+(APIServer pid=1) INFO 11-19 23:18:12 [api_utils.py:286] non-default args: {'model_tag': '/model', 'enable_prompt_tokens_details': True, 'host': 'localhost', 'port': 8300, 'model': '/model', 'dtype': 'float16', 'max_model_len': 12800, 'quantization': 'gptq', 'served_model_name': ['local-qwen-3.8-27b'], 'kv_cache_dtype': 'fp8', 'enable_prefix_caching': True, 'language_model_only': True, 'skip_mm_pr
+(APIServer pid=1) INFO 11-19 23:18:14 [cache.py:363] Using fp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(APIServer pid=1) INFO 11-19 23:18:14 [scheduler.py:320] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(EngineCore pid=67) INFO 11-19 23:18:34 [model_runner.py:466] Model loading took 20.98 GiB memory and 7.833850 seconds
+(EngineCore pid=67) INFO 11-19 23:18:34 [interface.py:989] Setting attention block size to 1600 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=67) INFO 11-19 23:18:34 [interface.py:1013] Padding mamba page size by 0.88% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=67) INFO 11-19 23:18:56 [monitor.py:53] torch.compile took 21.24 s in total
+(EngineCore pid=67) INFO 11-19 23:19:15 [monitor.py:53] torch.compile took 5.32 s in total
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  50%|█████     | 1/2 [01:23<01:23, 83.87s/it]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [01:24<00:00, 34.66s/it]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [01:24<00:00, 42.04s/it]

@@ -1,0 +1,65 @@
+2026-11-19T23:02:36Z starting vllm-r1-kv16-len12800 (run_r1_kv16_len12800.sh) cap 30 min
+2026-11-19T23:06:01Z vllm-r1-kv16-len12800 -> failed: container died or run aborted during boot (poll exit 1): frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7ecc64af3fad in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so) raise RuntimeError( RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}; config proven from the server log: engine config kv_cache_dtype=auto max_seq_len=12800 and every attention-backend selection line names ROCM_ATTN (1 line(s)); kernel GPU events: none
+2026-11-19T23:06:01Z vllm-r1-kv16-len12800 - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 24701] memory record: incomplete (6 samples but none taken while the server was healthy) 
+2026-11-19T23:06:01Z vllm-r2-fp8-len12800: waiting 696s for the 900 s spacing
+2026-11-19T23:07:01Z vllm-r2-fp8-len12800: waiting 636s for the 900 s spacing
+2026-11-19T23:08:01Z vllm-r2-fp8-len12800: waiting 576s for the 900 s spacing
+2026-11-19T23:09:01Z vllm-r2-fp8-len12800: waiting 516s for the 900 s spacing
+2026-11-19T23:10:01Z vllm-r2-fp8-len12800: waiting 456s for the 900 s spacing
+2026-11-19T23:11:01Z vllm-r2-fp8-len12800: waiting 396s for the 900 s spacing
+2026-11-19T23:12:01Z vllm-r2-fp8-len12800: waiting 336s for the 900 s spacing
+2026-11-19T23:13:01Z vllm-r2-fp8-len12800: waiting 276s for the 900 s spacing
+2026-11-19T23:14:01Z vllm-r2-fp8-len12800: waiting 216s for the 900 s spacing
+2026-11-19T23:15:01Z vllm-r2-fp8-len12800: waiting 156s for the 900 s spacing
+2026-11-19T23:16:01Z vllm-r2-fp8-len12800: waiting 96s for the 900 s spacing
+2026-11-19T23:17:01Z vllm-r2-fp8-len12800: waiting 36s for the 900 s spacing
+2026-11-19T23:17:37Z starting vllm-r2-fp8-len12800 (run_r2_fp8_len12800.sh) cap 30 min
+2026-11-19T23:21:12Z vllm-r2-fp8-len12800 -> failed: container died or run aborted during boot (poll exit 1): frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7b07b5731fad in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so) raise RuntimeError( RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}; config proven from the server log: engine config kv_cache_dtype=fp8 max_seq_len=12800 and every attention-backend selection line names ROCM_ATTN (1 line(s)); kernel GPU events: none
+2026-11-19T23:21:12Z vllm-r2-fp8-len12800 - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 24701] memory record: incomplete (7 samples but none taken while the server was healthy) 
+2026-11-19T23:21:12Z vllm-r3-fp8-len48000: waiting 686s for the 900 s spacing
+2026-11-19T23:22:12Z vllm-r3-fp8-len48000: waiting 626s for the 900 s spacing
+2026-11-19T23:23:12Z vllm-r3-fp8-len48000: waiting 566s for the 900 s spacing
+2026-11-19T23:24:12Z vllm-r3-fp8-len48000: waiting 506s for the 900 s spacing
+2026-11-19T23:25:13Z vllm-r3-fp8-len48000: waiting 445s for the 900 s spacing
+2026-11-19T23:26:13Z vllm-r3-fp8-len48000: waiting 385s for the 900 s spacing
+2026-11-19T23:27:13Z vllm-r3-fp8-len48000: waiting 325s for the 900 s spacing
+2026-11-19T23:28:13Z vllm-r3-fp8-len48000: waiting 265s for the 900 s spacing
+2026-11-19T23:29:13Z vllm-r3-fp8-len48000: waiting 205s for the 900 s spacing
+2026-11-19T23:30:13Z vllm-r3-fp8-len48000: waiting 145s for the 900 s spacing
+2026-11-19T23:31:13Z vllm-r3-fp8-len48000: waiting 85s for the 900 s spacing
+2026-11-19T23:32:13Z vllm-r3-fp8-len48000: waiting 25s for the 900 s spacing
+2026-11-19T23:32:38Z starting vllm-r3-fp8-len48000 (run_r3_fp8_len48000.sh) cap 70 min
+2026-11-19T23:34:52Z vllm-r3-fp8-len48000 -> failed: container died or run aborted during boot (poll exit 1): frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x71258fe08fad in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so) raise RuntimeError( RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}; config proven from the server log: engine config kv_cache_dtype=fp8 max_seq_len=48000 and every attention-backend selection line names ROCM_ATTN (1 line(s)); kernel GPU events: none
+2026-11-19T23:34:52Z vllm-r3-fp8-len48000 - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 24701] memory record: incomplete (4 samples but none taken while the server was healthy) 
+2026-11-19T23:34:52Z vllm-r4-fp8-len49152: waiting 766s for the 900 s spacing
+2026-11-19T23:35:52Z vllm-r4-fp8-len49152: waiting 706s for the 900 s spacing
+2026-11-19T23:36:52Z vllm-r4-fp8-len49152: waiting 646s for the 900 s spacing
+2026-11-19T23:37:52Z vllm-r4-fp8-len49152: waiting 586s for the 900 s spacing
+2026-11-19T23:38:52Z vllm-r4-fp8-len49152: waiting 526s for the 900 s spacing
+2026-11-19T23:39:52Z vllm-r4-fp8-len49152: waiting 466s for the 900 s spacing
+2026-11-19T23:40:52Z vllm-r4-fp8-len49152: waiting 406s for the 900 s spacing
+2026-11-19T23:41:52Z vllm-r4-fp8-len49152: waiting 346s for the 900 s spacing
+2026-11-19T23:42:52Z vllm-r4-fp8-len49152: waiting 286s for the 900 s spacing
+2026-11-19T23:43:52Z vllm-r4-fp8-len49152: waiting 226s for the 900 s spacing
+2026-11-19T23:44:52Z vllm-r4-fp8-len49152: waiting 166s for the 900 s spacing
+2026-11-19T23:45:52Z vllm-r4-fp8-len49152: waiting 106s for the 900 s spacing
+2026-11-19T23:46:52Z vllm-r4-fp8-len49152: waiting 46s for the 900 s spacing
+2026-11-19T23:47:38Z starting vllm-r4-fp8-len49152 (run_r4_fp8_len49152.sh) cap 70 min
+2026-11-19T23:51:13Z vllm-r4-fp8-len49152 -> failed: container died or run aborted during boot (poll exit 1): frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7fafd72c5fad in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so) raise RuntimeError( RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}; config proven from the server log: engine config kv_cache_dtype=fp8 max_seq_len=49152 and every attention-backend selection line names ROCM_ATTN (1 line(s)); kernel GPU events: none
+2026-11-19T23:51:13Z vllm-r4-fp8-len49152 - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 24937] memory record: incomplete (7 samples but none taken while the server was healthy) 
+2026-11-19T23:51:13Z vllm-r5-fp8-len49152-nomtp: waiting 686s for the 900 s spacing
+2026-11-19T23:52:13Z vllm-r5-fp8-len49152-nomtp: waiting 626s for the 900 s spacing
+2026-11-19T23:53:13Z vllm-r5-fp8-len49152-nomtp: waiting 566s for the 900 s spacing
+2026-11-19T23:54:13Z vllm-r5-fp8-len49152-nomtp: waiting 506s for the 900 s spacing
+2026-11-19T23:55:13Z vllm-r5-fp8-len49152-nomtp: waiting 446s for the 900 s spacing
+2026-11-19T23:56:13Z vllm-r5-fp8-len49152-nomtp: waiting 386s for the 900 s spacing
+2026-11-19T23:57:13Z vllm-r5-fp8-len49152-nomtp: waiting 326s for the 900 s spacing
+2026-11-19T23:58:13Z vllm-r5-fp8-len49152-nomtp: waiting 266s for the 900 s spacing
+2026-11-19T23:59:13Z vllm-r5-fp8-len49152-nomtp: waiting 206s for the 900 s spacing
+2026-11-20T00:00:13Z vllm-r5-fp8-len49152-nomtp: waiting 146s for the 900 s spacing
+2026-11-20T00:01:13Z vllm-r5-fp8-len49152-nomtp: waiting 86s for the 900 s spacing
+2026-11-20T00:02:13Z vllm-r5-fp8-len49152-nomtp: waiting 26s for the 900 s spacing
+2026-11-20T00:02:39Z starting vllm-r5-fp8-len49152-nomtp (run_r5_fp8_len49152_nomtp.sh) cap 70 min
+2026-11-20T00:39:09Z vllm-r5-fp8-len49152-nomtp -> partial: cell interference_2x40k rc=124 (seed0 rc=124 mode=cold body chars=148148 est/real tokens=39999 (tpc=0.27)); cells complete: single12k_cold sample_t0; 2 cell(s) completed with valid rows before the stop; config proven from the server log: engine config kv_cache_dtype=fp8 max_seq_len=49152 and every attention-backend selection line names ROCM_ATTN (1 line(s)); kernel GPU events: none
+2026-11-20T00:39:09Z vllm-r5-fp8-len49152-nomtp - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 29703] memory record: complete 
+run_all finished 2026-11-20T00:39:09Z; see $RESULTS_NIGHT3/SUMMARY.md and $RESULTS_NIGHT3/SUMMARY_TABLE.txt

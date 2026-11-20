@@ -1,0 +1,11 @@
+2026-11-20T00:02:39Z run start label=vllm-r5-fp8-len49152-nomtp cap_epoch=1795137159
+2026-11-20T00:02:43Z run_vllm.sh rc=0
+2026-11-20T00:05:56Z poll_vllm.sh rc=0
+2026-11-20T00:05:57Z cell single12k_cold start
+2026-11-20T00:13:11Z cell single12k_cold rc=0
+2026-11-20T00:13:11Z cell sample_t0 start
+2026-11-20T00:13:42Z cell sample_t0 rc=0
+2026-11-20T00:13:42Z cell interference_2x40k start
+2026-11-20T00:38:42Z cell interference_2x40k rc=124
+2026-11-20T00:39:08Z stop_vllm.sh rc=0
+2026-11-20T00:39:09Z run end outcome=partial (script rc=0)

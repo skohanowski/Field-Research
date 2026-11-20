@@ -1,0 +1,1 @@
+# kernel_events.txt captured 2026-11-19T23:06:01Z source=dmesg+journald baseline: dmesg_ts=897412.085614 epoch=1795129356.909812774 written_utc=2026-11-19T23:02:36Z; wall_utc times are APPROXIMATE (best-effort match to journald; the dmesg_ts column is exact)

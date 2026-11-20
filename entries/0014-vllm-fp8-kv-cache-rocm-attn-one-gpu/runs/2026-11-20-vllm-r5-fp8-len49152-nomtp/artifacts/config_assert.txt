@@ -1,0 +1,17 @@
+ASSERT=PASS
+ASSERT_REASON=engine config kv_cache_dtype=fp8 max_seq_len=49152 and every attention-backend selection line names ROCM_ATTN (1 line(s))
+INTENT=kv:fp8 backend:ROCM_ATTN maxlen:49152
+ENGINE_KV_DTYPE=fp8
+ENGINE_MAX_SEQ_LEN=49152
+ATTN_BACKENDS_SELECTED=ROCM_ATTN
+ATTN_SELECTION_LINES=1
+PIN_LINE=no
+FP8_VALIDATOR_LINE=yes (fp8) (corroboration only)
+STARTUP_CLASS=none
+KV_BLOCK_LINE: Setting attention block size to 1568 tokens to ensure that attention page size is >= mamba page size.
+KV_BLOCK_LINE: Padding mamba page size by 0.13% to ensure that mamba page size and attention page size are exactly equal.
+KV_BLOCK_LINE: Available KV cache memory: 4.65 GiB
+KV_BLOCK_LINE: GPU KV cache size: 125,466 tokens, Maximum concurrency for 49,152 tokens per request: 2.55x
+KV_BLOCK_LINE: kv lcm block sizes 1568
+EVIDENCE: CFG: (EngineCore pid=67) INFO 11-20 00:03:26 [core.py:130] Initia ... kv_cache_dtype=fp8 max_seq_len=49152
+EVIDENCE: SEL(C): (EngineCore pid=67) INFO 11-20 00:03:29 [rocm.py:854] Found incompatible backend(s) [TURBOQUANT] with AttentionType.DECODER. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'TRITON_ATTN'].

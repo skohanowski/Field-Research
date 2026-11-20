@@ -1,0 +1,5 @@
+2026-11-19T23:47:38Z run start label=vllm-r4-fp8-len49152 cap_epoch=1795136258
+2026-11-19T23:47:42Z run_vllm.sh rc=0
+2026-11-19T23:50:49Z poll_vllm.sh rc=1
+2026-11-19T23:51:13Z stop_vllm.sh rc=0
+2026-11-19T23:51:13Z run end outcome=failed (script rc=0)

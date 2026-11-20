@@ -1,0 +1,4 @@
+t=23:32:42 el_s=3 health=000 rss_kb=na memavail_kb=43670160 vram_mb_sysfs="16 16" gtt_mb_sysfs="12 12" power_w="13 13" kev=0
+t=23:33:12 el_s=34 health=000 rss_kb=na memavail_kb=43098288 vram_mb_sysfs="16 16" gtt_mb_sysfs="16 12" power_w="12 12" kev=0
+t=23:33:42 el_s=64 health=000 rss_kb=na memavail_kb=41239656 vram_mb_sysfs="16 21829" gtt_mb_sysfs="22 12" power_w="7 7" kev=0
+t=23:34:13 el_s=94 health=000 rss_kb=na memavail_kb=41281340 vram_mb_sysfs="16 24701" gtt_mb_sysfs="22 12" power_w="6 22" kev=0
