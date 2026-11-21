@@ -1,0 +1,28 @@
+=== batch4_cold seed0 pre 2026-11-21T06:51:36Z
+publisher ok=True missing=[] hottest_c=60.0
+  pub 0000:01:00.0 j=27.0 mem=26.0 edge=23.0 power_w=13.0 busy=1
+  pub 0000:02:00.0 j=52.0 mem=60.0 edge=50.0 power_w=50.0 busy=0
+  hwmon 0000:01:00.0 edge=23 junction=27 mem=26 power_w=13
+  hwmon 0000:02:00.0 edge=50 junction=53 mem=60 power_w=47
+GPU: 0         SOCKET_POWER: 13 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB GPU: 1         SOCKET_POWER: 37 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 27483 MB 
+=== batch4_cold seed0 during 2026-11-21T06:51:56Z
+publisher ok=True missing=[] hottest_c=68.0
+  pub 0000:01:00.0 j=27.0 mem=26.0 edge=23.0 power_w=7.0 busy=0
+  pub 0000:02:00.0 j=68.0 mem=66.0 edge=57.0 power_w=234.0 busy=99
+  hwmon 0000:01:00.0 edge=23 junction=27 mem=26 power_w=7
+  hwmon 0000:02:00.0 edge=58 junction=70 mem=66 power_w=237
+GPU: 0         SOCKET_POWER: 9 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB GPU: 1         SOCKET_POWER: 235 W         THROTTLE_STATUS: THROTTLED         USED_VRAM: 27494 MB 
+=== batch4_cold seed0 during 2026-11-21T06:52:16Z
+publisher ok=True missing=[] hottest_c=68.0
+  pub 0000:01:00.0 j=27.0 mem=26.0 edge=23.0 power_w=7.0 busy=0
+  pub 0000:02:00.0 j=66.0 mem=68.0 edge=57.0 power_w=201.0 busy=99
+  hwmon 0000:01:00.0 edge=23 junction=27 mem=26 power_w=7
+  hwmon 0000:02:00.0 edge=57 junction=66 mem=68 power_w=198
+GPU: 0         SOCKET_POWER: 8 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB GPU: 1         SOCKET_POWER: 198 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 27494 MB 
+=== batch4_cold seed0 post 2026-11-21T06:52:31Z
+publisher ok=True missing=[] hottest_c=68.0
+  pub 0000:01:00.0 j=27.0 mem=26.0 edge=23.0 power_w=7.0 busy=0
+  pub 0000:02:00.0 j=60.0 mem=68.0 edge=54.0 power_w=169.0 busy=99
+  hwmon 0000:01:00.0 edge=23 junction=27 mem=26 power_w=7
+  hwmon 0000:02:00.0 edge=53 junction=59 mem=68 power_w=169
+GPU: 0         SOCKET_POWER: 9 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 16 MB GPU: 1         SOCKET_POWER: 96 W         THROTTLE_STATUS: UNTHROTTLED         USED_VRAM: 27494 MB 

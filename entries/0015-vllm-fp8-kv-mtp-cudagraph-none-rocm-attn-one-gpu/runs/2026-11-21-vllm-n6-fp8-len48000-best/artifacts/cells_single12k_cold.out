@@ -1,0 +1,27 @@
+CMD: python3 $BENCH_DIR/bench_conc.py --url http://localhost:8300 --vllm --model local-qwen-3.8-27b --tokens-per-char 0.27 --prompt-tokens 12000 --conc 1 --runs 1 --max-tokens 600 --no-think --cold --seed 0 --out $RESULTS_RETRY/vllm-n6-fp8-len48000-best/cells/single12k_cold/bench.jsonl
+seed0 rc=0
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   1   0  1/1     262.8      1.8      2.2         2.2     44.52     44.52                              n/a
+
+per-conc medians across runs:
+  conc=1: agg 1.8 t/s, med decode 2.2 t/s, TTFT p50 44.52 s
+seed 0 rows=1 ok=1 need=1
+CMD: python3 $BENCH_DIR/bench_conc.py --url http://localhost:8300 --vllm --model local-qwen-3.8-27b --tokens-per-char 0.27 --prompt-tokens 12000 --conc 1 --runs 1 --max-tokens 600 --no-think --cold --seed 1 --out $RESULTS_RETRY/vllm-n6-fp8-len48000-best/cells/single12k_cold/bench.jsonl
+seed1 rc=0
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   1   0  1/1     226.9      1.6      2.0         2.0     45.03     45.03                              n/a
+
+per-conc medians across runs:
+  conc=1: agg 1.6 t/s, med decode 2.0 t/s, TTFT p50 45.03 s
+seed 1 rows=1 ok=1 need=1
+CMD: python3 $BENCH_DIR/bench_conc.py --url http://localhost:8300 --vllm --model local-qwen-3.8-27b --tokens-per-char 0.27 --prompt-tokens 12000 --conc 1 --runs 1 --max-tokens 600 --no-think --cold --seed 2 --out $RESULTS_RETRY/vllm-n6-fp8-len48000-best/cells/single12k_cold/bench.jsonl
+seed2 rc=0
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   1   0  1/1     263.1      1.8      2.2         2.2     45.05     45.05                              n/a
+
+per-conc medians across runs:
+  conc=1: agg 1.8 t/s, med decode 2.2 t/s, TTFT p50 45.05 s
+seed 2 rows=1 ok=1 need=1

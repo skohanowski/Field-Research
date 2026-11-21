@@ -1,0 +1,34 @@
+2026-11-21T05:53:56Z starting vllm-n1-kv16-len12800-cgnone cap 40 min
+2026-11-21T06:13:30Z vllm-n1-kv16-len12800-cgnone -> ok: all 3 cells complete with valid rows: single12k_cold sample_t0 batch4_cold; config proven from the server log: engine config kv_cache_dtype=auto max_seq_len=12800 cudagraph_mode=NONE, every attention-backend selection line names ROCM_ATTN (1 line(s)), container GPU_MAX_HW_QUEUES=2; MTP verified from the log: drafted=2618 accepted=1859; kernel GPU events: none
+2026-11-21T06:13:30Z vllm-n1-kv16-len12800-cgnone - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 29587] memory record: complete 
+2026-11-21T06:13:30Z starting vllm-n2-kv16-len49152-nomtp cap 30 min
+2026-11-21T06:24:38Z vllm-n2-kv16-len49152-nomtp -> ok: all 2 cells complete with valid rows: single12k_cold sample_t0; config proven from the server log: engine config kv_cache_dtype=auto max_seq_len=49152 cudagraph_mode=FULL_DECODE_ONLY, every attention-backend selection line names ROCM_ATTN (1 line(s)), container GPU_MAX_HW_QUEUES=2; MTP absent verified from the log (speculative_config=None); kernel GPU events: none
+2026-11-21T06:24:38Z vllm-n2-kv16-len49152-nomtp - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 29709] memory record: complete 
+2026-11-21T06:24:38Z vllm-n3-kv16-len12800-hwq1: waiting 233s for the 900 s spacing
+2026-11-21T06:25:38Z vllm-n3-kv16-len12800-hwq1: waiting 173s for the 900 s spacing
+2026-11-21T06:26:38Z vllm-n3-kv16-len12800-hwq1: waiting 113s for the 900 s spacing
+2026-11-21T06:27:38Z vllm-n3-kv16-len12800-hwq1: waiting 53s for the 900 s spacing
+2026-11-21T06:28:31Z starting vllm-n3-kv16-len12800-hwq1 cap 40 min
+2026-11-21T06:46:10Z vllm-n3-kv16-len12800-hwq1 -> failed: CONFIG NOT PROVEN (UNPROVEN: the batch-of-four cell completed but four requests decoding together with the draft head active is not proven from the run's own logs: no 10-second stats interval qualifies: 0 tick(s) with Running >= 4, 0 of them with generation > 0 and no prompt tokens, 0 of those with a SpecDecoding line showing Drafted > 0, 0 of those with all four client streams emitting through the whole interval (a decode window shorter than one stats interval cannot be resolved by 10-second stats)); all 3 cells complete with valid rows: single12k_cold sample_t0 batch4_cold; kernel GPU events
+2026-11-21T06:46:10Z vllm-n3-kv16-len12800-hwq1 - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 29077] memory record: complete 
+2026-11-21T06:46:10Z starting vllm-n4-fp8-len12800-tritonattn cap 50 min
+2026-11-21T06:52:57Z vllm-n4-fp8-len12800-tritonattn -> failed: CONFIG NOT PROVEN (UNPROVEN: the batch-of-four cell completed but four requests decoding together with the draft head active is not proven from the run's own logs: no 10-second stats interval qualifies: 0 tick(s) with Running >= 4, 0 of them with generation > 0 and no prompt tokens, 0 of those with a SpecDecoding line showing Drafted > 0, 0 of those with all four client streams emitting through the whole interval (a decode window shorter than one stats interval cannot be resolved by 10-second stats)); all 3 cells complete with valid rows: single12k_cold sample_t0 batch4_cold; kernel GPU events
+2026-11-21T06:52:57Z vllm-n4-fp8-len12800-tritonattn - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27494] memory record: complete 
+2026-11-21T06:52:57Z vllm-n5-fp8-len12800-rocm recipe rule: rc=0 RECIPE cgnone N3 did not work (failed) but N1 worked (status ok, single12k_cold and batch4_cold complete): cudagraph_mode NONE
+2026-11-21T06:52:57Z vllm-n5-fp8-len12800-rocm: waiting 493s for the 900 s spacing
+2026-11-21T06:53:57Z vllm-n5-fp8-len12800-rocm: waiting 433s for the 900 s spacing
+2026-11-21T06:54:57Z vllm-n5-fp8-len12800-rocm: waiting 373s for the 900 s spacing
+2026-11-21T06:55:57Z vllm-n5-fp8-len12800-rocm: waiting 313s for the 900 s spacing
+2026-11-21T06:56:57Z vllm-n5-fp8-len12800-rocm: waiting 253s for the 900 s spacing
+2026-11-21T06:57:57Z vllm-n5-fp8-len12800-rocm: waiting 193s for the 900 s spacing
+2026-11-21T06:58:57Z vllm-n5-fp8-len12800-rocm: waiting 133s for the 900 s spacing
+2026-11-21T06:59:57Z vllm-n5-fp8-len12800-rocm: waiting 73s for the 900 s spacing
+2026-11-21T07:00:57Z vllm-n5-fp8-len12800-rocm: waiting 13s for the 900 s spacing
+2026-11-21T07:01:10Z starting vllm-n5-fp8-len12800-rocm cap 40 min recipe cgnone
+2026-11-21T07:20:42Z vllm-n5-fp8-len12800-rocm -> ok: all 3 cells complete with valid rows: single12k_cold sample_t0 batch4_cold; config proven from the server log: engine config kv_cache_dtype=fp8 max_seq_len=12800 cudagraph_mode=NONE, every attention-backend selection line names ROCM_ATTN (1 line(s)), container GPU_MAX_HW_QUEUES=2; MTP verified from the log: drafted=2708 accepted=1908; kernel GPU events: none [recipe cgnone]
+2026-11-21T07:20:42Z vllm-n5-fp8-len12800-rocm - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 29550] memory record: complete 
+2026-11-21T07:20:42Z vllm-n6-fp8-len48000-best recipe rule: rc=0 RECIPE cgnone N5 worked (status ok) with recipe cgnone
+2026-11-21T07:20:42Z starting vllm-n6-fp8-len48000-best cap 60 min recipe cgnone
+2026-11-21T07:51:12Z vllm-n6-fp8-len48000-best -> ok: all 4 cells complete with valid rows: single12k_cold sample_t0 batch4_cold single40k_cold; config proven from the server log: engine config kv_cache_dtype=fp8 max_seq_len=48000 cudagraph_mode=NONE, every attention-backend selection line names ROCM_ATTN (1 line(s)), container GPU_MAX_HW_QUEUES=2; MTP verified from the log: drafted=2904 accepted=2083; kernel GPU events: none [recipe cgnone]
+2026-11-21T07:51:12Z vllm-n6-fp8-len48000-best - VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 29550] memory record: complete 
+run_all finished 2026-11-21T07:51:13Z; see $RESULTS_RETRY/SUMMARY.md and $RESULTS_RETRY/SUMMARY_TABLE.txt

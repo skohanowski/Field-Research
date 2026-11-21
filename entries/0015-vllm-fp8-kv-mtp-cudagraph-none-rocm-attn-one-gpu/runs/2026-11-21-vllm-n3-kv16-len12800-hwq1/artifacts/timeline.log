@@ -1,0 +1,11 @@
+2026-11-21T06:28:31Z run start label=vllm-n3-kv16-len12800-hwq1 cap_epoch=1795244911
+2026-11-21T06:28:35Z run_vllm.sh rc=0
+2026-11-21T06:29:51Z poll_vllm.sh rc=0
+2026-11-21T06:29:53Z cell single12k_cold start
+2026-11-21T06:39:38Z cell single12k_cold rc=0
+2026-11-21T06:39:38Z cell sample_t0 start
+2026-11-21T06:40:12Z cell sample_t0 rc=0
+2026-11-21T06:40:12Z cell batch4_cold start
+2026-11-21T06:45:44Z cell batch4_cold rc=0
+2026-11-21T06:46:09Z stop_vllm.sh rc=0
+2026-11-21T06:46:09Z run end outcome=failed (script rc=0)

@@ -1,0 +1,11 @@
+2026-11-21T07:01:10Z run start label=vllm-n5-fp8-len12800-rocm cap_epoch=1795246870
+2026-11-21T07:01:14Z run_vllm.sh rc=0
+2026-11-21T07:04:47Z poll_vllm.sh rc=0
+2026-11-21T07:04:48Z cell single12k_cold start
+2026-11-21T07:17:08Z cell single12k_cold rc=0
+2026-11-21T07:17:08Z cell sample_t0 start
+2026-11-21T07:17:47Z cell sample_t0 rc=0
+2026-11-21T07:17:47Z cell batch4_cold start
+2026-11-21T07:20:17Z cell batch4_cold rc=0
+2026-11-21T07:20:42Z stop_vllm.sh rc=0
+2026-11-21T07:20:42Z run end outcome=ok (script rc=0)

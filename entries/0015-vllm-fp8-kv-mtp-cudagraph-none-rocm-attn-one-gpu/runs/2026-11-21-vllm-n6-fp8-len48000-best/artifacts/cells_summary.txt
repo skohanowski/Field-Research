@@ -1,0 +1,4 @@
+single12k_cold ENGINE=vllm rc=0 seeds_done=[0 1 2] of [0 1 2]
+sample_t0 ENGINE=vllm rc=0 seeds_done=[0] of [0]
+batch4_cold ENGINE=vllm rc=0 seeds_done=[0] of [0]
+single40k_cold ENGINE=vllm rc=0 seeds_done=[0] of [0]

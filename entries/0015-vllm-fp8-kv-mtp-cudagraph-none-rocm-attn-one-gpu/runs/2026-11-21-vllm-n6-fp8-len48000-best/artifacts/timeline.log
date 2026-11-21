@@ -1,0 +1,13 @@
+2026-11-21T07:20:42Z run start label=vllm-n6-fp8-len48000-best cap_epoch=1795249242
+2026-11-21T07:20:47Z run_vllm.sh rc=0
+2026-11-21T07:22:48Z poll_vllm.sh rc=0
+2026-11-21T07:22:50Z cell single12k_cold start
+2026-11-21T07:35:24Z cell single12k_cold rc=0
+2026-11-21T07:35:24Z cell sample_t0 start
+2026-11-21T07:36:01Z cell sample_t0 rc=0
+2026-11-21T07:36:01Z cell batch4_cold start
+2026-11-21T07:38:29Z cell batch4_cold rc=0
+2026-11-21T07:38:29Z cell single40k_cold start
+2026-11-21T07:50:44Z cell single40k_cold rc=0
+2026-11-21T07:51:12Z stop_vllm.sh rc=0
+2026-11-21T07:51:12Z run end outcome=ok (script rc=0)

@@ -1,0 +1,15 @@
+(APIServer pid=1) INFO 11-21 06:46:43 [api_utils.py:286] non-default args: {'model_tag': '/model', 'enable_prompt_tokens_details': True, 'host': 'localhost', 'port': 8300, 'model': '/model', 'dtype': 'float16', 'max_model_len': 12800, 'quantization': 'gptq', 'served_model_name': ['local-qwen-3.8-27b'], 'attention_backend': 'TRITON_ATTN', 'kv_cache_dtype': 'fp8', 'enable_prefix_caching': True, 'lan
+(APIServer pid=1) INFO 11-21 06:46:46 [cache.py:363] Using fp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(APIServer pid=1) INFO 11-21 06:46:46 [scheduler.py:320] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(EngineCore pid=67) INFO 11-21 06:47:06 [model_runner.py:466] Model loading took 20.98 GiB memory and 7.960381 seconds
+(EngineCore pid=67) INFO 11-21 06:47:06 [interface.py:989] Setting attention block size to 1600 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=67) INFO 11-21 06:47:06 [interface.py:1013] Padding mamba page size by 0.88% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=67) INFO 11-21 06:47:28 [monitor.py:53] torch.compile took 21.46 s in total
+(EngineCore pid=67) INFO 11-21 06:47:47 [monitor.py:53] torch.compile took 5.59 s in total
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  50%|█████     | 1/2 [00:01<00:01,  1.25s/it]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:01<00:00,  1.64it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:01<00:00,  1.42it/s]
+(EngineCore pid=67) INFO 11-21 06:47:56 [gpu_worker.py:817] Available KV cache memory: 2.29 GiB
+(EngineCore pid=67) INFO 11-21 06:47:56 [gpu_worker.py:832] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.8898 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9502. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE
+(EngineCore pid=67) INFO 11-21 06:47:56 [kv_cache_utils.py:2464] GPU KV cache size: 28,160 tokens, Maximum concurrency for 12,800 tokens per request: 2.20x
+Capturing CUDA graphs (FULL):   0%|          | 0/4 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  25%|██▌       | 1/4 [00:00<00:00,  6.11it/s]Capturing CUDA graphs (FULL):  50%|█████     | 2/4 [00:00<00:00,  6.19it/s]Capturing CUDA graphs (FULL):  75%|███████▌  | 3/4 [00:00<00:00,  6.53it/s]Capturing CUDA graphs (FULL): 100%|██████████| 4/4 
+(EngineCore pid=67) INFO 11-21 06:48:04 [gpu_worker.py:1080] Free memory on device (29.96/29.98 GiB) on startup. Desired GPU memory utilization is (0.92, 27.59 GiB). Actual usage is 21.85 GiB for consumed memory (weights + non-torch), 3.45 GiB for peak activation, and 0.47 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=1793741128` (1.67 GiB) to fit into req
+(EngineCore pid=67) INFO 11-21 06:48:04 [kv_cache_utils.py:773] kv lcm block sizes 1600

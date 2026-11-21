@@ -1,0 +1,4 @@
+CMD: python3 $RESULTS_RETRY/sample_client.py --url http://localhost:8300 --vllm --model local-qwen-3.8-27b --tokens-per-char 0.27 --max-tokens 300 --no-think --seed 0 --out $RESULTS_RETRY/vllm-n4-fp8-len12800-tritonattn/cells/sample_t0/bench.jsonl
+seed0 rc=0
+sample_t0 seed 0 status ok completion_tokens 94 finish stop ttft_s 12.464980989927426 output_sha256 0a8c8ef03d684a65
+seed 0 rows=1 ok=1 need=1

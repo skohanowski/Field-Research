@@ -1,0 +1,18 @@
+--- seed0 before 05:57:30
+MemAvailable:   40548988 kB Cached:         38367536 kB 
+vram_mb_sysfs: 16 29587 power_w: 13 37
+--- seed0 after 06:01:59
+MemAvailable:   40621960 kB Cached:         38368628 kB 
+vram_mb_sysfs: 16 29587 power_w: 7 133
+--- seed1 before 06:01:59
+MemAvailable:   40607388 kB Cached:         38368628 kB 
+vram_mb_sysfs: 16 29587 power_w: 13 132
+--- seed1 after 06:05:38
+MemAvailable:   40631596 kB Cached:         38369008 kB 
+vram_mb_sysfs: 16 29587 power_w: 7 132
+--- seed2 before 06:05:39
+MemAvailable:   40626860 kB Cached:         38369008 kB 
+vram_mb_sysfs: 16 29587 power_w: 13 131
+--- seed2 after 06:09:58
+MemAvailable:   40668332 kB Cached:         38369072 kB 
+vram_mb_sysfs: 16 29587 power_w: 7 132

@@ -1,0 +1,12 @@
+(APIServer pid=1) INFO 11-21 07:01:43 [api_utils.py:286] non-default args: {'model_tag': '/model', 'enable_prompt_tokens_details': True, 'host': 'localhost', 'port': 8300, 'model': '/model', 'dtype': 'float16', 'max_model_len': 12800, 'quantization': 'gptq', 'served_model_name': ['local-qwen-3.8-27b'], 'kv_cache_dtype': 'fp8', 'enable_prefix_caching': True, 'language_model_only': True, 'skip_mm_pr
+(APIServer pid=1) INFO 11-21 07:01:45 [cache.py:363] Using fp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(APIServer pid=1) INFO 11-21 07:01:45 [scheduler.py:320] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(EngineCore pid=67) INFO 11-21 07:02:05 [model_runner.py:466] Model loading took 19.05 GiB memory and 8.400087 seconds
+(EngineCore pid=67) INFO 11-21 07:02:05 [interface.py:989] Setting attention block size to 1600 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=67) INFO 11-21 07:02:05 [interface.py:1013] Padding mamba page size by 0.88% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=67) INFO 11-21 07:02:29 [monitor.py:53] torch.compile took 22.09 s in total
+(EngineCore pid=67) INFO 11-21 07:02:48 [monitor.py:53] torch.compile took 5.47 s in total
+(EngineCore pid=67) INFO 11-21 07:02:50 [gpu_worker.py:817] Available KV cache memory: 5.12 GiB
+(EngineCore pid=67) INFO 11-21 07:02:50 [kv_cache_utils.py:2464] GPU KV cache size: 62,720 tokens, Maximum concurrency for 12,800 tokens per request: 4.90x
+(EngineCore pid=67) INFO 11-21 07:04:40 [gpu_worker.py:1080] Free memory on device (29.96/29.98 GiB) on startup. Desired GPU memory utilization is (0.92, 27.59 GiB). Actual usage is 19.92 GiB for consumed memory (weights + non-torch), 2.54 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=5336879432` (4.97 GiB) to fit into requ
+(EngineCore pid=67) INFO 11-21 07:04:41 [kv_cache_utils.py:773] kv lcm block sizes 1600

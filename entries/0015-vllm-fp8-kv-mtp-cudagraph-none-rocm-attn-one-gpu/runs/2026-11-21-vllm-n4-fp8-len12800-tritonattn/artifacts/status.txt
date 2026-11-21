@@ -1,0 +1,4 @@
+status: failed
+reason: CONFIG NOT PROVEN (UNPROVEN: the batch-of-four cell completed but four requests decoding together with the draft head active is not proven from the run's own logs: no 10-second stats interval qualifies: 0 tick(s) with Running >= 4, 0 of them with generation > 0 and no prompt tokens, 0 of those with a SpecDecoding line showing Drafted > 0, 0 of those with all four client streams emitting through the whole interval (a decode window shorter than one stats interval cannot be resolved by 10-second stats)); all 3 cells complete with valid rows: single12k_cold sample_t0 batch4_cold; kernel GPU events
+label: vllm-n4-fp8-len12800-tritonattn
+written_utc: 2026-11-21T06:52:57Z

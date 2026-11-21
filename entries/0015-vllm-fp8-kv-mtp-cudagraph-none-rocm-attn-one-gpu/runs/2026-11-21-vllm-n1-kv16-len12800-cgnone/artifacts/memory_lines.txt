@@ -1,0 +1,11 @@
+(APIServer pid=1) INFO 11-21 05:54:30 [api_utils.py:286] non-default args: {'model_tag': '/model', 'enable_prompt_tokens_details': True, 'host': 'localhost', 'port': 8300, 'model': '/model', 'dtype': 'float16', 'max_model_len': 12800, 'quantization': 'gptq', 'served_model_name': ['local-qwen-3.8-27b'], 'enable_prefix_caching': True, 'language_model_only': True, 'skip_mm_profiling': True, 'max_num_
+(APIServer pid=1) INFO 11-21 05:54:32 [scheduler.py:320] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(EngineCore pid=67) INFO 11-21 05:54:52 [model_runner.py:466] Model loading took 19.05 GiB memory and 7.927526 seconds
+(EngineCore pid=67) INFO 11-21 05:54:52 [interface.py:989] Setting attention block size to 800 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=67) INFO 11-21 05:54:52 [interface.py:1013] Padding mamba page size by 0.88% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=67) INFO 11-21 05:55:16 [monitor.py:53] torch.compile took 22.05 s in total
+(EngineCore pid=67) INFO 11-21 05:55:35 [monitor.py:53] torch.compile took 5.58 s in total
+(EngineCore pid=67) INFO 11-21 05:55:37 [gpu_worker.py:817] Available KV cache memory: 5.13 GiB
+(EngineCore pid=67) INFO 11-21 05:55:37 [kv_cache_utils.py:2464] GPU KV cache size: 44,800 tokens, Maximum concurrency for 12,800 tokens per request: 3.50x
+(EngineCore pid=67) INFO 11-21 05:57:25 [gpu_worker.py:1080] Free memory on device (29.96/29.98 GiB) on startup. Desired GPU memory utilization is (0.92, 27.59 GiB). Actual usage is 19.91 GiB for consumed memory (weights + non-torch), 2.54 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=5347365192` (4.98 GiB) to fit into requ
+(EngineCore pid=67) INFO 11-21 05:57:26 [kv_cache_utils.py:773] kv lcm block sizes 800

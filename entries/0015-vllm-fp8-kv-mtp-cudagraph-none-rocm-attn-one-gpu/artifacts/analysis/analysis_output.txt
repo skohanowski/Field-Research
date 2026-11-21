@@ -1,0 +1,319 @@
+== image digests (every run of this night and every comparison run)
+13 digest files, 1 distinct digest: blivioniag/vllm-rdna@sha256:16cbf6a09c879b2c69012c60bed4eb935e3029839bc641d1a9574931e8b9f127
+
+== status words, reasons, run clock
+N1 | status: ok | reason length 361 chars | last 40 chars: '8 accepted=1859; kernel GPU events: none' | 2026-11-21T05:53:57Z | 2026-11-21T05:57:28Z healthy after 211 s | single12k_cold ENGINE=vllm rc=0 seeds_done=[0 1 2] of [0 1 2] ; sample_t0 ENGINE=vllm rc=0 seeds_done=[0] of [0] ; batch4_cold ENGINE=vllm rc=0 seeds_done=[0] of [0] ; 
+N2 | status: ok | reason length 366 chars | last 40 chars: 've_config=None); kernel GPU events: none' | 2026-11-21T06:13:31Z | 2026-11-21T06:16:42Z healthy after 191 s | single12k_cold ENGINE=vllm rc=0 seeds_done=[0 1 2] of [0 1 2] ; sample_t0 ENGINE=vllm rc=0 seeds_done=[0] of [0] ; 
+N3 | status: failed | reason length 600 chars | last 40 chars: 'sample_t0 batch4_cold; kernel GPU events' | 2026-11-21T06:28:32Z | 2026-11-21T06:29:51Z healthy after 79 s | single12k_cold ENGINE=vllm rc=0 seeds_done=[0 1 2] of [0 1 2] ; sample_t0 ENGINE=vllm rc=0 seeds_done=[0] of [0] ; batch4_cold ENGINE=vllm rc=0 seeds_done=[0] of [0] ; 
+N4 | status: failed | reason length 600 chars | last 40 chars: 'sample_t0 batch4_cold; kernel GPU events' | 2026-11-21T06:46:10Z | 2026-11-21T06:48:10Z healthy after 120 s | single12k_cold ENGINE=vllm rc=0 seeds_done=[0 1 2] of [0 1 2] ; sample_t0 ENGINE=vllm rc=0 seeds_done=[0] of [0] ; batch4_cold ENGINE=vllm rc=0 seeds_done=[0] of [0] ; 
+N5 | status: ok | reason length 360 chars | last 40 chars: '8 accepted=1908; kernel GPU events: none' | 2026-11-21T07:01:11Z | 2026-11-21T07:04:47Z healthy after 216 s | single12k_cold ENGINE=vllm rc=0 seeds_done=[0 1 2] of [0 1 2] ; sample_t0 ENGINE=vllm rc=0 seeds_done=[0] of [0] ; batch4_cold ENGINE=vllm rc=0 seeds_done=[0] of [0] ; 
+N6 | status: ok | reason length 375 chars | last 40 chars: '4 accepted=2083; kernel GPU events: none' | 2026-11-21T07:20:43Z | 2026-11-21T07:22:48Z healthy after 125 s | single12k_cold ENGINE=vllm rc=0 seeds_done=[0 1 2] of [0 1 2] ; sample_t0 ENGINE=vllm rc=0 seeds_done=[0] of [0] ; batch4_cold ENGINE=vllm rc=0 seeds_done=[0] of [0] ; single40k_cold ENGINE=vllm rc=0 seeds_done=[0] of [0] ; 
+
+== configuration proof lines (config_assert.txt)
+N1 ASSERT=PASS | INTENT kv:auto backend:ROCM_ATTN maxlen:12800 cgmode:NONE hwq:2 mtp:2 | engine cgmode NONE kv auto maxlen 12800 | backends ROCM_ATTN (1 line) | capture lines 0 skip line yes | container HWQ 2 | max running 4
+    BATCH4=PROVEN (stats tick 11-21 06:11:18 (10 s interval): Running: 4 reqs, generation 16.9 tokens/s, prompt 0.0 tokens/s, SpecDecoding Drafted: 128 tokens; the four client strea
+    draft backend evidence: line names ROCM_ATTN (consistent) | FP8 validator line: no (corroboration only)
+    container_env.txt GPU_MAX_HW_QUEUES entries: ['GPU_MAX_HW_QUEUES=2']
+    kernel_events.txt non-comment lines: 0 ; kernel_log_since_launch.txt non-comment lines: 0
+N2 ASSERT=PASS | INTENT kv:auto backend:ROCM_ATTN maxlen:49152 cgmode:FULL_DECODE_ONLY hwq:2 mtp:0 | engine cgmode FULL_DECODE_ONLY kv auto maxlen 49152 | backends ROCM_ATTN (1 line) | capture lines 9 skip line no | container HWQ 2 | max running 1
+    BATCH4=not required (the cell did not complete)
+    draft backend evidence: not applicable (MTP off) | FP8 validator line: no (corroboration only)
+    container_env.txt GPU_MAX_HW_QUEUES entries: ['GPU_MAX_HW_QUEUES=2']
+    kernel_events.txt non-comment lines: 0 ; kernel_log_since_launch.txt non-comment lines: 0
+N3 ASSERT=UNPROVEN | INTENT kv:auto backend:ROCM_ATTN maxlen:12800 cgmode:FULL_DECODE_ONLY hwq:1 mtp:2 | engine cgmode FULL_DECODE_ONLY kv auto maxlen 12800 | backends ROCM_ATTN (1 line) | capture lines 20 skip line no | container HWQ 1 | max running 3
+    BATCH4=UNPROVEN (no 10-second stats interval qualifies: 0 tick(s) with Running >= 4, 0 of them with generation > 0 and no prompt tokens, 0 of those with a SpecDecoding line show
+    draft backend evidence: line names ROCM_ATTN (consistent) | FP8 validator line: no (corroboration only)
+    container_env.txt GPU_MAX_HW_QUEUES entries: ['GPU_MAX_HW_QUEUES=1']
+    kernel_events.txt non-comment lines: 0 ; kernel_log_since_launch.txt non-comment lines: 0
+N4 ASSERT=UNPROVEN | INTENT kv:fp8 backend:TRITON_ATTN maxlen:12800 cgmode:FULL_DECODE_ONLY hwq:2 mtp:2 | engine cgmode FULL_DECODE_ONLY kv fp8 maxlen 12800 | backends TRITON_ATTN (1 line) | capture lines 23 skip line no | container HWQ 2 | max running 3
+    BATCH4=UNPROVEN (no 10-second stats interval qualifies: 0 tick(s) with Running >= 4, 0 of them with generation > 0 and no prompt tokens, 0 of those with a SpecDecoding line show
+    draft backend evidence: no 'not supported' line (INDIRECT evidence only: consistent with the draft head on TRITON_ATTN, which supports fused draft decode; a log that ends before the speculator is set up has no such line either) | FP8 validator line: yes (fp8) (corroboration only)
+    container_env.txt GPU_MAX_HW_QUEUES entries: ['GPU_MAX_HW_QUEUES=2']
+    kernel_events.txt non-comment lines: 0 ; kernel_log_since_launch.txt non-comment lines: 0
+N5 ASSERT=PASS | INTENT kv:fp8 backend:ROCM_ATTN maxlen:12800 cgmode:NONE hwq:2 mtp:2 | engine cgmode NONE kv fp8 maxlen 12800 | backends ROCM_ATTN (1 line) | capture lines 0 skip line yes | container HWQ 2 | max running 4
+    BATCH4=PROVEN (stats tick 11-21 07:18:23 (10 s interval): Running: 4 reqs, generation 15.7 tokens/s, prompt 0.0 tokens/s, SpecDecoding Drafted: 128 tokens; the four client strea
+    draft backend evidence: line names ROCM_ATTN (consistent) | FP8 validator line: yes (fp8) (corroboration only)
+    container_env.txt GPU_MAX_HW_QUEUES entries: ['GPU_MAX_HW_QUEUES=2']
+    kernel_events.txt non-comment lines: 0 ; kernel_log_since_launch.txt non-comment lines: 0
+N6 ASSERT=PASS | INTENT kv:fp8 backend:ROCM_ATTN maxlen:48000 cgmode:NONE hwq:2 mtp:2 | engine cgmode NONE kv fp8 maxlen 48000 | backends ROCM_ATTN (1 line) | capture lines 0 skip line yes | container HWQ 2 | max running 4
+    BATCH4=PROVEN (stats tick 11-21 07:36:36 (10 s interval): Running: 4 reqs, generation 16.5 tokens/s, prompt 0.0 tokens/s, SpecDecoding Drafted: 136 tokens; the four client strea
+    draft backend evidence: line names ROCM_ATTN (consistent) | FP8 validator line: yes (fp8) (corroboration only)
+    container_env.txt GPU_MAX_HW_QUEUES entries: ['GPU_MAX_HW_QUEUES=2']
+    kernel_events.txt non-comment lines: 0 ; kernel_log_since_launch.txt non-comment lines: 0
+
+== sizing and memory lines (server.log line numbers)
+N1 model load L67 Model loading took 19.05 GiB memory and 7.927526 seconds | block L69 Setting attention block size to 800 tokens to ensure that attention page size is >= mamba page size. | KV avail L87 Available KV cache memory: 5.13 GiB | KV size L89 GPU KV cache size: 44,800 tokens, Maximum concurrency for 12,800 tokens per request: 3.50x | startup L145 
+    L101 consumed 19.91 / activation 2.54 / graphs 0.0 GiB
+    graph capture lines: [] | capture-skip warning line: 100
+    ROCM_ATTN selection line: 46 | Found incompatible backend(s) [TURBOQUANT] with AttentionType.DECODER. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'T
+    fused-draft fallback line: 90
+    SpecDecoding lines 79: drafted 2618 accepted 1859 = 71.0%
+N2 model load L54 Model loading took 19.02 GiB memory and 6.562496 seconds | block L56 Setting attention block size to 784 tokens to ensure that attention page size is >= mamba page size. | KV avail L70 Available KV cache memory: 4.65 GiB | KV size L72 GPU KV cache size: 69,097 tokens, Maximum concurrency for 49,152 tokens per request: 1.41x | startup L127 
+    L83 consumed 19.62 / activation 3.32 / graphs 0.43 GiB
+    graph capture lines: [(69, 'Graph capturing finished in 3 secs, took 0.55 GiB'), (81, 'Graph capturing finished in 1 secs, took 0.43 GiB')] | capture-skip warning line: None
+    ROCM_ATTN selection line: 41 | Found incompatible backend(s) [TURBOQUANT] with AttentionType.DECODER. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'T
+    fused-draft fallback line: None
+    SpecDecoding lines 0: drafted 0 accepted 0 = n/a%
+N3 model load L67 Model loading took 20.98 GiB memory and 7.909221 seconds | block L69 Setting attention block size to 800 tokens to ensure that attention page size is >= mamba page size. | KV avail L89 Available KV cache memory: 1.92 GiB | KV size L92 GPU KV cache size: 16,914 tokens, Maximum concurrency for 12,800 tokens per request: 1.32x | startup L150 
+    L106 consumed 21.59 / activation 4.07 / graphs 0.47 GiB
+    graph capture lines: [(88, 'Graph capturing finished in 1 secs, took 2.41 GiB'), (104, 'Graph capturing finished in 1 secs, took 0.47 GiB')] | capture-skip warning line: None
+    ROCM_ATTN selection line: 46 | Found incompatible backend(s) [TURBOQUANT] with AttentionType.DECODER. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'T
+    fused-draft fallback line: 82
+    SpecDecoding lines 83: drafted 2678 accepted 1894 = 70.7%
+N4 model load L68 Model loading took 20.98 GiB memory and 7.960381 seconds | block L70 Setting attention block size to 1600 tokens to ensure that attention page size is >= mamba page size. | KV avail L94 Available KV cache memory: 2.29 GiB | KV size L97 GPU KV cache size: 28,160 tokens, Maximum concurrency for 12,800 tokens per request: 2.20x | startup L155 
+    L111 consumed 21.85 / activation 3.45 / graphs 0.47 GiB
+    graph capture lines: [(93, 'Graph capturing finished in 5 secs, took 0.57 GiB'), (109, 'Graph capturing finished in 2 secs, took 0.47 GiB')] | capture-skip warning line: None
+    ROCM_ATTN selection line: 47 | Using TRITON_ATTN backend (selected via --attention-backend).
+    fused-draft fallback line: None
+    SpecDecoding lines 19: drafted 2592 accepted 1885 = 72.7%
+N5 model load L68 Model loading took 19.05 GiB memory and 8.400087 seconds | block L70 Setting attention block size to 1600 tokens to ensure that attention page size is >= mamba page size. | KV avail L88 Available KV cache memory: 5.12 GiB | KV size L90 GPU KV cache size: 62,720 tokens, Maximum concurrency for 12,800 tokens per request: 4.90x | startup L146 
+    L102 consumed 19.92 / activation 2.54 / graphs 0.0 GiB
+    graph capture lines: [] | capture-skip warning line: 101
+    ROCM_ATTN selection line: 47 | Found incompatible backend(s) [TURBOQUANT] with AttentionType.DECODER. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'T
+    fused-draft fallback line: 91
+    SpecDecoding lines 80: drafted 2708 accepted 1908 = 70.5%
+N6 model load L68 Model loading took 19.05 GiB memory and 7.814064 seconds | block L70 Setting attention block size to 1600 tokens to ensure that attention page size is >= mamba page size. | KV avail L88 Available KV cache memory: 5.12 GiB | KV size L90 GPU KV cache size: 112,000 tokens, Maximum concurrency for 48,000 tokens per request: 2.33x | startup L146 
+    L102 consumed 19.92 / activation 2.54 / graphs 0.0 GiB
+    graph capture lines: [] | capture-skip warning line: 101
+    ROCM_ATTN selection line: 47 | Found incompatible backend(s) [TURBOQUANT] with AttentionType.DECODER. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'T
+    fused-draft fallback line: 91
+    SpecDecoding lines 124: drafted 2904 accepted 2083 = 71.7%
+P/r5 model load L55 Model loading took 19.02 GiB memory and 6.693686 seconds | block L57 Setting attention block size to 1568 tokens to ensure that attention page size is >= mamba page size. | KV avail L71 Available KV cache memory: 4.65 GiB | KV size L73 GPU KV cache size: 125,466 tokens, Maximum concurrency for 49,152 tokens per request: 2.55x | startup L128 
+    L84 consumed 19.62 / activation 3.32 / graphs 0.48 GiB
+    graph capture lines: [(70, 'Graph capturing finished in 4 secs, took 0.55 GiB'), (82, 'Graph capturing finished in 1 secs, took 0.48 GiB')] | capture-skip warning line: None
+    ROCM_ATTN selection line: 42 | Found incompatible backend(s) [TURBOQUANT] with AttentionType.DECODER. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'T
+    fused-draft fallback line: None
+    SpecDecoding lines 0: drafted 0 accepted 0 = n/a%
+T12 model load L79 Model loading took 20.98 GiB memory and 8.018601 seconds | block L81 Setting attention block size to 800 tokens to ensure that attention page size is >= mamba page size. | KV avail L113 Available KV cache memory: 2.04 GiB | KV size L116 GPU KV cache size: 17,828 tokens, Maximum concurrency for 12,800 tokens per request: 1.39x | startup L186 
+    L142 consumed 21.85 / activation 3.7 / graphs 0.47 GiB
+    graph capture lines: [(112, 'Graph capturing finished in 1 secs, took 0.82 GiB'), (140, 'Graph capturing finished in 2 secs, took 0.47 GiB')] | capture-skip warning line: None
+    ROCM_ATTN selection line: 46 | Using RDNA_ATTN backend (selected via --attention-backend).
+    fused-draft fallback line: None
+    SpecDecoding lines 7: drafted 992 accepted 687 = 69.3%
+T49 model load L61 Model loading took 19.02 GiB memory and 6.583137 seconds | block L63 Setting attention block size to 784 tokens to ensure that attention page size is >= mamba page size. | KV avail L80 Available KV cache memory: 4.8 GiB | KV size L82 GPU KV cache size: 71,234 tokens, Maximum concurrency for 49,152 tokens per request: 1.45x | startup L144 
+    L100 consumed 19.62 / activation 3.16 / graphs 0.38 GiB
+    graph capture lines: [(79, 'Graph capturing finished in 1 secs, took 0.41 GiB'), (98, 'Graph capturing finished in 1 secs, took 0.38 GiB')] | capture-skip warning line: None
+    ROCM_ATTN selection line: 41 | Using RDNA_ATTN backend (selected via --attention-backend).
+    fused-draft fallback line: None
+    SpecDecoding lines 0: drafted 0 accepted 0 = n/a%
+N1 sampler.log: 38 samples (31 with health=200), highest used-card reading 29587 MiB = 28.89 GiB, other card max 16 MiB
+    after_kill.txt: vram_mb_sysfs=16 16 power_w_publisher=7 8 | start.out card total: 30704 30704
+N2 sampler.log: 22 samples (15 with health=200), highest used-card reading 29709 MiB = 29.01 GiB, other card max 16 MiB
+    after_kill.txt: vram_mb_sysfs=16 16 power_w_publisher=7 8 | start.out card total: 30704 30704
+N3 sampler.log: 34 samples (31 with health=200), highest used-card reading 29077 MiB = 28.40 GiB, other card max 16 MiB
+    after_kill.txt: vram_mb_sysfs=16 16 power_w_publisher=7 8 | start.out card total: 30704 30704
+N4 sampler.log: 13 samples (9 with health=200), highest used-card reading 27494 MiB = 26.85 GiB, other card max 16 MiB
+    after_kill.txt: vram_mb_sysfs=16 16 power_w_publisher=7 8 | start.out card total: 30704 30704
+N5 sampler.log: 38 samples (31 with health=200), highest used-card reading 29550 MiB = 28.86 GiB, other card max 16 MiB
+    after_kill.txt: vram_mb_sysfs=16 16 power_w_publisher=7 7 | start.out card total: 30704 30704
+N6 sampler.log: 60 samples (56 with health=200), highest used-card reading 29550 MiB = 28.86 GiB, other card max 16 MiB
+    after_kill.txt: vram_mb_sysfs=16 16 power_w_publisher=7 8 | start.out card total: 30704 30704
+
+== launch-line differences (token diff of docker_cmd.txt; the first name is the base)
+N1 -> N5: [('auto', 'fp8')]
+N5 -> N6: [('12800', '48000')]
+N1 -> N3: [('GPU_MAX_HW_QUEUES=2', 'GPU_MAX_HW_QUEUES=1'), ('\\{\\"mode\\":3\\,\\"cudagraph_mode\\":\\"NONE\\"\\}', '\\{\\"mode\\":3\\,\\"cudagraph_mode\\":\\"FULL_DECODE_ONLY\\"\\}')]
+N1 -> N2: [('12800', '49152'), ('\\{\\"mode\\":3\\,\\"cudagraph_mode\\":\\"NONE\\"\\} --speculative-config \\{\\"method\\":\\"mtp\\"\\,\\"num_speculative_tokens\\":2\\}', '\\{\\"mode\\":3\\,\\"cudagraph_mode\\":\\"FULL_DECODE_ONLY\\"\\}')]
+N1 -> N4: [('-', '--attention-backend TRITON_ATTN'), ('auto', 'fp8'), ('\\{\\"mode\\":3\\,\\"cudagraph_mode\\":\\"NONE\\"\\}', '\\{\\"mode\\":3\\,\\"cudagraph_mode\\":\\"FULL_DECODE_ONLY\\"\\}')]
+N5 -> N4: [('-', '--attention-backend TRITON_ATTN'), ('\\{\\"mode\\":3\\,\\"cudagraph_mode\\":\\"NONE\\"\\}', '\\{\\"mode\\":3\\,\\"cudagraph_mode\\":\\"FULL_DECODE_ONLY\\"\\}')]
+N2 -> N3: [('GPU_MAX_HW_QUEUES=2', 'GPU_MAX_HW_QUEUES=1'), ('49152', '12800'), ('-', '--speculative-config \\{\\"method\\":\\"mtp\\"\\,\\"num_speculative_tokens\\":2\\}')]
+P/r1 -> N3: [('GPU_MAX_HW_QUEUES=2', 'GPU_MAX_HW_QUEUES=1')]
+P/r1 -> N1: [('\\{\\"mode\\":3\\,\\"cudagraph_mode\\":\\"FULL_DECODE_ONLY\\"\\}', '\\{\\"mode\\":3\\,\\"cudagraph_mode\\":\\"NONE\\"\\}')]
+P/r2 -> N5: [('\\{\\"mode\\":3\\,\\"cudagraph_mode\\":\\"FULL_DECODE_ONLY\\"\\}', '\\{\\"mode\\":3\\,\\"cudagraph_mode\\":\\"NONE\\"\\}')]
+P/r2 -> N4: [('-', '--attention-backend TRITON_ATTN')]
+P/r3 -> N6: [('\\{\\"mode\\":3\\,\\"cudagraph_mode\\":\\"FULL_DECODE_ONLY\\"\\}', '\\{\\"mode\\":3\\,\\"cudagraph_mode\\":\\"NONE\\"\\}')]
+P/r5 -> N2: [('fp8', 'auto')]
+T12 -> N1: [('VLLM_USE_RDNA2_FA=1', 'VLLM_USE_RDNA2_FA=0'), ('--attention-backend RDNA_ATTN', '-'), ('\\{\\"mode\\":3\\,\\"cudagraph_mode\\":\\"FULL_DECODE_ONLY\\"\\}', '\\{\\"mode\\":3\\,\\"cudagraph_mode\\":\\"NONE\\"\\}')]
+T12 -> N4: [('VLLM_USE_RDNA2_FA=1', 'VLLM_USE_RDNA2_FA=0'), ('RDNA_ATTN', 'TRITON_ATTN'), ('auto', 'fp8')]
+T49 -> N2: [('VLLM_USE_RDNA2_FA=1', 'VLLM_USE_RDNA2_FA=0'), ('--attention-backend RDNA_ATTN', '-')]
+
+== cells
+-- N1
+   single12k_cold  seed 0: prompt 11406 cached 0 first token 46.78 s derived prefill 243.8 t/s | out 478 tok finish stop decode 2.15 t/s | total 269.14 s status ok
+   single12k_cold  seed 1: prompt 11404 cached 0 first token 47.35 s derived prefill 240.9 t/s | out 370 tok finish stop decode 2.16 t/s | total 218.75 s status ok
+   single12k_cold  seed 2: prompt 11402 cached 0 first token 47.29 s derived prefill 241.1 t/s | out 477 tok finish stop decode 2.26 t/s | total 258.62 s status ok
+   single12k_cold median first token 47.29 (46.78 to 47.35) s; decode 2.16 (2.15 to 2.26) t/s; derived prefill 241.1 (240.9 to 243.8) t/s; completion tokens 1325
+   seed 0 chunk log: 204 chunks, median gap 1.088 s, tokens per chunk 2.34
+   sample_t0: prompt 5880 cached 0 chars 11752 | first token 18.39 s total 38.86 s | out 94 tok finish stop | prompt sha 158d1b88218d758b output sha 0a8c8ef03d684a65 output chars 251 status ok
+   batch4_cold stream 0: prompt 2082 first token 20.46 s out 301 tok finish stop decode 3.73 t/s
+   batch4_cold stream 1: prompt 2087 first token 20.46 s out 374 tok finish stop decode 3.63 t/s
+   batch4_cold stream 2: prompt 2086 first token 9.86 s out 517 tok finish stop decode 3.95 t/s
+   batch4_cold stream 3: prompt 2085 first token 20.46 s out 600 tok finish length decode 4.76 t/s
+   batch4_cold: 1792 tokens / call wall 146.4 s = 12.24 t/s (row run_agg_tps 12.24)
+   batch4_cold: most client streams between their own first and last chunk at the same moment: 4 ; four-stream common window 80.6 s
+   derived per-stream rate inside the window (chunks in window x row tokens-per-chunk / window): 3.67 / 3.36 / 3.58 / 3.82 ; sum 14.4 t/s
+   server stats ticks during the batch cell: 15 ; Running values [0, 2, 3, 4] ; Waiting values [0]
+   ticks with Running>=4, generation>0, prompt throughput 0.0 (simple test, not the harness proof): 7 (log lines 388 to 406, 06:11:18 to 06:12:18, generation 13.0 to 16.9 t/s, KV usage [49.5]%)
+   ticks with Running 3: 2 (Waiting values [0], KV usage values [40.2], generation 14.6 to 14.9 t/s, prompt-throughput values max 0.0)
+      L408 11-21 06:12:28 prompt 0.0 gen 14.9 Running 3 Waiting 0 KV 40.2%
+      L412 11-21 06:12:38 prompt 0.0 gen 14.6 Running 3 Waiting 0 KV 40.2%
+-- N2
+   single12k_cold  seed 0: prompt 11406 cached 0 first token 43.09 s derived prefill 264.7 t/s | out 482 tok finish stop decode 4.99 t/s | total 139.62 s status ok
+   single12k_cold  seed 1: prompt 11404 cached 0 first token 43.17 s derived prefill 264.2 t/s | out 482 tok finish stop decode 4.99 t/s | total 139.68 s status ok
+   single12k_cold  seed 2: prompt 11402 cached 0 first token 43.16 s derived prefill 264.2 t/s | out 478 tok finish stop decode 5.00 t/s | total 138.84 s status ok
+   single12k_cold median first token 43.16 (43.09 to 43.17) s; decode 4.99 (4.99 to 5.00) t/s; derived prefill 264.2 (264.2 to 264.7) t/s; completion tokens 1442
+   seed 0 chunk log: 481 chunks, median gap 0.201 s, tokens per chunk 1.00
+   sample_t0: prompt 5880 cached 0 chars 11752 | first token 16.91 s total 28.84 s | out 94 tok finish stop | prompt sha 158d1b88218d758b output sha 0a8c8ef03d684a65 output chars 251 status ok
+-- N3
+   single12k_cold  seed 0: prompt 11406 cached 0 first token 46.64 s derived prefill 244.5 t/s | out 488 tok finish stop decode 3.08 t/s | total 204.90 s status ok
+   single12k_cold  seed 1: prompt 11404 cached 0 first token 46.95 s derived prefill 242.9 t/s | out 370 tok finish stop decode 2.88 t/s | total 175.61 s status ok
+   single12k_cold  seed 2: prompt 11402 cached 0 first token 46.90 s derived prefill 243.1 t/s | out 479 tok finish stop decode 3.07 t/s | total 202.79 s status ok
+   single12k_cold median first token 46.90 (46.64 to 46.95) s; decode 3.07 (2.88 to 3.08) t/s; derived prefill 243.1 (242.9 to 244.5) t/s; completion tokens 1337
+   seed 0 chunk log: 202 chunks, median gap 0.785 s, tokens per chunk 2.42
+   sample_t0: prompt 5880 cached 0 chars 11752 | first token 18.06 s total 33.27 s | out 94 tok finish stop | prompt sha 158d1b88218d758b output sha 0a8c8ef03d684a65 output chars 251 status ok
+   batch4_cold stream 0: prompt 2082 first token 6.86 s out 350 tok finish stop decode 1.47 t/s
+   batch4_cold stream 1: prompt 2087 first token 283.60 s out 374 tok finish stop decode 7.76 t/s
+   batch4_cold stream 2: prompt 2086 first token 254.45 s out 537 tok finish stop decode 7.38 t/s
+   batch4_cold stream 3: prompt 2085 first token 11.44 s out 557 tok finish stop decode 2.11 t/s
+   batch4_cold: 1818 tokens / call wall 331.8 s = 5.48 t/s (row run_agg_tps 5.48)
+   batch4_cold: most client streams between their own first and last chunk at the same moment: 2 ; four-stream common window 0.0 s
+   server stats ticks during the batch cell: 33 ; Running values [1, 2, 3] ; Waiting values [0, 1, 2]
+   ticks with Running>=4, generation>0, prompt throughput 0.0 (simple test, not the harness proof): 0
+   ticks with Running 3: 21 (Waiting values [0, 1], KV usage values [97.2], generation 1.6 to 10.7 t/s, prompt-throughput values max 208.5)
+      L334 11-21 06:40:31 prompt 208.5 gen 2.2 Running 3 Waiting 1 KV 97.2%
+      L338 11-21 06:40:41 prompt 0.0 gen 3.1 Running 3 Waiting 1 KV 97.2%
+      L341 11-21 06:40:51 prompt 0.0 gen 3.1 Running 3 Waiting 1 KV 97.2%
+      L343 11-21 06:41:01 prompt 0.0 gen 3.5 Running 3 Waiting 1 KV 97.2%
+      L347 11-21 06:41:11 prompt 0.0 gen 2.3 Running 3 Waiting 1 KV 97.2%
+      L350 11-21 06:41:21 prompt 0.0 gen 2.8 Running 3 Waiting 1 KV 97.2%
+      L352 11-21 06:41:31 prompt 0.0 gen 2.6 Running 3 Waiting 1 KV 97.2%
+      L356 11-21 06:41:41 prompt 0.0 gen 1.6 Running 3 Waiting 1 KV 97.2%
+      L359 11-21 06:41:51 prompt 0.0 gen 2.7 Running 3 Waiting 1 KV 97.2%
+      L361 11-21 06:42:01 prompt 0.0 gen 3.1 Running 3 Waiting 1 KV 97.2%
+      L365 11-21 06:42:11 prompt 0.0 gen 1.8 Running 3 Waiting 1 KV 97.2%
+      L368 11-21 06:42:21 prompt 0.0 gen 3.1 Running 3 Waiting 1 KV 97.2%
+      L370 11-21 06:42:31 prompt 0.0 gen 2.3 Running 3 Waiting 1 KV 97.2%
+      L374 11-21 06:42:41 prompt 0.0 gen 2.0 Running 3 Waiting 1 KV 97.2%
+      L377 11-21 06:42:51 prompt 0.0 gen 3.1 Running 3 Waiting 1 KV 97.2%
+      L383 11-21 06:43:11 prompt 0.0 gen 2.5 Running 3 Waiting 1 KV 97.2%
+      L386 11-21 06:43:21 prompt 0.0 gen 3.0 Running 3 Waiting 1 KV 97.2%
+      L388 11-21 06:43:31 prompt 0.0 gen 2.1 Running 3 Waiting 1 KV 97.2%
+      L392 11-21 06:43:41 prompt 0.0 gen 2.9 Running 3 Waiting 1 KV 97.2%
+      L397 11-21 06:44:01 prompt 0.0 gen 2.6 Running 3 Waiting 1 KV 97.2%
+      L404 11-21 06:44:21 prompt 0.0 gen 10.7 Running 3 Waiting 0 KV 97.2%
+      Running 2 / Waiting>0: L332 11-21 06:40:21 prompt 208.2 gen 0.5 Running 2 Waiting 2 KV 83.3%
+      Running 2 / Waiting>0: L379 11-21 06:43:01 prompt 0.0 gen 2.4 Running 2 Waiting 2 KV 66.7%
+      Running 2 / Waiting>0: L395 11-21 06:43:51 prompt 0.0 gen 2.6 Running 2 Waiting 2 KV 66.7%
+      Running 2 / Waiting>0: L401 11-21 06:44:11 prompt 0.0 gen 3.8 Running 2 Waiting 2 KV 77.8%
+      Running 2 / Waiting>0: L406 11-21 06:44:31 prompt 208.6 gen 7.9 Running 2 Waiting 1 KV 69.4%
+      Running 2 / Waiting>0: L410 11-21 06:44:41 prompt 0.0 gen 17.7 Running 2 Waiting 1 KV 69.4%
+-- N4
+   single12k_cold  seed 0: prompt 11406 cached 0 first token 28.11 s derived prefill 405.8 t/s | out 480 tok finish stop decode 13.44 t/s | total 63.84 s status ok
+   single12k_cold  seed 1: prompt 11404 cached 0 first token 28.21 s derived prefill 404.3 t/s | out 459 tok finish stop decode 14.36 t/s | total 60.16 s status ok
+   single12k_cold  seed 2: prompt 11402 cached 0 first token 28.20 s derived prefill 404.3 t/s | out 459 tok finish stop decode 14.06 t/s | total 60.84 s status ok
+   single12k_cold median first token 28.20 (28.11 to 28.21) s; decode 14.06 (13.44 to 14.36) t/s; derived prefill 404.3 (404.3 to 405.8) t/s; completion tokens 1398
+   seed 0 chunk log: 208 chunks, median gap 0.171 s, tokens per chunk 2.31
+   sample_t0: prompt 5880 cached 0 chars 11752 | first token 12.46 s total 16.88 s | out 94 tok finish stop | prompt sha 158d1b88218d758b output sha 0a8c8ef03d684a65 output chars 251 status ok
+   batch4_cold stream 0: prompt 2082 first token 12.43 s out 290 tok finish stop decode 19.43 t/s
+   batch4_cold stream 1: prompt 2087 first token 4.18 s out 379 tok finish stop decode 11.19 t/s
+   batch4_cold stream 2: prompt 2086 first token 12.43 s out 523 tok finish stop decode 17.21 t/s
+   batch4_cold stream 3: prompt 2085 first token 31.62 s out 600 tok finish length decode 25.61 t/s
+   batch4_cold: 1792 tokens / call wall 55.1 s = 32.55 t/s (row run_agg_tps 32.55)
+   batch4_cold: most client streams between their own first and last chunk at the same moment: 3 ; four-stream common window 0.0 s
+   server stats ticks during the batch cell: 6 ; Running values [0, 1, 2, 3] ; Waiting values [0, 1]
+   ticks with Running>=4, generation>0, prompt throughput 0.0 (simple test, not the harness proof): 0
+   ticks with Running 3: 3 (Waiting values [0, 1], KV usage values [76.7], generation 0.1 to 45.0 t/s, prompt-throughput values max 416.8)
+      L226 11-21 06:51:46 prompt 208.7 gen 0.1 Running 3 Waiting 1 KV 76.7%
+      L228 11-21 06:51:56 prompt 416.8 gen 45.0 Running 3 Waiting 1 KV 76.7%
+      L230 11-21 06:52:06 prompt 0.0 gen 38.5 Running 3 Waiting 0 KV 76.7%
+-- N5
+   single12k_cold  seed 0: prompt 11406 cached 0 first token 44.44 s derived prefill 256.7 t/s | out 436 tok finish stop decode 2.14 t/s | total 248.60 s status ok
+   single12k_cold  seed 1: prompt 11404 cached 0 first token 45.07 s derived prefill 253.0 t/s | out 370 tok finish stop decode 2.04 t/s | total 226.47 s status ok
+   single12k_cold  seed 2: prompt 11402 cached 0 first token 44.97 s derived prefill 253.5 t/s | out 477 tok finish stop decode 2.19 t/s | total 262.52 s status ok
+   single12k_cold median first token 44.97 (44.44 to 45.07) s; decode 2.14 (2.04 to 2.19) t/s; derived prefill 253.5 (253.0 to 256.7) t/s; completion tokens 1283
+   seed 0 chunk log: 185 chunks, median gap 1.108 s, tokens per chunk 2.36
+   sample_t0: prompt 5880 cached 0 chars 11752 | first token 16.84 s total 38.41 s | out 94 tok finish stop | prompt sha 158d1b88218d758b output sha 0a8c8ef03d684a65 output chars 251 status ok
+   batch4_cold stream 0: prompt 2082 first token 20.13 s out 382 tok finish stop decode 3.73 t/s
+   batch4_cold stream 1: prompt 2087 first token 20.13 s out 378 tok finish stop decode 3.54 t/s
+   batch4_cold stream 2: prompt 2086 first token 4.69 s out 553 tok finish stop decode 3.87 t/s
+   batch4_cold stream 3: prompt 2085 first token 20.13 s out 600 tok finish length decode 4.63 t/s
+   batch4_cold: 1913 tokens / call wall 149.7 s = 12.78 t/s (row run_agg_tps 12.78)
+   batch4_cold: most client streams between their own first and last chunk at the same moment: 4 ; four-stream common window 101.8 s
+   derived per-stream rate inside the window (chunks in window x row tokens-per-chunk / window): 3.71 / 3.45 / 3.74 / 3.96 ; sum 14.9 t/s
+   server stats ticks during the batch cell: 15 ; Running values [2, 3, 4] ; Waiting values [0]
+   ticks with Running>=4, generation>0, prompt throughput 0.0 (simple test, not the harness proof): 9 (log lines 386 to 408, 07:18:23 to 07:19:43, generation 13.1 to 16.2 t/s, KV usage [45.4]%)
+   ticks with Running 3: 1 (Waiting values [0], KV usage values [34.0], generation 14.7 to 14.7 t/s, prompt-throughput values max 0.0)
+      L412 11-21 07:19:53 prompt 0.0 gen 14.7 Running 3 Waiting 0 KV 34.0%
+-- N6
+   single12k_cold  seed 0: prompt 11406 cached 0 first token 44.52 s derived prefill 256.2 t/s | out 477 tok finish stop decode 2.19 t/s | total 262.78 s status ok
+   single12k_cold  seed 1: prompt 11404 cached 0 first token 45.03 s derived prefill 253.2 t/s | out 370 tok finish stop decode 2.03 t/s | total 226.90 s status ok
+   single12k_cold  seed 2: prompt 11402 cached 0 first token 45.05 s derived prefill 253.1 t/s | out 477 tok finish stop decode 2.19 t/s | total 263.12 s status ok
+   single12k_cold median first token 45.03 (44.52 to 45.05) s; decode 2.19 (2.03 to 2.19) t/s; derived prefill 253.2 (253.1 to 256.2) t/s; completion tokens 1324
+   seed 0 chunk log: 197 chunks, median gap 1.110 s, tokens per chunk 2.42
+   sample_t0: prompt 5880 cached 0 chars 11752 | first token 16.83 s total 36.61 s | out 91 tok finish stop | prompt sha 158d1b88218d758b output sha 89b1aa8fd1507100 output chars 244 status ok
+   single40k_cold  seed 0: prompt 37443 cached 0 first token 307.65 s derived prefill 121.7 t/s | out 300 tok finish length decode 0.70 t/s | total 733.96 s status ok
+   single40k_cold: 126 chunks, median gap 3.40 s, max_tokens 300, cap hit: True
+   server stats ticks inside the cell (07:38:30 to 07:50:44 UTC): 44; Running values [0, 1]; KV usage values [0.0, 34.0]
+   ticks with Running 1: 42 (log lines 457 to 581), Waiting values [0], KV usage values [34.0]
+   batch4_cold stream 0: prompt 2082 first token 20.20 s out 366 tok finish stop decode 3.69 t/s
+   batch4_cold stream 1: prompt 2087 first token 20.20 s out 378 tok finish stop decode 3.60 t/s
+   batch4_cold stream 2: prompt 2086 first token 20.20 s out 471 tok finish stop decode 4.22 t/s
+   batch4_cold stream 3: prompt 2085 first token 4.72 s out 600 tok finish length decode 4.21 t/s
+   batch4_cold: 1815 tokens / call wall 147.3 s = 12.32 t/s (row run_agg_tps 12.32)
+   batch4_cold: most client streams between their own first and last chunk at the same moment: 4 ; four-stream common window 99.1 s
+   derived per-stream rate inside the window (chunks in window x row tokens-per-chunk / window): 3.64 / 3.51 / 3.90 / 3.94 ; sum 15.0 t/s
+   server stats ticks during the batch cell: 15 ; Running values [0, 1, 3, 4] ; Waiting values [0]
+   ticks with Running>=4, generation>0, prompt throughput 0.0 (simple test, not the harness proof): 9 (log lines 387 to 412, 07:36:36 to 07:37:56, generation 14.4 to 16.5 t/s, KV usage [45.4]%)
+   ticks with Running 3: 1 (Waiting values [0], KV usage values [34.0], generation 15.5 to 15.5 t/s, prompt-throughput values max 0.0)
+      L414 11-21 07:38:06 prompt 0.0 gen 15.5 Running 3 Waiting 0 KV 34.0%
+
+== sample_t0 output files (sha256 of the published text file, with and without the final newline)
+N1 0a8c8ef03d684a65 0a8c8ef03d684a65 251 bytes
+N2 0a8c8ef03d684a65 0a8c8ef03d684a65 251 bytes
+N3 0a8c8ef03d684a65 0a8c8ef03d684a65 251 bytes
+N4 0a8c8ef03d684a65 0a8c8ef03d684a65 251 bytes
+N5 0a8c8ef03d684a65 0a8c8ef03d684a65 251 bytes
+N6 89b1aa8fd1507100 89b1aa8fd1507100 244 bytes
+
+== comparison rows from other entries (single12k_cold, from their bench.jsonl)
+P/r5 first token median 44.36 (44.27 to 44.39) s ; decode median 4.51 (4.51 to 4.51) t/s ; derived prefill median 257.1 t/s ; seed 0 median chunk gap 0.222 s tokens/chunk 1.00
+T12 first token median 28.70 (28.63 to 28.74) s ; decode median 29.08 (28.71 to 29.75) t/s ; derived prefill median 397.3 t/s ; seed 0 median chunk gap 0.081 s tokens/chunk 2.33
+T49 first token median 28.09 (28.00 to 28.09) s ; decode median 17.40 (17.38 to 17.40) t/s ; derived prefill median 406.0 t/s ; seed 0 median chunk gap 0.058 s tokens/chunk 1.00
+P/r1 engine line: kv_cache_dtype=auto max_seq_len=12800 cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY | speculator capture line 91 | too-many-resources line 114 | KV sizing lines 0 | GPU_MAX_HW_QUEUES in docker_cmd: ['GPU_MAX_HW_QUEUES=2']
+P/r2 engine line: kv_cache_dtype=fp8 max_seq_len=12800 cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY | speculator capture line 92 | too-many-resources line 115 | KV sizing lines 0 | GPU_MAX_HW_QUEUES in docker_cmd: ['GPU_MAX_HW_QUEUES=2']
+P/r3 engine line: kv_cache_dtype=fp8 max_seq_len=48000 cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY | speculator capture line 92 | too-many-resources line 115 | KV sizing lines 0 | GPU_MAX_HW_QUEUES in docker_cmd: ['GPU_MAX_HW_QUEUES=2']
+P/r4 engine line: kv_cache_dtype=fp8 max_seq_len=49152 cudagraph_mode': <CUDAGraphMode.FULL_DECODE_ONLY | speculator capture line 92 | too-many-resources line 114 | KV sizing lines 0 | GPU_MAX_HW_QUEUES in docker_cmd: ['GPU_MAX_HW_QUEUES=2']
+
+== ratios used in the README (derived)
+first token N1 / T12       N1 = 47.287, T12 = 28.702, ratio second/first 0.607, first/second 1.648
+decode T12 / N1            N1 = 2.159, T12 = 29.077, ratio second/first 13.470, first/second 0.074
+decode N4 / N5             N4 = 14.063, N5 = 2.136, ratio second/first 0.152, first/second 6.585
+decode T12 / N4            N4 = 14.063, T12 = 29.077, ratio second/first 2.068, first/second 0.484
+decode N3 / N1             N3 = 3.073, N1 = 2.159, ratio second/first 0.703, first/second 1.423
+decode T49 / N2            N2 = 4.994, T49 = 17.397, ratio second/first 3.484, first/second 0.287
+decode N2 / P/r5           N2 = 4.994, P/r5 = 4.508, ratio second/first 0.903, first/second 1.108
+decode N6 / N5             N6 = 2.185, N5 = 2.136, ratio second/first 0.977, first/second 1.023
+decode N5 / N1             N5 = 2.136, N1 = 2.159, ratio second/first 1.011, first/second 0.989
+first token N5 / N1        N5 = 44.972, N1 = 47.287, ratio second/first 1.051, first/second 0.951
+decode N6 / P/r5           N6 = 2.185, P/r5 = 4.508, ratio second/first 2.063, first/second 0.485
+decode N6 / N2             N6 = 2.185, N2 = 4.994, ratio second/first 2.285, first/second 0.438
+first token N6 / P/r5      N6 = 45.032, P/r5 = 44.361, ratio second/first 0.985, first/second 1.015
+first token N6 / N2        N6 = 45.032, N2 = 43.157, ratio second/first 0.958, first/second 1.043
+first token N4 / N5        N4 = 28.205, N5 = 44.972, ratio second/first 1.594, first/second 0.627
+first token N4 / T12       N4 = 28.205, T12 = 28.702, ratio second/first 1.018, first/second 0.983
+first token N2 / T49       N2 = 43.157, T49 = 28.091, ratio second/first 0.651, first/second 1.536
+first token N2 / P/r5      N2 = 43.157, P/r5 = 44.361, ratio second/first 1.028, first/second 0.973
+KV tokens at 16-bit 12800 N1 44,800 vs fp8 N5 62,720: 1.400 ; N5 62,720 vs N6 112,000 at the same 5.12 GiB
+KV pool N3 16,914 vs N1 44,800: 0.378 ; N3 1.92 GiB vs N1 5.13 GiB: shortfall 3.21 GiB
+N3 memory split minus N1: consumed 1.68, activation 1.53, graphs 0.47 GiB; model loading 20.98 - 19.05 = 1.93 GiB
+40k per-step ratio 3.06 (3.40 / 1.11 s) for context ratio 3.28 (37,443 / 11,406 tokens)
+
+== thermal readings (cells/*/thermal.log: one sample per '=== ' header; amd-smi THROTTLE_STATUS of GPU 1 = the used card)
+N1 single12k_cold  samples  41, GPU 1 THROTTLED in  3, junction max 72 C, socket power max 247 W
+N1 sample_t0       samples   3, GPU 1 THROTTLED in  0, junction max 60 C, socket power max 138 W
+N1 batch4_cold     samples   9, GPU 1 THROTTLED in  1, junction max 67 C, socket power max 233 W
+N2 single12k_cold  samples  24, GPU 1 THROTTLED in  4, junction max 69 C, socket power max 232 W
+N2 sample_t0       samples   3, GPU 1 THROTTLED in  0, junction max 56 C, socket power max 115 W
+N3 single12k_cold  samples  34, GPU 1 THROTTLED in  0, junction max 62 C, socket power max 217 W
+N3 sample_t0       samples   3, GPU 1 THROTTLED in  0, junction max 59 C, socket power max 142 W
+N3 batch4_cold     samples  18, GPU 1 THROTTLED in 11, junction max 74 C, socket power max 250 W
+N4 single12k_cold  samples  14, GPU 1 THROTTLED in  3, junction max 74 C, socket power max 250 W
+N4 sample_t0       samples   2, GPU 1 THROTTLED in  0, junction max 58 C, socket power max 148 W
+N4 batch4_cold     samples   4, GPU 1 THROTTLED in  1, junction max 68 C, socket power max 234 W
+N5 single12k_cold  samples  42, GPU 1 THROTTLED in  5, junction max 72 C, socket power max 250 W
+N5 sample_t0       samples   3, GPU 1 THROTTLED in  0, junction max 60 C, socket power max 138 W
+N5 batch4_cold     samples   9, GPU 1 THROTTLED in  1, junction max 65 C, socket power max 195 W
+N6 single12k_cold  samples  43, GPU 1 THROTTLED in  5, junction max 74 C, socket power max 250 W
+N6 sample_t0       samples   3, GPU 1 THROTTLED in  0, junction max 59 C, socket power max 138 W
+N6 batch4_cold     samples   9, GPU 1 THROTTLED in  1, junction max 65 C, socket power max 204 W
+N6 single40k_cold  samples  38, GPU 1 THROTTLED in  3, junction max 72 C, socket power max 254 W

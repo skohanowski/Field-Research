@@ -1,0 +1,182 @@
+fp8 KV-cache RETRY night: figures per run (read-only over the raw rows; NO verdict is drawn here)
+root: $RESULTS_RETRY
+Like-for-like rules: N1 and N3 differ from 19 Nov R1 (which failed at boot, so nothing to compare) in ONE launch setting each (cudagraph_mode NONE / GPU_MAX_HW_QUEUES 1); N4 differs from R1 in the backend flag AND the KV dtype; N2 differs from 19 Nov R5 in the KV dtype AND the derived attention block size (see the N2 versus R5 block: NOT fp8 alone); N5 differs from N3 or N1 by the KV dtype (and the block size follows from it); N6 differs from N5 or N4 by max-model-len and the extra cell. N5 against N2 or 19 Nov R5 and N4 against R5 are NOT one-variable comparisons (N5 also differs in recipe, max length and block size; N4 in backend, MTP, length and block size). One launch per setting: no noise estimate.
+====================================================================================================
+RUN vllm-n1-kv16-len12800-cgnone
+  status.txt: status: ok | reason: all 3 cells complete with valid rows: single12k_cold sample_t0 batch4_cold; config proven from the server log: engine config kv_cache_dtype=auto max_seq_len=12800 cudagraph_mode=NONE, every attention-backend selection line names ROCM_ATTN (1 line(s)), container GPU_MAX_HW_QUEUES=2; MTP verified from the log: drafted=2618 accepted=1859; kernel GPU events: none
+  vllm_config.txt: tp=1 visible_gpu=GPU1 (PCI 02:00.0) (-e HIP_VISIBLE_DEVICES=0 -e ROCR_VISIBLE_DEVICES=1) maxlen=12800 max_num_batched_tokens=8192 mtp=2 kv_cache_dtype=auto attention_backend_flag=none(auto-select expected ROCM_ATTN; VLLM_USE_RDNA2_FA=0) cudagraph_mode=NONE gpu_max_hw_queues=2
+  kernel GPU events: 0 line(s)
+  configuration proof: PASS | intent kv:auto backend:ROCM_ATTN maxlen:12800 cgmode:NONE hwq:2 mtp:2 | engine kv_cache_dtype=auto max_seq_len=12800 cudagraph_mode=NONE | attention backend(s) selected in the log: ROCM_ATTN (1 line(s)), env pin line: no | container GPU_MAX_HW_QUEUES=2 (proves it was handed to the container, not that the runtime used it) | engine config kv_cache_dtype=auto max_seq_len=12800 cudagraph_mode=NONE, every attention-backend selection line names ROCM_ATTN (1 line(s)), container GPU_MAX_HW_QUEUES=2
+  graph capture lines in the log: 0 (skip warning: yes) | draft head: line names ROCM_ATTN (consistent) | startup class: none | hardware queue ids in a failure dump: none | scheduler: max 4 | batch of four: PROVEN (stats tick 11-21 06:11:18 (10 s interval): Running: 4 reqs, generation 16.9 tokens/s, prompt 0.0 tokens/s, SpecDecoding Drafted: 128 tokens; the four client streams emitted 17/17/17/17 chunks in it; 7 qualifying tick(s). Not shown: the launch shape of the draft head)
+  recipe: none
+  first request (warm-up, the first real request after the boot): ok (warm-up content 'We need answer user: "Name one fact about the moon." Simple.')
+  server log: Setting attention block size to 800 tokens to ensure that attention page size is >= mamba page size.
+  server log: Available KV cache memory: 5.13 GiB
+  server log: GPU KV cache size: 44,800 tokens, Maximum concurrency for 12,800 tokens per request: 3.50x
+  MTP acceptance: accepted 1859 / drafted 2618 = 71.0% (sum of 79 SpecDecoding lines in the server log; includes the warm-up, the cells run in this folder (batch4_cold, sample_t0, single12k_cold) and the sample request; runs with different cell lists are NOT comparable on this figure)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 29587]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[22, 12]
+  memory record: complete
+  -- single12k_cold: 3 row(s)
+     first token s  47.29 (46.78 to 47.35, n=3)
+     decode t/s     2.16 (2.15 to 2.26, n=3)
+     prefill t/s    n/a
+     prefill t/s (DERIVED: (prompt tokens - cached tokens) / first-token time, lower bound; the server reports none)  241.12 (240.85 to 243.81, n=3)
+  -- sample_t0: 1 row(s)
+     seed 0 [ok]: 94 completion tokens, finish stop, first token 18.39 s, total 38.9 s | prompt sha256 158d1b88218d758b | output sha256 0a8c8ef03d684a65 | output file sample_t0_output_seed0.txt
+     output starts: 'Question 1: 6b25324d\n\nQuestion 2:\n- Record 0010: city=Tartu, tag=coral\n- Record 0011: city=Cork, tag=ivory\n- Record 0012: city=Graz, tag=vio'
+  -- batch4_cold: 4 row(s)
+     seed 0: aggregate 12.24 t/s | first token per stream ['20.5', '20.5', '9.9', '20.5'] | decode per stream ['3.7', '3.6', '4.0', '4.8'] | call wall 146.4 s
+     pooled first token s 20.46 (9.86 to 20.46, n=4) ; pooled per-call aggregate 12.24 (12.24 to 12.24, n=1)
+====================================================================================================
+RUN vllm-n2-kv16-len49152-nomtp
+  status.txt: status: ok | reason: all 2 cells complete with valid rows: single12k_cold sample_t0; config proven from the server log: engine config kv_cache_dtype=auto max_seq_len=49152 cudagraph_mode=FULL_DECODE_ONLY, every attention-backend selection line names ROCM_ATTN (1 line(s)), container GPU_MAX_HW_QUEUES=2; MTP absent verified from the log (speculative_config=None); kernel GPU events: none
+  vllm_config.txt: tp=1 visible_gpu=GPU1 (PCI 02:00.0) (-e HIP_VISIBLE_DEVICES=0 -e ROCR_VISIBLE_DEVICES=1) maxlen=49152 max_num_batched_tokens=8192 mtp=0 kv_cache_dtype=auto attention_backend_flag=none(auto-select expected ROCM_ATTN; VLLM_USE_RDNA2_FA=0) cudagraph_mode=FULL_DECODE_ONLY gpu_max_hw_queues=2
+  kernel GPU events: 0 line(s)
+  configuration proof: PASS | intent kv:auto backend:ROCM_ATTN maxlen:49152 cgmode:FULL_DECODE_ONLY hwq:2 mtp:0 | engine kv_cache_dtype=auto max_seq_len=49152 cudagraph_mode=FULL_DECODE_ONLY | attention backend(s) selected in the log: ROCM_ATTN (1 line(s)), env pin line: no | container GPU_MAX_HW_QUEUES=2 (proves it was handed to the container, not that the runtime used it) | engine config kv_cache_dtype=auto max_seq_len=49152 cudagraph_mode=FULL_DECODE_ONLY, every attention-backend selection line names ROCM_ATTN (1 line(s)), container GPU_MAX_HW_QUEUES=2
+  graph capture lines in the log: 9 (skip warning: no) | draft head: not applicable (MTP off) | startup class: none | hardware queue ids in a failure dump: none | scheduler: max 1 | batch of four: not required (the cell did not complete)
+  recipe: none
+  first request (warm-up, the first real request after the boot): ok (warm-up content 'We need answer user: "Name one fact about the moon." Simple.')
+  server log: Setting attention block size to 784 tokens to ensure that attention page size is >= mamba page size.
+  server log: Available KV cache memory: 4.65 GiB
+  server log: GPU KV cache size: 69,097 tokens, Maximum concurrency for 49,152 tokens per request: 1.41x
+  MTP acceptance: MTP absent by design (speculative_config=None expected; see status.txt)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 29709]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[22, 12]
+  memory record: complete
+  -- single12k_cold: 3 row(s)
+     first token s  43.16 (43.09 to 43.17, n=3)
+     decode t/s     4.99 (4.99 to 5.00, n=3)
+     prefill t/s    n/a
+     prefill t/s (DERIVED: (prompt tokens - cached tokens) / first-token time, lower bound; the server reports none)  264.20 (264.18 to 264.70, n=3)
+  -- sample_t0: 1 row(s)
+     seed 0 [ok]: 94 completion tokens, finish stop, first token 16.91 s, total 28.8 s | prompt sha256 158d1b88218d758b | output sha256 0a8c8ef03d684a65 | output file sample_t0_output_seed0.txt
+     output starts: 'Question 1: 6b25324d\n\nQuestion 2:\n- Record 0010: city=Tartu, tag=coral\n- Record 0011: city=Cork, tag=ivory\n- Record 0012: city=Graz, tag=vio'
+====================================================================================================
+RUN vllm-n3-kv16-len12800-hwq1
+  status.txt: status: failed | reason: CONFIG NOT PROVEN (UNPROVEN: the batch-of-four cell completed but four requests decoding together with the draft head active is not proven from the run's own logs: no 10-second stats interval qualifies: 0 tick(s) with Running >= 4, 0 of them with generation > 0 and no prompt tokens, 0 of those with a SpecDecoding line showing Drafted > 0, 0 of those with all four client streams emitting through the whole interval (a decode window shorter than one stats interval cannot be resolved by 10-second stats)); all 3 cells complete with valid rows: single12k_cold sample_t0 batch4_cold; kernel GPU events
+  vllm_config.txt: tp=1 visible_gpu=GPU1 (PCI 02:00.0) (-e HIP_VISIBLE_DEVICES=0 -e ROCR_VISIBLE_DEVICES=1) maxlen=12800 max_num_batched_tokens=8192 mtp=2 kv_cache_dtype=auto attention_backend_flag=none(auto-select expected ROCM_ATTN; VLLM_USE_RDNA2_FA=0) cudagraph_mode=FULL_DECODE_ONLY gpu_max_hw_queues=1
+  kernel GPU events: 0 line(s)
+  configuration proof: UNPROVEN | intent kv:auto backend:ROCM_ATTN maxlen:12800 cgmode:FULL_DECODE_ONLY hwq:1 mtp:2 | engine kv_cache_dtype=auto max_seq_len=12800 cudagraph_mode=FULL_DECODE_ONLY | attention backend(s) selected in the log: ROCM_ATTN (1 line(s)), env pin line: no | container GPU_MAX_HW_QUEUES=1 (proves it was handed to the container, not that the runtime used it) | the batch-of-four cell completed but four requests decoding together with the draft head active is not proven from the run's own logs: no 10-second stats interval qualifies: 0 tick(s) with Running >= 4, 0 of them with generation > 0 and no prompt tokens, 0 of those with a SpecDecoding line showing D
+  graph capture lines in the log: 20 (skip warning: no) | draft head: line names ROCM_ATTN (consistent) | startup class: none | hardware queue ids in a failure dump: none | scheduler: max 3 | batch of four: UNPROVEN (no 10-second stats interval qualifies: 0 tick(s) with Running >= 4, 0 of them with generation > 0 and no prompt tokens, 0 of those with a SpecDecoding line showing Drafted > 0, 0 of those with all four client streams emitting through the whole interval (a decode window shorter than one stats interval cannot be resolved by 10-second stats))
+  recipe: none
+  first request (warm-up, the first real request after the boot): ok (warm-up content 'We need answer user: "Name one fact about the moon." Simple.')
+  server log: Setting attention block size to 800 tokens to ensure that attention page size is >= mamba page size.
+  server log: Available KV cache memory: 1.92 GiB
+  server log: GPU KV cache size: 16,914 tokens, Maximum concurrency for 12,800 tokens per request: 1.32x
+  MTP acceptance: accepted 1894 / drafted 2678 = 70.7% (sum of 83 SpecDecoding lines in the server log; includes the warm-up, the cells run in this folder (batch4_cold, sample_t0, single12k_cold) and the sample request; runs with different cell lists are NOT comparable on this figure)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 29077]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[22, 12]
+  memory record: complete
+  -- single12k_cold: 3 row(s)
+     first token s  46.90 (46.64 to 46.95, n=3)
+     decode t/s     3.07 (2.88 to 3.08, n=3)
+     prefill t/s    n/a
+     prefill t/s (DERIVED: (prompt tokens - cached tokens) / first-token time, lower bound; the server reports none)  243.11 (242.90 to 244.54, n=3)
+  -- sample_t0: 1 row(s)
+     seed 0 [ok]: 94 completion tokens, finish stop, first token 18.06 s, total 33.3 s | prompt sha256 158d1b88218d758b | output sha256 0a8c8ef03d684a65 | output file sample_t0_output_seed0.txt
+     output starts: 'Question 1: 6b25324d\n\nQuestion 2:\n- Record 0010: city=Tartu, tag=coral\n- Record 0011: city=Cork, tag=ivory\n- Record 0012: city=Graz, tag=vio'
+  -- batch4_cold: 4 row(s)
+     seed 0: aggregate 5.48 t/s | first token per stream ['6.9', '283.6', '254.5', '11.4'] | decode per stream ['1.5', '7.8', '7.4', '2.1'] | call wall 331.8 s
+     pooled first token s 132.95 (6.86 to 283.60, n=4) ; pooled per-call aggregate 5.48 (5.48 to 5.48, n=1)
+====================================================================================================
+RUN vllm-n4-fp8-len12800-tritonattn
+  status.txt: status: failed | reason: CONFIG NOT PROVEN (UNPROVEN: the batch-of-four cell completed but four requests decoding together with the draft head active is not proven from the run's own logs: no 10-second stats interval qualifies: 0 tick(s) with Running >= 4, 0 of them with generation > 0 and no prompt tokens, 0 of those with a SpecDecoding line showing Drafted > 0, 0 of those with all four client streams emitting through the whole interval (a decode window shorter than one stats interval cannot be resolved by 10-second stats)); all 3 cells complete with valid rows: single12k_cold sample_t0 batch4_cold; kernel GPU events
+  vllm_config.txt: tp=1 visible_gpu=GPU1 (PCI 02:00.0) (-e HIP_VISIBLE_DEVICES=0 -e ROCR_VISIBLE_DEVICES=1) maxlen=12800 max_num_batched_tokens=8192 mtp=2 kv_cache_dtype=fp8 attention_backend_flag=TRITON_ATTN(explicit --attention-backend; VLLM_USE_RDNA2_FA=0) cudagraph_mode=FULL_DECODE_ONLY gpu_max_hw_queues=2
+  kernel GPU events: 0 line(s)
+  configuration proof: UNPROVEN | intent kv:fp8 backend:TRITON_ATTN maxlen:12800 cgmode:FULL_DECODE_ONLY hwq:2 mtp:2 | engine kv_cache_dtype=fp8 max_seq_len=12800 cudagraph_mode=FULL_DECODE_ONLY | attention backend(s) selected in the log: TRITON_ATTN (1 line(s)), env pin line: no | container GPU_MAX_HW_QUEUES=2 (proves it was handed to the container, not that the runtime used it) | the batch-of-four cell completed but four requests decoding together with the draft head active is not proven from the run's own logs: no 10-second stats interval qualifies: 0 tick(s) with Running >= 4, 0 of them with generation > 0 and no prompt tokens, 0 of those with a SpecDecoding line showing D
+  graph capture lines in the log: 23 (skip warning: no) | draft head: no 'not supported' line (INDIRECT evidence only: consistent with the draft head on TRITON_ATTN, which supports fused draft decode; a log that ends before the sp | startup class: none | hardware queue ids in a failure dump: none | scheduler: max 3 | batch of four: UNPROVEN (no 10-second stats interval qualifies: 0 tick(s) with Running >= 4, 0 of them with generation > 0 and no prompt tokens, 0 of those with a SpecDecoding line showing Drafted > 0, 0 of those with all four client streams emitting through the whole interval (a decode window shorter than one stats interval cannot be resolved by 10-second stats))
+  recipe: none
+  first request (warm-up, the first real request after the boot): ok (warm-up content 'We need answer user: "Name one fact about the moon." Simple.')
+  server log: Setting attention block size to 1600 tokens to ensure that attention page size is >= mamba page size.
+  server log: Available KV cache memory: 2.29 GiB
+  server log: GPU KV cache size: 28,160 tokens, Maximum concurrency for 12,800 tokens per request: 2.20x
+  MTP acceptance: accepted 1885 / drafted 2592 = 72.7% (sum of 19 SpecDecoding lines in the server log; includes the warm-up, the cells run in this folder (batch4_cold, sample_t0, single12k_cold) and the sample request; runs with different cell lists are NOT comparable on this figure)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 27494]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[22, 12]
+  memory record: complete
+  -- single12k_cold: 3 row(s)
+     first token s  28.20 (28.11 to 28.21, n=3)
+     decode t/s     14.06 (13.44 to 14.36, n=3)
+     prefill t/s    n/a
+     prefill t/s (DERIVED: (prompt tokens - cached tokens) / first-token time, lower bound; the server reports none)  404.30 (404.26 to 405.77, n=3)
+  -- sample_t0: 1 row(s)
+     seed 0 [ok]: 94 completion tokens, finish stop, first token 12.46 s, total 16.9 s | prompt sha256 158d1b88218d758b | output sha256 0a8c8ef03d684a65 | output file sample_t0_output_seed0.txt
+     output starts: 'Question 1: 6b25324d\n\nQuestion 2:\n- Record 0010: city=Tartu, tag=coral\n- Record 0011: city=Cork, tag=ivory\n- Record 0012: city=Graz, tag=vio'
+  -- batch4_cold: 4 row(s)
+     seed 0: aggregate 32.55 t/s | first token per stream ['12.4', '4.2', '12.4', '31.6'] | decode per stream ['19.4', '11.2', '17.2', '25.6'] | call wall 55.1 s
+     pooled first token s 12.43 (4.18 to 31.62, n=4) ; pooled per-call aggregate 32.55 (32.55 to 32.55, n=1)
+====================================================================================================
+RUN vllm-n5-fp8-len12800-rocm
+  status.txt: status: ok | reason: all 3 cells complete with valid rows: single12k_cold sample_t0 batch4_cold; config proven from the server log: engine config kv_cache_dtype=fp8 max_seq_len=12800 cudagraph_mode=NONE, every attention-backend selection line names ROCM_ATTN (1 line(s)), container GPU_MAX_HW_QUEUES=2; MTP verified from the log: drafted=2708 accepted=1908; kernel GPU events: none
+  vllm_config.txt: tp=1 visible_gpu=GPU1 (PCI 02:00.0) (-e HIP_VISIBLE_DEVICES=0 -e ROCR_VISIBLE_DEVICES=1) maxlen=12800 max_num_batched_tokens=8192 mtp=2 kv_cache_dtype=fp8 attention_backend_flag=none(auto-select expected ROCM_ATTN; VLLM_USE_RDNA2_FA=0) cudagraph_mode=NONE gpu_max_hw_queues=2
+  kernel GPU events: 0 line(s)
+  configuration proof: PASS | intent kv:fp8 backend:ROCM_ATTN maxlen:12800 cgmode:NONE hwq:2 mtp:2 | engine kv_cache_dtype=fp8 max_seq_len=12800 cudagraph_mode=NONE | attention backend(s) selected in the log: ROCM_ATTN (1 line(s)), env pin line: no | container GPU_MAX_HW_QUEUES=2 (proves it was handed to the container, not that the runtime used it) | engine config kv_cache_dtype=fp8 max_seq_len=12800 cudagraph_mode=NONE, every attention-backend selection line names ROCM_ATTN (1 line(s)), container GPU_MAX_HW_QUEUES=2
+  graph capture lines in the log: 0 (skip warning: yes) | draft head: line names ROCM_ATTN (consistent) | startup class: none | hardware queue ids in a failure dump: none | scheduler: max 4 | batch of four: PROVEN (stats tick 11-21 07:18:23 (10 s interval): Running: 4 reqs, generation 15.7 tokens/s, prompt 0.0 tokens/s, SpecDecoding Drafted: 128 tokens; the four client streams emitted 18/18/18/18 chunks in it; 9 qualifying tick(s). Not shown: the launch shape of the draft head)
+  recipe: cgnone
+  first request (warm-up, the first real request after the boot): ok (warm-up content 'We need answer user: "Name one fact about the moon." Simple.')
+  server log: Setting attention block size to 1600 tokens to ensure that attention page size is >= mamba page size.
+  server log: Available KV cache memory: 5.12 GiB
+  server log: GPU KV cache size: 62,720 tokens, Maximum concurrency for 12,800 tokens per request: 4.90x
+  MTP acceptance: accepted 1908 / drafted 2708 = 70.5% (sum of 80 SpecDecoding lines in the server log; includes the warm-up, the cells run in this folder (batch4_cold, sample_t0, single12k_cold) and the sample request; runs with different cell lists are NOT comparable on this figure)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 29550]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[22, 12]
+  memory record: complete
+  -- single12k_cold: 3 row(s)
+     first token s  44.97 (44.44 to 45.07, n=3)
+     decode t/s     2.14 (2.04 to 2.19, n=3)
+     prefill t/s    n/a
+     prefill t/s (DERIVED: (prompt tokens - cached tokens) / first-token time, lower bound; the server reports none)  253.54 (253.02 to 256.68, n=3)
+  -- sample_t0: 1 row(s)
+     seed 0 [ok]: 94 completion tokens, finish stop, first token 16.84 s, total 38.4 s | prompt sha256 158d1b88218d758b | output sha256 0a8c8ef03d684a65 | output file sample_t0_output_seed0.txt
+     output starts: 'Question 1: 6b25324d\n\nQuestion 2:\n- Record 0010: city=Tartu, tag=coral\n- Record 0011: city=Cork, tag=ivory\n- Record 0012: city=Graz, tag=vio'
+  -- batch4_cold: 4 row(s)
+     seed 0: aggregate 12.78 t/s | first token per stream ['20.1', '20.1', '4.7', '20.1'] | decode per stream ['3.7', '3.5', '3.9', '4.6'] | call wall 149.7 s
+     pooled first token s 20.13 (4.69 to 20.13, n=4) ; pooled per-call aggregate 12.78 (12.78 to 12.78, n=1)
+====================================================================================================
+RUN vllm-n6-fp8-len48000-best
+  status.txt: status: ok | reason: all 4 cells complete with valid rows: single12k_cold sample_t0 batch4_cold single40k_cold; config proven from the server log: engine config kv_cache_dtype=fp8 max_seq_len=48000 cudagraph_mode=NONE, every attention-backend selection line names ROCM_ATTN (1 line(s)), container GPU_MAX_HW_QUEUES=2; MTP verified from the log: drafted=2904 accepted=2083; kernel GPU events: none
+  vllm_config.txt: tp=1 visible_gpu=GPU1 (PCI 02:00.0) (-e HIP_VISIBLE_DEVICES=0 -e ROCR_VISIBLE_DEVICES=1) maxlen=48000 max_num_batched_tokens=8192 mtp=2 kv_cache_dtype=fp8 attention_backend_flag=none(auto-select expected ROCM_ATTN; VLLM_USE_RDNA2_FA=0) cudagraph_mode=NONE gpu_max_hw_queues=2
+  kernel GPU events: 0 line(s)
+  configuration proof: PASS | intent kv:fp8 backend:ROCM_ATTN maxlen:48000 cgmode:NONE hwq:2 mtp:2 | engine kv_cache_dtype=fp8 max_seq_len=48000 cudagraph_mode=NONE | attention backend(s) selected in the log: ROCM_ATTN (1 line(s)), env pin line: no | container GPU_MAX_HW_QUEUES=2 (proves it was handed to the container, not that the runtime used it) | engine config kv_cache_dtype=fp8 max_seq_len=48000 cudagraph_mode=NONE, every attention-backend selection line names ROCM_ATTN (1 line(s)), container GPU_MAX_HW_QUEUES=2
+  graph capture lines in the log: 0 (skip warning: yes) | draft head: line names ROCM_ATTN (consistent) | startup class: none | hardware queue ids in a failure dump: none | scheduler: max 4 | batch of four: PROVEN (stats tick 11-21 07:36:36 (10 s interval): Running: 4 reqs, generation 16.5 tokens/s, prompt 0.0 tokens/s, SpecDecoding Drafted: 136 tokens; the four client streams emitted 18/18/18/18 chunks in it; 9 qualifying tick(s). Not shown: the launch shape of the draft head)
+  recipe: cgnone
+  first request (warm-up, the first real request after the boot): ok (warm-up content 'We need answer user: "Name one fact about the moon." Simple.')
+  server log: Setting attention block size to 1600 tokens to ensure that attention page size is >= mamba page size.
+  server log: Available KV cache memory: 5.12 GiB
+  server log: GPU KV cache size: 112,000 tokens, Maximum concurrency for 48,000 tokens per request: 2.33x
+  MTP acceptance: accepted 2083 / drafted 2904 = 71.7% (sum of 124 SpecDecoding lines in the server log; includes the warm-up, the cells run in this folder (batch4_cold, sample_t0, single12k_cold, single40k_cold) and the sample request; runs with different cell lists are NOT comparable on this figure)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 29550]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[22, 12]
+  memory record: complete
+  -- single12k_cold: 3 row(s)
+     first token s  45.03 (44.52 to 45.05, n=3)
+     decode t/s     2.19 (2.03 to 2.19, n=3)
+     prefill t/s    n/a
+     prefill t/s (DERIVED: (prompt tokens - cached tokens) / first-token time, lower bound; the server reports none)  253.24 (253.09 to 256.20, n=3)
+  -- sample_t0: 1 row(s)
+     seed 0 [ok]: 91 completion tokens, finish stop, first token 16.83 s, total 36.6 s | prompt sha256 158d1b88218d758b | output sha256 89b1aa8fd1507100 | output file sample_t0_output_seed0.txt
+     output starts: 'Question 1: 6b25324d\n\nQuestion 2:\nRecord 0010: city=Tartu, tag=coral\nRecord 0011: city=Cork, tag=ivory\nRecord 0012: city=Graz, tag=violet\nTh'
+  -- batch4_cold: 4 row(s)
+     seed 0: aggregate 12.32 t/s | first token per stream ['20.2', '20.2', '20.2', '4.7'] | decode per stream ['3.7', '3.6', '4.2', '4.2'] | call wall 147.3 s
+     pooled first token s 20.20 (4.72 to 20.20, n=4) ; pooled per-call aggregate 12.32 (12.32 to 12.32, n=1)
+  -- single40k_cold: 1 row(s)
+     first token s  307.65 (307.65 to 307.65, n=1)
+     decode t/s     0.70 (0.70 to 0.70, n=1)
+     prefill t/s    n/a
+     prefill t/s (DERIVED: (prompt tokens - cached tokens) / first-token time, lower bound; the server reports none)  121.71 (121.71 to 121.71, n=1)
+====================================================================================================
+TEMPERATURE-0 OUTPUT SAMPLES (figures only; fixed prompt, greedy; NO verdict). Exact match and common prefix are against vllm-n2-kv16-len49152-nomtp.
+  vllm-n3-kv16-len12800-hwq1         NOT COMPARABLE: status failed, configuration proof UNPROVEN (the log did not prove the intended configuration, or the run failed); left out of the table and never used as the baseline
+  vllm-n4-fp8-len12800-tritonattn    NOT COMPARABLE: status failed, configuration proof UNPROVEN (the log did not prove the intended configuration, or the run failed); left out of the table and never used as the baseline
+  vllm-n1-kv16-len12800-cgnone       kv=auto  backend=ROCM_ATTN maxlen=12800  cgmode=NONE hwq=2 mtp=2 | prompt sha 158d1b88218d | 94 tokens | output sha 0a8c8ef03d684a65 | identical to vllm-n2-kv16-len49152-nomtp: yes | common prefix 251 of 251/251 chars | differs from vllm-n2-kv16-len49152-nomtp in: maxlen, cgmode, mtp
+  vllm-n2-kv16-len49152-nomtp        kv=auto  backend=ROCM_ATTN maxlen=49152  cgmode=FULL_DECODE_ONLY hwq=2 mtp=0 | prompt sha 158d1b88218d | 94 tokens | output sha 0a8c8ef03d684a65 | identical to vllm-n2-kv16-len49152-nomtp: yes | common prefix 251 of 251/251 chars | differs from vllm-n2-kv16-len49152-nomtp in: nothing (same proven kv dtype, backend, max-model-len, graph mode, queue variable, MTP)
+  vllm-n5-fp8-len12800-rocm          kv=fp8   backend=ROCM_ATTN maxlen=12800  cgmode=NONE hwq=2 mtp=2 | prompt sha 158d1b88218d | 94 tokens | output sha 0a8c8ef03d684a65 | identical to vllm-n2-kv16-len49152-nomtp: yes | common prefix 251 of 251/251 chars | differs from vllm-n2-kv16-len49152-nomtp in: kv, maxlen, cgmode, mtp
+  vllm-n6-fp8-len48000-best          kv=fp8   backend=ROCM_ATTN maxlen=48000  cgmode=NONE hwq=2 mtp=2 | prompt sha 158d1b88218d | 91 tokens | output sha 89b1aa8fd1507100 | identical to vllm-n2-kv16-len49152-nomtp: no | common prefix 34 of 244/251 chars | differs from vllm-n2-kv16-len49152-nomtp in: kv, maxlen, cgmode, mtp
+  Notes: the baseline is N2 (16-bit, MTP off, ROCM_ATTN) because 19 Nov R1 failed at boot and no 16-bit MTP sample exists; every other run differs from it in the keys listed on its line (MTP at least), so a text difference there is NOT a pure effect of one setting. Greedy text can also differ between runs with and without speculative decoding for numerical reasons alone. The RDNA_ATTN reference run saved no output text.
+====================================================================================================
+N2 VERSUS 19 NOV R5 (figures only; R5 is read from $RESULTS_NIGHT3/vllm-r5-fp8-len49152-nomtp)
+  N2: status ok, configuration proof PASS | R5: configuration proof PASS
+  R5 (19 Nov, fp8)   kv dtype fp8  | attention block size 1568 tokens | GPU KV cache size 125466 tokens | single12k_cold: first token 44.36 s, decode 4.51 t/s (n=3 ok) | sample output sha 0a8c8ef03d684a65
+  N2 (16-bit)        kv dtype auto | attention block size 784 tokens | GPU KV cache size 69097 tokens | single12k_cold: first token 43.16 s, decode 4.99 t/s (n=3 ok) | sample output sha 0a8c8ef03d684a65
+  CAVEAT: the launch lines of N2 and R5 differ in --kv-cache-dtype only, but the attention block size is derived from the KV dtype (hybrid model: block size follows the mamba page size), and the KV capacity in tokens follows from both. The EFFECTIVE configurations therefore differ in the KV dtype AND the block size (and capacity), so any difference above is NOT attributable to fp8 alone.

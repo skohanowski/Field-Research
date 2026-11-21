@@ -1,0 +1,2 @@
+2026-11-21T06:52:57Z vllm-n5-fp8-len12800-rocm recipe rule: rc=0 RECIPE cgnone N3 did not work (failed) but N1 worked (status ok, single12k_cold and batch4_cold complete): cudagraph_mode NONE
+2026-11-21T07:20:42Z vllm-n6-fp8-len48000-best recipe rule: rc=0 RECIPE cgnone N5 worked (status ok) with recipe cgnone

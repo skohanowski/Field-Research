@@ -1,0 +1,7 @@
+Question 1: 6b25324d
+
+Question 2:
+Record 0010: city=Tartu, tag=coral
+Record 0011: city=Cork, tag=ivory
+Record 0012: city=Graz, tag=violet
+The tags coral, ivory, and violet each appear once, so no single tag appears most often among those three.

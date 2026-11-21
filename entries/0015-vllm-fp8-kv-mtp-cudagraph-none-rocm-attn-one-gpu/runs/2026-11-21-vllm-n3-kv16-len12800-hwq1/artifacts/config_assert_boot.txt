@@ -1,0 +1,29 @@
+ASSERT=PASS
+ASSERT_REASON=engine config kv_cache_dtype=auto max_seq_len=12800 cudagraph_mode=FULL_DECODE_ONLY, every attention-backend selection line names ROCM_ATTN (1 line(s)), container GPU_MAX_HW_QUEUES=1
+INTENT=kv:auto backend:ROCM_ATTN maxlen:12800 cgmode:FULL_DECODE_ONLY hwq:1 mtp:2
+ENGINE_CGMODE=FULL_DECODE_ONLY
+ENGINE_SPEC=SpeculativeConfig(method='mtp', model='/model', num_spec_tokens=2)
+CAPTURE_PROGRESS_LINES=20
+CAPTURE_SKIP_LINE=no
+CONTAINER_GPU_MAX_HW_QUEUES=1
+HSA_DUMP_QUEUE_IDS=none (recorded only; a failure dump names the hardware queue the failing dispatch was on)
+DRAFT_BACKEND_EVIDENCE=line names ROCM_ATTN (consistent)
+MAX_RUNNING_REQS=0
+BATCH4=not required (the cell did not complete)
+RES_ERR_PHASE=none
+RES_ERR_CONTEXT=none
+ENGINE_KV_DTYPE=auto
+ENGINE_MAX_SEQ_LEN=12800
+ATTN_BACKENDS_SELECTED=ROCM_ATTN
+ATTN_SELECTION_LINES=1
+PIN_LINE=no
+FP8_VALIDATOR_LINE=no (corroboration only)
+STARTUP_CLASS=none
+KV_BLOCK_LINE: Setting attention block size to 800 tokens to ensure that attention page size is >= mamba page size.
+KV_BLOCK_LINE: Padding mamba page size by 0.88% to ensure that mamba page size and attention page size are exactly equal.
+KV_BLOCK_LINE: Available KV cache memory: 1.92 GiB
+KV_BLOCK_LINE: GPU KV cache size: 16,914 tokens, Maximum concurrency for 12,800 tokens per request: 1.32x
+KV_BLOCK_LINE: kv lcm block sizes 800
+EVIDENCE: CFG: (EngineCore pid=67) INFO 11-21 06:29:18 [core.py:130] Initia ... kv_cache_dtype=auto max_seq_len=12800 cudagraph_mode=FULL_DECODE_ONLY
+EVIDENCE: SEL(C): (EngineCore pid=67) INFO 11-21 06:29:21 [rocm.py:854] Found incompatible backend(s) [TURBOQUANT] with AttentionType.DECODER. Overriding with ROCM_ATTN out of potential backends: ['ROCM_ATTN', 'TRITON_ATTN'].
+EVIDENCE: DRAFT_FUSED: (EngineCore pid=67) INFO 11-21 06:29:42 [speculator.py:117] Fused multi-step draft decode is not supported by attention backend(s) ROCM_ATTN; falling back to rebuilding attention metadata between draft steps.

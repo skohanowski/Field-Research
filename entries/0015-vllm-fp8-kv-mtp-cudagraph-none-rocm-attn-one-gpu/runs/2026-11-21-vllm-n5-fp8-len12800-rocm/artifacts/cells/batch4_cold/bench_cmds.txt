@@ -1,0 +1,1 @@
+CMD: python3 $BENCH_DIR/bench_conc.py --url http://localhost:8300 --vllm --model local-qwen-3.8-27b --tokens-per-char 0.27 --prompt-tokens 2000 --conc 4 --runs 1 --max-tokens 600 --no-think --cold --seed 0 --out $RESULTS_RETRY/vllm-n5-fp8-len12800-rocm/cells/batch4_cold/bench.jsonl

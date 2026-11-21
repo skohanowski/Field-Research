@@ -1,0 +1,8 @@
+mode=cold body chars=7407 est/real tokens=1999 (tpc=0.27)
+conc=4 run=0 wall=146.4s ok=4/4 agg=12.2 t/s (sum tokens/wall) sum-of-streams=16.1 t/s tok/chunk=2.41 chunks reasoning/content=0/740 decode-during-neighbour-prefill=4975.3 t/s
+
+conc run    ok   wall s  agg t/s  sum str med dec t/s  TTFT p50  TTFT p95  decode during neighbour prefill
+   4   0  4/4     146.4     12.2     16.1         3.8     20.46     20.46                           4975.3
+
+per-conc medians across runs:
+  conc=4: agg 12.2 t/s, med decode 3.8 t/s, TTFT p50 20.46 s

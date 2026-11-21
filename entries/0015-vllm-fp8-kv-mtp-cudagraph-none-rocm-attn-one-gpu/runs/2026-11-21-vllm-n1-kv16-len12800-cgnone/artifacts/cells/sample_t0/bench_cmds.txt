@@ -1,0 +1,1 @@
+CMD: python3 $RESULTS_RETRY/sample_client.py --url http://localhost:8300 --vllm --model local-qwen-3.8-27b --tokens-per-char 0.27 --max-tokens 300 --no-think --seed 0 --out $RESULTS_RETRY/vllm-n1-kv16-len12800-cgnone/cells/sample_t0/bench.jsonl

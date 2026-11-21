@@ -1,0 +1,4 @@
+status: ok
+reason: all 3 cells complete with valid rows: single12k_cold sample_t0 batch4_cold; config proven from the server log: engine config kv_cache_dtype=fp8 max_seq_len=12800 cudagraph_mode=NONE, every attention-backend selection line names ROCM_ATTN (1 line(s)), container GPU_MAX_HW_QUEUES=2; MTP verified from the log: drafted=2708 accepted=1908; kernel GPU events: none
+label: vllm-n5-fp8-len12800-rocm
+written_utc: 2026-11-21T07:20:42Z

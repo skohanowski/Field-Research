@@ -1,0 +1,10 @@
+RESOLVED_IMAGE_DIGEST docker.io/blivioniag/vllm-rdna:v0.31.0-extras blivioniag/vllm-rdna@sha256:16cbf6a09c879b2c69012c60bed4eb935e3029839bc641d1a9574931e8b9f127 2026-11-21T07:01:10Z
+guard mem=42G margin=66.0C 07:01:11 dmesg=ok
+vram_mb_sysfs=16 16
+gtt_mb_sysfs=12 12
+vram_total_mb_sysfs=30704 30704
+gtt_total_mb_sysfs=23796 23796
+power_w_publisher=10 11
+vram.sh(amd-smi): 16 16 10 11
+2026-11-21T07:01:11Z launching vllm-n5-fp8-len12800-rocm
+container 3cba225835fc29f7448a5369ee172df7ea40b40af0a7bf11ce977c42b98fc411

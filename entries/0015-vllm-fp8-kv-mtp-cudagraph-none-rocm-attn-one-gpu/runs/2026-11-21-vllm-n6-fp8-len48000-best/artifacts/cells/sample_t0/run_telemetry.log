@@ -1,0 +1,6 @@
+--- seed0 before 07:35:25
+MemAvailable:   40683700 kB Cached:         38394388 kB 
+vram_mb_sysfs: 16 29540 power_w: 13 131
+--- seed0 after 07:36:01
+MemAvailable:   40693844 kB Cached:         38394420 kB 
+vram_mb_sysfs: 16 29540 power_w: 7 134

@@ -1,0 +1,11 @@
+2026-11-21T05:53:57Z run start label=vllm-n1-kv16-len12800-cgnone cap_epoch=1795242837
+2026-11-21T05:54:01Z run_vllm.sh rc=0
+2026-11-21T05:57:28Z poll_vllm.sh rc=0
+2026-11-21T05:57:29Z cell single12k_cold start
+2026-11-21T06:09:58Z cell single12k_cold rc=0
+2026-11-21T06:09:58Z cell sample_t0 start
+2026-11-21T06:10:37Z cell sample_t0 rc=0
+2026-11-21T06:10:37Z cell batch4_cold start
+2026-11-21T06:13:04Z cell batch4_cold rc=0
+2026-11-21T06:13:29Z stop_vllm.sh rc=0
+2026-11-21T06:13:30Z run end outcome=ok (script rc=0)
