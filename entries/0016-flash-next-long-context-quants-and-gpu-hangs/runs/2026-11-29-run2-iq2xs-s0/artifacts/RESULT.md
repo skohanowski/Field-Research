@@ -1,0 +1,9 @@
+# Run 2: UD-IQ2_XS S launch (-c 229376 unified, service flags), localhost:8401 -- AFTER A GPU HANG ON THIS BOOT (see AFTER_GPU_HANG_FLAG.txt)
+Launch 18:50:56Z pid 124316 (cmdline.txt); healthy after 66.3 s (wait_fn rc 0); server stopped 19:04:56Z (SIGTERM, own pid), 8401 closed, VRAM 17.2 MB baseline, busy 0%, 6-7 W.
+Prep: owner reloaded amdgpu ~18:50:06Z; B verified (lsmod, nodes, vram_total 30704 MiB x2, 2 RADV devices, publisher ok, only warnings "VM memory stats ... non-zero when fini" x2 at unload); baseline re-derived epoch 1795978208 (old file kept as guard_baseline.txt.pre-reload-20261129T185048Z); guard rc 0.
+Warm-up count 1/1. Single 190k: PASS (probe190k/result.json): prompt_tokens 188,881, 3/3 needles, TTFT 270.0 s, prefill 700.5 t/s, decode 25.0 t/s, wall 272.6 s.
+Shape (shape/result.json): first turns 4/4 PASS (12/12 needles). C1 PASS, C2 PASS (72 polls), C3 PASS (224,255 tokens held; the script's threshold is 220,070, not the plan's 224,000), C5 PASS (0 purge lines, 8 slot-by-id, each id twice).
+C4 FAIL as emitted by the script: all four follow-ups reused the cache (cache_n 88993/89102/22820/23340, prompt_n 22 each, cached_tokens == cache_n) and all four returned the right codes; s2_big failed only because its 64-token answer was cut off before the closing brace ("no JSON object"). Cause: probe parsing at max_tokens 64, not eviction. Verdict reported as FAIL per script; flagged for the owner/plan review.
+Shape stream wall: s1 355.7, s2 357.7, s3 327.8, s4 327.6 s; TTFT 121.0/284.9/292.8/324.1 s; max chunk gap 8.7 s.
+Fit (fit_verdict.py, rc 0): fits | B={0: 28746.16, 1: 27265.21} G={0: 2321.1, 1: 6.1} H=2281.44 failed_to_fit_warning=False. Peak VRAM 29302/28326 MiB, peak GTT 2334/19 MiB, min MemAvailable 38.65 GiB.
+Guard since launch: clean (rc 0, kernel_events.txt empty), no DeviceLost. Count: count_requests 12/12 (warm-up 1, single 2, shape 8, final follow-up 1), --sum-sent 12, peers 25/25 OK.

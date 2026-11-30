@@ -1,0 +1,4 @@
+AFTER A GPU HANG ON THIS BOOT (boot_id <boot-id>).
+Run 1 (IQ3_XXS A0) hung: amdgpu 0000:02:00.0 ring comp_1.2.0 timeout at 2026-11-29T18:29:54Z (device wedged, ring reset, server ErrorDeviceLost).
+amdgpu driver reloaded by the owner by hand at ~18:50:06Z (last init line epoch 1795978206.601503); guard baseline re-derived to epoch 1795978208 (old file: guard_baseline.txt.pre-reload-20261129T185048Z).
+Every result of this run carries the plan flag "after a GPU hang on this boot".

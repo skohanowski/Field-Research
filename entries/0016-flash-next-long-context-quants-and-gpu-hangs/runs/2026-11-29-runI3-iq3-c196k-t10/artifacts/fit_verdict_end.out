@@ -1,0 +1,1 @@
+OVER VRAM (spills to GTT): card 1 buffers 31146.30 MiB > 30704 MiB | B={0: 30336.54, 1: 31146.3} G={0: 2603.1, 1: 1400.1} H=2193.19 failed_to_fit_warning=True

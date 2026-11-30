@@ -1,0 +1,1 @@
+Main-session instruction (to this operator, task message 2026-11-29): this configuration is known OVER VRAM (card 1 buffers 31,146 MiB in run 1). For THIS run only, send the 190k probe even though fit_verdict says OVER; purpose: see whether the over-full case completes under the 10 s compute timeout.

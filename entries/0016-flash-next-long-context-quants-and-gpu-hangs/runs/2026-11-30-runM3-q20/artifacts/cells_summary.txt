@@ -1,0 +1,4 @@
+cold conc 1 n 3 ttft_med 14.48 decode_med 32.06 prefill_tps_med 834.6 agg_med 16.0 cache_n min 0
+cold conc 4 n 12 ttft_med 49.04 decode_med 11.27 prefill_tps_med 437.0 agg_med 18.3 cache_n min 0
+warm conc 1 n 3 ttft_med 2.18 decode_med 31.43 prefill_tps_med 476.6 agg_med 27.1 cache_n min 11040
+warm conc 4 n 12 ttft_med 8.06 decode_med 17.38 prefill_tps_med 155.9 agg_med 50.7 cache_n min 11040

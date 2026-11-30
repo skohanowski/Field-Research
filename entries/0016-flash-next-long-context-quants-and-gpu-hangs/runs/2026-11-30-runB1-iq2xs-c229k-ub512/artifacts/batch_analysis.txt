@@ -1,0 +1,12 @@
+task 12 points 93 last (188877, 345.1) (derived from server.log print_timing lines; per-4096 times interpolated from 2048-token steps)
+max batch (188416, 8.982246093750007) median 7.83 n 46
+pos  median  max  (batches ending in 25k bins)
+0-25k  n=6 med=6.17 max=6.58
+25-50k  n=6 med=6.09 max=6.35
+50-75k  n=6 med=7.18 max=7.50
+75-100k  n=6 med=7.86 max=8.22
+100-125k  n=6 med=8.11 max=8.23
+125-150k  n=6 med=7.90 max=8.08
+150-175k  n=6 med=8.13 max=8.76
+175-200k  n=4 med=8.91 max=8.98
+top5 [(188416, 8.982246093750007), (180224, 8.96999999999997), (184320, 8.860000000000014), (176128, 8.840000000000032), (172032, 8.759999999999991)]

@@ -1,0 +1,50 @@
+{
+ "verdict": "FAIL",
+ "streams": [
+  {
+   "name": "single",
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "no finish_reason in the stream",
+    "usage.prompt_tokens missing or unreadable"
+   ],
+   "usage": null,
+   "finish_reason": null,
+   "answer": "",
+   "metrics": {
+    "ttft_s": null,
+    "wall_s": 358.01,
+    "prefill_tps": null,
+    "decode_tps": null,
+    "send_rel_s": 0.0,
+    "max_gap_s": 0.0,
+    "max_gap_during_other_prefill_s": 0.0
+   },
+   "error": null,
+   "status": 200
+  }
+ ],
+ "post_checks": [
+  {
+   "verdict": "PASS",
+   "text": "pid 151743 alive"
+  },
+  {
+   "verdict": "PASS",
+   "text": "/health 200"
+  },
+  {
+   "verdict": "FAIL",
+   "text": "follow-up HTTP 500 / empty answer"
+  },
+  {
+   "verdict": "FAIL",
+   "text": "kernel event since launch: guard mem=38G margin=58.0C 20:58:10\n2026-11-29T20:58:09.220Z|-|amdgpu 0000:01:00.0: ring comp_1.2.0 timeout, signaled seq=38813, emitted seq=38815\n2026-11-29T20:58:09.220Z|-|amdgpu 0000:01:00.0: Starting comp_1.2.0 ring reset\n2026-11-29T20:58:09.220Z|-|amdgpu 0000:01:00.0: Ring comp_1.2.0 reset succeeded\n2026-11-29T20:58:09.221Z|-|amdgpu 0000:01:00.0: [drm] device wedged, but recovered through res"
+  },
+  {
+   "verdict": "FAIL",
+   "text": "server.log contains 'ErrorDeviceLost'"
+  }
+ ],
+ "capacity": {}
+}

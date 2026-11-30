@@ -1,0 +1,5 @@
+AFTER THREE GPU HANGS ON THIS BOOT (boot_id <boot-id>); three driver reloads on this boot (~18:50Z, 20:25Z, 21:03:59-21:04:08Z).
+Hangs: run 1 (IQ3_XXS) 18:29:54Z card1; run 3 (IQ2_XS 256k) 19:33:12Z card0; run 5 (Q2_K_XL) 20:58:09Z card0; all ring comp_1.2.0 timeout.
+amdgpu lockup_timeout=2000,10000,2000,2000 (compute 10 s) -- differs from all earlier runs and from the 2026-11-09 matrix conditions.
+Last init line epoch 1795986248.108966; guard baseline re-derived to epoch 1795986250 (old: guard_baseline.txt.pre-reload-20261129T210515Z).
+Instrumented with GGML_VK_PERF_LOGGER=1 (deviation approved by the main session); amd-smi monitor beside the probe.

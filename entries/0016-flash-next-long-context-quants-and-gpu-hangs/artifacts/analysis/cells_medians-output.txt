@@ -1,0 +1,24 @@
+2026-11-29-runM1-iq2xs cold x1 rows 3 ttft_s 14.52 decode_tps 30.06 aggregate_tps 17.0 cache_n_min 0
+2026-11-29-runM1-iq2xs cold x4 rows 12 ttft_s 49.09 decode_tps 10.48 aggregate_tps 18.0 cache_n_min 0
+    median over calls of the per-call mean first token: 47.03 s
+2026-11-29-runM1-iq2xs warm x1 rows 3 ttft_s 2.16 decode_tps 30.05 aggregate_tps 27.1 cache_n_min 11040
+2026-11-29-runM1-iq2xs warm x4 rows 12 ttft_s 7.86 decode_tps 16.70 aggregate_tps 49.9 cache_n_min 11040
+    median over calls of the per-call mean first token: 7.92 s
+2026-11-30-runM2-iq3 cold x1 rows 3 ttft_s 14.85 decode_tps 32.03 aggregate_tps 16.0 cache_n_min 0
+2026-11-30-runM2-iq3 cold x4 rows 12 ttft_s 50.17 decode_tps 11.00 aggregate_tps 17.5 cache_n_min 0
+    median over calls of the per-call mean first token: 48.11 s
+2026-11-30-runM2-iq3 warm x1 rows 3 ttft_s 2.20 decode_tps 31.42 aggregate_tps 27.2 cache_n_min 11040
+2026-11-30-runM2-iq3 warm x4 rows 12 ttft_s 7.68 decode_tps 17.60 aggregate_tps 52.2 cache_n_min 11040
+    median over calls of the per-call mean first token: 7.76 s
+2026-11-30-runM3-q20 cold x1 rows 3 ttft_s 14.48 decode_tps 32.06 aggregate_tps 16.0 cache_n_min 0
+2026-11-30-runM3-q20 cold x4 rows 12 ttft_s 49.04 decode_tps 11.27 aggregate_tps 18.3 cache_n_min 0
+    median over calls of the per-call mean first token: 47.04 s
+2026-11-30-runM3-q20 warm x1 rows 3 ttft_s 2.18 decode_tps 31.43 aggregate_tps 27.1 cache_n_min 11040
+2026-11-30-runM3-q20 warm x4 rows 12 ttft_s 8.06 decode_tps 17.38 aggregate_tps 50.7 cache_n_min 11040
+    median over calls of the per-call mean first token: 7.61 s
+2026-11-30-runM4-q2kxl cold x1 rows 3 ttft_s 14.52 decode_tps 31.02 aggregate_tps 14.7 cache_n_min 0
+2026-11-30-runM4-q2kxl cold x4 rows 12 ttft_s 49.08 decode_tps 11.02 aggregate_tps 18.2 cache_n_min 0
+    median over calls of the per-call mean first token: 47.04 s
+2026-11-30-runM4-q2kxl warm x1 rows 3 ttft_s 2.15 decode_tps 30.30 aggregate_tps 26.5 cache_n_min 11040
+2026-11-30-runM4-q2kxl warm x4 rows 12 ttft_s 7.59 decode_tps 16.86 aggregate_tps 51.0 cache_n_min 11040
+    median over calls of the per-call mean first token: 7.63 s

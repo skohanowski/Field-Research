@@ -1,0 +1,25 @@
+alias=local-flash-next-iq2xs-vulkan ggml_vk_visible_devices=0,1 dev=Vulkan0,Vulkan1 np=4 ctx=229376 kv_unified=1 sampling=service batch=4096 ubatch=1024 host=localhost port=8401
+launch_env: QUANTS=UD-IQ3_XXS UD-IQ2_XS UD-Q2_K_XL UD-Q2_0 MODELS_ROOT=<models> RUN_DIR=<harness>/runs/2026-11-29-run2-iq2xs-s0 MODEL_DIR=<models>/UD-IQ2_XS MODEL_FILE=Qwen3.8-Flash-Next-UD-IQ2_XS-00001-of-00003.gguf ALIAS=local-flash-next-iq2xs-vulkan CTX=229376 KV_UNIFIED=1 SAMPLING=service BATCH=4096 UBATCH=1024 BUDGET_S=9000 GGML_VK_VISIBLE_DEVICES=0,1
+binary=<llama.cpp-vulkan>/build/bin/llama-server sha256=8f88bf1eb00350af83332c5bd6a1bae0a32e2bcec0b274d7721f5250a20bff9e
+llama_cpp_vulkan_git_head=6ef57cca0890d25e883a918bfc047ce42743434f dirty_entries=0
+model=<models>/UD-IQ2_XS/Qwen3.8-Flash-Next-UD-IQ2_XS-00001-of-00003.gguf
+model_file 10946618 bytes mtime=2026-11-29 16:40:36.738184365 +0000 <models>/UD-IQ2_XS/Qwen3.8-Flash-Next-UD-IQ2_XS-00001-of-00003.gguf sha256_from_VERIFY.md=91e8dc8f1428ce25d48fd1f711e4bf1f42215c5bac0f32eeb5608e6ec7ae91e9
+model_file 47021008288 bytes mtime=2026-11-29 17:08:35.179368999 +0000 <models>/UD-IQ2_XS/Qwen3.8-Flash-Next-UD-IQ2_XS-00002-of-00003.gguf sha256_from_VERIFY.md=11a67c82f54a9edf683d6b708062de78d803921a18a6cb2bf1dd55949b4ef9bd
+model_file 28800138432 bytes mtime=2026-11-29 17:01:16.374241551 +0000 <models>/UD-IQ2_XS/Qwen3.8-Flash-Next-UD-IQ2_XS-00003-of-00003.gguf sha256_from_VERIFY.md=05716382c280d999b81afff92b2d527fadbfd926ac225ffdc273f2d1d13331c6
+guard_baseline_file=<harness>/guard_baseline.txt: boot_id=<boot-id> epoch=1795978208 derived_from=1795978206.601503 <host> kernel: amdgpu 0000:02:00.0: [drm] Cannot find any crtc or sizes
+known_benign_lines_before_baseline:
+1795970649.778515 <host> kernel: amdgpu 0000:01:00.0: kiq ring mec 2 pipe 1 q 0
+1795970650.266500 <host> kernel: amdgpu 0000:02:00.0: kiq ring mec 2 pipe 1 q 0
+1795978197.316488 <host> kernel: amdgpu 0000:01:00.0: kiq ring mec 2 pipe 1 q 0
+1795978206.376488 <host> kernel: amdgpu 0000:02:00.0: kiq ring mec 2 pipe 1 q 0
+list_devices:
+Available devices:
+  Vulkan0: AMD Radeon Pro V620 (RADV NAVI21) (30704 MiB, 30687 MiB free)
+  Vulkan1: AMD Radeon Pro V620 (RADV NAVI21) (30704 MiB, 30687 MiB free)
+GGML_VK_VISIBLE_DEVICES=0,1
+AFTER A GPU HANG ON THIS BOOT (boot_id <boot-id>).
+Run 1 (IQ3_XXS A0) hung: amdgpu 0000:02:00.0 ring comp_1.2.0 timeout at 2026-11-29T18:29:54Z (device wedged, ring reset, server ErrorDeviceLost).
+amdgpu driver reloaded by the owner by hand at ~18:50:06Z (last init line epoch 1795978206.601503); guard baseline re-derived to epoch 1795978208 (old file: guard_baseline.txt.pre-reload-20261129T185048Z).
+Every result of this run carries the plan flag "after a GPU hang on this boot".
+props: n_ctx_per_slot=229376 total_slots=4 model_alias=local-flash-next-iq2xs-vulkan temperature=0.699999988079071 top_k=20 top_p=0.800000011920929 build_info=b12191-6ef57cca0 model_path=<models>/UD-IQ2_XS/Qwen3.8-Flash-Next-UD-IQ2_XS-00001-of-00003.gguf
+props_check=OK

@@ -1,0 +1,1 @@
+Main-session instruction (to this operator, task message 2026-11-30): same as run I3: if post-load fit_verdict says OVER, the 190k probe is still sent; purpose: see whether -ub 512 changes the over-full behaviour.

@@ -1,0 +1,4 @@
+AFTER THREE GPU HANGS ON THIS BOOT (boot_id <boot-id>); three driver reloads on this boot.
+Hangs: run 1 18:29:54Z card1; run 3 19:33:12Z card0; run 5 20:58:09Z card0 (ring comp_1.2.0 timeout). Aborted run I1 (perf logger assert) 21:15Z is not a hang.
+amdgpu lockup_timeout=2000,10000,2000,2000 (compute 10 s) -- differs from all earlier runs and from the 2026-11-09 matrix conditions.
+No GGML_VK_PERF_LOGGER (asserts in this build). Guard baseline epoch 1795986250.

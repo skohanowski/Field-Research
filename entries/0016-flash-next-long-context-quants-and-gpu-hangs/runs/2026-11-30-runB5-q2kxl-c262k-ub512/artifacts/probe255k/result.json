@@ -1,0 +1,54 @@
+{
+ "verdict": "PASS",
+ "streams": [
+  {
+   "name": "single",
+   "verdict": "PASS",
+   "reasons": [],
+   "usage": {
+    "completion_tokens": 56,
+    "prompt_tokens": 254894,
+    "total_tokens": 254950,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish_reason": "stop",
+   "answer": "{\"HOLLOW-ORCHARD\": \"72979298\", \"LUNAR-BEACON\": \"44809906\", \"COBALT-FALCON\": \"83925063\"}",
+   "metrics": {
+    "ttft_s": 565.669,
+    "wall_s": 568.171,
+    "prefill_tps": 450.9934225617016,
+    "decode_tps": 22.04658885156112,
+    "send_rel_s": 0.0,
+    "max_gap_s": 0.063,
+    "max_gap_during_other_prefill_s": 0.0
+   },
+   "error": null,
+   "status": 200
+  }
+ ],
+ "post_checks": [
+  {
+   "verdict": "PASS",
+   "text": "pid 547795 alive"
+  },
+  {
+   "verdict": "PASS",
+   "text": "/health 200"
+  },
+  {
+   "verdict": "PASS",
+   "text": "follow-up answered"
+  },
+  {
+   "verdict": "PASS",
+   "text": "guard clean"
+  },
+  {
+   "verdict": "PASS",
+   "text": "server.log clean"
+  }
+ ],
+ "capacity": {}
+}

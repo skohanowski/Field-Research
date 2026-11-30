@@ -1,0 +1,10 @@
+run2 (-b 4096 -ub 1024) derived for comparison: task 12 points 47 last (188877, 268.15)
+max batch (188416, 8.055986328124959) median 5.97 n 46
+0-25k n=6 med=4.87 max=5.67
+25-50k n=6 med=4.89 max=5.12
+50-75k n=6 med=5.45 max=5.62
+75-100k n=6 med=5.97 max=6.14
+100-125k n=6 med=6.25 max=6.41
+125-150k n=6 med=6.07 max=6.16
+150-175k n=6 med=6.30 max=6.81
+175-200k n=4 med=6.86 max=8.06

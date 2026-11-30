@@ -1,0 +1,7 @@
+--- 2026-11-29T18:30:00Z guard rc=1
+guard mem=38G margin=60.0C 18:30:00
+2026-11-29T18:29:54.364Z|-|amdgpu 0000:02:00.0: ring comp_1.2.0 timeout, signaled seq=14689, emitted seq=14691
+2026-11-29T18:29:54.366Z|-|amdgpu 0000:02:00.0: Starting comp_1.2.0 ring reset
+2026-11-29T18:29:54.391Z|-|amdgpu 0000:02:00.0: Ring comp_1.2.0 reset succeeded
+2026-11-29T18:29:54.391Z|-|amdgpu 0000:02:00.0: [drm] device wedged, but recovered through reset
+AMDERR

@@ -1,0 +1,173 @@
+{
+ "verdict": "FAIL",
+ "streams": [
+  {
+   "name": "s1_big",
+   "verdict": "PASS",
+   "reasons": [],
+   "usage": {
+    "completion_tokens": 55,
+    "prompt_tokens": 88939,
+    "total_tokens": 88994,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish_reason": "stop",
+   "answer": "{\"EMBER-SPARROW\": \"65233690\", \"DUSTY-TUNDRA\": \"64591753\", \"FROSTED-FALCON\": \"20067424\"}",
+   "metrics": {
+    "ttft_s": 120.98,
+    "wall_s": 355.659,
+    "prefill_tps": 767.6346074804236,
+    "decode_tps": 0.23010357358136388,
+    "send_rel_s": 0.001,
+    "max_gap_s": 8.733,
+    "max_gap_during_other_prefill_s": 8.733
+   },
+   "error": null,
+   "status": 200
+  },
+  {
+   "name": "s2_big",
+   "verdict": "PASS",
+   "reasons": [],
+   "usage": {
+    "completion_tokens": 66,
+    "prompt_tokens": 89037,
+    "total_tokens": 89103,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish_reason": "stop",
+   "answer": "{\n  \"FROSTED-YARROW\": \"73706075\",\n  \"NIMBLE-THISTLE\": \"78780712\",\n  \"PEWTER-QUARRY\": \"34639864\"\n}",
+   "metrics": {
+    "ttft_s": 284.908,
+    "wall_s": 357.673,
+    "prefill_tps": 312.6194658099912,
+    "decode_tps": 0.8933179869549186,
+    "send_rel_s": 0.002,
+    "max_gap_s": 7.95,
+    "max_gap_during_other_prefill_s": 7.95
+   },
+   "error": null,
+   "status": 200
+  },
+  {
+   "name": "s3_small",
+   "verdict": "PASS",
+   "reasons": [],
+   "usage": {
+    "completion_tokens": 63,
+    "prompt_tokens": 22758,
+    "total_tokens": 22821,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish_reason": "stop",
+   "answer": "{\n  \"EMBER-RAVEN\": \"97432278\",\n  \"AMBER-ZEPHYR\": \"56391664\",\n  \"FROSTED-MEADOW\": \"20691442\"\n}",
+   "metrics": {
+    "ttft_s": 292.829,
+    "wall_s": 327.772,
+    "prefill_tps": 377.9078379128408,
+    "decode_tps": 1.7743670753940306,
+    "send_rel_s": 30.003,
+    "max_gap_s": 7.951,
+    "max_gap_during_other_prefill_s": 7.951
+   },
+   "error": null,
+   "status": 200
+  },
+  {
+   "name": "s4_small",
+   "verdict": "PASS",
+   "reasons": [],
+   "usage": {
+    "completion_tokens": 54,
+    "prompt_tokens": 23287,
+    "total_tokens": 23341,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish_reason": "stop",
+   "answer": "{\"JADE-LANTERN\": \"81147208\", \"AMBER-THISTLE\": \"58060663\", \"NIMBLE-WILLOW\": \"27488964\"}",
+   "metrics": {
+    "ttft_s": 324.057,
+    "wall_s": 327.604,
+    "prefill_tps": 432.55134729240626,
+    "decode_tps": 14.94971536306089,
+    "send_rel_s": 30.004,
+    "max_gap_s": 0.087,
+    "max_gap_during_other_prefill_s": 0.0
+   },
+   "error": null,
+   "status": 200
+  }
+ ],
+ "post_checks": [
+  {
+   "verdict": "PASS",
+   "text": "pid 124316 alive"
+  },
+  {
+   "verdict": "PASS",
+   "text": "/health 200"
+  },
+  {
+   "verdict": "PASS",
+   "text": "follow-up answered"
+  },
+  {
+   "verdict": "PASS",
+   "text": "guard clean"
+  },
+  {
+   "verdict": "PASS",
+   "text": "server.log clean"
+  },
+  {
+   "verdict": "PASS",
+   "text": "C1: last send 325.7 s before the earliest end"
+  },
+  {
+   "verdict": "PASS",
+   "text": "C2: a poll shows all four slots busy (72 polls, 0 unusable)"
+  },
+  {
+   "verdict": "PASS",
+   "text": "C3: slots hold 224255 tokens in total (>= 220070), each at least its prompt"
+  },
+  {
+   "verdict": "FAIL",
+   "text": "C4 s1_big: cache_n 88993 of 88939, prompt_n 22 | C4 s2_big: contexts not retained (eviction): no JSON object in the follow-up answer | C4 s3_small: cache_n 22820 of 22758, prompt_n 22 | C4 s4_small: cache_n 23340 of 23287, prompt_n 22"
+  },
+  {
+   "verdict": "PASS",
+   "text": "C5: no purge or free-space line; 8 slot-by-id selections, each id twice"
+  }
+ ],
+ "capacity": {
+  "C1": {
+   "verdict": "PASS",
+   "text": "C1: last send 325.7 s before the earliest end"
+  },
+  "C2": {
+   "verdict": "PASS",
+   "text": "C2: a poll shows all four slots busy (72 polls, 0 unusable)"
+  },
+  "C3": {
+   "verdict": "PASS",
+   "text": "C3: slots hold 224255 tokens in total (>= 220070), each at least its prompt"
+  },
+  "C4": {
+   "verdict": "FAIL",
+   "text": "C4 s1_big: cache_n 88993 of 88939, prompt_n 22 | C4 s2_big: contexts not retained (eviction): no JSON object in the follow-up answer | C4 s3_small: cache_n 22820 of 22758, prompt_n 22 | C4 s4_small: cache_n 23340 of 23287, prompt_n 22"
+  },
+  "C5": {
+   "verdict": "PASS",
+   "text": "C5: no purge or free-space line; 8 slot-by-id selections, each id twice"
+  }
+ }
+}

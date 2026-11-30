@@ -1,0 +1,54 @@
+{
+ "verdict": "PASS",
+ "streams": [
+  {
+   "name": "single",
+   "verdict": "PASS",
+   "reasons": [],
+   "usage": {
+    "completion_tokens": 53,
+    "prompt_tokens": 188881,
+    "total_tokens": 188934,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "finish_reason": "stop",
+   "answer": "{\"EMBER-LANTERN\": \"73383683\", \"IVORY-MEADOW\": \"97455328\", \"PEWTER-ZEPHYR\": \"60951092\"}",
+   "metrics": {
+    "ttft_s": 268.982,
+    "wall_s": 271.045,
+    "prefill_tps": 703.091748446063,
+    "decode_tps": 25.275404698114457,
+    "send_rel_s": 0.0,
+    "max_gap_s": 0.063,
+    "max_gap_during_other_prefill_s": 0.0
+   },
+   "error": null,
+   "status": 200
+  }
+ ],
+ "post_checks": [
+  {
+   "verdict": "PASS",
+   "text": "pid 146066 alive"
+  },
+  {
+   "verdict": "PASS",
+   "text": "/health 200"
+  },
+  {
+   "verdict": "PASS",
+   "text": "follow-up answered"
+  },
+  {
+   "verdict": "PASS",
+   "text": "guard clean"
+  },
+  {
+   "verdict": "PASS",
+   "text": "server.log clean"
+  }
+ ],
+ "capacity": {}
+}

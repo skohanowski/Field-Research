@@ -1,0 +1,46 @@
+--- 08:47:52 t=10s card=0000:01:00.0 P=<pid>
+W_candidates=[<pid> ]
+P_exe=<state>/memtest_vulkan-v0.5.0/memtest_vulkan
+W_exe=<state>/memtest_vulkan-v0.5.0/memtest_vulkan
+W_cmdline=<state>/memtest_vulkan-v0.5.0/memtest_vulkan 0 24628531200
+W_fdinfo:
+3:drm-pdev:	0000:02:00.0
+3:drm-memory-vram:	12 KiB
+4:drm-pdev:	0000:02:00.0
+4:drm-memory-vram:	12 KiB
+5:drm-pdev:	0000:01:00.0
+5:drm-memory-vram:	24051992 KiB
+6:drm-pdev:	0000:01:00.0
+6:drm-memory-vram:	24051992 KiB
+P_fdinfo:
+3:drm-pdev:	0000:02:00.0
+3:drm-memory-vram:	12 KiB
+4:drm-pdev:	0000:02:00.0
+4:drm-memory-vram:	12 KiB
+5:drm-pdev:	0000:01:00.0
+5:drm-memory-vram:	12 KiB
+6:drm-pdev:	0000:01:00.0
+6:drm-memory-vram:	12 KiB
+--- 08:48:02 t=20s card=0000:01:00.0 P=<pid>
+W_candidates=[<pid> ]
+P_exe=<state>/memtest_vulkan-v0.5.0/memtest_vulkan
+W_exe=<state>/memtest_vulkan-v0.5.0/memtest_vulkan
+W_cmdline=<state>/memtest_vulkan-v0.5.0/memtest_vulkan 0 24628531200
+W_fdinfo:
+3:drm-pdev:	0000:02:00.0
+3:drm-memory-vram:	12 KiB
+4:drm-pdev:	0000:02:00.0
+4:drm-memory-vram:	12 KiB
+5:drm-pdev:	0000:01:00.0
+5:drm-memory-vram:	24051992 KiB
+6:drm-pdev:	0000:01:00.0
+6:drm-memory-vram:	24051992 KiB
+P_fdinfo:
+3:drm-pdev:	0000:02:00.0
+3:drm-memory-vram:	12 KiB
+4:drm-pdev:	0000:02:00.0
+4:drm-memory-vram:	12 KiB
+5:drm-pdev:	0000:01:00.0
+5:drm-memory-vram:	12 KiB
+6:drm-pdev:	0000:01:00.0
+6:drm-memory-vram:	12 KiB

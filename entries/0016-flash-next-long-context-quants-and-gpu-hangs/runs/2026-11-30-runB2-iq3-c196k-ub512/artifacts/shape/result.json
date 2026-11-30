@@ -1,0 +1,158 @@
+{
+ "verdict": "FAIL",
+ "streams": [
+  {
+   "name": "s1_big",
+   "verdict": "FAIL",
+   "reasons": [
+    "answer holds no JSON object: '{\"EMBER-SPARROW\": \"65233690\", \"DUSTY-TUNDRA\": \"64591753\", \"FROSTED-FALCON\": \"20067'",
+    "no finish_reason in the stream",
+    "usage.prompt_tokens missing or unreadable"
+   ],
+   "usage": null,
+   "finish_reason": null,
+   "answer": "{\"EMBER-SPARROW\": \"65233690\", \"DUSTY-TUNDRA\": \"64591753\", \"FROSTED-FALCON\": \"20067",
+   "metrics": {
+    "ttft_s": 576.929,
+    "wall_s": 1317.789,
+    "prefill_tps": null,
+    "decode_tps": null,
+    "send_rel_s": 0.001,
+    "max_gap_s": 28.998,
+    "max_gap_during_other_prefill_s": 28.998
+   },
+   "error": null,
+   "status": 200
+  },
+  {
+   "name": "s2_big",
+   "verdict": "FAIL",
+   "reasons": [
+    "answer holds no JSON object: '{\"FROSTED-YARROW'",
+    "no finish_reason in the stream",
+    "usage.prompt_tokens missing or unreadable"
+   ],
+   "usage": null,
+   "finish_reason": null,
+   "answer": "{\"FROSTED-YARROW",
+   "metrics": {
+    "ttft_s": 1266.991,
+    "wall_s": 1317.822,
+    "prefill_tps": null,
+    "decode_tps": null,
+    "send_rel_s": 0.001,
+    "max_gap_s": 9.173,
+    "max_gap_during_other_prefill_s": 9.173
+   },
+   "error": null,
+   "status": 200
+  },
+  {
+   "name": "s3_small",
+   "verdict": "UNVERIFIED",
+   "reasons": [
+    "no finish_reason in the stream",
+    "usage.prompt_tokens missing or unreadable"
+   ],
+   "usage": null,
+   "finish_reason": null,
+   "answer": "",
+   "metrics": {
+    "ttft_s": null,
+    "wall_s": 1287.849,
+    "prefill_tps": null,
+    "decode_tps": null,
+    "send_rel_s": 30.004,
+    "max_gap_s": 0.0,
+    "max_gap_during_other_prefill_s": 0.0
+   },
+   "error": null,
+   "status": 200
+  },
+  {
+   "name": "s4_small",
+   "verdict": "FAIL",
+   "reasons": [
+    "HTTP 500: {\"error\":{\"code\":500,\"message\":\"Context size has been exceeded.\",\"type\":\"server_error\"}}"
+   ],
+   "usage": null,
+   "finish_reason": null,
+   "answer": "",
+   "metrics": {
+    "ttft_s": null,
+    "wall_s": 1287.853,
+    "prefill_tps": null,
+    "decode_tps": null,
+    "send_rel_s": 30.004,
+    "max_gap_s": 0.0,
+    "max_gap_during_other_prefill_s": 0.0
+   },
+   "error": null,
+   "status": 500
+  }
+ ],
+ "post_checks": [
+  {
+   "verdict": "PASS",
+   "text": "pid 493727 alive"
+  },
+  {
+   "verdict": "PASS",
+   "text": "/health 200"
+  },
+  {
+   "verdict": "PASS",
+   "text": "follow-up answered"
+  },
+  {
+   "verdict": "PASS",
+   "text": "guard clean"
+  },
+  {
+   "verdict": "PASS",
+   "text": "server.log clean"
+  },
+  {
+   "verdict": "PASS",
+   "text": "C1: last send 1287.8 s before the earliest end"
+  },
+  {
+   "verdict": "PASS",
+   "text": "C2: a poll shows all four slots busy (264 polls, 0 unusable)"
+  },
+  {
+   "verdict": "UNVERIFIED",
+   "text": "C3: a first turn has no usage.prompt_tokens"
+  },
+  {
+   "verdict": "UNVERIFIED",
+   "text": "C4 s1_big: a required field is missing (first usage.prompt_tokens, timings.cache_n, timings.prompt_n, usage.prompt_tokens_details.cached_tokens) | C4 s2_big: a required field is missing (first usage.prompt_tokens, timings.cache_n, timings.prompt_n, usage.prompt_tokens_details.cached_tokens) | C4 s3_small: no follow-up was run | C4 s4_small: no follow-up was run"
+  },
+  {
+   "verdict": "FAIL",
+   "text": "C5: 11 eviction line(s), contexts not retained (eviction): 36.54.031.132 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 1024, ret = 1"
+  }
+ ],
+ "capacity": {
+  "C1": {
+   "verdict": "PASS",
+   "text": "C1: last send 1287.8 s before the earliest end"
+  },
+  "C2": {
+   "verdict": "PASS",
+   "text": "C2: a poll shows all four slots busy (264 polls, 0 unusable)"
+  },
+  "C3": {
+   "verdict": "UNVERIFIED",
+   "text": "C3: a first turn has no usage.prompt_tokens"
+  },
+  "C4": {
+   "verdict": "UNVERIFIED",
+   "text": "C4 s1_big: a required field is missing (first usage.prompt_tokens, timings.cache_n, timings.prompt_n, usage.prompt_tokens_details.cached_tokens) | C4 s2_big: a required field is missing (first usage.prompt_tokens, timings.cache_n, timings.prompt_n, usage.prompt_tokens_details.cached_tokens) | C4 s3_small: no follow-up was run | C4 s4_small: no follow-up was run"
+  },
+  "C5": {
+   "verdict": "FAIL",
+   "text": "C5: 11 eviction line(s), contexts not retained (eviction): 36.54.031.132 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 1024, ret = 1"
+  }
+ }
+}
