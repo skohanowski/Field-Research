@@ -1,0 +1,42 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/cpp/exercises/practice/linked-list",
+    "testcase": "linked-list",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.005362799999999999,
+    "duration": 18.98527479171753,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 4,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 26543,
+    "completion_tokens": 5417,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "b0a57988f9a02f59aac1649b71132e7f7945840d"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "e7bd6ad3259f29af707c367c769341c785190f8e"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "22792e8d3091f7f2094ddcbed9c0656595115f70"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "baed22b8a1bdfbf63feae083ed5be86f901cb92a"
+        ]
+    ]
+}

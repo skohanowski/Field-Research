@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/javascript/exercises/practice/bowling",
+    "testcase": "bowling",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0020809,
+    "duration": 9.392313480377197,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 8864,
+    "completion_tokens": 2389,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "7d75e09ae229850758f18805f31db459c4705503"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "652dbdb937b9cbb268e110a41623a84b058aa2d1"
+        ]
+    ]
+}

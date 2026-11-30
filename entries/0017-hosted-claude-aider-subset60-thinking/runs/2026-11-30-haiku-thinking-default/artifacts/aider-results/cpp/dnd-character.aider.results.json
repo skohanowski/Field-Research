@@ -1,0 +1,34 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku/run/cpp/exercises/practice/dnd-character",
+    "testcase": "dnd-character",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.0022294000000000003,
+    "duration": 15.00659966468811,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 1,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 5734,
+    "completion_tokens": 3312,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "c3a6c9a03eba459b919a9042585d1d2da9800ea1"
+        ],
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "b6e96961302dff29305f05d54e8114def350f964"
+        ]
+    ]
+}

@@ -1,0 +1,59 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/cpp/exercises/practice/circular-buffer",
+    "testcase": "circular-buffer",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.010106,
+    "duration": 27.544156312942505,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 8,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 66220,
+    "completion_tokens": 6968,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "415c08ef196b29d5aed33296cd2b5c6335aabda5"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "2a68bfed2fa27abc20c71cdd77652403bb7d1dae"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "3f6cabad1aeeab16e193ad96b852e4df39edec23"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "33268756c210ee8e45193e157f2c81264f1ea8fe"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "d1b027bc0c20eedba0ffd927a7bb60e034131226"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "c3f93b86ae090ebc1d0a3edde83fd3cda442d7c7"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "a0d209ac3b410e045915fdda954a1acc49af65f4"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "8f4f4083f27cef20fa845070c0377d7a6a8ba15c"
+        ]
+    ]
+}

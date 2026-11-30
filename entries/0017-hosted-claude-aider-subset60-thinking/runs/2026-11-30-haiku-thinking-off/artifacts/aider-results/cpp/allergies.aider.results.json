@@ -1,0 +1,59 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/cpp/exercises/practice/allergies",
+    "testcase": "allergies",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.016408199999999998,
+    "duration": 34.911306858062744,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 7,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 143267,
+    "completion_tokens": 4163,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "e3ebe0a4193a13d80e7d2614e32dac0cdb8f5e57"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "c25bc057d16ee521383f8b05058cf1089aa887b5"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "5f00871054ec164611c80267be992a1e882e869f"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "91c2716eaea4edb5bdadaea89830b7e7ae6ec25c"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "697fab942c72de742cdab54d771ccd21b19272f6"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "c1a98577cd23ce278dcde96048d74fe761774654"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "d98fb4cafd1bb8531176880e27e4d39cca24b44e"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "6bb211b0463a1880ac3a4adcee75e4a0a166a7a4"
+        ]
+    ]
+}

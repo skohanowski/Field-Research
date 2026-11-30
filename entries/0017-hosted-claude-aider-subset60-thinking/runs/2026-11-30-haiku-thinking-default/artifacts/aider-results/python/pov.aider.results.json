@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku/run/python/exercises/practice/pov",
+    "testcase": "pov",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0024440999999999994,
+    "duration": 14.561532974243164,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 6146,
+    "completion_tokens": 3659,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "bd2dc72efb254fa3b8dac9b5beacd6d35a25c8eb"
+        ],
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "9d65a0217d70b7e5525684b5f5dfff6b553f9666"
+        ]
+    ]
+}

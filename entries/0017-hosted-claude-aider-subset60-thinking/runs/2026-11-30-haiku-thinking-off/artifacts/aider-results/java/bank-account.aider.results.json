@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/java/exercises/practice/bank-account",
+    "testcase": "bank-account",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.005637699999999999,
+    "duration": 9.896159172058105,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 48712,
+    "completion_tokens": 1533,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "f50131c50bd5ba1c1f822d14616a16f40246fa19"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "99da74b1dcd64cc6ab2cdb8d02840f4f80c592c8"
+        ]
+    ]
+}

@@ -1,0 +1,43 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku/run/cpp/exercises/practice/crypto-square",
+    "testcase": "crypto-square",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.006688599999999999,
+    "duration": 42.525925159454346,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 2,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 23511,
+    "completion_tokens": 8675,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "4ef37684c6677d0d27365a5a08318b917ad9e985"
+        ],
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "f9f1d469d289fd2acbc15a1fc2e74b6c49997f29"
+        ],
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "1aae7b92303a0d5cc783bdefdf2c92e97db11ae8"
+        ],
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "6979a2d72fc74d7c32daf888810ce5f74b29f6c7"
+        ]
+    ]
+}

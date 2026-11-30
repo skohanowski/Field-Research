@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/python/exercises/practice/zipper",
+    "testcase": "zipper",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0018294,
+    "duration": 6.321515321731567,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 10459,
+    "completion_tokens": 1567,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "832294f3e07945dc30a929c6a2c7c16fd0b77af6"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "087dc1568e0763dead294170fc3f2612d137acf2"
+        ]
+    ]
+}

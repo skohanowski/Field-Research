@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet-nothink/run/java/exercises/practice/sgf-parsing",
+    "testcase": "sgf-parsing",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.056766000000000004,
+    "duration": 22.113484144210815,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 9048,
+    "completion_tokens": 3867,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "6e7399f3f24507957a42e8f1ab741e9c7f0614fc"
+        ],
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "4b410d275acfdf5cdeda976c44d03422491519fc"
+        ]
+    ]
+}

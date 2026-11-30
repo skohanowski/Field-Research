@@ -1,0 +1,10 @@
+# Run 2026-11-30-haiku-thinking-default
+
+- Start (UTC, operator's record): 2026-11-30T16:59:52Z (`artifacts/start_utc.txt`). Wall time from the wrapper's own last log line: `artifacts/run-log-last-line.txt`. `artifacts/end_utc.txt` (2026-11-30T17:05:49Z) is when the operator recorded the end, not the end of the run.
+- Model: `claude-haiku-5-5` on the hosted Anthropic API, called by aider through litellm with the model name `anthropic/claude-haiku-5-5`. No local server, no local GPU workload.
+- Thinking: not set in the request (model default), from [../../artifacts/model-settings-hosted.yml](../../artifacts/model-settings-hosted.yml).
+- Cell: `aider_polyglot_subset60` as in [method/README.md](../../../../method/README.md), with the differences listed in the entry's Setup (no temperature, `max_tokens` 16000, hosted endpoint).
+- Launched with [../../artifacts/run_aider_hosted.sh](../../artifacts/run_aider_hosted.sh); the exact command it wrote is `artifacts/command.txt`.
+
+Files in `artifacts/`: `stats.txt` (aider's `benchmark.py --stats` output, copied unchanged), `command.txt` (copied with local paths replaced by `<SUBSET_DIR>` and `<WORK_DIR>`, and the credential env-file path replaced by `<ENV_FILE>`), `start_utc.txt`, `end_utc.txt`, `run-log-last-line.txt` (the last line of the run log), `run.log` (the full run log, scrubbed as described below).
+Also copied, with `/results` replaced by `<WORK_DIR>/<operator run folder>`: the 60 per-exercise results in [artifacts/aider-results/](artifacts/aider-results/). Also published: the full run log, [artifacts/run.log](artifacts/run.log) (33,832 lines, equal to the source), with two replacements only: `/results` replaced by `<WORK_DIR>/full-haiku` (264 lines), and the value after `=` on 18 lines that `tools/check.py` flags as credential-like replaced by `<mask>` (model-written exercise code that assigns a token or secret variable; the rest of each line is unchanged). Not copied: the per-exercise working trees and the chat histories. Counts read from the log are in [../../artifacts/hosted-run-log-counts.txt](../../artifacts/hosted-run-log-counts.txt).

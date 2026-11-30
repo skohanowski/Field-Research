@@ -1,0 +1,42 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet/run/cpp/exercises/practice/queen-attack",
+    "testcase": "queen-attack",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.132078,
+    "duration": 65.61784744262695,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 4,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 16414,
+    "completion_tokens": 9925,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "575418c58e85dc28690e7f8b62ef2a784ad55594"
+        ],
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "5fa143417b5c05ac00593f2129424aa26dd45fe4"
+        ],
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "b754f8d17103b64de2d59574c9cdc32493ce4661"
+        ],
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "18883b708a5b257c7e2b38375598b97f723b56e1"
+        ]
+    ]
+}

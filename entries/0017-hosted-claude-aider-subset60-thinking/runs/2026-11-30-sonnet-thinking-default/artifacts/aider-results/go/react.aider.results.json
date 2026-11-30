@@ -1,0 +1,30 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet/run/go/exercises/practice/react",
+    "testcase": "react",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.025188000000000002,
+    "duration": 13.8827486038208,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 1589,
+    "completion_tokens": 2201,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "105f61c89e876b50d09d6433aa1fc8bebbe68b06"
+        ]
+    ]
+}

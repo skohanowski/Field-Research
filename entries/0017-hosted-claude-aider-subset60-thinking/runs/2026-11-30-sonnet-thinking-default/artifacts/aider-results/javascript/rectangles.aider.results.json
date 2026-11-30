@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet/run/javascript/exercises/practice/rectangles",
+    "testcase": "rectangles",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.023322000000000002,
+    "duration": 10.561928987503052,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 3736,
+    "completion_tokens": 1585,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "e45963a7e51919c20fa7471232fb0e34e882ad3a"
+        ],
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "205e382b5c539f7f9ab92156a4c546ef0ce65027"
+        ]
+    ]
+}

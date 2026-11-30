@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/python/exercises/practice/hangman",
+    "testcase": "hangman",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0010438,
+    "duration": 4.515700817108154,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 5188,
+    "completion_tokens": 1050,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "ec705b90cc2d06062457a3ac5b04faed396cbd31"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "2d8b166c0442e3e9d4f5fe8e973bbc0011b10ae1"
+        ]
+    ]
+}

@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku/run/python/exercises/practice/bottle-song",
+    "testcase": "bottle-song",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0017885,
+    "duration": 7.905929327011108,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 8445,
+    "completion_tokens": 1888,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "cbc7a37cd524c7436c7def79f1bdb07ea32496a5"
+        ],
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "a46609355bdac4649326d7af753e93629a0a55de"
+        ]
+    ]
+}

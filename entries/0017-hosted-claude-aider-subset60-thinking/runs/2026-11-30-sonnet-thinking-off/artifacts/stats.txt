@@ -1,0 +1,31 @@
+───────────────────────────────── /results/run ─────────────────────────────────
+- dirname: run
+  test_cases: 60
+  model: anthropic/claude-sonnet-5-5
+  edit_format: whole
+  commit_hash: 5dc9490
+  pass_rate_1: 80.0
+  pass_rate_2: 93.3
+  pass_num_1: 48
+  pass_num_2: 56
+  percent_cases_well_formed: 98.3
+  error_outputs: 1
+  num_malformed_responses: 1
+  num_with_malformed_responses: 1
+  user_asks: 39
+  lazy_comments: 0
+  syntax_errors: 0
+  indentation_errors: 0
+  exhausted_context_windows: 0
+  prompt_tokens: 401315
+  completion_tokens: 123567
+  test_timeouts: 0
+  total_tests: 60
+  command: aider --model anthropic/claude-sonnet-5-5
+  date: run
+  versions: 0.86.3.dev
+  seconds_per_case: 12.5
+  total_cost: 2.0383
+
+costs: $0.0340/test-case, $2.04 total, $2.04 projected
+────────────────────────────────────────────────────────────────────────────────

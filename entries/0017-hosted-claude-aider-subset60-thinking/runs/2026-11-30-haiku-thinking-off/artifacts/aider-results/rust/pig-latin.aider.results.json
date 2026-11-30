@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/rust/exercises/practice/pig-latin",
+    "testcase": "pig-latin",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0017177999999999998,
+    "duration": 8.224173545837402,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 6988,
+    "completion_tokens": 2038,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "5132a4f170a83544a6d0fed86a6b5beb873fd779"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "ec3ae0ad22686e7103dcf2fa377166dd653d9159"
+        ]
+    ]
+}

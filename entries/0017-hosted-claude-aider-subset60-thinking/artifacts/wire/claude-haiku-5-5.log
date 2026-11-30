@@ -1,0 +1,47 @@
+17:41:13 - LiteLLM:DEBUG: utils.py:481 - 
+
+17:41:13 - LiteLLM:DEBUG: utils.py:481 - Request to litellm:
+17:41:13 - LiteLLM:DEBUG: utils.py:481 - litellm.completion(model='anthropic/claude-haiku-5-5', messages=[{'role': 'user', 'content': 'Reply with the word ok.'}], stream=False, max_tokens=16000, thinking={'type': 'disabled'})
+17:41:13 - LiteLLM:DEBUG: utils.py:481 - 
+
+17:41:13 - LiteLLM:DEBUG: utils.py:1007 - Removing thought signatures from tool call IDs for non-Gemini model
+17:41:13 - LiteLLM:DEBUG: litellm_logging.py:538 - self.optional_params: {}
+17:41:13 - LiteLLM:DEBUG: utils.py:481 - SYNC kwargs[caching]: False; litellm.cache: None; kwargs.get('cache')['no-cache']: False
+17:41:13 - LiteLLM:DEBUG: utils.py:5507 - checking potential_model_names in litellm.model_cost: {'split_model': 'claude-haiku-5-5', 'combined_model_name': 'anthropic/claude-haiku-5-5', 'stripped_model_name': 'claude-haiku-5-5', 'combined_stripped_model_name': 'anthropic/claude-haiku-5-5', 'custom_llm_provider': 'anthropic'}
+17:41:13 - LiteLLM:DEBUG: utils.py:5507 - checking potential_model_names in litellm.model_cost: {'split_model': 'claude-haiku-5-5', 'combined_model_name': 'anthropic/claude-haiku-5-5', 'stripped_model_name': 'claude-haiku-5-5', 'combined_stripped_model_name': 'anthropic/claude-haiku-5-5', 'custom_llm_provider': 'anthropic'}
+17:41:13 - LiteLLM:INFO: utils.py:3932 - 
+LiteLLM completion() model= claude-haiku-5-5; provider = anthropic
+17:41:13 - LiteLLM:DEBUG: utils.py:3935 - 
+LiteLLM: Params passed to completion() {'model': 'claude-haiku-5-5', 'functions': None, 'function_call': None, 'temperature': None, 'top_p': None, 'n': None, 'stream': False, 'stream_options': None, 'stop': None, 'max_tokens': 16000, 'max_completion_tokens': None, 'modalities': None, 'prediction': None, 'audio': None, 'presence_penalty': None, 'frequency_penalty': None, 'logit_bias': None, 'user': None, 'custom_llm_provider': 'anthropic', 'response_format': None, 'seed': None, 'tools': None, 'tool_choice': None, 'max_retries': None, 'logprobs': None, 'top_logprobs': None, 'extra_headers': None, 'api_version': None, 'parallel_tool_calls': None, 'drop_params': None, 'allowed_openai_params': None, 'reasoning_effort': None, 'verbosity': None, 'additional_drop_params': None, 'messages': [{'role': 'user', 'content': 'Reply with the word ok.'}], 'thinking': {'type': 'disabled'}, 'web_search_options': None, 'safety_identifier': None, 'service_tier': None}
+17:41:13 - LiteLLM:DEBUG: utils.py:3938 - 
+LiteLLM: Non-Default params passed to completion() {'stream': False, 'max_tokens': 16000, 'thinking': {'type': 'disabled'}}
+17:41:13 - LiteLLM:DEBUG: utils.py:481 - Final returned optional params: {'max_tokens': 16000, 'thinking': {'type': 'disabled'}}
+17:41:13 - LiteLLM:DEBUG: litellm_logging.py:538 - self.optional_params: {'stream': False, 'max_tokens': 16000, 'thinking': {'type': 'disabled'}}
+17:41:13 - LiteLLM:DEBUG: utils.py:5507 - checking potential_model_names in litellm.model_cost: {'split_model': 'claude-haiku-5-5', 'combined_model_name': 'anthropic/claude-haiku-5-5', 'stripped_model_name': 'claude-haiku-5-5', 'combined_stripped_model_name': 'anthropic/claude-haiku-5-5', 'custom_llm_provider': 'anthropic'}
+17:41:13 - LiteLLM:DEBUG: litellm_logging.py:1131 - 
+
+POST Request Sent from LiteLLM:
+curl -X POST \
+https://api.anthropic.com/v1/messages \
+-H 'anthropic-version: 2023-06-01' -H 'accept: application/json' -H 'content-type: application/json' -H 'REDACTED' \
+-d '{'model': 'claude-haiku-5-5', 'messages': [{'role': 'user', 'content': [{'type': 'text', 'text': 'Reply with the word ok.'}]}], 'max_tokens': 16000, 'thinking': {'type': 'disabled'}}'
+
+
+17:41:13 - LiteLLM:DEBUG: main.py:7253 - _is_function_call: False
+17:41:14 - LiteLLM:DEBUG: litellm_logging.py:1204 - RAW RESPONSE:
+{"model":"claude-haiku-5-5","id":"msg_<id>","type":"message","role":"assistant","content":[{"type":"text","text":"ok"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":15,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":4,"output_tokens_details":{"thinking_tokens":0},"service_tier":"standard","inference_geo":"global","speed":"standard"},"diagnostics":null}
+
+
+17:41:14 - LiteLLM:INFO: utils.py:1656 - Wrapper: Completed Call, calling success_handler
+17:41:14 - LiteLLM:DEBUG: litellm_logging.py:1942 - Logging Details LiteLLM-Success Call: Cache_hit=None
+17:41:14 - LiteLLM:DEBUG: cost_calculator.py:1130 - selected model name for cost calculation: anthropic/claude-haiku-5-5
+17:41:14 - LiteLLM:DEBUG: cost_calculator.py:1130 - selected model name for cost calculation: anthropic/claude-haiku-5-5
+17:41:14 - LiteLLM:DEBUG: utils.py:5507 - checking potential_model_names in litellm.model_cost: {'split_model': 'claude-haiku-5-5', 'combined_model_name': 'anthropic/claude-haiku-5-5', 'stripped_model_name': 'claude-haiku-5-5', 'combined_stripped_model_name': 'anthropic/claude-haiku-5-5', 'custom_llm_provider': 'anthropic'}
+17:41:14 - LiteLLM:DEBUG: utils.py:5507 - checking potential_model_names in litellm.model_cost: {'split_model': 'claude-haiku-5-5', 'combined_model_name': 'anthropic/claude-haiku-5-5', 'stripped_model_name': 'claude-haiku-5-5', 'combined_stripped_model_name': 'anthropic/claude-haiku-5-5', 'custom_llm_provider': 'anthropic'}
+17:41:14 - LiteLLM:DEBUG: utils.py:5507 - checking potential_model_names in litellm.model_cost: {'split_model': 'claude-haiku-5-5', 'combined_model_name': 'anthropic/claude-haiku-5-5', 'stripped_model_name': 'claude-haiku-5-5', 'combined_stripped_model_name': 'anthropic/claude-haiku-5-5', 'custom_llm_provider': 'anthropic'}
+17:41:14 - LiteLLM:DEBUG: utils.py:5507 - checking potential_model_names in litellm.model_cost: {'split_model': 'claude-haiku-5-5', 'combined_model_name': 'anthropic/claude-haiku-5-5', 'stripped_model_name': 'claude-haiku-5-5', 'combined_stripped_model_name': 'anthropic/claude-haiku-5-5', 'custom_llm_provider': 'anthropic'}
+17:41:14 - LiteLLM:DEBUG: litellm_logging.py:1515 - response_cost: 3.5e-06
+BLOCKS: [('citations', None), ('thinking_blocks', None)] REASONING_TOKENS: 0
+17:41:14 - LiteLLM:DEBUG: litellm_logging.py:1515 - response_cost: 3.5e-06
+17:41:14 - LiteLLM:DEBUG: utils.py:5507 - checking potential_model_names in litellm.model_cost: {'split_model': 'claude-haiku-5-5', 'combined_model_name': 'anthropic/claude-haiku-5-5', 'stripped_model_name': 'claude-haiku-5-5', 'combined_stripped_model_name': 'anthropic/claude-haiku-5-5', 'custom_llm_provider': 'anthropic'}
+17:41:14 - LiteLLM:DEBUG: utils.py:5507 - checking potential_model_names in litellm.model_cost: {'split_model': 'claude-haiku-5-5', 'combined_model_name': 'anthropic/claude-haiku-5-5', 'stripped_model_name': 'claude-haiku-5-5', 'combined_stripped_model_name': 'anthropic/claude-haiku-5-5', 'custom_llm_provider': 'anthropic'}

@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku/run/javascript/exercises/practice/wordy",
+    "testcase": "wordy",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0024003999999999996,
+    "duration": 13.226466178894043,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 7304,
+    "completion_tokens": 3340,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "d57189f7aec51656522c504c1a9dadf98e083778"
+        ],
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "799abafad86553139febacd0f552274e2d3b7346"
+        ]
+    ]
+}

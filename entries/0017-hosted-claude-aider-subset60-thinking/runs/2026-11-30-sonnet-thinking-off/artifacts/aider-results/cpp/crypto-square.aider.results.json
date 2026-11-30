@@ -1,0 +1,42 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet-nothink/run/cpp/exercises/practice/crypto-square",
+    "testcase": "crypto-square",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.088326,
+    "duration": 27.1271870136261,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 4,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 21113,
+    "completion_tokens": 4610,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "56f5ff8216c82e8a77d9555602cb8d24d430de9d"
+        ],
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "fd632af03cae639a92014031819d384e0bc40653"
+        ],
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "ca55c1f68a9974c7a8e42ad28a707675808fe868"
+        ],
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "3a2b39d65c56d073d3f7273955398c9ceab09281"
+        ]
+    ]
+}

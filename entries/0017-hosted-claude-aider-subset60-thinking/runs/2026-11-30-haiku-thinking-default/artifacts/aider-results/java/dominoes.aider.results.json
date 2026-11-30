@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku/run/java/exercises/practice/dominoes",
+    "testcase": "dominoes",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0050404,
+    "duration": 13.780643939971924,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 33194,
+    "completion_tokens": 3442,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "1b7d36329bbde717841a101f50e66f550aa5ea45"
+        ],
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "6ad7f487833d0699086d78b40c13e27e2e38ed94"
+        ]
+    ]
+}

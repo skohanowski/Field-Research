@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/go/exercises/practice/robot-simulator",
+    "testcase": "robot-simulator",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0011948,
+    "duration": 5.5515758991241455,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 6063,
+    "completion_tokens": 1177,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "de2ea02b480fa85f99fd5c4d1d0d99aefdb0c31f"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "b35199d813c2cc049a56028ca0858d99645a6cec"
+        ]
+    ]
+}

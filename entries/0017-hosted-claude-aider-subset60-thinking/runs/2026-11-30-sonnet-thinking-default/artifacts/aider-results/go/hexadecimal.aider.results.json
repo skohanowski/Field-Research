@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet/run/go/exercises/practice/hexadecimal",
+    "testcase": "hexadecimal",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.04719400000000001,
+    "duration": 26.55015206336975,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 3522,
+    "completion_tokens": 4015,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "98fc7177dc70e5e630d080d3ab6008f0137c3fa9"
+        ],
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "0fc56843d967d3aada21b65bf74b7e95c524d0b9"
+        ]
+    ]
+}

@@ -1,0 +1,30 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet/run/go/exercises/practice/pov",
+    "testcase": "pov",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.024676000000000003,
+    "duration": 13.156557559967041,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 2443,
+    "completion_tokens": 1979,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "1d8df5d1c612bcd92860ff12a5999fb842711390"
+        ]
+    ]
+}

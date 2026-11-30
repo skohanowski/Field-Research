@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/python/exercises/practice/grade-school",
+    "testcase": "grade-school",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0008514,
+    "duration": 6.689005613327026,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 5589,
+    "completion_tokens": 585,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "45f65cda3ce5b17500d98369b308f784ee239452"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "44bc0c334d0eaebc400db1cc22c41554f861087c"
+        ]
+    ]
+}

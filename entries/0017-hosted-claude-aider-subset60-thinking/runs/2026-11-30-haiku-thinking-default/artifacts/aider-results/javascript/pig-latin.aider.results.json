@@ -1,0 +1,30 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku/run/javascript/exercises/practice/pig-latin",
+    "testcase": "pig-latin",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.001197,
+    "duration": 9.673733949661255,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 2020,
+    "completion_tokens": 1990,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "c7103e4dc2f9a2fbbbf15b1971d5b264b8da43a9"
+        ]
+    ]
+}

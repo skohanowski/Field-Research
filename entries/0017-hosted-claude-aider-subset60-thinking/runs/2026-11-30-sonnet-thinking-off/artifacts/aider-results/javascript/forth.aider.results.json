@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet-nothink/run/javascript/exercises/practice/forth",
+    "testcase": "forth",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.049818,
+    "duration": 18.054992198944092,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 7724,
+    "completion_tokens": 3437,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "60fe054e99a6ee90d5714a7a28eb088d22385ac8"
+        ],
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "cd0bc5a6ff9db6647a4b4287fa7af785743f7185"
+        ]
+    ]
+}

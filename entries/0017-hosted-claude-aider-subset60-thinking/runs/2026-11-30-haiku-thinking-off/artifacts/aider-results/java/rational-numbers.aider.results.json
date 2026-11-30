@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/java/exercises/practice/rational-numbers",
+    "testcase": "rational-numbers",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.002448,
+    "duration": 10.346683740615845,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 9560,
+    "completion_tokens": 2984,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "9ff7b0964ff31c45f61accd727d36d6048bd8656"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "8054a3c3cc0d1d2994e3a9d7f9cac4b0d7bee246"
+        ]
+    ]
+}

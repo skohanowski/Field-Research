@@ -1,0 +1,34 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku/run/cpp/exercises/practice/circular-buffer",
+    "testcase": "circular-buffer",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.0027101,
+    "duration": 19.56413197517395,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 1,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 6636,
+    "completion_tokens": 4093,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "ef35262317d836b73b563dd6655f586c87d06d89"
+        ],
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "2698cacc15c55321372fcf02e32e2f00dac12491"
+        ]
+    ]
+}

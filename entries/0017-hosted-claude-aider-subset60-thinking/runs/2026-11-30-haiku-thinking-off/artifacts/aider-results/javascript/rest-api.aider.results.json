@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/javascript/exercises/practice/rest-api",
+    "testcase": "rest-api",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0022041,
+    "duration": 9.789627075195312,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 8371,
+    "completion_tokens": 2734,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "7074d0ab813de0e1be3e3ae33c1287e48e7ee207"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "53412535689674fff4908e63556031344f72e808"
+        ]
+    ]
+}

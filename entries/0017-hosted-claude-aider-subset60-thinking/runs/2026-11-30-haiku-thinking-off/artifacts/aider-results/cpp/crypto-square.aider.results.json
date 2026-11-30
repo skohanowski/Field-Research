@@ -1,0 +1,55 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/cpp/exercises/practice/crypto-square",
+    "testcase": "crypto-square",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.005441,
+    "duration": 15.707852363586426,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 5,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 39855,
+    "completion_tokens": 2911,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "324ff3332c4154149f6714aab8e10f4c465e13b3"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "5da1c837ea4827cf633f6a3cd05bf27225f52c13"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "a5e9517bd75fa492d5d347cae73869303af0f030"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "8f4bc54d4f609d4232cb148cb21fc99970cd1f4b"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "8651e54867515f38f8c3d23a1112520885df36eb"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "ac9a261734fa4b0126065dd19472a15c3eea58fe"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "edcc1493d6533bd7508b9d8cf14643146e446f9b"
+        ]
+    ]
+}

@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet/run/java/exercises/practice/rational-numbers",
+    "testcase": "rational-numbers",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.058582,
+    "duration": 24.436224937438965,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 9581,
+    "completion_tokens": 3942,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "99365e1ea99bbdf0bd5ea030abc4e04d2786b8cd"
+        ],
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "32690496cd63fae11dc8f35f2c0cfe49732c2409"
+        ]
+    ]
+}

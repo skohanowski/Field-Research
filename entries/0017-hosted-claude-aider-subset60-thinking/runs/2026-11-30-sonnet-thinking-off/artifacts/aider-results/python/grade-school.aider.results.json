@@ -1,0 +1,30 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet-nothink/run/python/exercises/practice/grade-school",
+    "testcase": "grade-school",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.007634,
+    "duration": 3.3691256046295166,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 1557,
+    "completion_tokens": 452,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "fd25ed5dad0a1f2dd71204345d7425bcd878ef1e"
+        ]
+    ]
+}

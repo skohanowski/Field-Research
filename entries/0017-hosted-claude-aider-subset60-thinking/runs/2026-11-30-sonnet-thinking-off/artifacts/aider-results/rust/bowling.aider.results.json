@@ -1,0 +1,30 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet-nothink/run/rust/exercises/practice/bowling",
+    "testcase": "bowling",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.02077,
+    "duration": 9.75458288192749,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 1960,
+    "completion_tokens": 1685,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "6b84336b4b91e354f63389975636d9aca4eb4ed1"
+        ]
+    ]
+}

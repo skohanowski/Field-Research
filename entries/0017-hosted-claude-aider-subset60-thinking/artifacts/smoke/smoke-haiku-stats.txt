@@ -1,0 +1,29 @@
+───────────────────────────────── /results/run ─────────────────────────────────
+- dirname: run
+  test_cases: 1
+  model: anthropic/claude-haiku-5-5
+  edit_format: whole
+  commit_hash: 5dc9490
+  pass_rate_1: 100.0
+  pass_num_1: 1
+  percent_cases_well_formed: 100.0
+  error_outputs: 0
+  num_malformed_responses: 0
+  num_with_malformed_responses: 0
+  user_asks: 0
+  lazy_comments: 0
+  syntax_errors: 0
+  indentation_errors: 0
+  exhausted_context_windows: 0
+  prompt_tokens: 2586
+  completion_tokens: 800
+  test_timeouts: 0
+  total_tests: 1
+  command: aider --model anthropic/claude-haiku-5-5
+  date: run
+  versions: 0.86.3.dev
+  seconds_per_case: 6.7
+  total_cost: 0.0007
+
+costs: $0.0007/test-case, $0.00 total, $0.00 projected
+────────────────────────────────────────────────────────────────────────────────

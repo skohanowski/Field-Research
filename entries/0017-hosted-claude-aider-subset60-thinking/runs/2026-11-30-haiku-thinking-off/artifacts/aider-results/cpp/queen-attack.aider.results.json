@@ -1,0 +1,55 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/cpp/exercises/practice/queen-attack",
+    "testcase": "queen-attack",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0068721,
+    "duration": 17.325522422790527,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 6,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 47951,
+    "completion_tokens": 4154,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "5186648c12885e4c8481c581b79e29ecf000e9ac"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "63ad6bb53984d746c48a21ab540889d601c9c090"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "6054a59f0d04396794d906db96eb2e11024b67d5"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "a329a8d802a0b47f66dfc70736d618caa288d121"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "a1cd886077697a2bb4428c00194a260171464df9"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "70fb5f34549462c84ca4a5c730d4e031f855546f"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "302f3e97dcefd1f86205b45ef993ad8c571abf50"
+        ]
+    ]
+}

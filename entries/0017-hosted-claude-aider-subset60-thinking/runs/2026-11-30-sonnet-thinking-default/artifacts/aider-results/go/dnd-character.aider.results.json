@@ -1,0 +1,30 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet/run/go/exercises/practice/dnd-character",
+    "testcase": "dnd-character",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.011504,
+    "duration": 4.309457540512085,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 2232,
+    "completion_tokens": 704,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "fd27f24398dbb54b6895bb5c58b65df5f834c23f"
+        ]
+    ]
+}

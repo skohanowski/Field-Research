@@ -1,0 +1,43 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku/run/cpp/exercises/practice/diamond",
+    "testcase": "diamond",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0030272,
+    "duration": 17.523672819137573,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 2,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 13757,
+    "completion_tokens": 3303,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "f08601f90145eb3bac5401c2e63c0c143d7e6d42"
+        ],
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "8e007f4b0c19258ef952bb86defd0b50a977899b"
+        ],
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "64a8f4998163630448eb1404c7fe872e10e375f7"
+        ],
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "96cd56cbc8f92000c407a1394f3150a9b2edc61e"
+        ]
+    ]
+}

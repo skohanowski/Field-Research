@@ -1,0 +1,8 @@
+# Excerpts from the aider source tree the benchmark image was built from (harness commit 5dc9490), read 2026-11-30.
+aider/models.py lines 339 and 356-358:
+        self.max_chat_history_tokens = 1024
+        # Calculate max_chat_history_tokens as 1/16th of max_input_tokens,
+        # with minimum 1k and maximum 8k
+        self.max_chat_history_tokens = min(max(max_input_tokens / 16, 1024), 8192)
+requirements.txt line 184 (a pin in the source tree; the version installed in the image was not captured):
+litellm==1.82.3

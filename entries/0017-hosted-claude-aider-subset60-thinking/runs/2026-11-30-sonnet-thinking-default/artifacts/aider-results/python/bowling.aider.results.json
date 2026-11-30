@@ -1,0 +1,30 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet/run/python/exercises/practice/bowling",
+    "testcase": "bowling",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.026010000000000002,
+    "duration": 15.901230335235596,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 2185,
+    "completion_tokens": 2164,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "e29e94449f1fc01febe23ddbf82ea4c7acd03a0c"
+        ]
+    ]
+}

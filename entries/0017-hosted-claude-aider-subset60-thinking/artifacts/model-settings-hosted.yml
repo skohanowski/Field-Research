@@ -1,0 +1,19 @@
+# Hosted-API variant of model-settings-0016.yml. Differences: use_temperature false (temperature rejected by these models), extra_params.max_tokens 16000.
+- name: anthropic/claude-haiku-5-5
+  edit_format: whole
+  use_repo_map: false
+  use_temperature: false
+  streaming: false
+  use_system_prompt: true
+  reminder: user
+  extra_params:
+    max_tokens: 16000
+- name: anthropic/claude-sonnet-5-5
+  edit_format: whole
+  use_repo_map: false
+  use_temperature: false
+  streaming: false
+  use_system_prompt: true
+  reminder: user
+  extra_params:
+    max_tokens: 16000

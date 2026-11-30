@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/go/exercises/practice/hexadecimal",
+    "testcase": "hexadecimal",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0009738,
+    "duration": 5.340366840362549,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 3543,
+    "completion_tokens": 1239,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "c2bb5233cc0dd98c54389f33f5b93bd2f084f5f9"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "c48d6ae7a218279d9cc1f7dda148c412c89495de"
+        ]
+    ]
+}

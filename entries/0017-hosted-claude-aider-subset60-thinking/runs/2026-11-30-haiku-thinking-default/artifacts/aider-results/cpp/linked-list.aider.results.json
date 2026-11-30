@@ -1,0 +1,34 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku/run/cpp/exercises/practice/linked-list",
+    "testcase": "linked-list",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.0026644,
+    "duration": 17.3849880695343,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 1,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 7669,
+    "completion_tokens": 3795,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "a249b71e27d9bf62e4a22fb8f0b25f0e21d20974"
+        ],
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "cd7690f97754e8e5ebae1ecbae90ac1ce8355706"
+        ]
+    ]
+}

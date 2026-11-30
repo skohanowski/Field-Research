@@ -1,0 +1,30 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku/run/rust/exercises/practice/grade-school",
+    "testcase": "grade-school",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.000842,
+    "duration": 6.155400037765503,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 1640,
+    "completion_tokens": 1356,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "9f9e8404c7ee3d64c5192e99a7f8750187732d64"
+        ]
+    ]
+}

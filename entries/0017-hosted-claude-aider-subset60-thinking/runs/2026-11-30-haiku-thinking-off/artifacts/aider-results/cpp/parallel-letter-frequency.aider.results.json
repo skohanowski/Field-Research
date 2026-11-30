@@ -1,0 +1,59 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/cpp/exercises/practice/parallel-letter-frequency",
+    "testcase": "parallel-letter-frequency",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0091865,
+    "duration": 20.98013687133789,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 1,
+    "num_user_asks": 6,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 1,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 67535,
+    "completion_tokens": 4866,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "4e6e5276d04bd2fa7afe765864c87e4249cea577"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "e55e159b3a3e169b0161173919ad5d8f16d16fb2"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "76872efbd579a381baa8c92abe0401da8ef691ed"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "c48653aa3d2ae0f15d34431d726c093df503fe2b"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "6f43cf7c498195901d42c9d49b65f67bc32d618a"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "79ca259850fc1dcae5042c90962a7edfa86a6e6b"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "f99e0fc06801605a21332e576fbf193d3809634f"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "9cc554d77694d817917561d910f04a60a3cf86fc"
+        ]
+    ]
+}

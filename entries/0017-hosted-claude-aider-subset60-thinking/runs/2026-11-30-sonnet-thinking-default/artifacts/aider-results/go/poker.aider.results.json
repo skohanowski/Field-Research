@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet/run/go/exercises/practice/poker",
+    "testcase": "poker",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.064666,
+    "duration": 29.504308938980103,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 6783,
+    "completion_tokens": 5110,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "6f973bdf0e3b98d261acbe6a66d4e8f3d64791d8"
+        ],
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "c7a8d864df01064713f98f1286570d0962bfdc2d"
+        ]
+    ]
+}

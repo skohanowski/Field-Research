@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet/run/javascript/exercises/practice/forth",
+    "testcase": "forth",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.056028,
+    "duration": 23.755305290222168,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 8674,
+    "completion_tokens": 3868,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "f49b0a11cc0a5e91e929c204ec7233335df7a874"
+        ],
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "84137a29410768f620743c71bc7ce3d4a11ec9d4"
+        ]
+    ]
+}

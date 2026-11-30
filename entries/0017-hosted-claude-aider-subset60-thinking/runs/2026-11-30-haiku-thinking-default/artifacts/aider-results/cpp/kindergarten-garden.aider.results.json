@@ -1,0 +1,51 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku/run/cpp/exercises/practice/kindergarten-garden",
+    "testcase": "kindergarten-garden",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.020911199999999998,
+    "duration": 76.74980998039246,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 4,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 134542,
+    "completion_tokens": 14914,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "63c4574fde9b9bfb02f59a981f5cf2f9d907df00"
+        ],
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "34f3e6763d92c5068d048a6f1156dada1bb80e22"
+        ],
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "9b05f3e1d63f0dec49ed44b4c361afb7b816b11a"
+        ],
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "90deadd1e5f51f9651167cf4872851fdce864a14"
+        ],
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "944116f1cf0d7954edb3516f98ff5cb44a11371a"
+        ],
+        [
+            "c2fbb04cd1757b3731a6f8bff8c44fefe87089ab",
+            "9b98ea1196187d3a6f74a9e636dd659c9818d306"
+        ]
+    ]
+}

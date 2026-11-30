@@ -1,0 +1,26 @@
+Re-derived 2026-11-30 from the published runs/<run>/artifacts/run.log copies (full-haiku = haiku-thinking-default, full-sonnet = sonnet-thinking-default, full-haiku-nothink = haiku-thinking-off, full-sonnet-nothink = sonnet-thinking-off); the numbers are identical to those read from the source logs.
+Hosted runs: count of lines 'main_model.max_chat_history_tokens: <value>' per run.log (read 2026-11-30)
+full-haiku:  60 main_model.max_chat_history_tokens: 8192 
+full-sonnet:  60 main_model.max_chat_history_tokens: 8192 
+full-haiku-nothink:  60 main_model.max_chat_history_tokens: 8192 
+full-sonnet-nothink:  60 main_model.max_chat_history_tokens: 8192 
+Hosted runs: thinking_tokens values over the per-exercise .aider.results.json files
+full-haiku:  60 "thinking_tokens": null, 
+full-sonnet:  60 "thinking_tokens": null, 
+full-haiku-nothink:  60 "thinking_tokens": null, 
+full-sonnet-nothink:  60 "thinking_tokens": null, 
+Hosted runs: lines matching 'THINKING' in run.log
+full-haiku: 0
+full-sonnet: 0
+full-haiku-nothink: 0
+full-sonnet-nothink: 0
+Hosted runs: lines matching 'finish_reason' or 'stop_reason' in run.log
+full-haiku: 0
+full-sonnet: 0
+full-haiku-nothink: 0
+full-sonnet-nothink: 0
+Hosted runs: lines matching rate-limit, overloaded, APIError, InternalServerError or 'Retrying' in run.log
+full-haiku: 0
+full-sonnet: 0
+full-haiku-nothink: 0
+full-sonnet-nothink: 0

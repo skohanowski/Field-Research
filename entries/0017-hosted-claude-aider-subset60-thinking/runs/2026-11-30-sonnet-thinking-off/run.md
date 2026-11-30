@@ -1,0 +1,10 @@
+# Run 2026-11-30-sonnet-thinking-off
+
+- Start (UTC, operator's record): 2026-11-30T17:49:57Z (`artifacts/start_utc.txt`). Wall time from the wrapper's own last log line: `artifacts/run-log-last-line.txt`. `artifacts/end_utc.txt` (2026-11-30T17:55:39Z) is when the operator recorded the end, not the end of the run.
+- Model: `claude-sonnet-5-5` on the hosted Anthropic API, called by aider through litellm with the model name `anthropic/claude-sonnet-5-5`. No local server, no local GPU workload.
+- Thinking: `thinking: {type: between_tools}` in `extra_params`, from [../../artifacts/model-settings-hosted-nothink.yml](../../artifacts/model-settings-hosted-nothink.yml).
+- Cell: `aider_polyglot_subset60` as in [method/README.md](../../../../method/README.md), with the differences listed in the entry's Setup (no temperature, `max_tokens` 16000, hosted endpoint).
+- Launched with [../../artifacts/run_aider_hosted.sh](../../artifacts/run_aider_hosted.sh); the exact command it wrote is `artifacts/command.txt`.
+
+Files in `artifacts/`: `stats.txt` (aider's `benchmark.py --stats` output, copied unchanged), `command.txt` (copied with local paths replaced by `<SUBSET_DIR>` and `<WORK_DIR>`, and the credential env-file path replaced by `<ENV_FILE>`), `start_utc.txt`, `end_utc.txt`, `run-log-last-line.txt` (the last line of the run log), `run.log` (the full run log, scrubbed as described below).
+Also copied, with `/results` replaced by `<WORK_DIR>/<operator run folder>`: the 60 per-exercise results in [artifacts/aider-results/](artifacts/aider-results/). Also published: the full run log, [artifacts/run.log](artifacts/run.log) (27,509 lines, equal to the source), with two replacements only: `/results` replaced by `<WORK_DIR>/full-sonnet-nothink` (213 lines), and the value after `=` on 7 lines that `tools/check.py` flags as credential-like replaced by `<mask>` (model-written exercise code that assigns a token or secret variable; the rest of each line is unchanged). Not copied: the per-exercise working trees and the chat histories. Counts read from the log are in [../../artifacts/hosted-run-log-counts.txt](../../artifacts/hosted-run-log-counts.txt).

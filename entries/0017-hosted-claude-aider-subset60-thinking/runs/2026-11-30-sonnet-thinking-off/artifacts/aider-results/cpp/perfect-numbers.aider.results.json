@@ -1,0 +1,42 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet-nothink/run/cpp/exercises/practice/perfect-numbers",
+    "testcase": "perfect-numbers",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.045950000000000005,
+    "duration": 15.861633062362671,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 4,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 12630,
+    "completion_tokens": 2069,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "0be77c4e012529f2e3a6c5c75f89b5f4c150e08e"
+        ],
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "198f2d201ef8b9228df2a4b56ae064d1328c08f5"
+        ],
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "4a3fed5418d6c5dcd68a891a7fc9210ed2d9c07e"
+        ],
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "ee9fd2fd5d236bc08024155721fbbe9f1855495f"
+        ]
+    ]
+}

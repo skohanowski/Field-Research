@@ -1,0 +1,47 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/cpp/exercises/practice/perfect-numbers",
+    "testcase": "perfect-numbers",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0049591999999999995,
+    "duration": 15.823304414749146,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 3,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 28062,
+    "completion_tokens": 4306,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "e4aeb5a72e3915f0dd82275d4d03bb61fcf22aeb"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "c6be96b22e5d1a6702dd4a100b53ae71ccc18097"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "2f46c2fb1c7f64715dcbef91d6a0770c7f753900"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "0d7b15a9323afeb9b997b3dfdbd0bc1d9826faa5"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "9cccec6708ee0abae614739e03273b9f0bfce6b3"
+        ]
+    ]
+}

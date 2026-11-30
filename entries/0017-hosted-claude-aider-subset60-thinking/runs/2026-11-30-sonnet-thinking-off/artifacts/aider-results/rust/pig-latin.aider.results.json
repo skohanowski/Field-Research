@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet-nothink/run/rust/exercises/practice/pig-latin",
+    "testcase": "pig-latin",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.028560000000000002,
+    "duration": 10.396670579910278,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 6355,
+    "completion_tokens": 1585,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "23030e618d38a006f9a6afe8eee885ee167d5d22"
+        ],
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "74e3a3962da92fbe7be6468d72a351f4970dd1b6"
+        ]
+    ]
+}

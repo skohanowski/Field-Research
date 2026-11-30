@@ -1,0 +1,22 @@
+# Reasoning flags of the four local aider arms of entry 0016 (M1 to M4), read 2026-11-30 from the operator's
+# per-run server command records (cmdline.txt, not published in 0016) and the launcher. Excerpts only; paths removed.
+2026-11-29-runM1-iq2xs cmdline.txt: --reasoning off --reasoning-budget 0 --reasoning-format none --temp 0 
+2026-11-29-runM2-iq3 cmdline.txt: --reasoning off --reasoning-budget 0 --reasoning-format none --temp 0 
+2026-11-29-runM3-q20 cmdline.txt: --reasoning off --reasoning-budget 0 --reasoning-format none --temp 0 
+2026-11-29-runM4-q2kxl cmdline.txt: --reasoning off --reasoning-budget 0 --reasoning-format none --temp 0 
+launcher start_fn_vulkan.sh, lines 154 and 158:
+  if [ "$SAMPLING" = matrix ]; then SAMP=(--reasoning-format none --temp 0)
+        --reasoning off --reasoning-budget 0 "${SAMP[@]}" -lv 4)
+aider model settings of the local arms (model-settings-0016.yml), first alias:
+- name: openai/local-flash-next-iq3-vulkan
+  edit_format: whole
+  use_repo_map: false
+  use_temperature: 0.0
+  streaming: false
+  use_system_prompt: true
+  reminder: user
+aider run logs of M1 to M4 (operator files, not published in 0016): count of lines 'main_model.max_chat_history_tokens: <value>' per log
+2026-11-29-runM1-iq2xs:  1  0%| | 0/60 [00:00<?, ?it/s]main_model.max_chat_history_tokens: 1024  59 main_model.max_chat_history_tokens: 1024 
+2026-11-29-runM2-iq3:  60 main_model.max_chat_history_tokens: 1024 
+2026-11-29-runM3-q20:  60 main_model.max_chat_history_tokens: 1024 
+2026-11-29-runM4-q2kxl:  60 main_model.max_chat_history_tokens: 1024 

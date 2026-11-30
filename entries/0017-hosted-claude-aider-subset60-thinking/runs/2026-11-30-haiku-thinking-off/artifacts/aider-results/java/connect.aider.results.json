@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/java/exercises/practice/connect",
+    "testcase": "connect",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0015745999999999998,
+    "duration": 8.463258028030396,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 1,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 5066,
+    "completion_tokens": 2136,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "a00a92f9cc1f48150d1423d1d910c889f4bd95d9"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "caec3cf6a2a2aedd091679db62425ff881b2ec1d"
+        ]
+    ]
+}

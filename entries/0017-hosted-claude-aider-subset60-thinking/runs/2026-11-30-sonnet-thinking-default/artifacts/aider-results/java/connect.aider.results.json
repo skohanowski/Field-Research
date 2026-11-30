@@ -1,0 +1,30 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet/run/java/exercises/practice/connect",
+    "testcase": "connect",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.020566,
+    "duration": 13.926565170288086,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 1478,
+    "completion_tokens": 1761,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "f640afdbf89a8825101b1020fb1e19db9bd71a0b",
+            "18a5e1897802805837059f03182140d3c2c4740f"
+        ]
+    ]
+}

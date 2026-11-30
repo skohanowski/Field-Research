@@ -1,0 +1,51 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet-nothink/run/cpp/exercises/practice/allergies",
+    "testcase": "allergies",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.16900400000000002,
+    "duration": 37.17520499229431,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 4,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 65297,
+    "completion_tokens": 3841,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "81a7e48b08b78cf2cd10d70332fecc149ddf75a4"
+        ],
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "9212b6d53ade620dfe25a9a6fa3b9b9a1456cffb"
+        ],
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "765c05b702f1adc678f6c3c357c2f8d0c647536a"
+        ],
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "03fec3512bd40fcb7b46db6a32f37dece9ee89af"
+        ],
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "616c3d08f0f64d21bb286c526eb56282c09a7471"
+        ],
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "951093b8585f8a7ca570dd6887caa0b9f6889e35"
+        ]
+    ]
+}

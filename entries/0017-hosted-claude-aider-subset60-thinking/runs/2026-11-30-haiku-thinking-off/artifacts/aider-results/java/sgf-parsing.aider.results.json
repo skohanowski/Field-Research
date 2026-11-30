@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/java/exercises/practice/sgf-parsing",
+    "testcase": "sgf-parsing",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0022044,
+    "duration": 8.730989933013916,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 2,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 9324,
+    "completion_tokens": 2544,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "a24fd774a29dee91f794708693bb0ae03c9cd6c9"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "bfa648c6edbabe7291ce5eebc6dc8319e36cc49b"
+        ]
+    ]
+}

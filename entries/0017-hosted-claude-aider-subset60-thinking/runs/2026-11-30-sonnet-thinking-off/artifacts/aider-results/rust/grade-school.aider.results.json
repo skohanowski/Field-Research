@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet-nothink/run/rust/exercises/practice/grade-school",
+    "testcase": "grade-school",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.024746,
+    "duration": 9.49857211112976,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 5103,
+    "completion_tokens": 1454,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "7bfebc41c741e4d14dca6a7ebd307597dd6cad36"
+        ],
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "9fef37ed91dbf33c721ca50b85fa4141dab47ff6"
+        ]
+    ]
+}

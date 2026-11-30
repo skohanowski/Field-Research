@@ -1,0 +1,42 @@
+{
+    "testdir": "<WORK_DIR>/full-sonnet-nothink/run/cpp/exercises/practice/kindergarten-garden",
+    "testcase": "kindergarten-garden",
+    "model": "anthropic/claude-sonnet-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.08882999999999999,
+    "duration": 31.753591060638428,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 4,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 19370,
+    "completion_tokens": 5009,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "8ff0d7816292342f07f25cee400b01bd78023c7b"
+        ],
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "47fba7195fab6d6c194f08b8bbebe0d34b06cf96"
+        ],
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "6499fd5a9b534faa7823696c0b834fee33a14ed2"
+        ],
+        [
+            "404a873ce95798e275e81a1c26e03baa9be92d9f",
+            "c11796a3ae7de40e934c2a5967fbabf075e9aaeb"
+        ]
+    ]
+}

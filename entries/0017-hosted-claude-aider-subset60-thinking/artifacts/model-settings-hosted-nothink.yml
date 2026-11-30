@@ -1,0 +1,23 @@
+# No-thinking variant of model-settings-hosted.yml: adds thinking to extra_params (haiku: disabled; sonnet: between_tools).
+- name: anthropic/claude-haiku-5-5
+  edit_format: whole
+  use_repo_map: false
+  use_temperature: false
+  streaming: false
+  use_system_prompt: true
+  reminder: user
+  extra_params:
+    max_tokens: 16000
+    thinking:
+      type: disabled
+- name: anthropic/claude-sonnet-5-5
+  edit_format: whole
+  use_repo_map: false
+  use_temperature: false
+  streaming: false
+  use_system_prompt: true
+  reminder: user
+  extra_params:
+    max_tokens: 16000
+    thinking:
+      type: between_tools

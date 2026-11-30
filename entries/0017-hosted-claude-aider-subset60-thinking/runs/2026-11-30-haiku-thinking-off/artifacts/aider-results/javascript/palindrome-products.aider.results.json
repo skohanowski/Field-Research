@@ -1,0 +1,35 @@
+{
+    "testdir": "<WORK_DIR>/full-haiku-nothink/run/javascript/exercises/practice/palindrome-products",
+    "testcase": "palindrome-products",
+    "model": "anthropic/claude-haiku-5-5",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0011691,
+    "duration": 4.797739744186401,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 5576,
+    "completion_tokens": 1223,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "ab617cf2a4f991deef0bdfdfac75fede21360c2d"
+        ],
+        [
+            "562e93079e526827fe7167427819a43a9f3cf47d",
+            "aae1fd7b9cf426705d6895da3d8c2cf2f5cc32ae"
+        ]
+    ]
+}
