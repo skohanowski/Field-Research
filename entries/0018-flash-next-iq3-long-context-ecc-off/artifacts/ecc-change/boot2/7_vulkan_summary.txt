@@ -1,0 +1,1 @@
+heap0 23796 MiB GTT-like; heap1 34342961152 B = 32752 MiB device-local; equals sysfs vram_total both cards

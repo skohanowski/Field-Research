@@ -1,0 +1,15 @@
+# Run 2026-11-30-runE1-iq3-c229k-ub512-eccoff
+
+- Harness run folder name: `2026-11-30-runE1-iq3-c229k-ub512-eccoff`.
+- Start (launch, UTC): 2026-11-30T19:11:29Z (`artifacts/start.time`); healthy after 66.9 s (`artifacts/healthy.time`); server stopped 19:26:36Z (`artifacts/stop.time`).
+- Model: Qwen3.8-Flash-Next UD-IQ3_XXS; engine llama.cpp Vulkan, commit 6ef57cca0890d25e883a918bfc047ce42743434f (b12191), binary sha256 8f88bf1eb00350af83332c5bd6a1bae0a32e2bcec0b274d7721f5250a20bff9e; both cards, `--split-mode layer --tensor-split 1,1`, 4 slots (`artifacts/invariants.txt`).
+- Flags that matter here: `-c 229376 --kv-unified`, service sampling, `-b 2048 -ub 512` (`artifacts/cmdline.txt`); the command line is the one of entry 0016's B3 with the same model file (the operator compared the two `cmdline.txt` files, `artifacts/RESULT.md`).
+- amdgpu: `lockup_timeout` 2000,10000,2000,2000 (compute 10 s) and `ras_enable=0`, both from the kernel command line.
+- ECC: off (GECC disabled at boot 2), 32,752 MiB (31.98 GiB) per card (`artifacts/vram_total_precheck.txt`; kernel lines in `../../artifacts/ecc-change/boot2/`).
+- Boot: boot 2 of the ECC change, first GPU workload after the ECC-off memory test; no GPU hang on this boot before the run (`artifacts/RESULT.md`).
+
+Workloads: the 190k probe, then the capacity shape (two 89k plus two 23k sessions), in one launch, as in entry 0016. The probe and shape commands are `artifacts/probe_cmd_single.txt` and `artifacts/probe_cmd_shape.txt`.
+
+Files in `artifacts/` are copies of the harness files of the same name, with local paths replaced by `<harness>`, `<models>` and `<llama.cpp-vulkan>`, the host name by `<host>`, the boot id by `<boot-id-2>` and the numeric loopback address by `localhost`: `RESULT.md` (the operator's result note), `cmdline.txt`, `start_stdout.txt`, `invariants.txt`, `NOTE_launch.txt`, `probe_cmd_single.txt`, `probe_cmd_shape.txt`, `probe190k.stdout`, `probe190k/result.json`, `shape.stdout`, `shape/result.json`, `fit_verdict_postload.out` and `.rc`, `fit_verdict_end.out` and `.rc`, `batch_analysis.py` and its output `batch_analysis_probe.txt`, `sampler.log` (30 s samples of VRAM and GTT per card from sysfs), `kernel_events.txt` (empty), `guard_before.txt`, `guard_end.txt`, `health_poll.log`, `healthy.time`, `start.time`, `stop.time`, `probe_start.time`, `shape_start.time`, `clock_before_launch.txt`, `sent_requests.log`, `vram_before.txt`, `vram_total_precheck.txt`, `meminfo_at_launch.txt`.
+Also published: the full server log, `artifacts/server.log` (1,025 lines, equal to the source), with the replacements above (model path `<models>` on 3 lines, `localhost` on 1) and, on 2 lines whose leading timestamp `tools/check.py` reads as a private IPv4 address (both at 10 min 6.237 s after launch; the format is minutes, seconds, milliseconds and microseconds separated by dots), that timestamp replaced by `<mask>`; the rest of each line is unchanged.
+Not copied: the request and response bodies (synthetic code text with planted codes), `slots_poll.jsonl`, `amdsmi.csv`, `peers.log` and the pid files; no figure in the entry is drawn from them.

@@ -1,0 +1,16 @@
+s1_big: PASS {"ttft_s": 138.372, "wall_s": 392.899, "prefill_tps": 656.8023164306057, "decode_tps": 0.21216022579128457, "send_rel_s": 0.001, "max_gap_s": 5.373, "max_gap_during_other_prefill_s": 5.373} 
+s2_big: PASS {"ttft_s": 338.043, "wall_s": 436.436, "prefill_tps": 263.46419916358303, "decode_tps": 0.569161057008513, "send_rel_s": 0.002, "max_gap_s": 4.979, "max_gap_during_other_prefill_s": 4.979} 
+s3_small: PASS {"ttft_s": 358.39, "wall_s": 406.887, "prefill_tps": 353.1165217336795, "decode_tps": 1.0928862139250117, "send_rel_s": 30.005, "max_gap_s": 4.979, "max_gap_during_other_prefill_s": 4.979} 
+s4_small: PASS {"ttft_s": 404.291, "wall_s": 407.41, "prefill_tps": 391.6070801524192, "decode_tps": 17.000758297973896, "send_rel_s": 30.005, "max_gap_s": 0.079, "max_gap_during_other_prefill_s": 0.0} 
+post-check: PASS pid 24978 alive
+post-check: PASS /health 200
+post-check: PASS follow-up answered
+post-check: PASS guard clean
+post-check: PASS server.log clean
+post-check: PASS C1: last send 362.9 s before the earliest end
+post-check: PASS C2: a poll shows all four slots busy (88 polls, 0 unusable)
+post-check: PASS C3: slots hold 224237 tokens in total (>= 220070), each at least its prompt
+post-check: PASS C4 s1_big: cache_n 88993 of 88939, prompt_n 22 | C4 s2_big: cache_n 89093 of 89037, prompt_n 22 | C4 s3_small: cache_n 22811 of 22758, prompt_n 22 | C4 s4_small: cache_n 23340 of 23287, prompt_n 22
+post-check: PASS C5: no purge or free-space line; 8 slot-by-id selections, each id twice
+RESULT: PASS (see <harness>/runs/2026-11-30-runE2-iq3-c262k-ub512-eccoff/shape/result.json)
+rc=0

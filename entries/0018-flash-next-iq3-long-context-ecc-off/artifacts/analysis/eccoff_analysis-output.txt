@@ -1,0 +1,118 @@
+== E1 190k probe (-c 229376) (task 0): 93 progress lines, last at 188877 tokens, t = 342.16 s
+per 4096 tokens: median 7.75 s, max 8.90 s at 188416, n 46
+  0-25k n=6 median 6.13 s max 6.66 s
+  25-50k n=6 median 6.16 s max 6.42 s
+  50-75k n=6 median 6.85 s max 7.28 s
+  75-100k n=6 median 7.67 s max 7.80 s
+  100-125k n=6 median 8.10 s max 8.25 s
+  125-150k n=6 median 7.86 s max 7.99 s
+  150-175k n=6 median 8.13 s max 8.76 s
+  175-200k n=4 median 8.84 s max 8.90 s
+== E2 255k probe (-c 262144) (task 0): 126 progress lines, last at 254890 tokens, t = 703.75 s
+per 4096 tokens: median 7.94 s, max 35.57 s at 229376, n 62
+  0-25k n=6 median 6.49 s max 7.24 s
+  25-50k n=6 median 6.14 s max 6.41 s
+  50-75k n=6 median 7.05 s max 7.43 s
+  75-100k n=6 median 7.77 s max 7.95 s
+  100-125k n=6 median 8.00 s max 8.18 s
+  125-150k n=6 median 7.80 s max 7.99 s
+  150-175k n=6 median 8.02 s max 8.69 s
+  175-200k n=6 median 8.57 s max 8.69 s
+  200-225k n=6 median 9.00 s max 31.95 s
+  225-250k n=7 median 29.98 s max 35.57 s
+  250-275k n=1 median 29.26 s max 29.26 s
+  raw steps between progress lines from 200000 tokens (tokens, t s, step s):
+    198656 -> 200704  t=366.96  step 4.43 s for 2048 tokens
+    200704 -> 202752  t=371.34  step 4.38 s for 2048 tokens
+    202752 -> 204800  t=375.80  step 4.46 s for 2048 tokens
+    204800 -> 206848  t=380.36  step 4.56 s for 2048 tokens
+    206848 -> 208896  t=384.90  step 4.54 s for 2048 tokens
+    208896 -> 210944  t=389.34  step 4.44 s for 2048 tokens
+    210944 -> 212992  t=393.79  step 4.45 s for 2048 tokens
+    212992 -> 215040  t=410.60  step 16.81 s for 2048 tokens
+    215040 -> 217088  t=425.74  step 15.14 s for 2048 tokens
+    217088 -> 219136  t=439.08  step 13.34 s for 2048 tokens
+    219136 -> 221184  t=456.54  step 17.46 s for 2048 tokens
+    221184 -> 223232  t=471.82  step 15.28 s for 2048 tokens
+    223232 -> 225280  t=487.65  step 15.83 s for 2048 tokens
+    225280 -> 227328  t=506.00  step 18.35 s for 2048 tokens
+    227328 -> 229376  t=523.22  step 17.22 s for 2048 tokens
+    229376 -> 231424  t=538.23  step 15.01 s for 2048 tokens
+    231424 -> 233472  t=553.20  step 14.97 s for 2048 tokens
+    233472 -> 235520  t=568.11  step 14.91 s for 2048 tokens
+    235520 -> 237568  t=581.08  step 12.97 s for 2048 tokens
+    237568 -> 239616  t=596.40  step 15.32 s for 2048 tokens
+    239616 -> 241664  t=608.85  step 12.45 s for 2048 tokens
+    241664 -> 243712  t=619.97  step 11.12 s for 2048 tokens
+    243712 -> 245760  t=636.43  step 16.46 s for 2048 tokens
+    245760 -> 247808  t=653.69  step 17.26 s for 2048 tokens
+    247808 -> 249856  t=667.88  step 14.19 s for 2048 tokens
+    249856 -> 251904  t=681.34  step 13.46 s for 2048 tokens
+    251904 -> 253952  t=697.14  step 15.80 s for 2048 tokens
+    253952 -> 254378  t=698.14  step 1.00 s for 426 tokens
+    254378 -> 254890  t=703.75  step 5.61 s for 512 tokens
+== E2 190k probe (-c 262144, second request of the launch) (task 201): 92 progress lines, last at 188877 tokens, t = 303.58 s
+per 4096 tokens: median 6.87 s, max 8.00 s at 188416, n 46
+  0-25k n=6 median 5.07 s max 5.25 s
+  25-50k n=6 median 5.69 s max 5.97 s
+  50-75k n=6 median 6.00 s max 6.44 s
+  75-100k n=6 median 6.94 s max 7.05 s
+  100-125k n=6 median 7.31 s max 7.47 s
+  125-150k n=6 median 6.90 s max 7.00 s
+  150-175k n=6 median 7.23 s max 7.78 s
+  175-200k n=4 median 7.85 s max 8.00 s
+== sampler E1: 30 samples; peak VRAM card0/card1 30092 / 31271 MiB; peak GTT 1538 / 18 MiB; min MemAvailable 39.8 GiB
+== sampler E2: 55 samples; peak VRAM card0/card1 30562 / 32616 MiB; peak GTT 1673 / 504 MiB; min MemAvailable 37.2 GiB
+  samples 19:31:00 to 19:44:00 (time, VRAM card0 card1 MiB, GTT card0 card1 MiB):
+    19:31:13  29994 30805  1653 13
+    19:31:43  30065 30900  1673 13
+    19:32:13  30105 31029  1673 13
+    19:32:44  30144 31148  1673 13
+    19:33:14  30179 31263  1673 13
+    19:33:44  30211 31349  1673 13
+    19:34:14  30242 31463  1673 13
+    19:34:44  30272 31544  1673 13
+    19:35:15  30303 31639  1673 13
+    19:35:45  30334 31795  1673 13
+    19:36:15  30364 31901  1673 13
+    19:36:45  30393 32004  1673 13
+    19:37:15  30421 32103  1673 13
+    19:37:45  30449 32202  1673 13
+    19:38:16  30468 31920  1673 432
+    19:38:46  30476 31940  1673 440
+    19:39:16  30484 31960  1673 448
+    19:39:46  30490 31975  1673 454
+    19:40:16  30498 31996  1673 462
+    19:40:47  30506 32016  1673 470
+    19:41:17  30514 32036  1673 478
+    19:41:47  30524 32061  1673 488
+    19:42:17  30532 32082  1673 496
+    19:42:47  30540 32102  1673 504
+    19:43:17  30547 32616  1673 16
+    19:43:48  30561 32616  1673 16
+== kernel log boot 1: 1270 lines
+  GECC is enabled                               0
+  GECC is disabled                              0
+  GECC will be disabled in next boot cycle      2
+  MEM ECC is active                             2
+  PSP set boot config failed                    0
+  VRAM: 30704M                                  2
+  VRAM: 32752M                                  0
+  ring .* timeout                               0
+  \*ERROR\*                                     0
+  amdgpu .*(fail|error)                         0
+  DeviceLost|device lost                        0
+  Hypervisor detected: KVM                      1
+== kernel log boot 2: 1258 lines
+  GECC is enabled                               0
+  GECC is disabled                              2
+  GECC will be disabled in next boot cycle      0
+  MEM ECC is active                             2
+  PSP set boot config failed                    0
+  VRAM: 30704M                                  0
+  VRAM: 32752M                                  2
+  ring .* timeout                               0
+  \*ERROR\*                                     0
+  amdgpu .*(fail|error)                         0
+  DeviceLost|device lost                        0
+  Hypervisor detected: KVM                      1

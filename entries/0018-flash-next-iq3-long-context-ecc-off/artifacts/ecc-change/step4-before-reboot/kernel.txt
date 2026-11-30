@@ -1,0 +1,16 @@
+Nov 29 16:44:09 <host> kernel: amdgpu 0000:01:00.0: MEM ECC is active.
+Nov 29 16:44:09 <host> kernel: amdgpu 0000:01:00.0: GECC is enabled
+Nov 29 16:44:10 <host> kernel: amdgpu 0000:02:00.0: MEM ECC is active.
+Nov 29 16:44:10 <host> kernel: amdgpu 0000:02:00.0: GECC is enabled
+Nov 29 18:49:57 <host> kernel: amdgpu 0000:01:00.0: MEM ECC is active.
+Nov 29 18:49:57 <host> kernel: amdgpu 0000:01:00.0: GECC is enabled
+Nov 29 18:50:06 <host> kernel: amdgpu 0000:02:00.0: MEM ECC is active.
+Nov 29 18:50:06 <host> kernel: amdgpu 0000:02:00.0: GECC is enabled
+Nov 29 20:24:59 <host> kernel: amdgpu 0000:01:00.0: MEM ECC is active.
+Nov 29 20:24:59 <host> kernel: amdgpu 0000:01:00.0: GECC is enabled
+Nov 29 20:25:08 <host> kernel: amdgpu 0000:02:00.0: MEM ECC is active.
+Nov 29 20:25:08 <host> kernel: amdgpu 0000:02:00.0: GECC is enabled
+Nov 29 21:03:58 <host> kernel: amdgpu 0000:01:00.0: MEM ECC is active.
+Nov 29 21:03:58 <host> kernel: amdgpu 0000:01:00.0: GECC is enabled
+Nov 29 21:04:07 <host> kernel: amdgpu 0000:02:00.0: MEM ECC is active.
+Nov 29 21:04:07 <host> kernel: amdgpu 0000:02:00.0: GECC is enabled

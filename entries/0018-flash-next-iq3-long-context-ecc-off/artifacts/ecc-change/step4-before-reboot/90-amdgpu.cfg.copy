@@ -1,0 +1,2 @@
+# 2026-11-30 owner-approved: GECC off, compute ring timeout 10 s
+GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT amdgpu.ras_enable=0 amdgpu.lockup_timeout=2000,10000,2000,2000"

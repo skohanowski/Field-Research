@@ -1,0 +1,1258 @@
+1796063555.654922 <host> kernel: Linux version 6.8.0-151-generic (buildd@lcy02-amd64-009) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 (Ubuntu 6.8.0-151.151-generic 6.8.12)
+1796063555.654940 <host> kernel: Command line: BOOT_IMAGE=/vmlinuz-6.8.0-151-generic root=UUID=<root-uuid> ro console=tty1 console=ttyS0 amdgpu.ras_enable=0 amdgpu.lockup_timeout=2000,10000,2000,2000 crashkernel=512M
+1796063555.654949 <host> kernel: KERNEL supported cpus:
+1796063555.654955 <host> kernel:   Intel GenuineIntel
+1796063555.654960 <host> kernel:   AMD AuthenticAMD
+1796063555.654965 <host> kernel:   Hygon HygonGenuine
+1796063555.654972 <host> kernel:   Centaur CentaurHauls
+1796063555.654978 <host> kernel:   zhaoxin   Shanghai  
+1796063555.654983 <host> kernel: BIOS-provided physical RAM map:
+1796063555.654988 <host> kernel: BIOS-e820: [mem 0x0000000000000000-0x000000000002ffff] usable
+1796063555.654994 <host> kernel: BIOS-e820: [mem 0x0000000000030000-0x000000000004ffff] reserved
+1796063555.654999 <host> kernel: BIOS-e820: [mem 0x0000000000050000-0x000000000009efff] usable
+1796063555.655004 <host> kernel: BIOS-e820: [mem 0x000000000009f000-0x000000000009ffff] reserved
+1796063555.655010 <host> kernel: BIOS-e820: [mem 0x0000000000100000-0x000000007b8ebfff] usable
+1796063555.655017 <host> kernel: BIOS-e820: [mem 0x000000007b8ec000-0x000000007bb6bfff] reserved
+1796063555.655023 <host> kernel: BIOS-e820: [mem 0x000000007bb6c000-0x000000007bb7dfff] ACPI data
+1796063555.655028 <host> kernel: BIOS-e820: [mem 0x000000007bb7e000-0x000000007bbfdfff] ACPI NVS
+1796063555.655033 <host> kernel: BIOS-e820: [mem 0x000000007bbfe000-0x000000007bf59fff] usable
+1796063555.655039 <host> kernel: BIOS-e820: [mem 0x000000007bf5a000-0x000000007bf5bfff] ACPI NVS
+1796063555.655044 <host> kernel: BIOS-e820: [mem 0x000000007bf5c000-0x000000007bffffff] usable
+1796063555.655049 <host> kernel: BIOS-e820: [mem 0x000000007c000000-0x000000007fffffff] reserved
+1796063555.655054 <host> kernel: BIOS-e820: [mem 0x00000000e0000000-0x00000000efffffff] reserved
+1796063555.655059 <host> kernel: BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff] reserved
+1796063555.655065 <host> kernel: BIOS-e820: [mem 0x0000000100000000-0x0000000c7fffffff] usable
+1796063555.655081 <host> kernel: BIOS-e820: [mem 0x000000fd00000000-0x000000ffffffffff] reserved
+1796063555.655088 <host> kernel: NX (Execute Disable) protection: active
+1796063555.655095 <host> kernel: APIC: Static calls initialized
+1796063555.655104 <host> kernel: e820: update [mem 0x79ead018-0x79eb3857] usable ==> usable
+1796063555.655112 <host> kernel: e820: update [mem 0x79ead018-0x79eb3857] usable ==> usable
+1796063555.655120 <host> kernel: e820: update [mem 0x79ea6018-0x79eac857] usable ==> usable
+1796063555.655127 <host> kernel: e820: update [mem 0x79ea6018-0x79eac857] usable ==> usable
+1796063555.655134 <host> kernel: e820: update [mem 0x79e7e018-0x79ea5457] usable ==> usable
+1796063555.655141 <host> kernel: e820: update [mem 0x79e7e018-0x79ea5457] usable ==> usable
+1796063555.655149 <host> kernel: extended physical RAM map:
+1796063555.655157 <host> kernel: reserve setup_data: [mem 0x0000000000000000-0x000000000002ffff] usable
+1796063555.655164 <host> kernel: reserve setup_data: [mem 0x0000000000030000-0x000000000004ffff] reserved
+1796063555.655171 <host> kernel: reserve setup_data: [mem 0x0000000000050000-0x000000000009efff] usable
+1796063555.655178 <host> kernel: reserve setup_data: [mem 0x000000000009f000-0x000000000009ffff] reserved
+1796063555.655189 <host> kernel: reserve setup_data: [mem 0x0000000000100000-0x0000000079e7e017] usable
+1796063555.655201 <host> kernel: reserve setup_data: [mem 0x0000000079e7e018-0x0000000079ea5457] usable
+1796063555.655213 <host> kernel: reserve setup_data: [mem 0x0000000079ea5458-0x0000000079ea6017] usable
+1796063555.655219 <host> kernel: reserve setup_data: [mem 0x0000000079ea6018-0x0000000079eac857] usable
+1796063555.655224 <host> kernel: reserve setup_data: [mem 0x0000000079eac858-0x0000000079ead017] usable
+1796063555.655229 <host> kernel: reserve setup_data: [mem 0x0000000079ead018-0x0000000079eb3857] usable
+1796063555.655234 <host> kernel: reserve setup_data: [mem 0x0000000079eb3858-0x000000007b8ebfff] usable
+1796063555.655239 <host> kernel: reserve setup_data: [mem 0x000000007b8ec000-0x000000007bb6bfff] reserved
+1796063555.655245 <host> kernel: reserve setup_data: [mem 0x000000007bb6c000-0x000000007bb7dfff] ACPI data
+1796063555.655250 <host> kernel: reserve setup_data: [mem 0x000000007bb7e000-0x000000007bbfdfff] ACPI NVS
+1796063555.655256 <host> kernel: reserve setup_data: [mem 0x000000007bbfe000-0x000000007bf59fff] usable
+1796063555.655262 <host> kernel: reserve setup_data: [mem 0x000000007bf5a000-0x000000007bf5bfff] ACPI NVS
+1796063555.655267 <host> kernel: reserve setup_data: [mem 0x000000007bf5c000-0x000000007bffffff] usable
+1796063555.655272 <host> kernel: reserve setup_data: [mem 0x000000007c000000-0x000000007fffffff] reserved
+1796063555.655277 <host> kernel: reserve setup_data: [mem 0x00000000e0000000-0x00000000efffffff] reserved
+1796063555.655282 <host> kernel: reserve setup_data: [mem 0x00000000feffc000-0x00000000feffffff] reserved
+1796063555.655288 <host> kernel: reserve setup_data: [mem 0x0000000100000000-0x0000000c7fffffff] usable
+1796063555.655293 <host> kernel: reserve setup_data: [mem 0x000000fd00000000-0x000000ffffffffff] reserved
+1796063555.655298 <host> kernel: efi: EFI v2.7 by Proxmox distribution of EDK II
+1796063555.655304 <host> kernel: efi: SMBIOS=0x7b9d4000 ACPI=0x7bb7d000 ACPI 2.0=0x7bb7d014 MEMATTR=0x7a651098 MOKvar=0x7b981000 INITRD=0x79eb9a18 RNG=0x7bb6f018 
+1796063555.655309 <host> kernel: random: crng init done
+1796063555.655314 <host> kernel: secureboot: Secure boot disabled
+1796063555.655321 <host> kernel: SMBIOS 2.8 present.
+1796063555.655328 <host> kernel: DMI: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 4.2025.05-2 11/13/2025
+1796063555.655338 <host> kernel: Hypervisor detected: KVM
+1796063555.655352 <host> kernel: kvm-clock: Using msrs 4b564d01 and 4b564d00
+1796063555.655360 <host> kernel: kvm-clock: using sched offset of 1894246285847875 cycles
+1796063555.655367 <host> kernel: clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+1796063555.655375 <host> kernel: tsc: Detected 3992.498 MHz processor
+1796063555.655382 <host> kernel: e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+1796063555.655389 <host> kernel: e820: remove [mem 0x000a0000-0x000fffff] usable
+1796063555.655399 <host> kernel: last_pfn = 0xc80000 max_arch_pfn = 0x400000000
+1796063555.655406 <host> kernel: MTRR map: 4 entries (2 fixed + 2 variable; max 18), built from 8 variable MTRRs
+1796063555.655413 <host> kernel: x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+1796063555.655420 <host> kernel: last_pfn = 0x7c000 max_arch_pfn = 0x400000000
+1796063555.655427 <host> kernel: Using GB pages for direct mapping
+1796063555.655434 <host> kernel: secureboot: Secure boot disabled
+1796063555.655441 <host> kernel: RAMDISK: [mem 0x6f7d9000-0x7502afff]
+1796063555.655450 <host> kernel: ACPI: Early table checksum verification disabled
+1796063555.655458 <host> kernel: ACPI: RSDP 0x000000007BB7D014 000024 (v02 BOCHS )
+1796063555.655465 <host> kernel: ACPI: XSDT 0x000000007BB7C0E8 00004C (v01 BOCHS  BXPC     00000001      01000013)
+1796063555.655472 <host> kernel: ACPI: FACP 0x000000007BB74000 0000F4 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+1796063555.655479 <host> kernel: ACPI: DSDT 0x000000007BB75000 006C62 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+1796063555.655486 <host> kernel: ACPI: FACS 0x000000007BBDB000 000040
+1796063555.655493 <host> kernel: ACPI: APIC 0x000000007BB73000 0000F0 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+1796063555.655500 <host> kernel: ACPI: SSDT 0x000000007BB72000 0000CA (v01 BOCHS  VMGENID  00000001 BXPC 00000001)
+1796063555.655507 <host> kernel: ACPI: MCFG 0x000000007BB71000 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+1796063555.655514 <host> kernel: ACPI: WAET 0x000000007BB70000 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+1796063555.655521 <host> kernel: ACPI: Reserving FACP table memory at [mem 0x7bb74000-0x7bb740f3]
+1796063555.655536 <host> kernel: ACPI: Reserving DSDT table memory at [mem 0x7bb75000-0x7bb7bc61]
+1796063555.655552 <host> kernel: ACPI: Reserving FACS table memory at [mem 0x7bbdb000-0x7bbdb03f]
+1796063555.655568 <host> kernel: ACPI: Reserving APIC table memory at [mem 0x7bb73000-0x7bb730ef]
+1796063555.655595 <host> kernel: ACPI: Reserving SSDT table memory at [mem 0x7bb72000-0x7bb720c9]
+1796063555.655613 <host> kernel: ACPI: Reserving MCFG table memory at [mem 0x7bb71000-0x7bb7103b]
+1796063555.655630 <host> kernel: ACPI: Reserving WAET table memory at [mem 0x7bb70000-0x7bb70027]
+1796063555.655645 <host> kernel: No NUMA configuration found
+1796063555.655662 <host> kernel: Faking a node at [mem 0x0000000000000000-0x0000000c7fffffff]
+1796063555.655678 <host> kernel: NODE_DATA(0) allocated [mem 0xc7ffd5000-0xc7fffffff]
+1796063555.655695 <host> kernel: crashkernel reserved: 0x000000004f000000 - 0x000000006f000000 (512 MB)
+1796063555.655712 <host> kernel: Zone ranges:
+1796063555.655733 <host> kernel:   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+1796063555.655749 <host> kernel:   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]
+1796063555.655770 <host> kernel:   Normal   [mem 0x0000000100000000-0x0000000c7fffffff]
+1796063555.655786 <host> kernel:   Device   empty
+1796063555.655802 <host> kernel: Movable zone start for each node
+1796063555.655818 <host> kernel: Early memory node ranges
+1796063555.655835 <host> kernel:   node   0: [mem 0x0000000000001000-0x000000000002ffff]
+1796063555.655851 <host> kernel:   node   0: [mem 0x0000000000050000-0x000000000009efff]
+1796063555.655867 <host> kernel:   node   0: [mem 0x0000000000100000-0x000000007b8ebfff]
+1796063555.655884 <host> kernel:   node   0: [mem 0x000000007bbfe000-0x000000007bf59fff]
+1796063555.655900 <host> kernel:   node   0: [mem 0x000000007bf5c000-0x000000007bffffff]
+1796063555.655916 <host> kernel:   node   0: [mem 0x0000000100000000-0x0000000c7fffffff]
+1796063555.655932 <host> kernel: Initmem setup node 0 [mem 0x0000000000001000-0x0000000c7fffffff]
+1796063555.655948 <host> kernel: On node 0, zone DMA: 1 pages in unavailable ranges
+1796063555.655967 <host> kernel: On node 0, zone DMA: 32 pages in unavailable ranges
+1796063555.655983 <host> kernel: On node 0, zone DMA: 97 pages in unavailable ranges
+1796063555.656000 <host> kernel: On node 0, zone DMA32: 786 pages in unavailable ranges
+1796063555.656016 <host> kernel: On node 0, zone DMA32: 2 pages in unavailable ranges
+1796063555.656033 <host> kernel: On node 0, zone Normal: 16384 pages in unavailable ranges
+1796063555.656050 <host> kernel: ACPI: PM-Timer IO Port: 0x608
+1796063555.656085 <host> kernel: ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+1796063555.656102 <host> kernel: IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+1796063555.656118 <host> kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+1796063555.656135 <host> kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+1796063555.656152 <host> kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+1796063555.656168 <host> kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+1796063555.656186 <host> kernel: ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+1796063555.656207 <host> kernel: ACPI: Using ACPI (MADT) for SMP configuration information
+1796063555.656223 <host> kernel: TSC deadline timer available
+1796063555.656239 <host> kernel: smpboot: Allowing 16 CPUs, 0 hotplug CPUs
+1796063555.656256 <host> kernel: kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+1796063555.656272 <host> kernel: kvm-guest: KVM setup pv remote TLB flush
+1796063555.656288 <host> kernel: kvm-guest: setup PV sched yield
+1796063555.656305 <host> kernel: PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+1796063555.656321 <host> kernel: PM: hibernation: Registered nosave memory: [mem 0x00030000-0x0004ffff]
+1796063555.656338 <host> kernel: PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+1796063555.656354 <host> kernel: PM: hibernation: Registered nosave memory: [mem 0x7b8ec000-0x7bbfdfff]
+1796063555.656374 <host> kernel: PM: hibernation: Registered nosave memory: [mem 0x7bf5a000-0x7bf5bfff]
+1796063555.656391 <host> kernel: PM: hibernation: Registered nosave memory: [mem 0x7c000000-0xffffffff]
+1796063555.656408 <host> kernel: [mem 0x80000000-0xdfffffff] available for PCI devices
+1796063555.656425 <host> kernel: Booting paravirtualized kernel on KVM
+1796063555.656441 <host> kernel: clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+1796063555.656460 <host> kernel: setup_percpu: NR_CPUS:8192 nr_cpumask_bits:16 nr_cpu_ids:16 nr_node_ids:1
+1796063555.656477 <host> kernel: percpu: Embedded 86 pages/cpu s229376 r8192 d114688 u524288
+1796063555.656493 <host> kernel: pcpu-alloc: s229376 r8192 d114688 u524288 alloc=1*2097152
+1796063555.656508 <host> kernel: pcpu-alloc: [0] 00 01 02 03 [0] 04 05 06 07 
+1796063555.656520 <host> kernel: pcpu-alloc: [0] 08 09 10 11 [0] 12 13 14 15 
+1796063555.656531 <host> kernel: kvm-guest: PV spinlocks enabled
+1796063555.656540 <host> kernel: PV qspinlock hash table entries: 256 (order: 0, 4096 bytes, linear)
+1796063555.656546 <host> kernel: Kernel command line: BOOT_IMAGE=/vmlinuz-6.8.0-151-generic root=UUID=<root-uuid> ro console=tty1 console=ttyS0 amdgpu.ras_enable=0 amdgpu.lockup_timeout=2000,10000,2000,2000 crashkernel=512M
+1796063555.656551 <host> kernel: Dentry cache hash table entries: 8388608 (order: 14, 67108864 bytes, linear)
+1796063555.656557 <host> kernel: Inode-cache hash table entries: 4194304 (order: 13, 33554432 bytes, linear)
+1796063555.656562 <host> kernel: Fallback order for Node 0: 0 
+1796063555.656568 <host> kernel: Built 1 zonelists, mobility grouping on.  Total pages: 12367128
+1796063555.656573 <host> kernel: Policy zone: Normal
+1796063555.656587 <host> kernel: mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+1796063555.656593 <host> kernel: software IO TLB: area num 16.
+1796063555.656598 <host> kernel: Memory: 48591448K/50262440K available (22528K kernel code, 4444K rwdata, 14472K rodata, 4948K init, 4756K bss, 1670732K reserved, 0K cma-reserved)
+1796063555.656604 <host> kernel: SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=16, Nodes=1
+1796063555.656611 <host> kernel: ftrace: allocating 57897 entries in 228 pages
+1796063555.656616 <host> kernel: ftrace: allocated 228 pages with 4 groups
+1796063555.656621 <host> kernel: Dynamic Preempt: voluntary
+1796063555.656627 <host> kernel: rcu: Preemptible hierarchical RCU implementation.
+1796063555.656632 <host> kernel: rcu:         RCU restricting CPUs from NR_CPUS=8192 to nr_cpu_ids=16.
+1796063555.656638 <host> kernel:         Trampoline variant of Tasks RCU enabled.
+1796063555.656643 <host> kernel:         Rude variant of Tasks RCU enabled.
+1796063555.656649 <host> kernel:         Tracing variant of Tasks RCU enabled.
+1796063555.656654 <host> kernel: rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+1796063555.656659 <host> kernel: rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=16
+1796063555.656665 <host> kernel: RCU Tasks: Setting shift to 4 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=16.
+1796063555.656670 <host> kernel: RCU Tasks Rude: Setting shift to 4 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=16.
+1796063555.656677 <host> kernel: RCU Tasks Trace: Setting shift to 4 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=16.
+1796063555.656683 <host> kernel: NR_IRQS: 524544, nr_irqs: 552, preallocated irqs: 16
+1796063555.656688 <host> kernel: rcu: srcu_init: Setting srcu_struct sizes based on contention.
+1796063555.656693 <host> kernel: Console: colour dummy device 80x25
+1796063555.656699 <host> kernel: printk: legacy console [tty1] enabled
+1796063555.656704 <host> kernel: printk: legacy console [ttyS0] enabled
+1796063555.656709 <host> kernel: ACPI: Core revision 20230628
+1796063555.656715 <host> kernel: APIC: Switch to symmetric I/O mode setup
+1796063555.656720 <host> kernel: x2apic enabled
+1796063555.656725 <host> kernel: APIC: Switched APIC routing to: physical x2apic
+1796063555.656731 <host> kernel: kvm-guest: APIC: send_IPI_mask() replaced with kvm_send_ipi_mask()
+1796063555.656736 <host> kernel: kvm-guest: APIC: send_IPI_mask_allbutself() replaced with kvm_send_ipi_mask_allbutself()
+1796063555.656743 <host> kernel: kvm-guest: setup PV IPIs
+1796063555.656750 <host> kernel: tsc: Marking TSC unstable due to TSCs unsynchronized
+1796063555.656755 <host> kernel: Calibrating delay loop (skipped) preset value.. 7984.99 BogoMIPS (lpj=3992498)
+1796063555.656760 <host> kernel: x86/cpu: User Mode Instruction Prevention (UMIP) activated
+1796063555.656766 <host> kernel: Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+1796063555.656771 <host> kernel: Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+1796063555.656776 <host> kernel: Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+1796063555.656782 <host> kernel: Spectre V2 : Mitigation: Retpolines
+1796063555.656787 <host> kernel: Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+1796063555.656792 <host> kernel: Spectre V2 : Enabling Speculation Barrier for firmware calls
+1796063555.656797 <host> kernel: active return thunk: retbleed_return_thunk
+1796063555.656803 <host> kernel: RETBleed: Mitigation: untrained return thunk
+1796063555.656808 <host> kernel: Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+1796063555.656813 <host> kernel: Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+1796063555.656820 <host> kernel: x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+1796063555.656825 <host> kernel: x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+1796063555.656830 <host> kernel: x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+1796063555.656835 <host> kernel: x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+1796063555.656841 <host> kernel: x86/fpu: Enabled xstate features 0x7, context size is 832 bytes, using 'compacted' format.
+1796063555.656846 <host> kernel: Freeing SMP alternatives memory: 48K
+1796063555.656851 <host> kernel: pid_max: default: 32768 minimum: 301
+1796063555.656856 <host> kernel: LSM: initializing lsm=lockdown,capability,landlock,yama,apparmor,integrity
+1796063555.656861 <host> kernel: landlock: Up and running.
+1796063555.656866 <host> kernel: Yama: becoming mindful.
+1796063555.656871 <host> kernel: AppArmor: AppArmor initialized
+1796063555.656877 <host> kernel: Mount-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+1796063555.656882 <host> kernel: Mountpoint-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+1796063555.656887 <host> kernel: smpboot: CPU0: AMD Ryzen Threadripper PRO 3945WX 12-Cores (family: 0x17, model: 0x31, stepping: 0x0)
+1796063555.656892 <host> kernel: Performance Events: Fam17h+ core perfctr, AMD PMU driver.
+1796063555.656899 <host> kernel: ... version:                0
+1796063555.656904 <host> kernel: ... bit width:              48
+1796063555.656910 <host> kernel: ... generic registers:      6
+1796063555.656915 <host> kernel: ... value mask:             0000ffffffffffff
+1796063555.656920 <host> kernel: ... max period:             00007fffffffffff
+1796063555.656925 <host> kernel: ... fixed-purpose events:   0
+1796063555.656931 <host> kernel: ... event mask:             000000000000003f
+1796063555.656936 <host> kernel: signal: max sigframe size: 1776
+1796063555.656942 <host> kernel: rcu: Hierarchical SRCU implementation.
+1796063555.656947 <host> kernel: rcu:         Max phase no-delay instances is 400.
+1796063555.656952 <host> kernel: smp: Bringing up secondary CPUs ...
+1796063555.656958 <host> kernel: smpboot: x86: Booting SMP configuration:
+1796063555.656963 <host> kernel: .... node  #0, CPUs:        #1  #2  #3  #4  #5  #6  #7  #8  #9 #10 #11 #12 #13 #14 #15
+1796063555.656970 <host> kernel: smp: Brought up 1 node, 16 CPUs
+1796063555.656976 <host> kernel: smpboot: Max logical packages: 1
+1796063555.656982 <host> kernel: smpboot: Total of 16 processors activated (127759.93 BogoMIPS)
+1796063555.656987 <host> kernel: devtmpfs: initialized
+1796063555.656992 <host> kernel: x86/mm: Memory block size: 128MB
+1796063555.656998 <host> kernel: ACPI: PM: Registering ACPI NVS region [mem 0x7bb7e000-0x7bbfdfff] (524288 bytes)
+1796063555.657003 <host> kernel: ACPI: PM: Registering ACPI NVS region [mem 0x7bf5a000-0x7bf5bfff] (8192 bytes)
+1796063555.657008 <host> kernel: clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+1796063555.657014 <host> kernel: futex hash table entries: 4096 (order: 6, 262144 bytes, linear)
+1796063555.657019 <host> kernel: pinctrl core: initialized pinctrl subsystem
+1796063555.657025 <host> kernel: PM: RTC time: 18:32:21, date: 2026-11-30
+1796063555.657031 <host> kernel: NET: Registered PF_NETLINK/PF_ROUTE protocol family
+1796063555.657037 <host> kernel: DMA: preallocated 4096 KiB GFP_KERNEL pool for atomic allocations
+1796063555.657042 <host> kernel: DMA: preallocated 4096 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+1796063555.657048 <host> kernel: DMA: preallocated 4096 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+1796063555.657053 <host> kernel: audit: initializing netlink subsys (disabled)
+1796063555.657059 <host> kernel: audit: type=2000 audit(1796063541.639:1): state=initialized audit_enabled=0 res=1
+1796063555.657064 <host> kernel: thermal_sys: Registered thermal governor 'fair_share'
+1796063555.657082 <host> kernel: thermal_sys: Registered thermal governor 'bang_bang'
+1796063555.657091 <host> kernel: thermal_sys: Registered thermal governor 'step_wise'
+1796063555.657096 <host> kernel: thermal_sys: Registered thermal governor 'user_space'
+1796063555.657102 <host> kernel: thermal_sys: Registered thermal governor 'power_allocator'
+1796063555.657107 <host> kernel: cpuidle: using governor ladder
+1796063555.657114 <host> kernel: cpuidle: using governor menu
+1796063555.657120 <host> kernel: efi: Freeing EFI boot services memory: 45036K
+1796063555.657125 <host> kernel: acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+1796063555.657131 <host> kernel: PCI: ECAM [mem 0xe0000000-0xefffffff] (base 0xe0000000) for domain 0000 [bus 00-ff]
+1796063555.657136 <host> kernel: PCI: Using configuration type 1 for base access
+1796063555.657142 <host> kernel: kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+1796063555.657147 <host> kernel: HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+1796063555.657152 <host> kernel: HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+1796063555.657158 <host> kernel: HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+1796063555.657163 <host> kernel: HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+1796063555.657169 <host> kernel: fbcon: Taking over console
+1796063555.657175 <host> kernel: ACPI: Added _OSI(Module Device)
+1796063555.657181 <host> kernel: ACPI: Added _OSI(Processor Device)
+1796063555.657186 <host> kernel: ACPI: Added _OSI(Processor Aggregator Device)
+1796063555.657192 <host> kernel: ACPI: 2 ACPI AML tables successfully acquired and loaded
+1796063555.657197 <host> kernel: ACPI: _OSC evaluation for CPUs failed, trying _PDC
+1796063555.657202 <host> kernel: ACPI: Interpreter enabled
+1796063555.657208 <host> kernel: ACPI: PM: (supports S0 S5)
+1796063555.657213 <host> kernel: ACPI: Using IOAPIC for interrupt routing
+1796063555.657219 <host> kernel: PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+1796063555.657225 <host> kernel: PCI: Ignoring E820 reservations for host bridge windows
+1796063555.657231 <host> kernel: ACPI: Enabled 3 GPEs in block 00 to 3F
+1796063555.657236 <host> kernel: ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+1796063555.657370 <host> kernel: acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI EDR HPX-Type3]
+1796063555.657445 <host> kernel: acpi PNP0A08:00: _OSC: platform does not support [PCIeHotplug LTR DPC]
+1796063555.657515 <host> kernel: acpi PNP0A08:00: _OSC: OS now controls [SHPCHotplug PME AER PCIeCapability]
+1796063555.657523 <host> kernel: PCI host bridge to bus 0000:00
+1796063555.657602 <host> kernel: pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+1796063555.657682 <host> kernel: pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+1796063555.657739 <host> kernel: pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+1796063555.657814 <host> kernel: pci_bus 0000:00: root bus resource [mem 0x80000000-0xdfffffff window]
+1796063555.657892 <host> kernel: pci_bus 0000:00: root bus resource [mem 0xf0000000-0xfebfffff window]
+1796063555.657955 <host> kernel: pci_bus 0000:00: root bus resource [mem 0x380000000000-0x384fffffffff window]
+1796063555.658009 <host> kernel: pci_bus 0000:00: root bus resource [bus 00-ff]
+1796063555.658111 <host> kernel: pci 0000:00:00.0: [8086:29c0] type 00 class 0x060000 conventional PCI endpoint
+1796063555.658195 <host> kernel: pci 0000:00:1a.0: [8086:2937] type 00 class 0x0c0300 conventional PCI endpoint
+1796063555.658270 <host> kernel: pci 0000:00:1a.0: BAR 4 [io  0x8100-0x811f]
+1796063555.658349 <host> kernel: pci 0000:00:1a.1: [8086:2938] type 00 class 0x0c0300 conventional PCI endpoint
+1796063555.658424 <host> kernel: pci 0000:00:1a.1: BAR 4 [io  0x80e0-0x80ff]
+1796063555.658539 <host> kernel: pci 0000:00:1a.2: [8086:2939] type 00 class 0x0c0300 conventional PCI endpoint
+1796063555.658645 <host> kernel: pci 0000:00:1a.2: BAR 4 [io  0x80c0-0x80df]
+1796063555.658741 <host> kernel: pci 0000:00:1a.7: [8086:293c] type 00 class 0x0c0320 conventional PCI endpoint
+1796063555.658913 <host> kernel: pci 0000:00:1a.7: BAR 0 [mem 0x8124a000-0x8124afff]
+1796063555.659112 <host> kernel: pci 0000:00:1b.0: [8086:293e] type 00 class 0x040300 conventional PCI endpoint
+1796063555.659288 <host> kernel: pci 0000:00:1b.0: BAR 0 [mem 0x81240000-0x81243fff]
+1796063555.659468 <host> kernel: pci 0000:00:1c.0: [1b36:000c] type 01 class 0x060400 PCIe Root Port
+1796063555.659642 <host> kernel: pci 0000:00:1c.0: BAR 0 [mem 0x81249000-0x81249fff]
+1796063555.659742 <host> kernel: pci 0000:00:1c.0: PCI bridge to [bus 01]
+1796063555.659816 <host> kernel: pci 0000:00:1c.0:   bridge window [mem 0x81000000-0x811fffff]
+1796063555.659888 <host> kernel: pci 0000:00:1c.0:   bridge window [mem 0x380000000000-0x3808001fffff 64bit pref]
+1796063555.659968 <host> kernel: pci 0000:00:1c.0: enabling Extended Tags
+1796063555.660083 <host> kernel: pci 0000:00:1c.1: [1b36:000c] type 01 class 0x060400 PCIe Root Port
+1796063555.660182 <host> kernel: pci 0000:00:1c.1: BAR 0 [mem 0x81248000-0x81248fff]
+1796063555.660339 <host> kernel: pci 0000:00:1c.1: PCI bridge to [bus 02]
+1796063555.660492 <host> kernel: pci 0000:00:1c.1:   bridge window [mem 0x80e00000-0x80ffffff]
+1796063555.660594 <host> kernel: pci 0000:00:1c.1:   bridge window [mem 0x381000000000-0x3818001fffff 64bit pref]
+1796063555.660678 <host> kernel: pci 0000:00:1c.1: enabling Extended Tags
+1796063555.660762 <host> kernel: pci 0000:00:1c.2: [1b36:000c] type 01 class 0x060400 PCIe Root Port
+1796063555.660869 <host> kernel: pci 0000:00:1c.2: BAR 0 [mem 0x81247000-0x81247fff]
+1796063555.660959 <host> kernel: pci 0000:00:1c.2: PCI bridge to [bus 03]
+1796063555.661033 <host> kernel: pci 0000:00:1c.2:   bridge window [mem 0x80c00000-0x80dfffff]
+1796063555.661140 <host> kernel: pci 0000:00:1c.2:   bridge window [mem 0x382000000000-0x3827ffffffff 64bit pref]
+1796063555.661223 <host> kernel: pci 0000:00:1c.2: enabling Extended Tags
+1796063555.661329 <host> kernel: pci 0000:00:1c.3: [1b36:000c] type 01 class 0x060400 PCIe Root Port
+1796063555.661413 <host> kernel: pci 0000:00:1c.3: BAR 0 [mem 0x81246000-0x81246fff]
+1796063555.661489 <host> kernel: pci 0000:00:1c.3: PCI bridge to [bus 04]
+1796063555.661560 <host> kernel: pci 0000:00:1c.3:   bridge window [mem 0x80a00000-0x80bfffff]
+1796063555.661648 <host> kernel: pci 0000:00:1c.3:   bridge window [mem 0x382800000000-0x382fffffffff 64bit pref]
+1796063555.661722 <host> kernel: pci 0000:00:1c.3: enabling Extended Tags
+1796063555.661821 <host> kernel: pci 0000:00:1d.0: [8086:2934] type 00 class 0x0c0300 conventional PCI endpoint
+1796063555.661900 <host> kernel: pci 0000:00:1d.0: BAR 4 [io  0x80a0-0x80bf]
+1796063555.661976 <host> kernel: pci 0000:00:1d.1: [8086:2935] type 00 class 0x0c0300 conventional PCI endpoint
+1796063555.662056 <host> kernel: pci 0000:00:1d.1: BAR 4 [io  0x8080-0x809f]
+1796063555.662239 <host> kernel: pci 0000:00:1d.2: [8086:2936] type 00 class 0x0c0300 conventional PCI endpoint
+1796063555.662325 <host> kernel: pci 0000:00:1d.2: BAR 4 [io  0x8060-0x807f]
+1796063555.662406 <host> kernel: pci 0000:00:1d.7: [8086:293a] type 00 class 0x0c0320 conventional PCI endpoint
+1796063555.662482 <host> kernel: pci 0000:00:1d.7: BAR 0 [mem 0x81245000-0x81245fff]
+1796063555.662558 <host> kernel: pci 0000:00:1e.0: [8086:244e] type 01 class 0x060401 conventional PCI bridge
+1796063555.662651 <host> kernel: pci 0000:00:1e.0: PCI bridge to [bus 05-09] (subtractive decode)
+1796063555.662723 <host> kernel: pci 0000:00:1e.0:   bridge window [io  0x6000-0x7fff]
+1796063555.662793 <host> kernel: pci 0000:00:1e.0:   bridge window [mem 0x80000000-0x808fffff]
+1796063555.662864 <host> kernel: pci 0000:00:1e.0:   bridge window [mem 0x383000000000-0x384fffffffff 64bit pref]
+1796063555.662942 <host> kernel: pci 0000:00:1f.0: [8086:2918] type 00 class 0x060100 conventional PCI endpoint
+1796063555.663014 <host> kernel: pci 0000:00:1f.0: quirk: [io  0x0600-0x067f] claimed by ICH6 ACPI/GPIO/TCO
+1796063555.663121 <host> kernel: pci 0000:00:1f.2: [8086:2922] type 00 class 0x010601 conventional PCI endpoint
+1796063555.663226 <host> kernel: pci 0000:00:1f.2: BAR 4 [io  0x8040-0x805f]
+1796063555.663306 <host> kernel: pci 0000:00:1f.2: BAR 5 [mem 0x81244000-0x81244fff]
+1796063555.663382 <host> kernel: pci 0000:00:1f.3: [8086:2930] type 00 class 0x0c0500 conventional PCI endpoint
+1796063555.663452 <host> kernel: pci 0000:00:1f.3: BAR 4 [io  0x8000-0x803f]
+1796063555.663460 <host> kernel: acpiphp: Slot [0] registered
+1796063555.663536 <host> kernel: pci 0000:01:00.0: [1002:73a1] type 00 class 0x038000 PCIe Endpoint
+1796063555.663627 <host> kernel: pci 0000:01:00.0: BAR 0 [mem 0x380000000000-0x3807ffffffff 64bit pref]
+1796063555.663701 <host> kernel: pci 0000:01:00.0: BAR 2 [mem 0x380800000000-0x3808001fffff 64bit pref]
+1796063555.663818 <host> kernel: pci 0000:01:00.0: BAR 5 [mem 0x81000000-0x8107ffff]
+1796063555.663899 <host> kernel: pci 0000:01:00.0: ROM [mem 0xfffe0000-0xffffffff pref]
+1796063555.663975 <host> kernel: pci 0000:00:1c.0: PCI bridge to [bus 01]
+1796063555.663985 <host> kernel: acpiphp: Slot [0-2] registered
+1796063555.664111 <host> kernel: pci 0000:02:00.0: [1002:73a1] type 00 class 0x038000 PCIe Endpoint
+1796063555.664219 <host> kernel: pci 0000:02:00.0: BAR 0 [mem 0x381000000000-0x3817ffffffff 64bit pref]
+1796063555.664303 <host> kernel: pci 0000:02:00.0: BAR 2 [mem 0x381800000000-0x3818001fffff 64bit pref]
+1796063555.664380 <host> kernel: pci 0000:02:00.0: BAR 5 [mem 0x80e00000-0x80e7ffff]
+1796063555.664453 <host> kernel: pci 0000:02:00.0: ROM [mem 0xfffe0000-0xffffffff pref]
+1796063555.664528 <host> kernel: pci 0000:00:1c.1: PCI bridge to [bus 02]
+1796063555.664536 <host> kernel: acpiphp: Slot [0-3] registered
+1796063555.664623 <host> kernel: pci 0000:00:1c.2: PCI bridge to [bus 03]
+1796063555.664635 <host> kernel: acpiphp: Slot [0-4] registered
+1796063555.664712 <host> kernel: pci 0000:00:1c.3: PCI bridge to [bus 04]
+1796063555.664797 <host> kernel: pci_bus 0000:05: extended config space not accessible
+1796063555.664809 <host> kernel: acpiphp: Slot [0-5] registered
+1796063555.664815 <host> kernel: acpiphp: Slot [5] registered
+1796063555.664820 <host> kernel: acpiphp: Slot [6] registered
+1796063555.664826 <host> kernel: acpiphp: Slot [7] registered
+1796063555.664831 <host> kernel: acpiphp: Slot [8] registered
+1796063555.664837 <host> kernel: acpiphp: Slot [9] registered
+1796063555.664842 <host> kernel: acpiphp: Slot [10] registered
+1796063555.664848 <host> kernel: acpiphp: Slot [11] registered
+1796063555.664853 <host> kernel: acpiphp: Slot [12] registered
+1796063555.664859 <host> kernel: acpiphp: Slot [13] registered
+1796063555.664867 <host> kernel: acpiphp: Slot [14] registered
+1796063555.664872 <host> kernel: acpiphp: Slot [15] registered
+1796063555.664878 <host> kernel: acpiphp: Slot [16] registered
+1796063555.664883 <host> kernel: acpiphp: Slot [17] registered
+1796063555.664890 <host> kernel: acpiphp: Slot [18] registered
+1796063555.664895 <host> kernel: acpiphp: Slot [19] registered
+1796063555.664901 <host> kernel: acpiphp: Slot [20] registered
+1796063555.664906 <host> kernel: acpiphp: Slot [21] registered
+1796063555.664912 <host> kernel: acpiphp: Slot [22] registered
+1796063555.664917 <host> kernel: acpiphp: Slot [23] registered
+1796063555.664923 <host> kernel: acpiphp: Slot [24] registered
+1796063555.664928 <host> kernel: acpiphp: Slot [25] registered
+1796063555.664933 <host> kernel: acpiphp: Slot [26] registered
+1796063555.664939 <host> kernel: acpiphp: Slot [27] registered
+1796063555.664944 <host> kernel: acpiphp: Slot [28] registered
+1796063555.664950 <host> kernel: acpiphp: Slot [29] registered
+1796063555.664955 <host> kernel: acpiphp: Slot [30] registered
+1796063555.664964 <host> kernel: acpiphp: Slot [31] registered
+1796063555.665052 <host> kernel: pci 0000:05:01.0: [1b36:0001] type 01 class 0x060400 conventional PCI bridge
+1796063555.665177 <host> kernel: pci 0000:05:01.0: BAR 0 [mem 0x80800000-0x808000ff 64bit]
+1796063555.665258 <host> kernel: pci 0000:05:01.0: PCI bridge to [bus 06]
+1796063555.665338 <host> kernel: pci 0000:05:01.0:   bridge window [io  0x7000-0x7fff]
+1796063555.665414 <host> kernel: pci 0000:05:01.0:   bridge window [mem 0x80600000-0x807fffff]
+1796063555.665487 <host> kernel: pci 0000:05:01.0:   bridge window [mem 0x384800000000-0x384fffffffff 64bit pref]
+1796063555.665565 <host> kernel: pci 0000:05:02.0: [1b36:0001] type 01 class 0x060400 conventional PCI bridge
+1796063555.665667 <host> kernel: pci 0000:05:02.0: BAR 0 [mem 0x80801000-0x808010ff 64bit]
+1796063555.665746 <host> kernel: pci 0000:05:02.0: PCI bridge to [bus 07]
+1796063555.665832 <host> kernel: pci 0000:05:02.0:   bridge window [mem 0x80400000-0x805fffff]
+1796063555.665906 <host> kernel: pci 0000:05:02.0:   bridge window [mem 0x384000000000-0x3847ffffffff 64bit pref]
+1796063555.665982 <host> kernel: pci 0000:05:03.0: [1b36:0001] type 01 class 0x060400 conventional PCI bridge
+1796063555.666061 <host> kernel: pci 0000:05:03.0: BAR 0 [mem 0x80802000-0x808020ff 64bit]
+1796063555.666201 <host> kernel: pci 0000:05:03.0: PCI bridge to [bus 08]
+1796063555.666313 <host> kernel: pci 0000:05:03.0:   bridge window [mem 0x80200000-0x803fffff]
+1796063555.666412 <host> kernel: pci 0000:05:03.0:   bridge window [mem 0x383800000000-0x383fffffffff 64bit pref]
+1796063555.666505 <host> kernel: pci 0000:05:04.0: [1b36:0001] type 01 class 0x060400 conventional PCI bridge
+1796063555.666599 <host> kernel: pci 0000:05:04.0: BAR 0 [mem 0x80803000-0x808030ff 64bit]
+1796063555.666678 <host> kernel: pci 0000:05:04.0: PCI bridge to [bus 09]
+1796063555.666754 <host> kernel: pci 0000:05:04.0:   bridge window [io  0x6000-0x6fff]
+1796063555.666843 <host> kernel: pci 0000:05:04.0:   bridge window [mem 0x80000000-0x801fffff]
+1796063555.666918 <host> kernel: pci 0000:05:04.0:   bridge window [mem 0x383000000000-0x3837ffffffff 64bit pref]
+1796063555.666991 <host> kernel: pci 0000:00:1e.0: PCI bridge to [bus 05-09] (subtractive decode)
+1796063555.667063 <host> kernel: pci 0000:00:1e.0:   bridge window [io  0x0000-0x0cf7 window] (subtractive decode)
+1796063555.667263 <host> kernel: pci 0000:00:1e.0:   bridge window [io  0x0d00-0xffff window] (subtractive decode)
+1796063555.667339 <host> kernel: pci 0000:00:1e.0:   bridge window [mem 0x000a0000-0x000bffff window] (subtractive decode)
+1796063555.667424 <host> kernel: pci 0000:00:1e.0:   bridge window [mem 0x80000000-0xdfffffff window] (subtractive decode)
+1796063555.667507 <host> kernel: pci 0000:00:1e.0:   bridge window [mem 0xf0000000-0xfebfffff window] (subtractive decode)
+1796063555.667592 <host> kernel: pci 0000:00:1e.0:   bridge window [mem 0x380000000000-0x384fffffffff window] (subtractive decode)
+1796063555.667662 <host> kernel: pci_bus 0000:06: extended config space not accessible
+1796063555.667671 <host> kernel: acpiphp: Slot [8-2] registered
+1796063555.667677 <host> kernel: acpiphp: Slot [18-2] registered
+1796063555.667683 <host> kernel: acpiphp: Slot [0-6] registered
+1796063555.667688 <host> kernel: acpiphp: Slot [1] registered
+1796063555.667694 <host> kernel: acpiphp: Slot [2] registered
+1796063555.667700 <host> kernel: acpiphp: Slot [3] registered
+1796063555.667706 <host> kernel: acpiphp: Slot [4] registered
+1796063555.667711 <host> kernel: acpiphp: Slot [5-2] registered
+1796063555.667717 <host> kernel: acpiphp: Slot [6-2] registered
+1796063555.667725 <host> kernel: acpiphp: Slot [7-2] registered
+1796063555.667731 <host> kernel: acpiphp: Slot [9-2] registered
+1796063555.667736 <host> kernel: acpiphp: Slot [10-2] registered
+1796063555.667742 <host> kernel: acpiphp: Slot [11-2] registered
+1796063555.667748 <host> kernel: acpiphp: Slot [12-2] registered
+1796063555.667755 <host> kernel: acpiphp: Slot [13-2] registered
+1796063555.667768 <host> kernel: acpiphp: Slot [14-2] registered
+1796063555.667780 <host> kernel: acpiphp: Slot [15-2] registered
+1796063555.667785 <host> kernel: acpiphp: Slot [16-2] registered
+1796063555.667791 <host> kernel: acpiphp: Slot [17-2] registered
+1796063555.667796 <host> kernel: acpiphp: Slot [19-2] registered
+1796063555.667802 <host> kernel: acpiphp: Slot [20-2] registered
+1796063555.667810 <host> kernel: acpiphp: Slot [21-2] registered
+1796063555.667815 <host> kernel: acpiphp: Slot [22-2] registered
+1796063555.667821 <host> kernel: acpiphp: Slot [23-2] registered
+1796063555.667827 <host> kernel: acpiphp: Slot [24-2] registered
+1796063555.667832 <host> kernel: acpiphp: Slot [25-2] registered
+1796063555.667837 <host> kernel: acpiphp: Slot [26-2] registered
+1796063555.667843 <host> kernel: acpiphp: Slot [27-2] registered
+1796063555.667849 <host> kernel: acpiphp: Slot [28-2] registered
+1796063555.667854 <host> kernel: acpiphp: Slot [29-2] registered
+1796063555.667860 <host> kernel: acpiphp: Slot [30-2] registered
+1796063555.667865 <host> kernel: acpiphp: Slot [31-2] registered
+1796063555.667957 <host> kernel: pci 0000:06:08.0: [1af4:1003] type 00 class 0x078000 conventional PCI endpoint
+1796063555.668038 <host> kernel: pci 0000:06:08.0: BAR 0 [io  0x7040-0x707f]
+1796063555.668185 <host> kernel: pci 0000:06:08.0: BAR 1 [mem 0x80601000-0x80601fff]
+1796063555.668299 <host> kernel: pci 0000:06:08.0: BAR 4 [mem 0x384800004000-0x384800007fff 64bit pref]
+1796063555.668383 <host> kernel: pci 0000:06:12.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+1796063555.668468 <host> kernel: pci 0000:06:12.0: BAR 0 [io  0x7000-0x703f]
+1796063555.668551 <host> kernel: pci 0000:06:12.0: BAR 1 [mem 0x80600000-0x80600fff]
+1796063555.668645 <host> kernel: pci 0000:06:12.0: BAR 4 [mem 0x384800000000-0x384800003fff 64bit pref]
+1796063555.668723 <host> kernel: pci 0000:06:12.0: ROM [mem 0xfffc0000-0xffffffff pref]
+1796063555.668832 <host> kernel: pci 0000:05:01.0: PCI bridge to [bus 06]
+1796063555.668916 <host> kernel: pci_bus 0000:07: extended config space not accessible
+1796063555.668927 <host> kernel: acpiphp: Slot [0-7] registered
+1796063555.668933 <host> kernel: acpiphp: Slot [1-2] registered
+1796063555.668939 <host> kernel: acpiphp: Slot [2-2] registered
+1796063555.668944 <host> kernel: acpiphp: Slot [3-2] registered
+1796063555.668950 <host> kernel: acpiphp: Slot [4-2] registered
+1796063555.668956 <host> kernel: acpiphp: Slot [5-3] registered
+1796063555.668961 <host> kernel: acpiphp: Slot [6-3] registered
+1796063555.668967 <host> kernel: acpiphp: Slot [7-3] registered
+1796063555.668972 <host> kernel: acpiphp: Slot [8-3] registered
+1796063555.668978 <host> kernel: acpiphp: Slot [9-3] registered
+1796063555.668983 <host> kernel: acpiphp: Slot [10-3] registered
+1796063555.668989 <host> kernel: acpiphp: Slot [11-3] registered
+1796063555.668995 <host> kernel: acpiphp: Slot [12-3] registered
+1796063555.669001 <host> kernel: acpiphp: Slot [13-3] registered
+1796063555.669006 <host> kernel: acpiphp: Slot [14-3] registered
+1796063555.669012 <host> kernel: acpiphp: Slot [15-3] registered
+1796063555.669017 <host> kernel: acpiphp: Slot [16-3] registered
+1796063555.669023 <host> kernel: acpiphp: Slot [17-3] registered
+1796063555.669028 <host> kernel: acpiphp: Slot [18-3] registered
+1796063555.669034 <host> kernel: acpiphp: Slot [19-3] registered
+1796063555.669039 <host> kernel: acpiphp: Slot [20-3] registered
+1796063555.669045 <host> kernel: acpiphp: Slot [21-3] registered
+1796063555.669050 <host> kernel: acpiphp: Slot [22-3] registered
+1796063555.669057 <host> kernel: acpiphp: Slot [23-3] registered
+1796063555.669064 <host> kernel: acpiphp: Slot [24-3] registered
+1796063555.669086 <host> kernel: acpiphp: Slot [25-3] registered
+1796063555.669094 <host> kernel: acpiphp: Slot [26-3] registered
+1796063555.669101 <host> kernel: acpiphp: Slot [27-3] registered
+1796063555.669109 <host> kernel: acpiphp: Slot [28-3] registered
+1796063555.669116 <host> kernel: acpiphp: Slot [29-3] registered
+1796063555.669124 <host> kernel: acpiphp: Slot [30-3] registered
+1796063555.669132 <host> kernel: acpiphp: Slot [31-3] registered
+1796063555.669229 <host> kernel: pci 0000:05:02.0: PCI bridge to [bus 07]
+1796063555.669355 <host> kernel: pci_bus 0000:08: extended config space not accessible
+1796063555.669369 <host> kernel: acpiphp: Slot [0-8] registered
+1796063555.669378 <host> kernel: acpiphp: Slot [1-3] registered
+1796063555.669389 <host> kernel: acpiphp: Slot [2-3] registered
+1796063555.669396 <host> kernel: acpiphp: Slot [3-3] registered
+1796063555.669403 <host> kernel: acpiphp: Slot [4-3] registered
+1796063555.669410 <host> kernel: acpiphp: Slot [5-4] registered
+1796063555.669415 <host> kernel: acpiphp: Slot [6-4] registered
+1796063555.669421 <host> kernel: acpiphp: Slot [7-4] registered
+1796063555.669428 <host> kernel: acpiphp: Slot [8-4] registered
+1796063555.669436 <host> kernel: acpiphp: Slot [9-4] registered
+1796063555.669444 <host> kernel: acpiphp: Slot [10-4] registered
+1796063555.669452 <host> kernel: acpiphp: Slot [11-4] registered
+1796063555.669461 <host> kernel: acpiphp: Slot [12-4] registered
+1796063555.669469 <host> kernel: acpiphp: Slot [13-4] registered
+1796063555.669477 <host> kernel: acpiphp: Slot [14-4] registered
+1796063555.669487 <host> kernel: acpiphp: Slot [15-4] registered
+1796063555.669494 <host> kernel: acpiphp: Slot [16-4] registered
+1796063555.669501 <host> kernel: acpiphp: Slot [17-4] registered
+1796063555.669508 <host> kernel: acpiphp: Slot [18-4] registered
+1796063555.669515 <host> kernel: acpiphp: Slot [19-4] registered
+1796063555.669522 <host> kernel: acpiphp: Slot [20-4] registered
+1796063555.669529 <host> kernel: acpiphp: Slot [21-4] registered
+1796063555.669537 <host> kernel: acpiphp: Slot [22-4] registered
+1796063555.669544 <host> kernel: acpiphp: Slot [23-4] registered
+1796063555.669551 <host> kernel: acpiphp: Slot [24-4] registered
+1796063555.669558 <host> kernel: acpiphp: Slot [25-4] registered
+1796063555.669565 <host> kernel: acpiphp: Slot [26-4] registered
+1796063555.669573 <host> kernel: acpiphp: Slot [27-4] registered
+1796063555.669589 <host> kernel: acpiphp: Slot [28-4] registered
+1796063555.669596 <host> kernel: acpiphp: Slot [29-4] registered
+1796063555.669603 <host> kernel: acpiphp: Slot [30-4] registered
+1796063555.669610 <host> kernel: acpiphp: Slot [31-4] registered
+1796063555.669711 <host> kernel: pci 0000:05:03.0: PCI bridge to [bus 08]
+1796063555.669795 <host> kernel: pci_bus 0000:09: extended config space not accessible
+1796063555.669805 <host> kernel: acpiphp: Slot [1-4] registered
+1796063555.669812 <host> kernel: acpiphp: Slot [0-9] registered
+1796063555.669820 <host> kernel: acpiphp: Slot [2-4] registered
+1796063555.669827 <host> kernel: acpiphp: Slot [3-4] registered
+1796063555.669834 <host> kernel: acpiphp: Slot [4-4] registered
+1796063555.669842 <host> kernel: acpiphp: Slot [5-5] registered
+1796063555.669849 <host> kernel: acpiphp: Slot [6-5] registered
+1796063555.669856 <host> kernel: acpiphp: Slot [7-5] registered
+1796063555.669863 <host> kernel: acpiphp: Slot [8-5] registered
+1796063555.669870 <host> kernel: acpiphp: Slot [9-5] registered
+1796063555.669877 <host> kernel: acpiphp: Slot [10-5] registered
+1796063555.669884 <host> kernel: acpiphp: Slot [11-5] registered
+1796063555.669891 <host> kernel: acpiphp: Slot [12-5] registered
+1796063555.669898 <host> kernel: acpiphp: Slot [13-5] registered
+1796063555.669904 <host> kernel: acpiphp: Slot [14-5] registered
+1796063555.669912 <host> kernel: acpiphp: Slot [15-5] registered
+1796063555.669919 <host> kernel: acpiphp: Slot [16-5] registered
+1796063555.669927 <host> kernel: acpiphp: Slot [17-5] registered
+1796063555.669934 <host> kernel: acpiphp: Slot [18-5] registered
+1796063555.669941 <host> kernel: acpiphp: Slot [19-5] registered
+1796063555.669948 <host> kernel: acpiphp: Slot [20-5] registered
+1796063555.669955 <host> kernel: acpiphp: Slot [21-5] registered
+1796063555.669962 <host> kernel: acpiphp: Slot [22-5] registered
+1796063555.669969 <host> kernel: acpiphp: Slot [23-5] registered
+1796063555.669976 <host> kernel: acpiphp: Slot [24-5] registered
+1796063555.669983 <host> kernel: acpiphp: Slot [25-5] registered
+1796063555.669990 <host> kernel: acpiphp: Slot [26-5] registered
+1796063555.669997 <host> kernel: acpiphp: Slot [27-5] registered
+1796063555.670004 <host> kernel: acpiphp: Slot [28-5] registered
+1796063555.670011 <host> kernel: acpiphp: Slot [29-5] registered
+1796063555.670019 <host> kernel: acpiphp: Slot [30-5] registered
+1796063555.670026 <host> kernel: acpiphp: Slot [31-5] registered
+1796063555.670136 <host> kernel: pci 0000:09:01.0: [1af4:1004] type 00 class 0x010000 conventional PCI endpoint
+1796063555.670230 <host> kernel: pci 0000:09:01.0: BAR 0 [io  0x6000-0x603f]
+1796063555.670323 <host> kernel: pci 0000:09:01.0: BAR 1 [mem 0x80000000-0x80000fff]
+1796063555.670414 <host> kernel: pci 0000:09:01.0: BAR 4 [mem 0x383000000000-0x383000003fff 64bit pref]
+1796063555.670503 <host> kernel: pci 0000:05:04.0: PCI bridge to [bus 09]
+1796063555.670512 <host> kernel: ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+1796063555.670520 <host> kernel: ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+1796063555.670527 <host> kernel: ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+1796063555.670534 <host> kernel: ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+1796063555.670543 <host> kernel: ACPI: PCI: Interrupt link LNKE configured for IRQ 10
+1796063555.670551 <host> kernel: ACPI: PCI: Interrupt link LNKF configured for IRQ 10
+1796063555.670558 <host> kernel: ACPI: PCI: Interrupt link LNKG configured for IRQ 11
+1796063555.670565 <host> kernel: ACPI: PCI: Interrupt link LNKH configured for IRQ 11
+1796063555.670572 <host> kernel: ACPI: PCI: Interrupt link GSIA configured for IRQ 16
+1796063555.670590 <host> kernel: ACPI: PCI: Interrupt link GSIB configured for IRQ 17
+1796063555.670598 <host> kernel: ACPI: PCI: Interrupt link GSIC configured for IRQ 18
+1796063555.670604 <host> kernel: ACPI: PCI: Interrupt link GSID configured for IRQ 19
+1796063555.670610 <host> kernel: ACPI: PCI: Interrupt link GSIE configured for IRQ 20
+1796063555.670615 <host> kernel: ACPI: PCI: Interrupt link GSIF configured for IRQ 21
+1796063555.670621 <host> kernel: ACPI: PCI: Interrupt link GSIG configured for IRQ 22
+1796063555.670628 <host> kernel: ACPI: PCI: Interrupt link GSIH configured for IRQ 23
+1796063555.670634 <host> kernel: iommu: Default domain type: Translated
+1796063555.670639 <host> kernel: iommu: DMA domain TLB invalidation policy: lazy mode
+1796063555.670645 <host> kernel: SCSI subsystem initialized
+1796063555.670651 <host> kernel: libata version 3.00 loaded.
+1796063555.670657 <host> kernel: ACPI: bus type USB registered
+1796063555.670662 <host> kernel: usbcore: registered new interface driver usbfs
+1796063555.670668 <host> kernel: usbcore: registered new interface driver hub
+1796063555.670674 <host> kernel: usbcore: registered new device driver usb
+1796063555.670679 <host> kernel: pps_core: LinuxPPS API ver. 1 registered
+1796063555.670685 <host> kernel: pps_core: Software ver. 5.3.6 - Copyright 2005-2007 <mask> <<mask>>
+1796063555.670691 <host> kernel: PTP clock support registered
+1796063555.670697 <host> kernel: EDAC MC: Ver: 3.0.0
+1796063555.670703 <host> kernel: efivars: Registered efivars operations
+1796063555.670709 <host> kernel: NetLabel: Initializing
+1796063555.670715 <host> kernel: NetLabel:  domain hash size = 128
+1796063555.670720 <host> kernel: NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+1796063555.670726 <host> kernel: NetLabel:  unlabeled traffic allowed by default
+1796063555.670731 <host> kernel: mctp: management component transport protocol core
+1796063555.670737 <host> kernel: NET: Registered PF_MCTP protocol family
+1796063555.670744 <host> kernel: PCI: Using ACPI for IRQ routing
+1796063555.670755 <host> kernel: PCI: pci_cache_line_size set to 64 bytes
+1796063555.670767 <host> kernel: e820: reserve RAM buffer [mem 0x0009f000-0x0009ffff]
+1796063555.670776 <host> kernel: e820: reserve RAM buffer [mem 0x79e7e018-0x7bffffff]
+1796063555.670789 <host> kernel: e820: reserve RAM buffer [mem 0x79ea6018-0x7bffffff]
+1796063555.670797 <host> kernel: e820: reserve RAM buffer [mem 0x79ead018-0x7bffffff]
+1796063555.670805 <host> kernel: e820: reserve RAM buffer [mem 0x7b8ec000-0x7bffffff]
+1796063555.670813 <host> kernel: e820: reserve RAM buffer [mem 0x7bf5a000-0x7bffffff]
+1796063555.670821 <host> kernel: vgaarb: loaded
+1796063555.670827 <host> kernel: clocksource: Switched to clocksource kvm-clock
+1796063555.670833 <host> kernel: VFS: Disk quotas dquot_6.6.0
+1796063555.670839 <host> kernel: VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+1796063555.670847 <host> kernel: AppArmor: AppArmor Filesystem Enabled
+1796063555.670854 <host> kernel: pnp: PnP ACPI init
+1796063555.670930 <host> kernel: system 00:04: [mem 0xe0000000-0xefffffff window] has been reserved
+1796063555.670941 <host> kernel: pnp: PnP ACPI: found 5 devices
+1796063555.670948 <host> kernel: clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+1796063555.670956 <host> kernel: NET: Registered PF_INET protocol family
+1796063555.670964 <host> kernel: IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+1796063555.670973 <host> kernel: tcp_listen_portaddr_hash hash table entries: 32768 (order: 7, 524288 bytes, linear)
+1796063555.670981 <host> kernel: Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+1796063555.670989 <host> kernel: TCP established hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+1796063555.670998 <host> kernel: TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+1796063555.671006 <host> kernel: TCP: Hash tables configured (established 524288 bind 65536)
+1796063555.671014 <host> kernel: MPTCP token hash table entries: 65536 (order: 9, 1572864 bytes, linear)
+1796063555.671021 <host> kernel: UDP hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+1796063555.671028 <host> kernel: UDP-Lite hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+1796063555.671034 <host> kernel: NET: Registered PF_UNIX/PF_LOCAL protocol family
+1796063555.671039 <host> kernel: NET: Registered PF_XDP protocol family
+1796063555.671152 <host> kernel: pci 0000:01:00.0: ROM [mem 0xfffe0000-0xffffffff pref]: can't claim; no compatible bridge window
+1796063555.671237 <host> kernel: pci 0000:02:00.0: ROM [mem 0xfffe0000-0xffffffff pref]: can't claim; no compatible bridge window
+1796063555.671323 <host> kernel: pci 0000:06:12.0: ROM [mem 0xfffc0000-0xffffffff pref]: can't claim; no compatible bridge window
+1796063555.671423 <host> kernel: pci 0000:00:1c.0: bridge window [io  0x1000-0x0fff] to [bus 01] add_size 1000
+1796063555.671519 <host> kernel: pci 0000:00:1c.1: bridge window [io  0x1000-0x0fff] to [bus 02] add_size 1000
+1796063555.671623 <host> kernel: pci 0000:00:1c.2: bridge window [io  0x1000-0x0fff] to [bus 03] add_size 1000
+1796063555.671712 <host> kernel: pci 0000:00:1c.3: bridge window [io  0x1000-0x0fff] to [bus 04] add_size 1000
+1796063555.671798 <host> kernel: pci 0000:00:1c.0: bridge window [io  0x1000-0x1fff]: assigned
+1796063555.671884 <host> kernel: pci 0000:00:1c.1: bridge window [io  0x2000-0x2fff]: assigned
+1796063555.671970 <host> kernel: pci 0000:00:1c.2: bridge window [io  0x3000-0x3fff]: assigned
+1796063555.672057 <host> kernel: pci 0000:00:1c.3: bridge window [io  0x4000-0x4fff]: assigned
+1796063555.678498 <host> kernel: pci 0000:01:00.0: ROM [mem 0x81080000-0x8109ffff pref]: assigned
+1796063555.681182 <host> kernel: pci 0000:00:1c.0: PCI bridge to [bus 01]
+1796063555.701312 <host> kernel: pci 0000:00:1c.0:   bridge window [io  0x1000-0x1fff]
+1796063555.701422 <host> kernel: pci 0000:00:1c.0:   bridge window [mem 0x81000000-0x811fffff]
+1796063555.701527 <host> kernel: pci 0000:00:1c.0:   bridge window [mem 0x380000000000-0x3808001fffff 64bit pref]
+1796063555.701662 <host> kernel: pci 0000:02:00.0: ROM [mem 0x80e80000-0x80e9ffff pref]: assigned
+1796063555.721710 <host> kernel: pci 0000:00:1c.1: PCI bridge to [bus 02]
+1796063555.734347 <host> kernel: pci 0000:00:1c.1:   bridge window [io  0x2000-0x2fff]
+1796063555.746271 <host> kernel: pci 0000:00:1c.1:   bridge window [mem 0x80e00000-0x80ffffff]
+1796063555.776644 <host> kernel: pci 0000:00:1c.1:   bridge window [mem 0x381000000000-0x3818001fffff 64bit pref]
+1796063555.814791 <host> kernel: pci 0000:00:1c.2: PCI bridge to [bus 03]
+1796063555.814944 <host> kernel: pci 0000:00:1c.2:   bridge window [io  0x3000-0x3fff]
+1796063555.815064 <host> kernel: pci 0000:00:1c.2:   bridge window [mem 0x80c00000-0x80dfffff]
+1796063555.815189 <host> kernel: pci 0000:00:1c.2:   bridge window [mem 0x382000000000-0x3827ffffffff 64bit pref]
+1796063555.815277 <host> kernel: pci 0000:00:1c.3: PCI bridge to [bus 04]
+1796063555.821687 <host> kernel: pci 0000:00:1c.3:   bridge window [io  0x4000-0x4fff]
+1796063555.844703 <host> kernel: pci 0000:00:1c.3:   bridge window [mem 0x80a00000-0x80bfffff]
+1796063555.854030 <host> kernel: pci 0000:00:1c.3:   bridge window [mem 0x382800000000-0x382fffffffff 64bit pref]
+1796063555.859165 <host> kernel: pci 0000:06:12.0: ROM [mem 0x80640000-0x8067ffff pref]: assigned
+1796063555.864668 <host> kernel: pci 0000:05:01.0: PCI bridge to [bus 06]
+1796063555.873360 <host> kernel: pci 0000:05:01.0:   bridge window [io  0x7000-0x7fff]
+1796063555.873473 <host> kernel: pci 0000:05:01.0:   bridge window [mem 0x80600000-0x807fffff]
+1796063555.873573 <host> kernel: pci 0000:05:01.0:   bridge window [mem 0x384800000000-0x384fffffffff 64bit pref]
+1796063555.873666 <host> kernel: pci 0000:05:02.0: PCI bridge to [bus 07]
+1796063555.873743 <host> kernel: pci 0000:05:02.0:   bridge window [mem 0x80400000-0x805fffff]
+1796063555.873839 <host> kernel: pci 0000:05:02.0:   bridge window [mem 0x384000000000-0x3847ffffffff 64bit pref]
+1796063555.873920 <host> kernel: pci 0000:05:03.0: PCI bridge to [bus 08]
+1796063555.873996 <host> kernel: pci 0000:05:03.0:   bridge window [mem 0x80200000-0x803fffff]
+1796063555.874095 <host> kernel: pci 0000:05:03.0:   bridge window [mem 0x383800000000-0x383fffffffff 64bit pref]
+1796063555.875766 <host> kernel: pci 0000:05:04.0: PCI bridge to [bus 09]
+1796063555.875899 <host> kernel: pci 0000:05:04.0:   bridge window [io  0x6000-0x6fff]
+1796063555.875985 <host> kernel: pci 0000:05:04.0:   bridge window [mem 0x80000000-0x801fffff]
+1796063555.876067 <host> kernel: pci 0000:05:04.0:   bridge window [mem 0x383000000000-0x3837ffffffff 64bit pref]
+1796063555.876165 <host> kernel: pci 0000:00:1e.0: PCI bridge to [bus 05-09]
+1796063555.876243 <host> kernel: pci 0000:00:1e.0:   bridge window [io  0x6000-0x7fff]
+1796063555.876323 <host> kernel: pci 0000:00:1e.0:   bridge window [mem 0x80000000-0x808fffff]
+1796063555.876395 <host> kernel: pci 0000:00:1e.0:   bridge window [mem 0x383000000000-0x384fffffffff 64bit pref]
+1796063555.876457 <host> kernel: pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+1796063555.876512 <host> kernel: pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+1796063555.876566 <host> kernel: pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+1796063555.876648 <host> kernel: pci_bus 0000:00: resource 7 [mem 0x80000000-0xdfffffff window]
+1796063555.876711 <host> kernel: pci_bus 0000:00: resource 8 [mem 0xf0000000-0xfebfffff window]
+1796063555.876775 <host> kernel: pci_bus 0000:00: resource 9 [mem 0x380000000000-0x384fffffffff window]
+1796063555.876854 <host> kernel: pci_bus 0000:01: resource 0 [io  0x1000-0x1fff]
+1796063555.876947 <host> kernel: pci_bus 0000:01: resource 1 [mem 0x81000000-0x811fffff]
+1796063555.877026 <host> kernel: pci_bus 0000:01: resource 2 [mem 0x380000000000-0x3808001fffff 64bit pref]
+1796063555.877108 <host> kernel: pci_bus 0000:02: resource 0 [io  0x2000-0x2fff]
+1796063555.877168 <host> kernel: pci_bus 0000:02: resource 1 [mem 0x80e00000-0x80ffffff]
+1796063555.877224 <host> kernel: pci_bus 0000:02: resource 2 [mem 0x381000000000-0x3818001fffff 64bit pref]
+1796063555.877283 <host> kernel: pci_bus 0000:03: resource 0 [io  0x3000-0x3fff]
+1796063555.877338 <host> kernel: pci_bus 0000:03: resource 1 [mem 0x80c00000-0x80dfffff]
+1796063555.877394 <host> kernel: pci_bus 0000:03: resource 2 [mem 0x382000000000-0x3827ffffffff 64bit pref]
+1796063555.877453 <host> kernel: pci_bus 0000:04: resource 0 [io  0x4000-0x4fff]
+1796063555.877513 <host> kernel: pci_bus 0000:04: resource 1 [mem 0x80a00000-0x80bfffff]
+1796063555.877568 <host> kernel: pci_bus 0000:04: resource 2 [mem 0x382800000000-0x382fffffffff 64bit pref]
+1796063555.877642 <host> kernel: pci_bus 0000:05: resource 0 [io  0x6000-0x7fff]
+1796063555.877704 <host> kernel: pci_bus 0000:05: resource 1 [mem 0x80000000-0x808fffff]
+1796063555.877765 <host> kernel: pci_bus 0000:05: resource 2 [mem 0x383000000000-0x384fffffffff 64bit pref]
+1796063555.877820 <host> kernel: pci_bus 0000:05: resource 4 [io  0x0000-0x0cf7 window]
+1796063555.877875 <host> kernel: pci_bus 0000:05: resource 5 [io  0x0d00-0xffff window]
+1796063555.877930 <host> kernel: pci_bus 0000:05: resource 6 [mem 0x000a0000-0x000bffff window]
+1796063555.877985 <host> kernel: pci_bus 0000:05: resource 7 [mem 0x80000000-0xdfffffff window]
+1796063555.878040 <host> kernel: pci_bus 0000:05: resource 8 [mem 0xf0000000-0xfebfffff window]
+1796063555.878115 <host> kernel: pci_bus 0000:05: resource 9 [mem 0x380000000000-0x384fffffffff window]
+1796063555.878184 <host> kernel: pci_bus 0000:06: resource 0 [io  0x7000-0x7fff]
+1796063555.878243 <host> kernel: pci_bus 0000:06: resource 1 [mem 0x80600000-0x807fffff]
+1796063555.878301 <host> kernel: pci_bus 0000:06: resource 2 [mem 0x384800000000-0x384fffffffff 64bit pref]
+1796063555.878363 <host> kernel: pci_bus 0000:07: resource 1 [mem 0x80400000-0x805fffff]
+1796063555.878421 <host> kernel: pci_bus 0000:07: resource 2 [mem 0x384000000000-0x3847ffffffff 64bit pref]
+1796063555.878482 <host> kernel: pci_bus 0000:08: resource 1 [mem 0x80200000-0x803fffff]
+1796063555.878539 <host> kernel: pci_bus 0000:08: resource 2 [mem 0x383800000000-0x383fffffffff 64bit pref]
+1796063555.878632 <host> kernel: pci_bus 0000:09: resource 0 [io  0x6000-0x6fff]
+1796063555.878724 <host> kernel: pci_bus 0000:09: resource 1 [mem 0x80000000-0x801fffff]
+1796063555.878817 <host> kernel: pci_bus 0000:09: resource 2 [mem 0x383000000000-0x3837ffffffff 64bit pref]
+1796063555.878830 <host> kernel: ACPI: \_SB_.GSIA: Enabled at IRQ 16
+1796063555.878838 <host> kernel: ACPI: \_SB_.GSIB: Enabled at IRQ 17
+1796063555.878846 <host> kernel: ACPI: \_SB_.GSIC: Enabled at IRQ 18
+1796063555.878854 <host> kernel: ACPI: \_SB_.GSID: Enabled at IRQ 19
+1796063555.878862 <host> kernel: PCI: CLS 64 bytes, default 64
+1796063555.878870 <host> kernel: PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+1796063555.878878 <host> kernel: Trying to unpack rootfs image as initramfs...
+1796063555.878886 <host> kernel: software IO TLB: mapped [mem 0x000000004b000000-0x000000004f000000] (64MB)
+1796063555.878895 <host> kernel: Initialise system trusted keyrings
+1796063555.878904 <host> kernel: Key type blacklist registered
+1796063555.878912 <host> kernel: workingset: timestamp_bits=36 max_order=24 bucket_order=0
+1796063555.878923 <host> kernel: zbud: loaded
+1796063555.878932 <host> kernel: squashfs: version 4.0 (2009/01/31) Phillip Lougher
+1796063555.878941 <host> kernel: fuse: init (API version 7.39)
+1796063555.878949 <host> kernel: integrity: Platform Keyring initialized
+1796063555.878957 <host> kernel: integrity: Machine keyring initialized
+1796063555.878965 <host> kernel: Key type asymmetric registered
+1796063555.878974 <host> kernel: Asymmetric key parser 'x509' registered
+1796063555.878982 <host> kernel: Block layer SCSI generic (bsg) driver version 0.4 loaded (major 243)
+1796063555.878991 <host> kernel: io scheduler mq-deadline registered
+1796063555.879121 <host> kernel: pcieport 0000:00:1c.0: PME: Signaling with IRQ 24
+1796063555.879233 <host> kernel: pcieport 0000:00:1c.0: AER: enabled with IRQ 24
+1796063555.879354 <host> kernel: pcieport 0000:00:1c.1: PME: Signaling with IRQ 25
+1796063555.879471 <host> kernel: pcieport 0000:00:1c.1: AER: enabled with IRQ 25
+1796063555.879600 <host> kernel: pcieport 0000:00:1c.2: PME: Signaling with IRQ 26
+1796063555.879718 <host> kernel: pcieport 0000:00:1c.2: AER: enabled with IRQ 26
+1796063555.879833 <host> kernel: pcieport 0000:00:1c.3: PME: Signaling with IRQ 27
+1796063555.879934 <host> kernel: pcieport 0000:00:1c.3: AER: enabled with IRQ 27
+1796063555.880018 <host> kernel: shpchp 0000:05:01.0: HPC vendor_id 1b36 device_id 1 ss_vid 0 ss_did 0
+1796063555.880027 <host> kernel: ACPI: \_SB_.GSIF: Enabled at IRQ 21
+1796063555.880117 <host> kernel: shpchp 0000:05:01.0: pci_hp_register failed with error -16
+1796063555.880199 <host> kernel: shpchp 0000:05:01.0: Slot initialization failed
+1796063555.880282 <host> kernel: shpchp 0000:05:02.0: HPC vendor_id 1b36 device_id 1 ss_vid 0 ss_did 0
+1796063555.880291 <host> kernel: ACPI: \_SB_.GSIG: Enabled at IRQ 22
+1796063555.880366 <host> kernel: shpchp 0000:05:02.0: pci_hp_register failed with error -16
+1796063555.880443 <host> kernel: shpchp 0000:05:02.0: Slot initialization failed
+1796063555.880521 <host> kernel: shpchp 0000:05:03.0: HPC vendor_id 1b36 device_id 1 ss_vid 0 ss_did 0
+1796063555.880530 <host> kernel: ACPI: \_SB_.GSIH: Enabled at IRQ 23
+1796063555.880617 <host> kernel: shpchp 0000:05:03.0: pci_hp_register failed with error -16
+1796063555.880699 <host> kernel: shpchp 0000:05:03.0: Slot initialization failed
+1796063555.880787 <host> kernel: shpchp 0000:05:04.0: HPC vendor_id 1b36 device_id 1 ss_vid 0 ss_did 0
+1796063555.880799 <host> kernel: ACPI: \_SB_.GSIE: Enabled at IRQ 20
+1796063555.880877 <host> kernel: shpchp 0000:05:04.0: pci_hp_register failed with error -16
+1796063555.880952 <host> kernel: shpchp 0000:05:04.0: Slot initialization failed
+1796063555.880960 <host> kernel: shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+1796063555.880966 <host> kernel: input: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input0
+1796063555.880972 <host> kernel: ACPI: button: Power Button [PWRF]
+1796063555.880977 <host> kernel: Serial: 8250/16550 driver, 32 ports, IRQ sharing enabled
+1796063555.880983 <host> kernel: 00:00: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+1796063555.880988 <host> kernel: Linux agpgart interface v0.103
+1796063555.880994 <host> kernel: loop: module loaded
+1796063555.881082 <host> kernel: virtio_scsi virtio2: 16/0/0 default/read/poll queues
+1796063555.881180 <host> kernel: scsi host0: Virtio SCSI HBA
+1796063555.881189 <host> kernel: ACPI: bus type drm_connector registered
+1796063555.881270 <host> kernel: scsi 0:0:0:0: Direct-Access     QEMU     QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+1796063555.881278 <host> kernel: tun: Universal TUN/TAP device driver, 1.6
+1796063555.881284 <host> kernel: PPP generic driver version 2.4.2
+1796063555.881362 <host> kernel: uhci_hcd 0000:00:1a.0: UHCI Host Controller
+1796063555.881437 <host> kernel: uhci_hcd 0000:00:1a.0: new USB bus registered, assigned bus number 1
+1796063555.881510 <host> kernel: uhci_hcd 0000:00:1a.0: detected 2 ports
+1796063555.881636 <host> kernel: uhci_hcd 0000:00:1a.0: irq 16, io port 0x00008100
+1796063555.881812 <host> kernel: usb usb1: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.08
+1796063555.881970 <host> kernel: usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+1796063555.882138 <host> kernel: usb usb1: Product: UHCI Host Controller
+1796063555.882319 <host> kernel: usb usb1: Manufacturer: Linux 6.8.0-151-generic uhci_hcd
+1796063555.882475 <host> kernel: usb usb1: SerialNumber: 0000:00:1a.0
+1796063555.882689 <host> kernel: scsi 0:0:0:0: Attached scsi generic sg0 type 0
+1796063555.882816 <host> kernel: sd 0:0:0:0: Power-on or device reset occurred
+1796063555.882900 <host> kernel: sd 0:0:0:0: [sda] 1258291200 512-byte logical blocks: (644 GB/600 GiB)
+1796063555.882981 <host> kernel: sd 0:0:0:0: [sda] Write Protect is off
+1796063555.883057 <host> kernel: sd 0:0:0:0: [sda] Mode Sense: 63 00 10 08
+1796063555.883147 <host> kernel: sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+1796063555.883238 <host> kernel: hub 1-0:1.0: USB hub found
+1796063555.883247 <host> kernel:  sda: sda1 sda14 sda15 sda16
+1796063555.883331 <host> kernel: hub 1-0:1.0: 2 ports detected
+1796063555.883409 <host> kernel: sd 0:0:0:0: [sda] Attached SCSI disk
+1796063555.883488 <host> kernel: ehci-pci 0000:00:1d.7: EHCI Host Controller
+1796063555.883564 <host> kernel: ehci-pci 0000:00:1d.7: new USB bus registered, assigned bus number 2
+1796063555.883653 <host> kernel: ehci-pci 0000:00:1d.7: irq 19, io mem 0x81245000
+1796063555.883732 <host> kernel: ehci-pci 0000:00:1d.7: USB 2.0 started, EHCI 1.00
+1796063555.883889 <host> kernel: usb usb2: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.08
+1796063555.884028 <host> kernel: usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+1796063555.884169 <host> kernel: usb usb2: Product: EHCI Host Controller
+1796063555.884298 <host> kernel: usb usb2: Manufacturer: Linux 6.8.0-151-generic ehci_hcd
+1796063555.884419 <host> kernel: usb usb2: SerialNumber: 0000:00:1d.7
+1796063555.884508 <host> kernel: hub 2-0:1.0: USB hub found
+1796063555.884605 <host> kernel: hub 2-0:1.0: 6 ports detected
+1796063555.884618 <host> kernel: Freeing initrd memory: 90440K
+1796063555.884712 <host> kernel: ehci-pci 0000:00:1a.7: EHCI Host Controller
+1796063555.884818 <host> kernel: ehci-pci 0000:00:1a.7: new USB bus registered, assigned bus number 3
+1796063555.884900 <host> kernel: ehci-pci 0000:00:1a.7: irq 19, io mem 0x8124a000
+1796063555.884972 <host> kernel: ehci-pci 0000:00:1a.7: USB 2.0 started, EHCI 1.00
+1796063555.885094 <host> kernel: usb usb3: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.08
+1796063555.885197 <host> kernel: usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+1796063555.885329 <host> kernel: usb usb3: Product: EHCI Host Controller
+1796063555.885435 <host> kernel: usb usb3: Manufacturer: Linux 6.8.0-151-generic ehci_hcd
+1796063555.885531 <host> kernel: usb usb3: SerialNumber: 0000:00:1a.7
+1796063555.885639 <host> kernel: hub 3-0:1.0: USB hub found
+1796063555.885727 <host> kernel: hub 3-0:1.0: 6 ports detected
+1796063555.885850 <host> kernel: hub 1-0:1.0: USB hub found
+1796063555.885940 <host> kernel: hub 1-0:1.0: 2 ports detected
+1796063555.886021 <host> kernel: uhci_hcd 0000:00:1a.1: UHCI Host Controller
+1796063555.886106 <host> kernel: uhci_hcd 0000:00:1a.1: new USB bus registered, assigned bus number 4
+1796063555.886181 <host> kernel: uhci_hcd 0000:00:1a.1: detected 2 ports
+1796063555.886296 <host> kernel: uhci_hcd 0000:00:1a.1: irq 17, io port 0x000080e0
+1796063555.886444 <host> kernel: usb usb4: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.08
+1796063555.886554 <host> kernel: usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+1796063555.886673 <host> kernel: usb usb4: Product: UHCI Host Controller
+1796063555.886789 <host> kernel: usb usb4: Manufacturer: Linux 6.8.0-151-generic uhci_hcd
+1796063555.886904 <host> kernel: usb usb4: SerialNumber: 0000:00:1a.1
+1796063555.886994 <host> kernel: hub 4-0:1.0: USB hub found
+1796063555.887119 <host> kernel: hub 4-0:1.0: 2 ports detected
+1796063555.887200 <host> kernel: uhci_hcd 0000:00:1a.2: UHCI Host Controller
+1796063555.887274 <host> kernel: uhci_hcd 0000:00:1a.2: new USB bus registered, assigned bus number 5
+1796063555.887364 <host> kernel: uhci_hcd 0000:00:1a.2: detected 2 ports
+1796063555.887470 <host> kernel: uhci_hcd 0000:00:1a.2: irq 18, io port 0x000080c0
+1796063555.887619 <host> kernel: usb usb5: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.08
+1796063555.887745 <host> kernel: usb usb5: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+1796063555.887855 <host> kernel: usb usb5: Product: UHCI Host Controller
+1796063555.887955 <host> kernel: usb usb5: Manufacturer: Linux 6.8.0-151-generic uhci_hcd
+1796063555.888065 <host> kernel: usb usb5: SerialNumber: 0000:00:1a.2
+1796063555.888170 <host> kernel: hub 5-0:1.0: USB hub found
+1796063555.888252 <host> kernel: hub 5-0:1.0: 2 ports detected
+1796063555.888327 <host> kernel: uhci_hcd 0000:00:1d.0: UHCI Host Controller
+1796063555.888400 <host> kernel: uhci_hcd 0000:00:1d.0: new USB bus registered, assigned bus number 6
+1796063555.888472 <host> kernel: uhci_hcd 0000:00:1d.0: detected 2 ports
+1796063555.888542 <host> kernel: uhci_hcd 0000:00:1d.0: irq 16, io port 0x000080a0
+1796063555.888685 <host> kernel: usb usb6: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.08
+1796063555.888805 <host> kernel: usb usb6: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+1796063555.888938 <host> kernel: usb usb6: Product: UHCI Host Controller
+1796063555.889050 <host> kernel: usb usb6: Manufacturer: Linux 6.8.0-151-generic uhci_hcd
+1796063555.889198 <host> kernel: usb usb6: SerialNumber: 0000:00:1d.0
+1796063555.889330 <host> kernel: hub 6-0:1.0: USB hub found
+1796063555.889450 <host> kernel: hub 6-0:1.0: 2 ports detected
+1796063555.889563 <host> kernel: uhci_hcd 0000:00:1d.1: UHCI Host Controller
+1796063555.889669 <host> kernel: uhci_hcd 0000:00:1d.1: new USB bus registered, assigned bus number 7
+1796063555.889749 <host> kernel: uhci_hcd 0000:00:1d.1: detected 2 ports
+1796063555.889821 <host> kernel: uhci_hcd 0000:00:1d.1: irq 17, io port 0x00008080
+1796063555.889924 <host> kernel: usb usb7: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.08
+1796063555.890026 <host> kernel: usb usb7: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+1796063555.890134 <host> kernel: usb usb7: Product: UHCI Host Controller
+1796063555.890230 <host> kernel: usb usb7: Manufacturer: Linux 6.8.0-151-generic uhci_hcd
+1796063555.890325 <host> kernel: usb usb7: SerialNumber: 0000:00:1d.1
+1796063555.890410 <host> kernel: hub 7-0:1.0: USB hub found
+1796063555.890495 <host> kernel: hub 7-0:1.0: 2 ports detected
+1796063555.890571 <host> kernel: uhci_hcd 0000:00:1d.2: UHCI Host Controller
+1796063555.890657 <host> kernel: uhci_hcd 0000:00:1d.2: new USB bus registered, assigned bus number 8
+1796063555.890754 <host> kernel: uhci_hcd 0000:00:1d.2: detected 2 ports
+1796063555.890871 <host> kernel: uhci_hcd 0000:00:1d.2: irq 18, io port 0x00008060
+1796063555.890992 <host> kernel: usb usb8: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.08
+1796063555.891103 <host> kernel: usb usb8: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+1796063555.891210 <host> kernel: usb usb8: Product: UHCI Host Controller
+1796063555.891311 <host> kernel: usb usb8: Manufacturer: Linux 6.8.0-151-generic uhci_hcd
+1796063555.891450 <host> kernel: usb usb8: SerialNumber: 0000:00:1d.2
+1796063555.891572 <host> kernel: hub 8-0:1.0: USB hub found
+1796063555.891770 <host> kernel: hub 8-0:1.0: 2 ports detected
+1796063555.891787 <host> kernel: i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+1796063555.891797 <host> kernel: serio: i8042 KBD port at 0x60,0x64 irq 1
+1796063555.891806 <host> kernel: serio: i8042 AUX port at 0x60,0x64 irq 12
+1796063555.891815 <host> kernel: mousedev: PS/2 mouse device common for all mice
+1796063555.891912 <host> kernel: rtc_cmos 00:03: RTC can wake from S4
+1796063555.891928 <host> kernel: input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+1796063555.892015 <host> kernel: rtc_cmos 00:03: registered as rtc0
+1796063555.892126 <host> kernel: rtc_cmos 00:03: setting system clock to 2026-11-30T18:32:27 UTC (1796063547)
+1796063555.892188 <host> kernel: rtc_cmos 00:03: alarms up to one day, y3k, 242 bytes nvram
+1796063555.892196 <host> kernel: i2c_dev: i2c /dev entries driver
+1796063555.892202 <host> kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+1796063555.892209 <host> kernel: device-mapper: uevent: version 1.0.3
+1796063555.892215 <host> kernel: device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: <mask>
+1796063555.892221 <host> kernel: amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+1796063555.892226 <host> kernel: ledtrig-cpu: registered to indicate activity on CPUs
+1796063555.892232 <host> kernel: drop_monitor: Initializing network drop monitor service
+1796063555.892238 <host> kernel: NET: Registered PF_INET6 protocol family
+1796063555.892243 <host> kernel: Segment Routing with IPv6
+1796063555.892249 <host> kernel: In-situ OAM (IOAM) with IPv6
+1796063555.892256 <host> kernel: NET: Registered PF_PACKET protocol family
+1796063555.892262 <host> kernel: Key type dns_resolver registered
+1796063555.892267 <host> kernel: IPI shorthand broadcast: enabled
+1796063555.892273 <host> kernel: sched_clock: Marking stable (2495004052, 188124611)->(6377407581, -3694278918)
+1796063555.892280 <host> kernel: registered taskstats version 1
+1796063555.892288 <host> kernel: Loading compiled-in X.509 certificates
+1796063555.892297 <host> kernel: Loaded X.509 cert 'Build time autogenerated kernel key: 84a2d0b9b5ee13977b0e67a2a066614423e05b9a'
+1796063555.892306 <host> kernel: Loaded X.509 cert 'Canonical Ltd. Live Patch Signing 2025 Kmod: d541cef61dc7e793b7eb7e899970a2eef0b5dc8c'
+1796063555.892315 <host> kernel: Loaded X.509 cert 'Canonical Ltd. Live Patch Signing: 14df34d1a87cf37625abec039ef2bf521249b969'
+1796063555.892324 <host> kernel: Loaded X.509 cert 'Canonical Ltd. Kernel Module Signing 2025 Kmod: 4627603d2357a2a3f81006370894c221175893e9'
+1796063555.892333 <host> kernel: Loaded X.509 cert 'Canonical Ltd. Kernel Module Signing: 88f752e560a1e0737e31163a466ad7b70a850c19'
+1796063555.892344 <host> kernel: blacklist: Loading compiled-in revocation X.509 certificates
+1796063555.892353 <host> kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing: 61482aa2830d0ab2ad5af10b7250da9033ddcef0'
+1796063555.892360 <host> kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2017): 242ade75ac4a15e50d50c84b0d45ff3eae707a03'
+1796063555.892366 <host> kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (ESM 2018): 365188c1d374d6b07c3c8f240f8ef722433d6a8b'
+1796063555.892372 <host> kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2019): c0746fd6c5da3ae827864651ad66ae47fe24b3e8'
+1796063555.892377 <host> kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v1): a8d54bbb3825cfb94fa13c9f8a594a195c107b8d'
+1796063555.892383 <host> kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v2): 4cf046892d6fd3c9a5b03f98d845f90851dc6a8c'
+1796063555.892389 <host> kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v3): 100437bb6de6e469b581e61cd66bce3ef4ed53af'
+1796063555.892395 <host> kernel: Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (Ubuntu Core 2019): c1d57b8f6b743f23ee41f4f7ee292f06eecadfb9'
+1796063555.892401 <host> kernel: Key type .fscrypt registered
+1796063555.892406 <host> kernel: Key type fscrypt-provisioning registered
+1796063555.892413 <host> kernel: cryptd: max_cpu_qlen set to 1000
+1796063555.892419 <host> kernel: AVX2 version of gcm_enc/dec engaged.
+1796063555.892425 <host> kernel: AES CTR mode by8 optimization enabled
+1796063555.892431 <host> kernel: Key type encrypted registered
+1796063555.892437 <host> kernel: AppArmor: AppArmor sha256 policy hashing enabled
+1796063555.892442 <host> kernel: ima: No TPM chip found, activating TPM-bypass!
+1796063555.892448 <host> kernel: Loading compiled-in module X.509 certificates
+1796063555.892454 <host> kernel: Loaded X.509 cert 'Build time autogenerated kernel key: 84a2d0b9b5ee13977b0e67a2a066614423e05b9a'
+1796063555.892460 <host> kernel: ima: Allocated hash algorithm: sha256
+1796063555.892466 <host> kernel: ima: No architecture policies found
+1796063555.892472 <host> kernel: evm: Initialising EVM extended attributes:
+1796063555.892478 <host> kernel: evm: security.selinux
+1796063555.892484 <host> kernel: evm: security.SMACK64
+1796063555.892490 <host> kernel: evm: security.SMACK64EXEC
+1796063555.892495 <host> kernel: evm: security.SMACK64TRANSMUTE
+1796063555.892501 <host> kernel: evm: security.SMACK64MMAP
+1796063555.892506 <host> kernel: evm: security.apparmor
+1796063555.892512 <host> kernel: evm: security.ima
+1796063555.892518 <host> kernel: evm: security.capability
+1796063555.892524 <host> kernel: evm: HMAC attrs: 0x1
+1796063555.892529 <host> kernel: PM:   Magic number: 2:674:545
+1796063555.892626 <host> kernel: tty ttyS21: hash matches
+1796063555.892700 <host> kernel: port serial8250:0.20: hash matches
+1796063555.892712 <host> kernel: RAS: Correctable Errors collector initialized.
+1796063555.892718 <host> kernel: clk: Disabling unused clocks
+1796063555.892724 <host> kernel: Freeing unused decrypted memory: 2028K
+1796063555.892729 <host> kernel: Freeing unused kernel image (initmem) memory: 4948K
+1796063555.892735 <host> kernel: Write protecting the kernel read-only data: 38912k
+1796063555.892741 <host> kernel: Freeing unused kernel image (rodata/data gap) memory: 1912K
+1796063555.892748 <host> kernel: x86/mm: Checked W+X mappings: passed, no W+X pages found.
+1796063555.892757 <host> kernel: Run /init as init process
+1796063555.892765 <host> kernel:   with arguments:
+1796063555.892773 <host> kernel:     /init
+1796063555.892779 <host> kernel:   with environment:
+1796063555.892785 <host> kernel:     HOME=/
+1796063555.892792 <host> kernel:     TERM=linux
+1796063555.892870 <host> kernel: virtio_net virtio1 enp6s18: renamed from eth0
+1796063555.892951 <host> kernel: ahci 0000:00:1f.2: version 3.0
+1796063555.893052 <host> kernel: ahci 0000:00:1f.2: AHCI 0001.0000 32 slots 6 ports 1.5 Gbps 0x3f impl SATA mode
+1796063555.893140 <host> kernel: ahci 0000:00:1f.2: flags: 64bit ncq only 
+1796063555.893214 <host> kernel: scsi host1: ahci
+1796063555.893223 <host> kernel: input: VirtualPS/2 VMware VMMouse as /devices/platform/i8042/serio1/input/input4
+1796063555.893287 <host> kernel: scsi host2: ahci
+1796063555.893355 <host> kernel: scsi host3: ahci
+1796063555.893366 <host> kernel: input: VirtualPS/2 VMware VMMouse as /devices/platform/i8042/serio1/input/input3
+1796063555.893449 <host> kernel: scsi host4: ahci
+1796063555.893540 <host> kernel: scsi host5: ahci
+1796063555.893661 <host> kernel: scsi host6: ahci
+1796063555.893676 <host> kernel: ata1: SATA max UDMA/133 abar m4096@0x81244000 port 0x81244100 irq 52 lpm-pol 0
+1796063555.893685 <host> kernel: ata2: SATA max UDMA/133 abar m4096@0x81244000 port 0x81244180 irq 52 lpm-pol 0
+1796063555.893695 <host> kernel: ata3: SATA max UDMA/133 abar m4096@0x81244000 port 0x81244200 irq 52 lpm-pol 0
+1796063555.893704 <host> kernel: ata4: SATA max UDMA/133 abar m4096@0x81244000 port 0x81244280 irq 52 lpm-pol 0
+1796063555.893713 <host> kernel: ata5: SATA max UDMA/133 abar m4096@0x81244000 port 0x81244300 irq 52 lpm-pol 0
+1796063555.893725 <host> kernel: ata6: SATA max UDMA/133 abar m4096@0x81244000 port 0x81244380 irq 52 lpm-pol 0
+1796063555.893735 <host> kernel: RPC: Registered named UNIX socket transport module.
+1796063555.893744 <host> kernel: RPC: Registered udp transport module.
+1796063555.893752 <host> kernel: RPC: Registered tcp transport module.
+1796063555.893761 <host> kernel: RPC: Registered tcp-with-tls transport module.
+1796063555.893769 <host> kernel: RPC: Registered tcp NFSv4.1 backchannel transport module.
+1796063555.893778 <host> kernel: ata2: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+1796063555.893788 <host> kernel: ata6: SATA link down (SStatus 0 SControl 300)
+1796063555.893797 <host> kernel: ata2.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
+1796063555.893806 <host> kernel: ata2.00: applying bridge limits
+1796063555.893815 <host> kernel: ata2.00: configured for UDMA/100
+1796063555.893824 <host> kernel: ata5: SATA link down (SStatus 0 SControl 300)
+1796063555.893835 <host> kernel: ata1: SATA link down (SStatus 0 SControl 300)
+1796063555.893844 <host> kernel: ata3: SATA link down (SStatus 0 SControl 300)
+1796063555.893963 <host> kernel: scsi 2:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+1796063555.893974 <host> kernel: ata4: SATA link down (SStatus 0 SControl 300)
+1796063555.894049 <host> kernel: sr 2:0:0:0: [sr0] scsi3-mmc drive: 4x/4x cd/rw xa/form2 tray
+1796063555.894057 <host> kernel: cdrom: Uniform CD-ROM driver Revision: 3.20
+1796063555.894168 <host> kernel: sr 2:0:0:0: Attached scsi CD-ROM sr0
+1796063555.894241 <host> kernel: sr 2:0:0:0: Attached scsi generic sg1 type 5
+1796063555.894249 <host> kernel: amddrm_buddy: loading out-of-tree module taints kernel.
+1796063555.894256 <host> kernel: amddrm_buddy: module verification failed: signature and/or required key missing - tainting kernel
+1796063555.894264 <host> kernel: [drm] amdgpu version: 7.1.9.31600000
+1796063555.894270 <host> kernel: [drm] OS DRM version: 6.8.0
+1796063555.894276 <host> kernel: amdgpu: Virtual CRAT table created for CPU
+1796063555.894281 <host> kernel: amdgpu: Topology: Add CPU node
+1796063555.894377 <host> kernel: amdgpu 0000:01:00.0: initializing kernel modesetting (SIENNA_CICHLID 0x1002:0x73A1 0x1002:0x0E34 0x00).
+1796063555.894459 <host> kernel: amdgpu 0000:01:00.0: register mmio base: 0x81000000
+1796063555.894536 <host> kernel: amdgpu 0000:01:00.0: register mmio size: 524288
+1796063555.894625 <host> kernel: amdgpu 0000:01:00.0: detected ip block number 0 <common_v1_0_0> (nv_common)
+1796063555.894707 <host> kernel: amdgpu 0000:01:00.0: detected ip block number 1 <gmc_v10_0_0> (gmc_v10_0)
+1796063555.894801 <host> kernel: amdgpu 0000:01:00.0: detected ip block number 2 <ih_v5_0_0> (navi10_ih)
+1796063555.894890 <host> kernel: amdgpu 0000:01:00.0: detected ip block number 3 <psp_v11_0_0> (psp)
+1796063555.894973 <host> kernel: amdgpu 0000:01:00.0: detected ip block number 4 <smu_v11_0_0> (smu)
+1796063555.895048 <host> kernel: amdgpu 0000:01:00.0: detected ip block number 5 <dce_v1_0_0> (dm)
+1796063555.895170 <host> kernel: amdgpu 0000:01:00.0: detected ip block number 6 <gfx_v10_0_0> (gfx_v10_0)
+1796063555.895279 <host> kernel: amdgpu 0000:01:00.0: detected ip block number 7 <sdma_v5_2_0> (sdma_v5_2)
+1796063555.895388 <host> kernel: amdgpu 0000:01:00.0: detected ip block number 8 <vcn_v3_0_0> (vcn_v3_0)
+1796063555.895475 <host> kernel: amdgpu 0000:01:00.0: detected ip block number 9 <jpeg_v3_0_0> (jpeg_v3_0)
+1796063555.895570 <host> kernel: amdgpu 0000:01:00.0: Fetched VBIOS from platform
+1796063555.895669 <host> kernel: amdgpu 0000:01:00.0: [drm] ATOM BIOS: 113-D6030500-100, build: 606253  , ver: 020.001.000.071.018253, 2022/04/08
+1796063555.895753 <host> kernel: amdgpu 0000:01:00.0: Trusted Memory Zone (TMZ) feature disabled as experimental (default)
+1796063555.895841 <host> kernel: amdgpu 0000:01:00.0: GPU posting now...
+1796063555.895924 <host> kernel: amdgpu 0000:01:00.0: MEM ECC is active.
+1796063555.896002 <host> kernel: amdgpu 0000:01:00.0: SRAM ECC is not presented.
+1796063555.896134 <host> kernel: amdgpu 0000:01:00.0: vm size is 262144 GB, 4 levels, block size is 9-bit, fragment size is 9-bit
+1796063555.896274 <host> kernel: amdgpu 0000:01:00.0: VRAM: 32752M 0x0000008000000000 - 0x00000087FEFFFFFF (32752M used)
+1796063555.896356 <host> kernel: amdgpu 0000:01:00.0: GART: 512M 0x0000000000000000 - 0x000000001FFFFFFF
+1796063555.896452 <host> kernel: amdgpu 0000:01:00.0: [drm] Detected VRAM RAM=32752M, BAR=32768M
+1796063555.896529 <host> kernel: amdgpu 0000:01:00.0: [drm] RAM width 256bits GDDR6
+1796063555.896616 <host> kernel: amdgpu 0000:01:00.0:  32752M of VRAM memory ready
+1796063555.896695 <host> kernel: amdgpu 0000:01:00.0:  23796M of GTT memory ready.
+1796063555.896795 <host> kernel: amdgpu 0000:01:00.0: [drm] GART: num cpu pages 131072, num gpu pages 131072
+1796063555.896884 <host> kernel: amdgpu 0000:01:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000087FEC00000).
+1796063555.896965 <host> kernel: amdgpu 0000:01:00.0: STB initialized to 2048 entries
+1796063555.897041 <host> kernel: amdgpu 0000:01:00.0: [drm] Loading DMUB firmware via PSP: version=0x02020022
+1796063555.897149 <host> kernel: amdgpu 0000:01:00.0: [drm] use_doorbell being set to: [true]
+1796063555.897230 <host> kernel: amdgpu 0000:01:00.0: [drm] use_doorbell being set to: [true]
+1796063555.897343 <host> kernel: amdgpu 0000:01:00.0: [drm] use_doorbell being set to: [true]
+1796063555.897417 <host> kernel: amdgpu 0000:01:00.0: [drm] use_doorbell being set to: [true]
+1796063555.897490 <host> kernel: amdgpu 0000:01:00.0: [VCN instance 0] Found VCN firmware Version ENC: 1.33 DEC: 4 VEP: 0 Revision: 21
+1796063555.897564 <host> kernel: amdgpu 0000:01:00.0: [VCN instance 1] Found VCN firmware Version ENC: 1.33 DEC: 4 VEP: 0 Revision: 21
+1796063555.897652 <host> kernel: amdgpu 0000:01:00.0: reserve 0xa00000 from 0x87fd000000 for PSP TMR
+1796063555.897726 <host> kernel: amdgpu 0000:01:00.0: GECC is disabled
+1796063555.897830 <host> kernel: amdgpu 0000:01:00.0: SECUREDISPLAY: optional securedisplay ta ucode is not available
+1796063555.897933 <host> kernel: amdgpu 0000:01:00.0: smu driver if version = 0x00000040, smu fw if version = 0x00000041, smu fw program = 0, smu fw version = 0x003a5b00 (58.91.0)
+1796063555.898030 <host> kernel: amdgpu 0000:01:00.0: use vbios provided pptable
+1796063555.898206 <host> kernel: amdgpu 0000:01:00.0: PMFW based fan control disabled
+1796063555.898285 <host> kernel: amdgpu 0000:01:00.0: SMU is initialized successfully!
+1796063555.898360 <host> kernel: amdgpu 0000:01:00.0: [drm] Display Core v3.2.397 initialized on DCN 3.0
+1796063555.898434 <host> kernel: amdgpu 0000:01:00.0: [drm] DP-HDMI FRL PCON supported
+1796063555.898508 <host> kernel: amdgpu 0000:01:00.0: [drm] DMUB hardware initialized: version=0x02020022
+1796063555.898590 <host> kernel: amdgpu 0000:01:00.0: kiq ring mec 2 pipe 1 q 0
+1796063555.898666 <host> kernel: kfd kfd: Allocated 3969056 bytes on gart
+1796063555.898740 <host> kernel: kfd kfd: Total number of KFD nodes to be created: 1
+1796063555.898751 <host> kernel: amdgpu: Virtual CRAT table created for GPU
+1796063555.898761 <host> kernel: amdgpu: Topology: Add GPU node [0x1002:0x73a1]
+1796063555.898844 <host> kernel: amdgpu 0000:01:00.0: added peer-to-peer DMA memory 0x380000000000-0x3807feffffff
+1796063555.898938 <host> kernel: amdgpu 0000:01:00.0: AIS: registered 32752MB device memory
+1796063555.899055 <host> kernel: kfd kfd: added device 1002:73a1
+1796063555.899169 <host> kernel: amdgpu 0000:01:00.0: SE 4, SH per SE 2, CU per SH 10, active_cu_number 72
+1796063555.899251 <host> kernel: amdgpu 0000:01:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+1796063555.899329 <host> kernel: amdgpu 0000:01:00.0: ring gfx_0.1.0 uses VM inv eng 1 on hub 0
+1796063555.899412 <host> kernel: amdgpu 0000:01:00.0: ring comp_1.0.0 uses VM inv eng 4 on hub 0
+1796063555.899534 <host> kernel: amdgpu 0000:01:00.0: ring comp_1.1.0 uses VM inv eng 5 on hub 0
+1796063555.899662 <host> kernel: amdgpu 0000:01:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+1796063555.899754 <host> kernel: amdgpu 0000:01:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+1796063555.899857 <host> kernel: amdgpu 0000:01:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+1796063555.899944 <host> kernel: amdgpu 0000:01:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+1796063555.900025 <host> kernel: amdgpu 0000:01:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+1796063555.900138 <host> kernel: amdgpu 0000:01:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+1796063555.900226 <host> kernel: amdgpu 0000:01:00.0: ring kiq_0.2.1.0 uses VM inv eng 12 on hub 0
+1796063555.900307 <host> kernel: amdgpu 0000:01:00.0: ring sdma0 uses VM inv eng 13 on hub 0
+1796063555.900387 <host> kernel: amdgpu 0000:01:00.0: ring sdma1 uses VM inv eng 14 on hub 0
+1796063555.900468 <host> kernel: amdgpu 0000:01:00.0: ring sdma2 uses VM inv eng 15 on hub 0
+1796063555.900561 <host> kernel: amdgpu 0000:01:00.0: ring sdma3 uses VM inv eng 16 on hub 0
+1796063555.900668 <host> kernel: amdgpu 0000:01:00.0: ring vcn_dec_0 uses VM inv eng 0 on hub 8
+1796063555.900812 <host> kernel: amdgpu 0000:01:00.0: ring vcn_enc_0.0 uses VM inv eng 1 on hub 8
+1796063555.900951 <host> kernel: amdgpu 0000:01:00.0: ring vcn_enc_0.1 uses VM inv eng 4 on hub 8
+1796063555.901091 <host> kernel: amdgpu 0000:01:00.0: ring vcn_dec_1 uses VM inv eng 5 on hub 8
+1796063555.901197 <host> kernel: amdgpu 0000:01:00.0: ring vcn_enc_1.0 uses VM inv eng 6 on hub 8
+1796063555.901292 <host> kernel: amdgpu 0000:01:00.0: ring vcn_enc_1.1 uses VM inv eng 7 on hub 8
+1796063555.901382 <host> kernel: amdgpu 0000:01:00.0: ring jpeg_dec uses VM inv eng 8 on hub 8
+1796063555.901391 <host> kernel: amdgpu: HMM registered 32752MB device memory
+1796063555.901476 <host> kernel: amdgpu 0000:01:00.0: Runtime PM not available
+1796063555.901485 <host> kernel: [drm] Initialized amdgpu 3.65.0 20150101 for 0000:01:00.0 on minor 0
+1796063555.901644 <host> kernel: amdgpu 0000:01:00.0: [drm] Cannot find any crtc or sizes
+1796063555.901654 <host> kernel: [drm] pre_validate_dsc:2091 MST_DSC dsc precompute is not needed
+1796063555.901771 <host> kernel: amdgpu 0000:02:00.0: initializing kernel modesetting (SIENNA_CICHLID 0x1002:0x73A1 0x1002:0x0E34 0x00).
+1796063555.901870 <host> kernel: amdgpu 0000:02:00.0: register mmio base: 0x80E00000
+1796063555.901953 <host> kernel: amdgpu 0000:02:00.0: register mmio size: 524288
+1796063555.902039 <host> kernel: amdgpu 0000:02:00.0: detected ip block number 0 <common_v1_0_0> (nv_common)
+1796063555.902134 <host> kernel: amdgpu 0000:02:00.0: detected ip block number 1 <gmc_v10_0_0> (gmc_v10_0)
+1796063555.902214 <host> kernel: amdgpu 0000:02:00.0: detected ip block number 2 <ih_v5_0_0> (navi10_ih)
+1796063555.902293 <host> kernel: amdgpu 0000:02:00.0: detected ip block number 3 <psp_v11_0_0> (psp)
+1796063555.902375 <host> kernel: amdgpu 0000:02:00.0: detected ip block number 4 <smu_v11_0_0> (smu)
+1796063555.902463 <host> kernel: amdgpu 0000:02:00.0: detected ip block number 5 <dce_v1_0_0> (dm)
+1796063555.902551 <host> kernel: amdgpu 0000:02:00.0: detected ip block number 6 <gfx_v10_0_0> (gfx_v10_0)
+1796063555.902647 <host> kernel: amdgpu 0000:02:00.0: detected ip block number 7 <sdma_v5_2_0> (sdma_v5_2)
+1796063555.902732 <host> kernel: amdgpu 0000:02:00.0: detected ip block number 8 <vcn_v3_0_0> (vcn_v3_0)
+1796063555.902830 <host> kernel: amdgpu 0000:02:00.0: detected ip block number 9 <jpeg_v3_0_0> (jpeg_v3_0)
+1796063555.902917 <host> kernel: amdgpu 0000:02:00.0: Fetched VBIOS from platform
+1796063555.903000 <host> kernel: amdgpu 0000:02:00.0: [drm] ATOM BIOS: 113-D6030500-100, build: 606253  , ver: 020.001.000.071.018253, 2022/04/08
+1796063555.903121 <host> kernel: amdgpu 0000:02:00.0: Trusted Memory Zone (TMZ) feature disabled as experimental (default)
+1796063555.903204 <host> kernel: amdgpu 0000:02:00.0: GPU posting now...
+1796063555.903289 <host> kernel: amdgpu 0000:02:00.0: MEM ECC is active.
+1796063555.903376 <host> kernel: amdgpu 0000:02:00.0: SRAM ECC is not presented.
+1796063555.903458 <host> kernel: amdgpu 0000:02:00.0: vm size is 262144 GB, 4 levels, block size is 9-bit, fragment size is 9-bit
+1796063555.903589 <host> kernel: amdgpu 0000:02:00.0: VRAM: 32752M 0x0000008000000000 - 0x00000087FEFFFFFF (32752M used)
+1796063555.903716 <host> kernel: amdgpu 0000:02:00.0: GART: 512M 0x0000000000000000 - 0x000000001FFFFFFF
+1796063555.903819 <host> kernel: amdgpu 0000:02:00.0: [drm] Detected VRAM RAM=32752M, BAR=32768M
+1796063555.903904 <host> kernel: amdgpu 0000:02:00.0: [drm] RAM width 256bits GDDR6
+1796063555.903991 <host> kernel: amdgpu 0000:02:00.0:  32752M of VRAM memory ready
+1796063555.904135 <host> kernel: amdgpu 0000:02:00.0:  23796M of GTT memory ready.
+1796063555.904226 <host> kernel: amdgpu 0000:02:00.0: [drm] GART: num cpu pages 131072, num gpu pages 131072
+1796063555.904317 <host> kernel: amdgpu 0000:02:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000087FEC00000).
+1796063555.904416 <host> kernel: amdgpu 0000:02:00.0: STB initialized to 2048 entries
+1796063555.904510 <host> kernel: amdgpu 0000:02:00.0: [drm] Loading DMUB firmware via PSP: version=0x02020022
+1796063555.904628 <host> kernel: amdgpu 0000:02:00.0: [drm] use_doorbell being set to: [true]
+1796063555.904736 <host> kernel: amdgpu 0000:02:00.0: [drm] use_doorbell being set to: [true]
+1796063555.904834 <host> kernel: amdgpu 0000:02:00.0: [drm] use_doorbell being set to: [true]
+1796063555.904918 <host> kernel: amdgpu 0000:02:00.0: [drm] use_doorbell being set to: [true]
+1796063555.905004 <host> kernel: amdgpu 0000:02:00.0: [VCN instance 0] Found VCN firmware Version ENC: 1.33 DEC: 4 VEP: 0 Revision: 21
+1796063555.905113 <host> kernel: amdgpu 0000:02:00.0: [VCN instance 1] Found VCN firmware Version ENC: 1.33 DEC: 4 VEP: 0 Revision: 21
+1796063555.905205 <host> kernel: amdgpu 0000:02:00.0: reserve 0xa00000 from 0x87fd000000 for PSP TMR
+1796063555.905286 <host> kernel: amdgpu 0000:02:00.0: GECC is disabled
+1796063555.905386 <host> kernel: amdgpu 0000:02:00.0: SECUREDISPLAY: optional securedisplay ta ucode is not available
+1796063555.905472 <host> kernel: amdgpu 0000:02:00.0: use vbios provided pptable
+1796063555.905553 <host> kernel: amdgpu 0000:02:00.0: SMU is initialized successfully!
+1796063555.905662 <host> kernel: amdgpu 0000:02:00.0: [drm] Display Core v3.2.397 initialized on DCN 3.0
+1796063555.905800 <host> kernel: amdgpu 0000:02:00.0: [drm] DP-HDMI FRL PCON supported
+1796063555.905923 <host> kernel: amdgpu 0000:02:00.0: [drm] DMUB hardware initialized: version=0x02020022
+1796063555.906033 <host> kernel: amdgpu 0000:02:00.0: kiq ring mec 2 pipe 1 q 0
+1796063555.906149 <host> kernel: kfd kfd: Allocated 3969056 bytes on gart
+1796063555.906225 <host> kernel: kfd kfd: Total number of KFD nodes to be created: 1
+1796063555.906234 <host> kernel: amdgpu: Virtual CRAT table created for GPU
+1796063555.906241 <host> kernel: amdgpu: Topology: Add GPU node [0x1002:0x73a1]
+1796063555.906321 <host> kernel: amdgpu 0000:02:00.0: added peer-to-peer DMA memory 0x381000000000-0x3817feffffff
+1796063555.906403 <host> kernel: amdgpu 0000:02:00.0: AIS: registered 32752MB device memory
+1796063555.906466 <host> kernel: kfd kfd: added device 1002:73a1
+1796063555.906548 <host> kernel: amdgpu 0000:02:00.0: SE 4, SH per SE 2, CU per SH 10, active_cu_number 72
+1796063555.906643 <host> kernel: amdgpu 0000:02:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+1796063555.906727 <host> kernel: amdgpu 0000:02:00.0: ring gfx_0.1.0 uses VM inv eng 1 on hub 0
+1796063555.906862 <host> kernel: amdgpu 0000:02:00.0: ring comp_1.0.0 uses VM inv eng 4 on hub 0
+1796063555.906971 <host> kernel: amdgpu 0000:02:00.0: ring comp_1.1.0 uses VM inv eng 5 on hub 0
+1796063555.907080 <host> kernel: amdgpu 0000:02:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+1796063555.907162 <host> kernel: amdgpu 0000:02:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+1796063555.907245 <host> kernel: amdgpu 0000:02:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+1796063555.907328 <host> kernel: amdgpu 0000:02:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+1796063555.907409 <host> kernel: amdgpu 0000:02:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+1796063555.907489 <host> kernel: amdgpu 0000:02:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+1796063555.907571 <host> kernel: amdgpu 0000:02:00.0: ring kiq_0.2.1.0 uses VM inv eng 12 on hub 0
+1796063555.907669 <host> kernel: amdgpu 0000:02:00.0: ring sdma0 uses VM inv eng 13 on hub 0
+1796063555.907755 <host> kernel: amdgpu 0000:02:00.0: ring sdma1 uses VM inv eng 14 on hub 0
+1796063555.907869 <host> kernel: amdgpu 0000:02:00.0: ring sdma2 uses VM inv eng 15 on hub 0
+1796063555.907955 <host> kernel: amdgpu 0000:02:00.0: ring sdma3 uses VM inv eng 16 on hub 0
+1796063555.908037 <host> kernel: amdgpu 0000:02:00.0: ring vcn_dec_0 uses VM inv eng 0 on hub 8
+1796063555.908202 <host> kernel: amdgpu 0000:02:00.0: ring vcn_enc_0.0 uses VM inv eng 1 on hub 8
+1796063555.908330 <host> kernel: amdgpu 0000:02:00.0: ring vcn_enc_0.1 uses VM inv eng 4 on hub 8
+1796063555.908434 <host> kernel: amdgpu 0000:02:00.0: ring vcn_dec_1 uses VM inv eng 5 on hub 8
+1796063555.908549 <host> kernel: amdgpu 0000:02:00.0: ring vcn_enc_1.0 uses VM inv eng 6 on hub 8
+1796063555.908653 <host> kernel: amdgpu 0000:02:00.0: ring vcn_enc_1.1 uses VM inv eng 7 on hub 8
+1796063555.908738 <host> kernel: amdgpu 0000:02:00.0: ring jpeg_dec uses VM inv eng 8 on hub 8
+1796063555.908746 <host> kernel: amdgpu: HMM registered 32752MB device memory
+1796063555.908854 <host> kernel: amdgpu 0000:02:00.0: Runtime PM not available
+1796063555.908866 <host> kernel: [drm] Initialized amdgpu 3.65.0 20150101 for 0000:02:00.0 on minor 1
+1796063555.908969 <host> kernel: amdgpu 0000:02:00.0: [drm] Cannot find any crtc or sizes
+1796063555.908999 <host> kernel: raid6: avx2x4   gen() 36541 MB/s
+1796063555.909017 <host> kernel: raid6: avx2x2   gen() 35575 MB/s
+1796063555.909033 <host> kernel: raid6: avx2x1   gen() 29283 MB/s
+1796063555.909053 <host> kernel: raid6: using algorithm avx2x4 gen() 36541 MB/s
+1796063555.909080 <host> kernel: raid6: .... xor() 9697 MB/s, rmw enabled
+1796063555.909093 <host> kernel: raid6: using avx2x2 recovery algorithm
+1796063555.909100 <host> kernel: xor: automatically using best checksumming function   avx       
+1796063555.909107 <host> kernel: async_tx: api initialized (async)
+1796063555.909115 <host> kernel: Btrfs loaded, zoned=yes, fsverity=yes
+1796063555.909122 <host> kernel: EXT4-fs (sda1): mounted filesystem <root-uuid> ro with ordered data mode. Quota mode: none.
+1796063555.909131 <host> systemd[1]: Inserted module 'autofs4'
+1796063555.909142 <host> systemd[1]: systemd 255.4-1ubuntu8.18 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+1796063555.909155 <host> systemd[1]: Detected virtualization kvm.
+1796063555.909163 <host> systemd[1]: Detected architecture x86-64.
+1796063555.909170 <host> systemd[1]: Hostname set to <<host>>.
+1796063555.909178 <host> systemd[1]: Queued start job for default target graphical.target.
+1796063555.909187 <host> systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+1796063555.909195 <host> systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+1796063555.909210 <host> systemd[1]: Created slice system-systemd\x2dfsck.slice - Slice /system/systemd-fsck.
+1796063555.909227 <host> systemd[1]: Created slice user.slice - User and Session Slice.
+1796063555.909245 <host> systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+1796063555.909264 <host> systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+1796063555.909283 <host> systemd[1]: Expecting device dev-disk-by\x2dlabel-BOOT.device - /dev/disk/by-label/BOOT...
+1796063555.909304 <host> systemd[1]: Expecting device dev-disk-by\x2dlabel-UEFI.device - /dev/disk/by-label/UEFI...
+1796063555.909324 <host> systemd[1]: Expecting device dev-ttyS0.device - /dev/ttyS0...
+1796063555.909342 <host> systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
+1796063555.909360 <host> systemd[1]: Reached target slices.target - Slice Units.
+1796063555.909379 <host> systemd[1]: Reached target snapd.mounts-pre.target - Mounting snaps.
+1796063555.909398 <host> systemd[1]: Reached target snapd.mounts.target - Mounted snaps.
+1796063555.909416 <host> systemd[1]: Reached target swap.target - Swaps.
+1796063555.909434 <host> systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
+1796063555.909452 <host> systemd[1]: Listening on dm-event.socket - Device-mapper event daemon FIFOs.
+1796063555.909471 <host> systemd[1]: Listening on lvm2-lvmpolld.socket - LVM2 poll daemon socket.
+1796063555.909492 <host> systemd[1]: Listening on multipathd.socket - multipathd control socket.
+1796063555.909510 <host> systemd[1]: Listening on syslog.socket - Syslog Socket.
+1796063555.909529 <host> systemd[1]: Listening on systemd-fsckd.socket - fsck to fsckd communication Socket.
+1796063555.909547 <host> systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+1796063555.909566 <host> systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+1796063555.909595 <host> systemd[1]: Listening on systemd-journald.socket - Journal Socket.
+1796063555.909614 <host> systemd[1]: Listening on systemd-networkd.socket - Network Service Netlink Socket.
+1796063555.909630 <host> systemd[1]: systemd-pcrextend.socket - TPM2 PCR Extension (Varlink) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+1796063555.909649 <host> systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+1796063555.909667 <host> systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+1796063555.909686 <host> systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+1796063555.909707 <host> systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+1796063555.909727 <host> systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+1796063555.909747 <host> systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+1796063555.909765 <host> systemd[1]: Starting systemd-journald.service - Journal Service...
+1796063555.909783 <host> systemd[1]: Starting keyboard-setup.service - Set the console keyboard layout...
+1796063555.909801 <host> systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+1796063555.909820 <host> systemd[1]: Starting lvm2-monitor.service - Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling...
+1796063555.909839 <host> systemd[1]: Starting <mask> - Load Kernel Module configfs...
+1796063555.909892 <host> systemd-journald[547]: Collecting audit messages is disabled.
+1796063555.909925 <host> systemd[1]: Starting modprobe@dm_mod.service - Load Kernel Module dm_mod...
+1796063555.909943 <host> systemd[1]: Starting <mask> - Load Kernel Module drm...
+1796063555.909961 <host> systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+1796063555.909979 <host> systemd[1]: Starting <mask> - Load Kernel Module fuse...
+1796063555.910001 <host> systemd[1]: Starting <mask> - Load Kernel Module loop...
+1796063555.910020 <host> systemd[1]: netplan-ovs-cleanup.service - OpenVSwitch configuration for cleanup was skipped because of an unmet condition check (ConditionFileIsExecutable=/usr/bin/ovs-vsctl).
+1796063555.910038 <host> kernel: pstore: Using crash dump compression: deflate
+1796063555.910057 <host> systemd[1]: systemd-fsck-root.service - File System Check on Root Device was skipped because of an unmet condition check (ConditionPathExists=!/run/initramfs/fsck-root).
+1796063555.910098 <host> kernel: pstore: Registered efi_pstore as persistent store backend
+1796063555.910116 <host> systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+1796063555.910135 <host> systemd[1]: systemd-pcrmachine.service - TPM2 PCR Machine ID Measurement was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+1796063555.910153 <host> systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+1796063555.910172 <host> systemd[1]: systemd-tpm2-setup-early.service - TPM2 SRK Setup (Early) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+1796063555.910190 <host> systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+1796063555.910211 <host> systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+1796063555.910230 <host> systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+1796063555.910248 <host> systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+1796063555.910266 <host> systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+1796063555.910285 <host> systemd[1]: Finished keyboard-setup.service - Set the console keyboard layout.
+1796063555.910303 <host> systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+1796063555.910320 <host> kernel: EXT4-fs (sda1): re-mounted <root-uuid> r/w.
+1796063555.912214 <host> systemd[1]: Started systemd-journald.service - Journal Service.
+1796063556.025367 <host> systemd-journald[547]: Received client request to flush runtime journal.
+1796063556.025429 <host> systemd-journald[547]: <journal-dir>/system.journal: Journal file uses a different sequence number ID, rotating.
+1796063556.025452 <host> systemd-journald[547]: Rotating system journal.
+1796063556.104089 <host> kernel: virtio_net virtio1 eth0: renamed from enp6s18
+1796063556.150099 <host> kernel: lpc_ich 0000:00:1f.0: I/O space for GPIO uninitialized
+1796063556.236196 <host> kernel: i801_smbus 0000:00:1f.3: Enabling SMBus device
+1796063556.236960 <host> kernel: i801_smbus 0000:00:1f.3: SMBus using PCI interrupt
+1796063556.249099 <host> kernel: i2c i2c-4: 1/1 memory slots populated (from DMI)
+1796063556.250287 <host> kernel: i2c i2c-4: Memory type 0x07 not supported yet, not instantiating SPD
+1796063556.414116 <host> kernel: EXT4-fs (sda16): mounted filesystem <fs-uuid> r/w with ordered data mode. Quota mode: none.
+1796063556.567086 <host> kernel: snd_hda_intel 0000:00:1b.0: no codecs found!
+1796063556.601106 <host> kernel: kvm_amd: TSC scaling supported
+1796063556.601207 <host> kernel: kvm_amd: Nested Virtualization enabled
+1796063556.601219 <host> kernel: kvm_amd: Nested Paging enabled
+1796063556.601228 <host> kernel: kvm_amd: LBR virtualization supported
+1796063556.601240 <host> kernel: kvm_amd: Virtual VMLOAD VMSAVE supported
+1796063556.601251 <host> kernel: kvm_amd: Virtual GIF supported
+1796063556.695104 <host> kernel: audit: type=1400 audit(1796063556.694:2): apparmor="STATUS" operation="profile_load" profile="unconfined" name="balena-etcher" pid=1000 comm="apparmor_parser"
+1796063556.695175 <host> kernel: audit: type=1400 audit(1796063556.694:3): apparmor="STATUS" operation="profile_load" profile="unconfined" name="Discord" pid=997 comm="apparmor_parser"
+1796063556.695200 <host> kernel: audit: type=1400 audit(1796063556.694:4): apparmor="STATUS" operation="profile_load" profile="unconfined" name="devhelp" pid=1010 comm="apparmor_parser"
+1796063556.695813 <host> kernel: audit: type=1400 audit(1796063556.694:5): apparmor="STATUS" operation="profile_load" profile="unconfined" name="brave" pid=1001 comm="apparmor_parser"
+1796063556.695844 <host> kernel: audit: type=1400 audit(1796063556.694:6): apparmor="STATUS" operation="profile_load" profile="unconfined" name="buildah" pid=1002 comm="apparmor_parser"
+1796063556.695858 <host> kernel: audit: type=1400 audit(1796063556.694:7): apparmor="STATUS" operation="profile_load" profile="unconfined" name="ch-checkns" pid=1004 comm="apparmor_parser"
+1796063556.695868 <host> kernel: audit: type=1400 audit(1796063556.695:8): apparmor="STATUS" operation="profile_load" profile="unconfined" name="QtWebEngineProcess" pid=999 comm="apparmor_parser"
+1796063556.695878 <host> kernel: audit: type=1400 audit(1796063556.695:9): apparmor="STATUS" operation="profile_load" profile="unconfined" name="chrome" pid=1006 comm="apparmor_parser"
+1796063556.695889 <host> kernel: audit: type=1400 audit(1796063556.695:10): apparmor="STATUS" operation="profile_load" profile="unconfined" name="cam" pid=1003 comm="apparmor_parser"
+1796063556.695901 <host> kernel: audit: type=1400 audit(1796063556.695:11): apparmor="STATUS" operation="profile_load" profile="unconfined" name="ch-run" pid=1005 comm="apparmor_parser"
+1796063557.261116 <host> kernel: ISO 9660 Extensions: Microsoft Joliet Level 3
+1796063557.261190 <host> kernel: ISO 9660 Extensions: RRIP_1991A
+1796063557.541103 <host> kernel: cfg80211: Loading compiled-in X.509 certificates for regulatory database
+1796063557.541192 <host> kernel: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+1796063557.541207 <host> kernel: Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+1796063559.255426 <host> kernel: NET: Registered PF_QIPCRTR protocol family
+1796063559.279093 <host> kernel: loop0: detected capacity change from 0 to 8
+1796063559.408818 <host> systemd-journald[547]: <journal-dir>/user-1000.journal: Journal file uses a different sequence number ID, rotating.
+1796063559.779103 <host> kernel: Initializing XFRM netlink socket
+1796063559.811097 <host> kernel: bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.

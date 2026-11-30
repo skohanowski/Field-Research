@@ -1,0 +1,39 @@
+Tester console logging started at 2026-11-30T18:36:19.265737Z
+
+1: Bus=0x01:00 DevId=0x73A1   32GB AMD Radeon Pro V620 (RADV NAVI21)
+Tester worker logging started at 2026-11-30T18:36:19.775689Z
+Standard 5-minute test of 1: Bus=0x01:00 DevId=0x73A1   32GB AMD Radeon Pro V620 (RADV NAVI21)
+      1 iteration. Passed  0.0915 seconds  written:   18.8GB 457.6GB/sec        checked:   22.5GB 445.6GB/sec
+     12 iteration. Passed  1.0032 seconds  written:  206.2GB 459.5GB/sec        checked:  247.5GB 446.4GB/sec
+     67 iteration. Passed  5.0246 seconds  written: 1031.2GB 459.1GB/sec        checked: 1237.5GB 445.4GB/sec
+    396 iteration. Passed 30.0699 seconds  written: 6168.8GB 458.9GB/sec        checked: 7402.5GB 445.2GB/sec
+    725 iteration. Passed 30.0574 seconds  written: 6168.8GB 459.3GB/sec        checked: 7402.5GB 445.2GB/sec
+   1054 iteration. Passed 30.0346 seconds  written: 6168.8GB 459.6GB/sec        checked: 7402.5GB 445.6GB/sec
+   1383 iteration. Passed 30.0290 seconds  written: 6168.8GB 459.8GB/sec        checked: 7402.5GB 445.6GB/sec
+   1712 iteration. Passed 30.0372 seconds  written: 6168.8GB 459.5GB/sec        checked: 7402.5GB 445.6GB/sec
+   2041 iteration. Passed 30.0457 seconds  written: 6168.8GB 459.5GB/sec        checked: 7402.5GB 445.4GB/sec
+   2370 iteration. Passed 30.0788 seconds  written: 6168.8GB 459.0GB/sec        checked: 7402.5GB 444.9GB/sec
+   2698 iteration. Passed 30.0062 seconds  written: 6150.0GB 458.6GB/sec        checked: 7380.0GB 444.7GB/sec
+   3027 iteration. Passed 30.0490 seconds  written: 6168.8GB 459.3GB/sec        checked: 7402.5GB 445.4GB/sec
+Standard 5-minute test PASSed! Just press Ctrl+C unless you plan long test run.
+Extended endless test started; testing more than 2 hours is usually unneeded
+use Ctrl+C to stop it when you decide it's enough
+   3684 iteration. Passed 30.0405 seconds  written: 6168.8GB 459.6GB/sec        checked: 7402.5GB 445.4GB/sec
+   4013 iteration. Passed 30.0603 seconds  written: 6168.8GB 459.2GB/sec        checked: 7402.5GB 445.2GB/sec
+   4342 iteration. Passed 30.0500 seconds  written: 6168.8GB 459.3GB/sec        checked: 7402.5GB 445.4GB/sec
+   4672 iteration. Passed 30.0597 seconds  written: 6187.5GB 460.6GB/sec        checked: 7425.0GB 446.6GB/sec
+   5001 iteration. Passed 30.0777 seconds  written: 6168.8GB 458.8GB/sec        checked: 7402.5GB 445.0GB/sec
+   5330 iteration. Passed 30.0241 seconds  written: 6168.8GB 459.7GB/sec        checked: 7402.5GB 445.8GB/sec
+   5660 iteration. Passed 30.0722 seconds  written: 6187.5GB 460.4GB/sec        checked: 7425.0GB 446.4GB/sec
+   5990 iteration. Passed 30.0763 seconds  written: 6187.5GB 460.3GB/sec        checked: 7425.0GB 446.4GB/sec
+   6319 iteration. Passed 30.0136 seconds  written: 6168.8GB 460.0GB/sec        checked: 7402.5GB 445.8GB/sec
+   6648 iteration. Passed 30.0203 seconds  written: 6168.8GB 459.8GB/sec        checked: 7402.5GB 445.8GB/sec
+   6978 iteration. Passed 30.0811 seconds  written: 6187.5GB 460.3GB/sec        checked: 7425.0GB 446.3GB/sec
+   7307 iteration. Passed 30.0102 seconds  written: 6168.8GB 459.8GB/sec        checked: 7402.5GB 446.1GB/sec
+   7636 iteration. Passed 30.0123 seconds  written: 6168.8GB 459.8GB/sec        checked: 7402.5GB 446.0GB/sec
+   7966 iteration. Passed 30.0801 seconds  written: 6187.5GB 460.2GB/sec        checked: 7425.0GB 446.4GB/sec
+   8296 iteration. Passed 30.0585 seconds  written: 6187.5GB 460.6GB/sec        checked: 7425.0GB 446.6GB/sec
+   8626 iteration. Passed 30.0329 seconds  written: 6187.5GB 461.0GB/sec        checked: 7425.0GB 447.0GB/sec
+   8957 iteration. Passed 30.0827 seconds  written: 6206.2GB 461.6GB/sec        checked: 7447.5GB 447.6GB/sec
+   9286 iteration. Passed 30.0016 seconds  written: 6168.8GB 460.1GB/sec        checked: 7402.5GB 446.1GB/sec
+   9616 iteration. Passed 30.0782 seconds  written: 6187.5GB 460.2GB/sec        checked: 7425.0GB 446.4GB/sec

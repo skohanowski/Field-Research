@@ -1,0 +1,4 @@
+ls: cannot access '/sys/bus/pci/devices/0000:01:00.0/ras': No such file or directory
+cat: '/sys/bus/pci/devices/0000:01:00.0/ras/umc_err_count': No such file or directory
+ls: cannot access '/sys/bus/pci/devices/0000:02:00.0/ras': No such file or directory
+cat: '/sys/bus/pci/devices/0000:02:00.0/ras/umc_err_count': No such file or directory

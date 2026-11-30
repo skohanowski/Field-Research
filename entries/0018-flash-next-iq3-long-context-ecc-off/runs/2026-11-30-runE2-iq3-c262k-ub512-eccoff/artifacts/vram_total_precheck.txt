@@ -1,0 +1,2 @@
+0000:01:00.0 vram_total_MiB=32752
+0000:02:00.0 vram_total_MiB=32752

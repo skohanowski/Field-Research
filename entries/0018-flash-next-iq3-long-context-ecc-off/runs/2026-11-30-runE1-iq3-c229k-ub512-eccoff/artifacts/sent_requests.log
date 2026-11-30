@@ -1,0 +1,8 @@
+2026-11-30T19:12:48Z probe=single streams=1
+2026-11-30T19:18:33Z probe=followup streams=1
+2026-11-30T19:18:46Z probe=shape streams=4
+2026-11-30T19:26:09Z probe=shape-followup-s1_big streams=1
+2026-11-30T19:26:12Z probe=shape-followup-s2_big streams=1
+2026-11-30T19:26:15Z probe=shape-followup-s3_small streams=1
+2026-11-30T19:26:18Z probe=shape-followup-s4_small streams=1
+2026-11-30T19:26:21Z probe=followup streams=1

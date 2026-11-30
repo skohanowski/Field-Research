@@ -1,0 +1,3 @@
+ras_enable=0
+lockup_timeout=2000,10000,2000,2000
+lsmod amdgpu count: 1

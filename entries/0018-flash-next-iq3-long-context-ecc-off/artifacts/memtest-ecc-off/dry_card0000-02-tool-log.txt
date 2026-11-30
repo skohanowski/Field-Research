@@ -1,0 +1,8 @@
+Tester console logging started at 2026-11-30T18:35:45.677931Z
+
+1: Bus=0x02:00 DevId=0x73A1   32GB AMD Radeon Pro V620 (RADV NAVI21)
+Tester worker logging started at 2026-11-30T18:35:46.189058Z
+Standard 5-minute test of 1: Bus=0x02:00 DevId=0x73A1   32GB AMD Radeon Pro V620 (RADV NAVI21)
+      1 iteration. Passed  0.0919 seconds  written:   18.8GB 457.4GB/sec        checked:   22.5GB 441.8GB/sec
+     12 iteration. Passed  1.0110 seconds  written:  206.2GB 457.4GB/sec        checked:  247.5GB 441.9GB/sec
+     67 iteration. Passed  5.0285 seconds  written: 1031.2GB 459.2GB/sec        checked: 1237.5GB 444.7GB/sec

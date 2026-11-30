@@ -1,0 +1,9 @@
+ARMED 2026-11-30 18:01:39 UTC
+ECC-off change applied (not rebooted). Takes effect at next boot. Needs 2 boots (PSP boot config; plan step 5).
+Drop-in: /etc/default/grub.d/90-amdgpu.cfg; grub.cfg backup: <evidence>/grub.cfg.bak
+Rollback (plan step 8):
+  sudo rm /etc/default/grub.d/90-amdgpu.cfg && sudo update-grub
+  (grep for 'amdgpu.ras_enable=0 amdgpu.lockup_timeout' in /boot/grub/grub.cfg should then give 0)
+  Reboot 1: expect 'GECC will be enabled in next boot cycle' (if missing, use amdgpu.ras_enable=1 for one boot)
+  Reboot 2: expect 'GECC is enabled' and 30704M. Needs VBIOS still reporting MEM ECC (UNVERIFIED).
+  To keep only the timeout: keep just the lockup_timeout value in the file.

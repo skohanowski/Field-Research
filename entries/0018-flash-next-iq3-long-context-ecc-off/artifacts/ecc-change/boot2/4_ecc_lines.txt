@@ -1,0 +1,12 @@
+Nov 30 18:32:35 <host> kernel: Command line: BOOT_IMAGE=/vmlinuz-6.8.0-151-generic root=UUID=<root-uuid> ro console=tty1 console=ttyS0 amdgpu.ras_enable=0 amdgpu.lockup_timeout=2000,10000,2000,2000 crashkernel=512M
+Nov 30 18:32:35 <host> kernel: crashkernel reserved: 0x000000004f000000 - 0x000000006f000000 (512 MB)
+Nov 30 18:32:35 <host> kernel: Kernel command line: BOOT_IMAGE=/vmlinuz-6.8.0-151-generic root=UUID=<root-uuid> ro console=tty1 console=ttyS0 amdgpu.ras_enable=0 amdgpu.lockup_timeout=2000,10000,2000,2000 crashkernel=512M
+Nov 30 18:32:35 <host> kernel: RAS: Correctable Errors collector initialized.
+Nov 30 18:32:35 <host> kernel: amdgpu 0000:01:00.0: MEM ECC is active.
+Nov 30 18:32:35 <host> kernel: amdgpu 0000:01:00.0: SRAM ECC is not presented.
+Nov 30 18:32:35 <host> kernel: amdgpu 0000:01:00.0: GECC is disabled
+Nov 30 18:32:35 <host> kernel: amdgpu 0000:02:00.0: MEM ECC is active.
+Nov 30 18:32:35 <host> kernel: amdgpu 0000:02:00.0: SRAM ECC is not presented.
+Nov 30 18:32:35 <host> kernel: amdgpu 0000:02:00.0: GECC is disabled
+Nov 30 18:32:35 <host> systemd[1]: systemd 255.4-1ubuntu8.18 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+Nov 30 18:32:35 <host> kernel: pstore: Using crash dump compression: deflate

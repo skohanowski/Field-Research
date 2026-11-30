@@ -14,7 +14,7 @@ Everything here comes from a single operator and is unverified unless a reproduc
 
 ## Hardware
 
-One profile so far: [v620x2-vm](hardware/v620x2-vm.md), two AMD Radeon Pro V620 (gfx1030, 30704 MiB each) and 16 vCPUs of a Threadripper PRO 3945WX with 46.5 GiB of memory in a KVM guest, Ubuntu 24.04.5, Linux 6.8.0-149-generic, amdgpu 7.1.9.31600000. The profile lists each value with its capture date. How throughput and the aider benchmark were measured is in [method/README.md](method/README.md).
+One profile so far: [v620x2-vm](hardware/v620x2-vm.md), two AMD Radeon Pro V620 (gfx1030, 30704 MiB (29.98 GiB) each with GPU ECC on, as in the older entries, and 32752 MiB (31.98 GiB) each with it off, as in [entry 0018](entries/0018-flash-next-iq3-long-context-ecc-off/)) and 16 vCPUs of a Threadripper PRO 3945WX with 46.5 GiB of memory in a KVM guest, Ubuntu 24.04.5, Linux 6.8.0-149-generic for the older entries and 6.8.0-151-generic from 2026-11-29 (entries 0016 and 0018), amdgpu 7.1.9.31600000. The profile lists each value with its capture date. How throughput and the aider benchmark were measured is in [method/README.md](method/README.md).
 
 ## Adding to it
 

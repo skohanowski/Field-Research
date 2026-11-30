@@ -1,0 +1,482 @@
+https://github.com/GpuZelenograd/memtest_vulkan v0.5.0 by GpuZelenograd
+To finish testing use Ctrl+C
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+
+1: Bus=0x01:00 DevId=0x73A1   32GB AMD Radeon Pro V620 (RADV NAVI21)
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 33906331648 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 33486901248 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 33067470848 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 32648040448 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 32228610048 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 31809179648 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 31389749248 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 30970318848 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 30550888448 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 30131458048 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 29712027648 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 29292597248 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 28873166848 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 28453736448 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 28034306048 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 27614875648 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 27195445248 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 26776014848 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 26356584448 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 25937154048 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 25517723648 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+radv/amdgpu: Failed to allocate a buffer:
+radv/amdgpu:    size      : 25098293248 bytes
+radv/amdgpu:    alignment : 262144 bytes
+radv/amdgpu:    domains   : 4
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+selectable devices:
+  GPU 0: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:01:00.0
+  GPU 1: 1002:73a1 "AMD Radeon Pro V620 (RADV NAVI21)" discrete GPU 0000:02:00.0
+device-select: device_select_find_dri_prime_tag_default selected 0
+Standard 5-minute test of 1: Bus=0x01:00 DevId=0x73A1   32GB AMD Radeon Pro V620 (RADV NAVI21)
+      1 iteration. Passed  0.0919 seconds  written:   18.8GB 460.2GB/sec        checked:   22.5GB 440.1GB/sec
+     12 iteration. Passed  1.0024 seconds  written:  206.2GB 459.6GB/sec        checked:  247.5GB 447.0GB/sec
+     67 iteration. Passed  5.0307 seconds  written: 1031.2GB 458.4GB/sec        checked: 1237.5GB 445.0GB/sec
+
+memtest_vulkan: no any errors, testing PASSed.

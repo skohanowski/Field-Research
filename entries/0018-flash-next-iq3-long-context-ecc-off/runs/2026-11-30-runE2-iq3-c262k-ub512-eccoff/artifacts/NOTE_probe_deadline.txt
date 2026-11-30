@@ -1,0 +1,1 @@
+NOTE: deadline-epoch changed from B5's 1796045400 (13:30Z 11-30, already past) to E1's 1796131800 (13:30Z 12-01); only other change vs B5: --model alias, run dirs, pid, launch-epoch

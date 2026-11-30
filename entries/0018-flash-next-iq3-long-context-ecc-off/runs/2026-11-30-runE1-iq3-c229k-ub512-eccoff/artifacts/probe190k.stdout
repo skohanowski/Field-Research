@@ -1,0 +1,7 @@
+single: PASS {"ttft_s": 343.461, "wall_s": 345.443, "prefill_tps": 550.4585674743093, "decode_tps": 26.305605370390513, "send_rel_s": 0.0, "max_gap_s": 0.057, "max_gap_during_other_prefill_s": 0.0} 
+post-check: PASS pid 19974 alive
+post-check: PASS /health 200
+post-check: PASS follow-up answered
+post-check: PASS guard clean
+post-check: PASS server.log clean
+RESULT: PASS (see <harness>/runs/2026-11-30-runE1-iq3-c229k-ub512-eccoff/probe190k/result.json)

@@ -1,0 +1,2 @@
+ras_enable: -1
+lockup_timeout: 2000,10000,2000,2000

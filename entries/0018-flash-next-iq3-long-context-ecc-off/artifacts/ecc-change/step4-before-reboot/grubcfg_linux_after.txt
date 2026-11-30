@@ -1,0 +1,1 @@
+	linux	/vmlinuz-6.8.0-151-generic root=UUID=<root-uuid> ro  console=tty1 console=ttyS0 amdgpu.ras_enable=0 amdgpu.lockup_timeout=2000,10000,2000,2000 crashkernel=512M

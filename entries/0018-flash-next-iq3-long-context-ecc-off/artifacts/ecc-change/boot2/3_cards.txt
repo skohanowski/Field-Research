@@ -1,0 +1,18 @@
+== 0000:01:00.0 driver: amdgpu
+mem_info_vram_total=34342961152 bytes 32752 MiB
+mem_info_vram_used=17186816 bytes 16 MiB
+mem_info_vis_vram_total=34342961152 bytes 32752 MiB
+mem_info_gtt_total=24952893440 bytes 23796 MiB
+delta vs 30704 MiB: 2048 MiB
+ls: cannot access '/sys/bus/pci/devices/0000:01:00.0/ras': No such file or directory
+== 0000:02:00.0 driver: amdgpu
+mem_info_vram_total=34342961152 bytes 32752 MiB
+mem_info_vram_used=17186816 bytes 16 MiB
+mem_info_vis_vram_total=34342961152 bytes 32752 MiB
+mem_info_gtt_total=24952893440 bytes 23796 MiB
+delta vs 30704 MiB: 2048 MiB
+ls: cannot access '/sys/bus/pci/devices/0000:02:00.0/ras': No such file or directory
+Nov 30 18:32:35 <host> kernel: amdgpu 0000:01:00.0: VRAM: 32752M 0x0000008000000000 - 0x00000087FEFFFFFF (32752M used)
+Nov 30 18:32:35 <host> kernel: amdgpu 0000:01:00.0:  23796M of GTT memory ready.
+Nov 30 18:32:35 <host> kernel: amdgpu 0000:02:00.0: VRAM: 32752M 0x0000008000000000 - 0x00000087FEFFFFFF (32752M used)
+Nov 30 18:32:35 <host> kernel: amdgpu 0000:02:00.0:  23796M of GTT memory ready.

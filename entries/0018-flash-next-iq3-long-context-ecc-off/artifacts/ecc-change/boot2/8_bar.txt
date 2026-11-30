@@ -1,0 +1,8 @@
+	Region 0: Memory at 380000000000 (64-bit, prefetchable) [size=32G]
+	Region 2: Memory at 380800000000 (64-bit, prefetchable) [size=2M]
+	Region 5: Memory at 81000000 (32-bit, non-prefetchable) [size=512K]
+	Kernel driver in use: amdgpu
+	Region 0: Memory at 381000000000 (64-bit, prefetchable) [size=32G]
+	Region 2: Memory at 381800000000 (64-bit, prefetchable) [size=2M]
+	Region 5: Memory at 80e00000 (32-bit, non-prefetchable) [size=512K]
+	Kernel driver in use: amdgpu

@@ -1,0 +1,18 @@
+Nov 30 18:29:22 <host> kernel: Command line: BOOT_IMAGE=/vmlinuz-6.8.0-151-generic root=UUID=<root-uuid> ro console=tty1 console=ttyS0 amdgpu.ras_enable=0 amdgpu.lockup_timeout=2000,10000,2000,2000 crashkernel=512M
+Nov 30 18:29:22 <host> kernel: crashkernel reserved: 0x000000004f000000 - 0x000000006f000000 (512 MB)
+Nov 30 18:29:22 <host> kernel: Kernel command line: BOOT_IMAGE=/vmlinuz-6.8.0-151-generic root=UUID=<root-uuid> ro console=tty1 console=ttyS0 amdgpu.ras_enable=0 amdgpu.lockup_timeout=2000,10000,2000,2000 crashkernel=512M
+Nov 30 18:29:23 <host> kernel: RAS: Correctable Errors collector initialized.
+Nov 30 18:29:23 <host> kernel: amdgpu 0000:01:00.0: detected ip block number 3 <psp_v11_0_0> (psp)
+Nov 30 18:29:23 <host> kernel: amdgpu 0000:01:00.0: MEM ECC is active.
+Nov 30 18:29:23 <host> kernel: amdgpu 0000:01:00.0: SRAM ECC is not presented.
+Nov 30 18:29:23 <host> kernel: amdgpu 0000:01:00.0: [drm] Loading DMUB firmware via PSP: version=0x02020022
+Nov 30 18:29:23 <host> kernel: amdgpu 0000:01:00.0: reserve 0xa00000 from 0x877d000000 for PSP TMR
+Nov 30 18:29:23 <host> kernel: amdgpu 0000:01:00.0: GECC will be disabled in next boot cycle if set amdgpu_ras_enable and/or amdgpu_ras_mask to 0x0
+Nov 30 18:29:23 <host> kernel: amdgpu 0000:02:00.0: detected ip block number 3 <psp_v11_0_0> (psp)
+Nov 30 18:29:23 <host> kernel: amdgpu 0000:02:00.0: MEM ECC is active.
+Nov 30 18:29:23 <host> kernel: amdgpu 0000:02:00.0: SRAM ECC is not presented.
+Nov 30 18:29:23 <host> kernel: amdgpu 0000:02:00.0: [drm] Loading DMUB firmware via PSP: version=0x02020022
+Nov 30 18:29:23 <host> kernel: amdgpu 0000:02:00.0: reserve 0xa00000 from 0x877d000000 for PSP TMR
+Nov 30 18:29:23 <host> kernel: amdgpu 0000:02:00.0: GECC will be disabled in next boot cycle if set amdgpu_ras_enable and/or amdgpu_ras_mask to 0x0
+Nov 30 18:29:23 <host> systemd[1]: systemd 255.4-1ubuntu8.18 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+Nov 30 18:29:23 <host> kernel: pstore: Using crash dump compression: deflate

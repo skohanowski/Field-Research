@@ -1,0 +1,2 @@
+0000:01:00.0 driver=amdgpu vram_total=32195477504 bytes = 30704 MiB used=17186816 card=card0 controlD64 renderD128  ras_dir=absent
+0000:02:00.0 driver=amdgpu vram_total=32195477504 bytes = 30704 MiB used=17186816 card=card1 controlD65 renderD129  ras_dir=absent

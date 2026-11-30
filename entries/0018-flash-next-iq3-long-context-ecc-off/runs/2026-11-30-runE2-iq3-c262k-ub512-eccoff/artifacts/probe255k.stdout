@@ -1,0 +1,8 @@
+single: PASS {"ttft_s": 705.161, "wall_s": 707.46, "prefill_tps": 361.7102026314621, "decode_tps": 24.002457851684014, "send_rel_s": 0.0, "max_gap_s": 0.057, "max_gap_during_other_prefill_s": 0.0} 
+post-check: PASS pid 24978 alive
+post-check: PASS /health 200
+post-check: PASS follow-up answered
+post-check: PASS guard clean
+post-check: PASS server.log clean
+RESULT: PASS (see <harness>/runs/2026-11-30-runE2-iq3-c262k-ub512-eccoff/probe255k/result.json)
+rc=0

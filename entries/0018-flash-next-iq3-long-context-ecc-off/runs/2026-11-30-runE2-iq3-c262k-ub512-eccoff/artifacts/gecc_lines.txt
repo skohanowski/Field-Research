@@ -1,0 +1,2 @@
+Nov 30 18:32:35 <host> kernel: amdgpu 0000:01:00.0: GECC is disabled
+Nov 30 18:32:35 <host> kernel: amdgpu 0000:02:00.0: GECC is disabled

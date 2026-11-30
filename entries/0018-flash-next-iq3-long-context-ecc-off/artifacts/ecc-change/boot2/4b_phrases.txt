@@ -1,0 +1,5 @@
+GECC is disabled: 2
+GECC is enabled: 0
+GECC will be disabled in next boot cycle: 0
+MEM ECC is active: 2
+PSP set boot config failed: 0

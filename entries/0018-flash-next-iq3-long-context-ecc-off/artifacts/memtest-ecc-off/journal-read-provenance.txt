@@ -1,0 +1,17 @@
+Provenance of the two boot-2 kernel-log reads around the memory test (read from the operator's files with stat, wc, sha256sum and cmp; directory <evidence>/ecc-off/step6/).
+
+file: journal_k_boot.txt   (the read before the test; not published separately, identical to the file below)
+  size: 125300 bytes
+  lines: 1258
+  modification time: 2026-11-30 18:34:26 UTC
+  sha256: 59af9404ecec7ad78e9505f00bbf12395f4ba2d02e1701d62aff342fcf11c9a9
+
+file: journal_k_after.txt   (published here as journal_k_after_test.txt, with the private strings replaced)
+  size: 125300 bytes
+  lines: 1258
+  modification time: 2026-11-30 19:06:30 UTC
+  sha256: 59af9404ecec7ad78e9505f00bbf12395f4ba2d02e1701d62aff342fcf11c9a9
+
+cmp journal_k_boot.txt journal_k_after.txt: no output, exit status 0 (byte-identical).
+Last line of both: unix time 1796063559.811 (2026-11-30 18:32:39 UTC).
+The times above are the files' modification times, taken as the times of the reads.
