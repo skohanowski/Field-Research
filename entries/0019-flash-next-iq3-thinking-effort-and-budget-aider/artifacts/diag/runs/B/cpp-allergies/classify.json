@@ -1,0 +1,16 @@
+{
+ "chars": 5316,
+ "frac_in_repeated_200blocks": 0.0,
+ "longest_repeated_span_chars": 59,
+ "tail_period_chars(3 repeats)": null,
+ "top_sentences": [
+  [
+   "allergy_test(unsigned int score);",
+   3
+  ],
+  [
+   "std::unordered_set<std::string> get_allergies() const;",
+   3
+  ]
+ ]
+}

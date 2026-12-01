@@ -1,0 +1,94 @@
+The user wants me to implement the `getPalindromeProductsWithFactors` method in `PalindromeCalculator.java`. 
+
+The method should:
+1. Take a range [minFactor, maxFactor]
+2. Find all products of two numbers within that range
+3. Filter for palindromic products
+4. Return a SortedMap<Long, List<List<Integer>>> containing the smallest and largest palindromes as keys, with their factor pairs as values.
+
+Let me think about the implementation:
+
+1. Iterate through all pairs (i, j) where minFactor <= i <= j <= maxFactor
+2. Calculate the product
+3. Check if the product is a palindrome
+4. Collect all palindromes with their factors
+5. Find the smallest and largest palindromes
+6. Return them in a SortedMap with their factor pairs
+
+For the palindrome check: convert the number to a string and check if it equals its reverse.
+
+For the SortedMap return type: it should contain the smallest and largest palindromes as keys, with lists of factor pairs as values. The SortedMap naturally orders by key (smallest first, largest last).
+
+Let me also consider edge cases:
+- If minFactor > maxFactor, throw an IllegalArgumentException
+- If no palindromes exist in the range, return an empty map
+
+Looking at the return type `SortedMap<Long, List<List<Integer>>>`, it seems like it should return a map with potentially two entries (smallest and largest), or maybe all palindromes? Let me re-read the instructions.
+
+"Your solution should return the largest and smallest palindromes, along with the factors of each within the range."
+
+So it returns only the smallest and largest palindromes. If there's only one palindrome (smallest == largest), it might return just one entry. If there are no palindromes, return an empty map.
+
+Actually, looking at this more carefully - a SortedMap with just the smallest and largest would work. But if they're the same value, it's just one entry.
+
+Let me implement this:
+
+```java
+import java.util.List;
+import java.util.SortedMap;
+import java.util.TreeMap;
+import java.util.ArrayList;
+
+class PalindromeCalculator {
+
+    SortedMap<Long, List<List<Integer>>> getPalindromeProductsWithFactors(int minFactor, int maxFactor) {
+        if (minFactor > maxFactor) {
+            throw new IllegalArgumentException("minFactor must be <= maxFactor");
+        }
+        
+        SortedMap<Long, List<List<Integer>>> palindromeMap = new TreeMap<>();
+        
+        for (long i = minFactor; i <= maxFactor; i++) {
+            for (long j = i; j <= maxFactor; j++) {
+                long product = i * j;
+                if (isPalindrome(product)) {
+                    palindromeMap.computeIfAbsent(product, k -> new ArrayList<>()).add(List.of((int) i, (int) j));
+                }
+            }
+        }
+        
+        if (palindromeMap.isEmpty()) {
+            return palindromeMap;
+        }
+        
+        long smallest = palindromeMap.firstKey();
+        long largest = palindromeMap.lastKey();
+        
+        SortedMap<Long, List<List<Integer>>> result = new TreeMap<>();
+        result.put(smallest, palindromeMap.get(smallest));
+        if (largest != smallest) {
+            result.put(largest, palindromeMap.get(largest));
+        }
+        
+        return result;
+    }
+    
+    private boolean isPalindrome(long number) {
+        String str = Long.toString(number);
+        String reversed = new StringBuilder(str).reverse().toString();
+        return str.equals(reversed);
+    }
+}
+```
+
+Wait, I need to be careful with the `List.of()` - the factors should be Integers. Let me check the return type: `List<List<Integer>>`. Using `List.of((int) i, (int) j)` should work since List.of with two arguments creates a List<Integer>.
+
+Actually, I should use `Arrays.asList` or explicit ArrayList since `List.of` returns an immutable list. But for tests it might work either way. Let me use `List.of` for simplicity, or I could use a regular ArrayList. Let me just use List.of since it's standard Java.
+
+Hmm, actually let me reconsider - some test frameworks might need mutable lists. Let me use Arrays.asList or a new ArrayList to be safe. Actually `List.of` should be fine for reading. Let me keep it.
+
+Wait, I need to be careful about overflow. If minFactor and maxFactor are large ints, their product could overflow a 32-bit int, but we're using long for the product so that should be fine.
+
+Let me also check - should I handle the case where there's only one palindrome? In that case smallest == largest, and the map just has one entry. That's handled by the `if (largest != smallest)` check.
+
+I think this implementation is correct. Let me finalize it.

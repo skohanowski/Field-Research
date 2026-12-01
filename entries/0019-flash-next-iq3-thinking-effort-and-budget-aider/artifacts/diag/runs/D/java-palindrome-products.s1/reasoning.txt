@@ -1,0 +1,119 @@
+Let me analyze the problem:
+
+1. I need to find palindrome products within a given range [minFactor, maxFactor].
+2. A palindromic number reads the same forwards and backwards.
+3. I need to find the smallest and largest palindromes that are products of two numbers within the range.
+4. Return a SortedMap<Long, List<List<Integer>>> where the key is the palindrome product and the value is a list of factor pairs.
+
+Looking at the method signature: `SortedMap<Long, List<List<Integer>>> getPalindromeProductsWithFactors(int minFactor, int maxFactor)`
+
+The SortedMap will naturally sort by the palindrome value. It should contain at most 2 entries: the smallest palindrome and the largest palindrome.
+
+Let me think about the implementation:
+
+1. Iterate through all pairs (i, j) where minFactor <= i <= j <= maxFactor.
+2. For each product, check if it's a palindrome.
+3. Collect all palindromic products and their factor pairs.
+4. Return a SortedMap with the smallest and largest palindromes.
+
+Wait, looking more carefully at the return type - it's a SortedMap<Long, List<List<Integer>>>. The SortedMap naturally sorts keys. But should it contain ALL palindromes or just the smallest and largest?
+
+Looking at the examples:
+- "The smallest palindrome product is 1. Its factors are (1, 1). The largest palindrome product is 9. Its factors are (1, 9) and (3, 3)."
+
+It says "Your solution should return the largest and smallest palindromes". So the map should have exactly 2 entries (or 1 if smallest == largest).
+
+Actually, re-reading: it says "find the largest and smallest palindromes which are products of two numbers within that range." So the map should contain only the smallest and largest palindrome products.
+
+Let me implement this:
+
+1. First check if minFactor > maxFactor - throw IllegalArgumentException.
+2. Find the smallest palindrome product and its factor pairs.
+3. Find the largest palindrome product and its factor pairs.
+4. Return them in a TreeMap.
+
+Let me code this up:
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+import java.util.SortedMap;
+import java.util.TreeMap;
+
+class PalindromeCalculator {
+
+    SortedMap<Long, List<List<Integer>>> getPalindromeProductsWithFactors(int minFactor, int maxFactor) {
+        if (minFactor > maxFactor) {
+            throw new IllegalArgumentException("min must be <= max");
+        }
+
+        SortedMap<Long, List<List<Integer>>> result = new TreeMap<>();
+        
+        long smallest = Long.MAX_VALUE;
+        long largest = Long.MIN_VALUE;
+        
+        // Find all palindrome products
+        List<List<Integer>> smallestFactors = new ArrayList<>();
+        List<List<Integer>> largestFactors = new ArrayList<>();
+        
+        for (long i = minFactor; i <= maxFactor; i++) {
+            for (long j = i; j <= maxFactor; j++) {
+                long product = i * j;
+                if (isPalindrome(product)) {
+                    if (product < smallest) {
+                        smallest = product;
+                        smallestFactors.clear();
+                        smallestFactors.add(List.of((int)i, (int)j));
+                    } else if (product == smallest) {
+                        smallestFactors.add(List.of((int)i, (int)j));
+                    }
+                    
+                    if (product > largest) {
+                        largest = product;
+                        largestFactors.clear();
+                        largestFactors.add(List.of((int)i, (int)j));
+                    } else if (product == largest) {
+                        largestFactors.add(List.of((int)i, (int)j));
+                    }
+                }
+            }
+        }
+        
+        if (smallest == Long.MAX_VALUE) {
+            // No palindromes found
+            return result;
+        }
+        
+        result.put(smallest, smallestFactors);
+        if (largest != smallest) {
+            result.put(largest, largestFactors);
+        }
+        
+        return result;
+    }
+    
+    private boolean isPalindrome(long n) {
+        if (n < 0) return false;
+        String s = Long.toString(n);
+        int left = 0, right = s.length() - 1;
+        while (left < right) {
+            if (s.charAt(left) != s.charAt(right)) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+}
+```
+
+This should work. Let me verify with examples:
+- Range [1,9]: smallest palindrome product is 1 (factors: [1,1]), largest is 9 (factors: [1,9] and [3,3]).
+- Range [10,99]: smallest is 121 (factors: [11,11]), largest is 9009 (factors: [91,99]).
+
+Looks good. Let me also make sure I handle the edge case where smallest == largest (e.g., range [1,1] where the only palindrome is 1).
+
+I should also use `List.of()` or `Arrays.asList()` for the factor pairs. Since this is Java, I'll use `List.of()` if Java 9+, or `Arrays.asList()`. Let me use `List.of()` since it's modern Java.
+
+Wait, I should also handle the case where minFactor > maxFactor. The typical Exercism problem throws an IllegalArgumentException in that case. Let me include that check.

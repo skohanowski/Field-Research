@@ -1,0 +1,6 @@
+guard mem=40G margin=68.0C 21:16:19
+card0 vram_used_bytes=17186816 gtt_used_bytes=13553664
+card1 vram_used_bytes=17186816 gtt_used_bytes=13553664
+2026-11-30T21:16:19Z launching local-flash-next-iq3-vulkan
+pid 57076
+<llama.cpp-vulkan>/build/bin/llama-server -m <models>/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf --alias local-flash-next-iq3-vulkan -dev Vulkan0,Vulkan1 -ngl 99 --split-mode layer --tensor-split 1,1 --lazy-mode on --load-mode none --spec-type none --host localhost --port 8401 -np 4 -c 196608 -b 4096 -ub 1024 -t 8 -tb 8 -ctk q8_0 -ctv q8_0 -fa on --no-cache-idle-slots -cram 0 --ctx-checkpoints 4 --no-context-shift --metrics --slots --jinja --reasoning on --reasoning-budget -1 --reasoning-format deepseek --temp 0 -lv 4 

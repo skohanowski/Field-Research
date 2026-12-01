@@ -1,0 +1,21 @@
+{
+ "chars": 52179,
+ "frac_in_repeated_200blocks": 0.0555,
+ "longest_repeated_span_chars": 224,
+ "tail_period_chars(3 repeats)": 1,
+ "tail_periodic_repeats": 23,
+ "top_sentences": [
+  [
+   "let max_len = a.len().max(b.len());",
+   4
+  ],
+  [
+   "for i in (0..max_len).rev() {",
+   2
+  ],
+  [
+   "trim_leading_zeros(&mut result);",
+   2
+  ]
+ ]
+}

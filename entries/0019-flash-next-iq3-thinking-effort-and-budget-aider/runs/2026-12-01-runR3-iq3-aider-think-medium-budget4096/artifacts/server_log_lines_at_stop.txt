@@ -1,0 +1,1 @@
+17828 <harness>/runs/2026-12-01-runR3-iq3-aider-think-medium-budget4096/server.log

@@ -1,0 +1,35 @@
+{
+    "testdir": "/results/run/rust/exercises/practice/decimal",
+    "testcase": "decimal",
+    "model": "openai/local-flash-next-iq3-vulkan",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0,
+    "duration": 538.2555418014526,
+    "test_timeouts": 1,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 1,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 5175,
+    "completion_tokens": 5524,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "0b208cff6be6430cf1d3d2fd513096b46d7b0eab"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "f8290285b36816ff7b6b3bcaf1a597121979857c"
+        ]
+    ]
+}

@@ -1,0 +1,65 @@
+Looking at the code, I need to implement the `getPalindromeProductsWithFactors` method that:
+1. Finds all palindrome products within the given factor range
+2. Returns a `SortedMap` containing only the smallest and largest palindrome products with all their factor pairs
+
+Here's my implementation:
+
+PalindromeCalculator.java
+```
+import java.util.ArrayList;
+import java.util.List;
+import java.util.SortedMap;
+import java.util.TreeMap;
+
+class PalindromeCalculator {
+
+    SortedMap<Long, List<List<Integer>>> getPalindromeProductsWithFactors(int minFactor, int maxFactor) {
+        if (minFactor > maxFactor) {
+            throw new IllegalArgumentException("minFactor must be <= maxFactor");
+        }
+
+        SortedMap<Long, List<List<Integer>>> allPalindromes = new TreeMap<>();
+
+        for (int i = minFactor; i <= maxFactor; i++) {
+            for (int j = i; j <= maxFactor; j++) {
+                long product = (long) i * j;
+                if (isPalindrome(product)) {
+                    allPalindromes.computeIfAbsent(product, k -> new ArrayList<>()).add(List.of(i, j));
+                }
+            }
+        }
+
+        SortedMap<Long, List<List<Integer>>> result = new TreeMap<>();
+        if (!allPalindromes.isEmpty()) {
+            result.put(allPalindromes.firstKey(), allPalindromes.get(allPalindromes.firstKey()));
+            if (!allPalindromes.firstKey().equals(allPalindromes.lastKey())) {
+                result.put(allPalindromes.lastKey(), allPalindromes.get(allPalindromes.lastKey()));
+            }
+        }
+
+        return result;
+    }
+
+    private boolean isPalindrome(long number) {
+        String s = Long.toString(number);
+        int left = 0;
+        int right = s.length() - 1;
+        while (left < right) {
+            if (s.charAt(left) != s.charAt(right)) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+
+}
+```
+
+The implementation:
+- Iterates over all pairs `(i, j)` where `minFactor <= i <= j <= maxFactor` to avoid duplicate factor pairs
+- Checks if each product is a palindrome using a two-pointer approach on the string representation
+- Collects all palindrome products with their factor pairs in a `TreeMap`
+- Returns only the smallest and largest palindrome entries from the map
+- Throws `IllegalArgumentException` if `minFactor > maxFactor`

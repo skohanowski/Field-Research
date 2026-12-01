@@ -1,0 +1,284 @@
+[
+ {
+  "test": "baseline",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "We need respond"
+  }
+ },
+ {
+  "test": "temperature=0.7",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.700 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "We need respond"
+  }
+ },
+ {
+  "test": "top_k=7",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 7, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "We need respond"
+  }
+ },
+ {
+  "test": "top_p=0.5",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.500, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "We need respond"
+  }
+ },
+ {
+  "test": "min_p=0.2",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.200, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "We need respond"
+  }
+ },
+ {
+  "test": "presence_penalty=1.5",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 1.500 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "We need respond"
+  }
+ },
+ {
+  "test": "frequency_penalty=0.3",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.300, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "We need respond"
+  }
+ },
+ {
+  "test": "repeat_penalty=1.1",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.100, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "We need respond"
+  }
+ },
+ {
+  "test": "repeat_last_n=128",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 128, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "We need respond"
+  }
+ },
+ {
+  "test": "dry_multiplier=0.8",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.800, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "We need respond"
+  }
+ },
+ {
+  "test": "dry_base=2.0",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 2.000, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "We need respond"
+  }
+ },
+ {
+  "test": "dry_allowed_length=5",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 5, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "We need respond"
+  }
+ },
+ {
+  "test": "dry_penalty_last_n=256",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 256 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "We need respond"
+  }
+ },
+ {
+  "test": "seed=123",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "We need to"
+  }
+ },
+ {
+  "test": "reasoning_budget_tokens=5",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "We need respond"
+  }
+ },
+ {
+  "test": "thinking_budget_tokens=5",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "We need respond"
+  }
+ },
+ {
+  "test": "reasoning_budget=5",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "We need respond"
+  }
+ },
+ {
+  "test": "reasoning_format=none",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "<think>\nWe need respond"
+  }
+ },
+ {
+  "test": "reasoning_effort=low (top level)",
+  "prompt_tokens": 43,
+  "n_tokens_log": "43",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "The user wants"
+  }
+ },
+ {
+  "test": "chat_template_kwargs.reasoning_effort=low",
+  "prompt_tokens": 43,
+  "n_tokens_log": "43",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "The user wants"
+  }
+ },
+ {
+  "test": "chat_template_kwargs.reasoning_effort=medium",
+  "prompt_tokens": 13,
+  "n_tokens_log": "13",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "The user wants"
+  }
+ },
+ {
+  "test": "chat_template_kwargs.reasoning_effort=xhigh",
+  "prompt_tokens": 55,
+  "n_tokens_log": "55",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "",
+   "reasoning_content": "We need respond"
+  }
+ },
+ {
+  "test": "chat_template_kwargs.enable_thinking=false",
+  "prompt_tokens": 15,
+  "n_tokens_log": "15",
+  "error": null,
+  "sampler_params": "repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000 dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64 top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000 mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900",
+  "msg": {
+   "role": "assistant",
+   "content": "Hi! How"
+  }
+ },
+ {
+  "test": "chat_template_kwargs.reasoning_effort=bogus",
+  "prompt_tokens": null,
+  "n_tokens_log": null,
+  "error": "{\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing CallExpression at line 64, column 28 in source:\\n...', 'low') %}\u21b5        {{- raise_exception('Unexpected reasoning effort ' ~ reason...\\n                                           ^\\nError: Jinja Exception: Unexpected reasoning effort b",
+  "sampler_params": null,
+  "msg": null
+ }
+]

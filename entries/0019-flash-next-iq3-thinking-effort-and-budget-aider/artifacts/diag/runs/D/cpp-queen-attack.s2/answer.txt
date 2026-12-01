@@ -1,0 +1,62 @@
+Here are the implementations for the Queen Attack exercise:
+
+queen_attack.h
+```
+#if !defined(QUEEN_ATTACK_H)
+#define QUEEN_ATTACK_H
+
+#include <stdexcept>
+
+namespace queen_attack {
+
+class chess_position {
+public:
+    chess_position(int row, int column) : row_(row), column_(column) {
+        if (row < 0 || row > 7 || column < 0 || column > 7) {
+            throw std::domain_error("Position out of bounds");
+        }
+    }
+
+    int row() const { return row_; }
+    int column() const { return column_; }
+
+private:
+    int row_;
+    int column_;
+};
+
+class queen_attack {
+public:
+    queen_attack(chess_position white, chess_position black)
+        : white_(white), black_(black) {}
+
+    bool can_attack() const {
+        int dr = white_.row() - black_.row();
+        int dc = white_.column() - black_.column();
+        return dr == 0 || dc == 0 || dr == dc || dr == -dc;
+    }
+
+private:
+    chess_position white_;
+    chess_position black_;
+};
+
+}  // namespace queen_attack
+
+#endif // QUEEN_ATTACK_H
+```
+
+queen_attack.cpp
+```
+#include "queen_attack.h"
+
+namespace queen_attack {
+
+}  // namespace queen_attack
+```
+
+The implementation:
+
+1. **`chess_position`** class stores a row and column (0-7) and throws a `std::domain_error` if either coordinate is out of bounds.
+
+2. **`queen_attack`** class takes two `chess_position` objects (white and black) and provides a `can_attack()` method that returns `true` if the queens share the same row (`dr == 0`), same column (`dc == 0`), or same diagonal (`|dr| == |dc|`, checked as `dr == dc || dr == -dc`).

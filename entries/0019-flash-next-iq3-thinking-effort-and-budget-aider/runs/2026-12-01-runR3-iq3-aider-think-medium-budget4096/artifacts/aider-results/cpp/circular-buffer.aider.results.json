@@ -1,0 +1,59 @@
+{
+    "testdir": "/results/run/cpp/exercises/practice/circular-buffer",
+    "testcase": "circular-buffer",
+    "model": "openai/local-flash-next-iq3-vulkan",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0,
+    "duration": 1383.019382238388,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 8,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 39502,
+    "completion_tokens": 13093,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "12d018b6e0910f899e8ac2678de0b9cd5178c7ed"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "4289e3edb3f071eed2a8779d2f3725ce4020281a"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "10da51934d7d371d02c76e74ba19672200d9d0c7"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "30a922729efcee2b0adeb069c677251c71a14d91"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "bda798fc3ad51f3b29423dafb66961288e7bdbd4"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "9e84fafe04b334631fbda288313f2813bbf3813f"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "217a1193b3547013f8f3ba3f9e439e8d34ae7769"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "78156938e16499190e369c94882387a9229bacd4"
+        ]
+    ]
+}

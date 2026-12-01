@@ -1,0 +1,38 @@
+{
+ "prompt": "aider-rust-decimal",
+ "body_extra": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "seed": 1
+ },
+ "max_tokens": 16000,
+ "reasoning_chunks": 15597,
+ "content_chunks": 0,
+ "thinking_ended_and_answer": false,
+ "finish_reason": "length",
+ "early_stop": null,
+ "wall_s": 1073.0,
+ "decode_tps_client": 14.54,
+ "usage": {
+  "completion_tokens": 16000,
+  "prompt_tokens": 1244,
+  "total_tokens": 17244,
+  "prompt_tokens_details": {
+   "cached_tokens": 1240
+  }
+ },
+ "timings": {
+  "cache_n": 1240,
+  "prompt_n": 4,
+  "prompt_ms": 378.196,
+  "prompt_per_token_ms": 94.549,
+  "prompt_per_second": 10.576526457180933,
+  "predicted_n": 16000,
+  "predicted_ms": 1072290.238,
+  "predicted_per_token_ms": 67.02232877054816,
+  "predicted_per_second": 14.920400683532103
+ },
+ "first_reasoning_s": 0.6751894950866699,
+ "first_content_s": null
+}

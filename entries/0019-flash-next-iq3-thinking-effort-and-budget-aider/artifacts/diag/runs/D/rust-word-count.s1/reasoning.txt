@@ -1,0 +1,110 @@
+Let me analyze the requirements:
+
+1. Count word occurrences in a string
+2. Words are separated by punctuation (except apostrophes in contractions) or whitespace
+3. Contractions like "they're" are single words (apostrophe only when between letters)
+4. Numbers are words
+5. Case insensitive
+6. Only ASCII characters
+
+My approach:
+1. Convert to lowercase
+2. Iterate through characters, building words
+3. An apostrophe is part of a word only if it's surrounded by alphanumeric characters
+4. Any other non-alphanumeric character (except apostrophe in contractions) is a separator
+5. Count words in a HashMap
+
+Let me think about the algorithm:
+- Convert string to lowercase
+- Iterate character by character
+- If the char is alphanumeric, add to current word
+- If the char is an apostrophe AND the previous char was alphanumeric AND the next char is alphanumeric, it's part of the word (contraction)
+- Otherwise, it's a separator - if we have a current word, add it to the map and reset
+
+Let me think about edge cases:
+- "'PASSWORD 123'" - the quotes around PASSWORD are separators, but the apostrophe in "that's" is part of the word
+- Leading/trailing apostrophes should be treated as separators (e.g., "'hello'" should give "hello")
+
+Let me refine:
+- A character is part of a word if:
+  - It's alphanumeric, OR
+  - It's an apostrophe AND it's between two alphanumeric characters
+
+Actually, let me think more carefully. The apostrophe in "they're" - the 't', 'h', 'e', 'y' are alphanumeric, then ', then r, e are alphanumeric. So the apostrophe is between alphanumeric characters.
+
+But what about "'hello'" - the apostrophe before 'h' is NOT preceded by an alphanumeric char, so it's a separator. The apostrophe after 'o' is NOT followed by an alphanumeric char, so it's a separator.
+
+What about words starting/ending with apostrophes like "'tis" or "rock'n'roll"?
+- "'tis" - the first ' is not preceded by alnum, so it's a separator, giving "tis"
+- "rock'n'roll" - the first ' is between k and n (both alnum), so it's part of the word. The second ' is between n and r (both alnum), so it's part of the word. Result: "rock'n'roll" as one word.
+
+Let me code this:
+
+```rust
+use std::collections::HashMap;
+
+pub fn word_count(words: &str) -> HashMap<String, u32> {
+    let mut counts: HashMap<String, u32> = HashMap::new();
+    let chars: Vec<char> = words.to_lowercase().chars().collect();
+    let mut current_word = String::new();
+    
+    for i in 0..chars.len() {
+        let c = chars[i];
+        if c.is_alphanumeric() {
+            current_word.push(c);
+        } else if c == '\'' 
+            && i > 0 
+            && i < chars.len() - 1 
+            && chars[i-1].is_alphanumeric() 
+            && chars[i+1].is_alphanumeric() {
+            current_word.push(c);
+        } else {
+            if !current_word.is_empty() {
+                *counts.entry(current_word.clone()).or_insert(0) += 1;
+                current_word.clear();
+            }
+        }
+    }
+    
+    if !current_word.is_empty() {
+        *counts.entry(current_word).or_insert(0) += 1;
+    }
+    
+    counts
+}
+```
+
+Let me verify with the example:
+`"That's the password: <mask> 123'!", cried the Special Agent.\nSo I fled.`
+
+After lowercasing: `"that's the password: <mask> 123'!", cried the special agent.\nso i fled.`
+
+Processing:
+- t,h,a,t -> "that", then ' between t and s (both alnum) -> "that's", then space -> emit "that's": 1
+- t,h,e -> "the", space -> emit "the": 1
+- p,a,s,s,w,o,r,d -> "password", colon -> emit "password": 1
+- space, ' (not preceded by alnum, it's a space) -> separator
+- p,a,s,s,w,o,r,d -> "password", space -> emit "password": 2
+- 1,2,3 -> "123", ' (preceded by 3 which is alnum, followed by ! which is not alnum) -> separator, emit "123": 1
+- Then !, ", comma, etc are all separators
+- c,r,i,e,d -> "cried", space -> emit "cried": 1
+- t,h,e -> "the", space -> emit "the": 2
+- s,p,e,c,i,a,l -> "special", space -> emit "special": 1
+- A,g,e,n,t -> "agent", period -> emit "agent": 1
+- \n is separator
+- S,o -> "so", space -> emit "so": 1
+- I -> "i", space -> emit "i": 1
+- f,l,e,d -> "fled", period -> emit "fled": 1
+
+Wait, let me re-check the 123 case. The string has `'PASSWORD 123'!`
+After lowering: `'password 123'!`
+- ' -> not preceded by alnum (space before it), separator
+- p,a,s,s,w,o,r,d -> word
+- space -> emit "password"
+- 1,2,3 -> "123"
+- ' -> preceded by 3 (alnum), followed by ! (not alnum) -> separator, emit "123": 1
+- ! -> separator (word is empty)
+
+That looks correct!
+
+The solution looks good. Let me write the final version.

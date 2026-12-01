@@ -1,0 +1,27 @@
+Looking at this problem, I need to:
+
+1. Convert text to lowercase for case-insensitive counting
+2. Split on non-alphanumeric, non-apostrophe characters (so apostrophes in contractions are preserved)
+3. Trim leading/trailing apostrophes from tokens (to handle quotation marks like `'PASSWORD 123'`)
+4. Filter empty tokens and count occurrences
+
+lib.rs
+```
+use std::collections::HashMap;
+
+/// Count occurrences of words.
+pub fn word_count(words: &str) -> HashMap<String, u32> {
+    let mut counts: HashMap<String, u32> = HashMap::new();
+
+    let lower = words.to_lowercase();
+
+    for token in lower.split(|c: char| !c.is_alphanumeric() && c != '\'') {
+        let word = token.trim_matches('\'');
+        if !word.is_empty() {
+            *counts.entry(word.to_string()).or_insert(0) += 1;
+        }
+    }
+
+    counts
+}
+```

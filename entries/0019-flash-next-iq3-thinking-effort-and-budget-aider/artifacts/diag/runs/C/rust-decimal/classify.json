@@ -1,0 +1,28 @@
+{
+ "chars": 20603,
+ "frac_in_repeated_200blocks": 0.0221,
+ "longest_repeated_span_chars": 228,
+ "tail_period_chars(3 repeats)": null,
+ "top_sentences": [
+  [
+   "let max_scale = self.scale.max(other.scale);",
+   5
+  ],
+  [
+   "for i in (0..max_len).rev() {",
+   4
+  ],
+  [
+   "fn cmp_magnitude(&self, other: &Decimal) -> Ordering {",
+   3
+  ],
+  [
+   "let max_len = a.len().max(b.len());",
+   3
+  ],
+  [
+   "while self.digits.len() > self.scale + 1 && self.digits.last() == Some(&0) {",
+   2
+  ]
+ ]
+}

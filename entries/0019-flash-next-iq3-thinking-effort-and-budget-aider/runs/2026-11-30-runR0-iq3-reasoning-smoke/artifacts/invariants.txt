@@ -1,0 +1,22 @@
+alias=local-flash-next-iq3-vulkan ggml_vk_visible_devices=0,1 dev=Vulkan0,Vulkan1 np=4 ctx=196608 kv_unified=0 sampling=matrix reasoning=on batch=4096 ubatch=1024 host=localhost port=8401
+launch_env: QUANTS=UD-IQ3_XXS UD-IQ2_XS UD-Q2_K_XL UD-Q2_0 MODELS_ROOT=<models> RUN_DIR=<harness>/runs/2026-11-30-runR0-iq3-reasoning-smoke MODEL_DIR=<models>/UD-IQ3_XXS MODEL_FILE=Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf ALIAS=local-flash-next-iq3-vulkan CTX=196608 KV_UNIFIED=0 SAMPLING=matrix BATCH=4096 UBATCH=1024 REASONING=on BUDGET_S=3600 GGML_VK_VISIBLE_DEVICES=0,1
+binary=<llama.cpp-vulkan>/build/bin/llama-server sha256=8f88bf1eb00350af83332c5bd6a1bae0a32e2bcec0b274d7721f5250a20bff9e
+llama_cpp_vulkan_git_head=6ef57cca0890d25e883a918bfc047ce42743434f dirty_entries=0
+model=<models>/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf
+model_file 10946618 bytes mtime=2026-11-07 23:50:18.702777551 +0000 <models>/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf sha256_from_VERIFY.md=9d5644b371ffac921427c8021cc7242dab8e3ba37d7b48d1e79fe3770fbf9915
+model_file 49946027488 bytes mtime=2026-11-08 00:22:19.884999966 +0000 <models>/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00002-of-00004.gguf sha256_from_VERIFY.md=aacaff3bdb9032c2c3be428167930809735f65d3cfb204eba07d85e421e7ddf4
+model_file 4869325888 bytes mtime=2026-11-07 23:54:51.602620446 +0000 <models>/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00003-of-00004.gguf sha256_from_VERIFY.md=ef8f14e790ab471b363f146d5e8664eefbaf03e5776f317a1fb96a2bc7707b07
+model_file 28800138432 bytes mtime=2026-11-08 00:14:17.829996018 +0000 <models>/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00004-of-00004.gguf sha256_from_VERIFY.md=5de8b5dbf89409acc39468decafd4a4a95b13c29d88a14b0356107897829ec36
+guard_baseline_file=<harness>/guard_baseline.txt: boot_id=<boot-id-2> epoch=1796063557 derived_from=1796063555.908969 <host> kernel: amdgpu 0000:02:00.0: [drm] Cannot find any crtc or sizes
+known_benign_lines_before_baseline:
+1796063555.898590 <host> kernel: amdgpu 0000:01:00.0: kiq ring mec 2 pipe 1 q 0
+1796063555.906033 <host> kernel: amdgpu 0000:02:00.0: kiq ring mec 2 pipe 1 q 0
+list_devices:
+Available devices:
+  Vulkan0: AMD Radeon Pro V620 (RADV NAVI21) (32752 MiB, 32735 MiB free)
+  Vulkan1: AMD Radeon Pro V620 (RADV NAVI21) (32752 MiB, 32735 MiB free)
+GGML_VK_VISIBLE_DEVICES=0,1
+props: n_ctx_per_slot=49152 total_slots=4 model_alias=local-flash-next-iq3-vulkan temperature=0.0 top_k=20 top_p=0.949999988079071 build_info=b12191-6ef57cca0 model_path=<models>/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf
+props_check=INVARIANT_MISMATCH n_ctx=49152!=196608
+props: n_ctx_per_slot=49152 total_slots=4 model_alias=local-flash-next-iq3-vulkan temperature=0.0 top_k=20 top_p=0.949999988079071 build_info=b12191-6ef57cca0 model_path=<models>/UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf
+props_check=OK

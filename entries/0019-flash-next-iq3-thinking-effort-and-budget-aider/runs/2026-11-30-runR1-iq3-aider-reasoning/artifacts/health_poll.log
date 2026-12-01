@@ -1,0 +1,10 @@
+21:31:37 el=5.0s health=503 memavail_kb=41709840 thermal_margin=66.0
+21:31:47 el=15.2s health=503 memavail_kb=41549256 thermal_margin=66.0
+21:31:58 el=25.3s health=503 memavail_kb=41386556 thermal_margin=66.0
+21:32:08 el=35.5s health=503 memavail_kb=41240300 thermal_margin=68.0
+21:32:18 el=45.6s health=503 memavail_kb=41200212 thermal_margin=66.0
+21:32:28 el=55.8s health=503 memavail_kb=41171368 thermal_margin=66.0
+21:32:38 el=65.9s health=503 memavail_kb=41165980 thermal_margin=66.0
+21:32:48 el=76.1s health=503 memavail_kb=41116280 thermal_margin=64.0
+21:32:58 el=86.2s health=503 memavail_kb=41096820 thermal_margin=64.0
+21:33:09 el=96.3s health=200 memavail_kb=40988012 thermal_margin=66.0

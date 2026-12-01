@@ -1,0 +1,35 @@
+{
+    "testdir": "/results/run/java/exercises/practice/rational-numbers",
+    "testcase": "rational-numbers",
+    "model": "openai/local-flash-next-iq3-vulkan",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0,
+    "duration": 10154.783859729767,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 5,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 6625,
+    "completion_tokens": 12509,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "d7936cb928bf50e97317621bbb15ab341005ef28"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "4ced64ee7c7fa6b042230dab8245a5f586fd0f98"
+        ]
+    ]
+}

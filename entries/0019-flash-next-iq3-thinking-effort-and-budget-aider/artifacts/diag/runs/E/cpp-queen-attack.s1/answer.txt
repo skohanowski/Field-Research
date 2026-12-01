@@ -1,0 +1,62 @@
+Here's the implementation for the Queen Attack exercise. I'll add a `chess_position` class to store and validate queen positions, and a `queen_attack` class with a `can_attack()` method that checks if two queens share a row, column, or diagonal.
+
+queen_attack.h
+```
+#if !defined(QUEEN_ATTACK_H)
+#define QUEEN_ATTACK_H
+
+#include <stdexcept>
+
+namespace queen_attack {
+
+class chess_position {
+public:
+    chess_position(int row, int col) : row_(row), col_(col) {
+        if (row_ < 0 || row_ > 7 || col_ < 0 || col_ > 7) {
+            throw std::domain_error("Position out of bounds");
+        }
+    }
+
+    int row() const { return row_; }
+    int col() const { return col_; }
+
+private:
+    int row_;
+    int col_;
+};
+
+class queen_attack {
+public:
+    queen_attack(chess_position white, chess_position black)
+        : white_(white), black_(black) {}
+
+    bool can_attack() const {
+        int row_diff = white_.row() - black_.row();
+        int col_diff = white_.col() - black_.col();
+
+        if (row_diff == 0) return true;   // same row
+        if (col_diff == 0) return true;   // same column
+        if (row_diff == col_diff) return true;   // same diagonal
+        if (row_diff == -col_diff) return true;  // same diagonal
+
+        return false;
+    }
+
+private:
+    chess_position white_;
+    chess_position black_;
+};
+
+}  // namespace queen_attack
+
+#endif // QUEEN_ATTACK_H
+```
+
+queen_attack.cpp
+```
+#include "queen_attack.h"
+
+namespace queen_attack {
+
+}  // namespace queen_attack
+```

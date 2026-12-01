@@ -1,0 +1,35 @@
+{
+    "testdir": "/results/run/go/exercises/practice/poker",
+    "testcase": "poker",
+    "model": "openai/local-flash-next-iq3-vulkan",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0,
+    "duration": 500.2852737903595,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 1,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 9062,
+    "completion_tokens": 4569,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "3212eae8b7c564ec1249e00a0ec0dfb6639112ba"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "7a604dc7069a68d15f4ec7db06457db2a72d56b7"
+        ]
+    ]
+}

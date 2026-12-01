@@ -1,0 +1,8 @@
+# Run 2026-12-01-runT1-iq3-think-diag2
+
+- Harness run folder name: `2026-12-01-runT1-iq3-think-diag2`. No operator result note was written; the requests are the diagnosis batches D, D2 and E in `../../artifacts/diag/runs/` (start and end times per request in `../../artifacts/diag/runs/pool.log`).
+- Launch 2026-12-01T05:51:24Z, healthy after 67.4 s, stopped 06:02:51Z.
+- Command line: identical to T0's (`cmdline.txt`; the launcher had gained its sampler variables at 04:59Z, none was set). The batches were sent four at a time by `../../artifacts/diag/run_pool.sh` with `stream_client2.py` (the repeat detector switched off), `max_tokens` 9,000, effort `medium` in every request and three samplers set per request.
+
+Files in `artifacts/` are copies of the harness files of the same name, edited only to replace local paths with `<harness>`, `<models>`, `<llama.cpp-vulkan>`, `<SUBSET_DIR>`, `<SMOKE_SUBSET_DIR>` and `<field-research>`, the host name with `<host>`, the boot id with `<boot-id-2>`, the numeric loopback address with `localhost` and API completion ids with `chatcmpl-<id>`; each placeholder appears only where the source had that string. The full server log is `artifacts/server.log` (1,719 lines, equal to the source). Besides the replacements above (model path `<models>` on 3 lines, `localhost` on 1), on 3 lines whose leading timestamp (minutes, seconds, milliseconds and microseconds since launch, separated by dots) `tools/check.py` reads as a private IPv4 address, the first dot of that timestamp is written as a colon (`10:02.032.034` where the source has a dot after `10`); the rest of each line is unchanged.
+Not copied: `peers.log`, pid files and the empty `stopping` marker; no figure is drawn from them.

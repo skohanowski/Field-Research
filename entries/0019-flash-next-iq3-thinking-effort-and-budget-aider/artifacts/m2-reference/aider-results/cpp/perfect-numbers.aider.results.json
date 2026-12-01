@@ -1,0 +1,59 @@
+{
+    "testdir": "/results/run/cpp/exercises/practice/perfect-numbers",
+    "testcase": "perfect-numbers",
+    "model": "openai/local-flash-next-iq3-vulkan",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0,
+    "duration": 1009.9877498149872,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 11,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 38735,
+    "completion_tokens": 6336,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "2aa7a488452d6dfbe8a7d0805240a37f2b0852d2"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "9f1593b00225fc11a4c8492af97d004b8e7927b1"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "9f1593b00225fc11a4c8492af97d004b8e7927b1"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "4132e1e27d88fb4ff6117a01aa042f029e9d54b8"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "3472a4e3f9ef5e0df35bc4a57e4a612a9cdf30bc"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "adfe1aff51a5a5253fc5b100ee0589defc0b892d"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "adfe1aff51a5a5253fc5b100ee0589defc0b892d"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "adfe1aff51a5a5253fc5b100ee0589defc0b892d"
+        ]
+    ]
+}

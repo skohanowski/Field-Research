@@ -1,0 +1,65 @@
+I'll implement the allergies exercise with a class that stores the score and provides methods to check allergies and get the full list.
+
+allergies.h
+```
+#if !defined(ALLERGIES_H)
+#define ALLERGIES_H
+
+#include <string>
+#include <unordered_set>
+
+namespace allergies {
+
+class allergy_list {
+public:
+    allergy_list(unsigned int score);
+    bool is_allergic_to(const std::string& allergen) const;
+    std::unordered_set<std::string> get_allergies() const;
+
+private:
+    unsigned int score_;
+};
+
+}  // namespace allergies
+
+#endif // ALLERGIES_H
+```
+
+allergies.cpp
+```
+#include "allergies.h"
+
+#include <string>
+#include <unordered_set>
+
+namespace allergies {
+
+allergy_list::allergy_list(unsigned int score) : score_(score & 255) {}
+
+bool allergy_list::is_allergic_to(const std::string& allergen) const {
+    if (allergen == "eggs") return score_ & 1;
+    if (allergen == "peanuts") return score_ & 2;
+    if (allergen == "shellfish") return score_ & 4;
+    if (allergen == "strawberries") return score_ & 8;
+    if (allergen == "tomatoes") return score_ & 16;
+    if (allergen == "chocolate") return score_ & 32;
+    if (allergen == "pollen") return score_ & 64;
+    if (allergen == "cats") return score_ & 128;
+    return false;
+}
+
+std::unordered_set<std::string> allergy_list::get_allergies() const {
+    std::unordered_set<std::string> result;
+    if (score_ & 1) result.emplace("eggs");
+    if (score_ & 2) result.emplace("peanuts");
+    if (score_ & 4) result.emplace("shellfish");
+    if (score_ & 8) result.emplace("strawberries");
+    if (score_ & 16) result.emplace("tomatoes");
+    if (score_ & 32) result.emplace("chocolate");
+    if (score_ & 64) result.emplace("pollen");
+    if (score_ & 128) result.emplace("cats");
+    return result;
+}
+
+}  // namespace allergies
+```

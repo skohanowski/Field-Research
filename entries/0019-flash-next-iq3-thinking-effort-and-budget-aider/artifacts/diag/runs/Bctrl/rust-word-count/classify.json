@@ -1,0 +1,28 @@
+{
+ "chars": 43156,
+ "frac_in_repeated_200blocks": 0.0679,
+ "longest_repeated_span_chars": 911,
+ "tail_period_chars(3 repeats)": null,
+ "top_sentences": [
+  [
+   "let mut counts = HashMap::new();",
+   5
+  ],
+  [
+   "let mut current = String::new();",
+   5
+  ],
+  [
+   "use std::collections::HashMap;",
+   4
+  ],
+  [
+   "pub fn word_count(words: &str) -> HashMap<String, u32> {",
+   4
+  ],
+  [
+   "let chars: Vec<char> = words.to_lowercase().chars().collect();",
+   4
+  ]
+ ]
+}

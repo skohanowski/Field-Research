@@ -1,0 +1,65 @@
+Here's the implementation for the `PalindromeCalculator` class:
+
+1. Iterate through all pairs `(i, j)` where `minFactor <= i <= j <= maxFactor`
+2. Check if the product is a palindrome
+3. Collect all palindrome products with their factor pairs
+4. Return only the smallest and largest palindrome entries in a `SortedMap`
+
+PalindromeCalculator.java
+```
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.SortedMap;
+import java.util.TreeMap;
+
+class PalindromeCalculator {
+
+    SortedMap<Long, List<List<Integer>>> getPalindromeProductsWithFactors(int minFactor, int maxFactor) {
+        if (minFactor > maxFactor) {
+            throw new IllegalArgumentException("min must be <= max");
+        }
+
+        SortedMap<Long, List<List<Integer>>> allPalindromes = new TreeMap<>();
+
+        for (int i = minFactor; i <= maxFactor; i++) {
+            for (int j = i; j <= maxFactor; j++) {
+                long product = (long) i * j;
+                if (isPalindrome(product)) {
+                    allPalindromes.computeIfAbsent(product, k -> new ArrayList<>()).add(Arrays.asList(i, j));
+                }
+            }
+        }
+
+        SortedMap<Long, List<List<Integer>>> result = new TreeMap<>();
+
+        if (allPalindromes.isEmpty()) {
+            return result;
+        }
+
+        long smallest = allPalindromes.firstKey();
+        long largest = allPalindromes.lastKey();
+
+        result.put(smallest, allPalindromes.get(smallest));
+        if (largest != smallest) {
+            result.put(largest, allPalindromes.get(largest));
+        }
+
+        return result;
+    }
+
+    private boolean isPalindrome(long number) {
+        String s = Long.toString(number);
+        int left = 0;
+        int right = s.length() - 1;
+        while (left < right) {
+            if (s.charAt(left) != s.charAt(right)) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+}
+```

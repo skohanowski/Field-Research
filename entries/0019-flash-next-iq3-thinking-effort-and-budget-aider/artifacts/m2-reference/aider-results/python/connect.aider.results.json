@@ -1,0 +1,35 @@
+{
+    "testdir": "/results/run/python/exercises/practice/connect",
+    "testcase": "connect",
+    "model": "openai/local-flash-next-iq3-vulkan",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0,
+    "duration": 309.54030084609985,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 5,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 5405,
+    "completion_tokens": 3259,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "84c2339672ee12ca21b413190e97d1be0ec6dcd1"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "b4fde18ab5a774a6a72bf7c1a87ecfd311987ace"
+        ]
+    ]
+}

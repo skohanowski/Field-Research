@@ -1,0 +1,69 @@
+The user wants me to implement the `getPalindromeProductsWithFactors` method in `PalindromeCalculator.java`. 
+
+The method should:
+1. Take a range [minFactor, maxFactor]
+2. Find all products of two numbers within that range that are palindromes
+3. Return a SortedMap<Long, List<List<Integer>>> where:
+   - Keys are the smallest and largest palindrome products
+   - Values are lists of factor pairs (each pair is a List<Integer>)
+
+Let me think about the implementation:
+
+1. Iterate through all pairs (i, j) where minFactor <= i <= j <= maxFactor
+2. Calculate the product i * j
+3. Check if the product is a palindrome
+4. If it is, store it in a map with the factor pair
+5. At the end, return only the smallest and largest palindrome products with their factors
+
+For checking if a number is a palindrome, I can convert it to a string and check if it reads the same forwards and backwards.
+
+The return type is `SortedMap<Long, List<List<Integer>>>` - so I need to use a TreeMap (which implements SortedMap).
+
+Let me implement this:
+
+```java
+import java.util.List;
+import java.util.SortedMap;
+import java.util.TreeMap;
+import java.util.ArrayList;
+
+class PalindromeCalculator {
+
+    SortedMap<Long, List<List<Integer>>> getPalindromeProductsWithFactors(int minFactor, int maxFactor) {
+        SortedMap<Long, List<List<Integer>>> result = new TreeMap<>();
+        
+        for (int i = minFactor; i <= maxFactor; i++) {
+            for (int j = i; j <= maxFactor; j++) {
+                long product = (long) i * j;
+                if (isPalindrome(product)) {
+                    result.computeIfAbsent(product, k -> new ArrayList<>()).add(List.of(i, j));
+                }
+            }
+        }
+        
+        // Return only smallest and largest
+        if (result.isEmpty()) {
+            return result;
+        }
+        
+        SortedMap<Long, List<List<Integer>>> finalResult = new TreeMap<>();
+        finalResult.put(result.firstKey(), result.get(result.firstKey()));
+        if (result.firstKey() != result.lastKey()) {
+            finalResult.put(result.lastKey(), result.get(result.lastKey()));
+        }
+        
+        return finalResult;
+    }
+    
+    private boolean isPalindrome(long number) {
+        String s = Long.toString(number);
+        return s.equals(new StringBuilder(s).reverse().toString());
+    }
+}
+```
+
+Wait, I need to be careful with `List.of(i, j)` - this creates an immutable list. That should be fine for the return value.
+
+Also, I need to handle the edge case where minFactor > maxFactor - in that case, we should probably throw an IllegalArgumentException or return an empty map. Let me check the problem statement... it doesn't explicitly mention this, but it's a common edge case in these exercises. I'll add a check.
+
+Let me also make sure I'm using the right imports. I need `ArrayList`, `TreeMap`, and `List`.

@@ -1,0 +1,54 @@
+The task is to implement the `word_count` function in Rust that counts word occurrences in a string according to specific rules:
+
+1. Words are separated by punctuation or whitespace, BUT apostrophes within contractions are part of the word.
+2. Words are case insensitive (lowercase everything).
+3. Numbers are words.
+4. Only ASCII characters are used.
+5. Apostrophes only act as separators when they're NOT part of a contraction (i.e., not between alphanumeric characters).
+
+My approach:
+1. Convert the input to lowercase.
+2. Split the text into tokens by splitting on any character that is NOT alphanumeric and NOT an apostrophe.
+3. For each token, strip leading and trailing apostrophes (since those are used as quotation marks, not contraction markers).
+4. Count occurrences in a HashMap.
+
+Let me think about this more carefully. The example: `"That's the password: <mask> 123'!", cried the Special Agent.\nSo I fled.`
+
+- "That's" → "that's" (apostrophe is internal, so it's part of the word)
+- "PASSWORD" → "password"
+- "123" → "123"
+- The quotes around 'PASSWORD 123' are separators, but the apostrophes at the start/end of words should be stripped.
+
+So my approach:
+1. Lowercase the entire string.
+2. Split on characters that are not alphanumeric and not apostrophes.
+3. For each resulting token, trim apostrophes from both ends (to handle cases like `'word'`).
+4. Filter out empty strings.
+5. Count occurrences.
+
+Let me implement this:
+
+```rust
+use std::collections::HashMap;
+
+pub fn word_count(words: &str) -> HashMap<String, u32> {
+    let mut counts: HashMap<String, u32> = HashMap::new();
+    
+    let lower = words.to_lowercase();
+    
+    for token in lower.split(|c: char| !c.is_alphanumeric() && c != '\'') {
+        let word = token.trim_matches('\'');
+        if !word.is_empty() {
+            *counts.entry(word.to_string()).or_insert(0) += 1;
+        }
+    }
+    
+    counts
+}
+```
+
+This should work because:
+- We split on anything that's not alphanumeric and not an apostrophe.
+- Then we trim apostrophes from the edges of each token (handles `'PASSWORD` → `password` and `123'` → `123`).
+- Internal apostrophes (like in "that's", "they're") are preserved since they're not at the edges.
+- We skip empty strings.

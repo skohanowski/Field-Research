@@ -1,0 +1,91 @@
+The user wants me to implement an arbitrary-precision `Decimal` type in Rust. Let me think about the design:
+
+1. **Representation**: I'll store the decimal as a sign, a vector of digits (the significand/mantissa), and a scale (number of digits after the decimal point). This is essentially a fixed-point representation where we track how many digits are after the decimal point.
+
+   - `sign`: bool (negative or not)
+   - `digits`: Vec<u8> - the digits of the number (most significant first)
+   - `scale`: usize - number of digits after the decimal point
+
+   Actually, let me think more carefully. A simpler approach: store the number as a big integer (sign + Vec<u8> digits) and a scale. The value is `sign * digits_as_integer / 10^scale`.
+
+2. **Parsing**: Parse a string like "123.456" into sign, digits, and scale.
+
+3. **Operations**:
+   - Addition/Subtraction: Align scales, then add/subtract the integer parts.
+   - Multiplication: Multiply the integer parts, add the scales.
+   - Comparison: Align scales, then compare.
+
+4. **Traits to implement**: `PartialEq`, `Eq`, `PartialOrd`, `Ord`, `Add`, `Sub`, `Mul`.
+
+Let me think about the implementation more carefully:
+
+For the internal representation, I'll use:
+- `negative: bool` - whether the number is negative
+- `digits: Vec<u8>` - the digits as a big integer (most significant digit first), no leading zeros (except for zero itself which is `[0]`)
+- `scale: usize` - number of decimal places
+
+For addition:
+- Align scales (multiply the one with smaller scale by 10^(difference))
+- If same sign: add the magnitudes
+- If different signs: subtract the smaller magnitude from the larger
+
+For subtraction:
+- Add the negation of the other operand
+
+For multiplication:
+- Multiply the magnitudes (big integer multiplication)
+- Scales add up
+- Sign is XOR of signs
+
+For comparison:
+- Handle signs first
+- Align scales
+- Compare magnitudes
+
+Let me implement big integer operations (add, subtract, multiply, compare) on Vec<u8> (digits most significant first).
+
+Actually, let me reconsider. Using Vec<u8> where each element is a single digit (0-9) is simple but inefficient. For a learning exercise, it's fine though. Let me go with that for clarity.
+
+Let me code this up:
+
+```rust
+use std::cmp::Ordering;
+use std::ops::{Add, Mul, Sub};
+
+#[derive(Clone, Debug)]
+pub struct Decimal {
+    negative: bool,
+    digits: Vec<u8>, // most significant first, no leading zeros (except zero = vec![0])
+    scale: usize,    // number of digits after decimal point
+}
+```
+
+For parsing:
+- Handle optional leading '-'
+- Split on '.'
+- Combine integer and fractional parts into digits
+- Scale is the number of fractional digits
+
+For normalization:
+- Remove leading zeros from digits
+- Remove trailing zeros from digits (and reduce scale accordingly)
+
+Let me write the full implementation now.
+
+For big integer addition (two Vec<u8>, most significant first):
+- Add digit by digit from right to left with carry
+
+For big integer subtraction (a - b where a >= b, both most significant first):
+- Subtract digit by digit from right to left with borrow
+
+For big integer multiplication:
+- Standard long multiplication
+
+For comparison:
+- Compare lengths first, then digit by digit
+
+Let me write this out carefully.
+
+Actually, I realize I need to be careful with zero. Zero should have `negative: false`, `digits: vec![0]`, `scale: 0`.
+
+Let me write the full implementation:

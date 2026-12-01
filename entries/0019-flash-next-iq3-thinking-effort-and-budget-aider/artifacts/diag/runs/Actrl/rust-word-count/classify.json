@@ -1,0 +1,17 @@
+{
+ "chars": 8857,
+ "frac_in_repeated_200blocks": 0.1441,
+ "longest_repeated_span_chars": 602,
+ "tail_period_chars(3 repeats)": 86,
+ "tail_periodic_repeats": 14,
+ "top_sentences": [
+  [
+   "use std::collections::HashMap;",
+   2
+  ],
+  [
+   "pub fn word_count(words: &str) -> HashMap<String, u32> {",
+   2
+  ]
+ ]
+}

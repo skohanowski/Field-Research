@@ -1,0 +1,56 @@
+The user wants me to implement the Hangman game logic in Python. Let me analyze what's needed:
+
+1. The `Hangman` class needs to:
+   - Store the word to guess
+   - Track remaining guesses (starts at 9)
+   - Track which letters have been guessed
+   - `guess(char)`: Process a guess - if correct, reveal the letter; if wrong, decrement remaining guesses. Raise ValueError if game is over.
+   - `get_masked_word()`: Return the word with unguessed letters replaced by underscores
+   - `get_status()`: Return STATUS_WIN if all letters guessed, STATUS_LOSE if remaining_guesses < 0, STATUS_ONGOING otherwise
+
+Key behaviors:
+- If the game has already ended (win or lose), calling `guess()` should raise `ValueError("The game has already ended.")`
+- If a correct letter is guessed, it's revealed
+- If an incorrect letter is guessed, remaining_guesses decreases
+- Win condition: all letters in the word have been guessed
+- Lose condition: remaining_guesses < 0
+
+Let me implement this:
+
+```python
+class Hangman:
+    def __init__(self, word):
+        self.word = word
+        self.remaining_guesses = 9
+        self.status = STATUS_ONGOING
+        self.guessed = set()
+
+    def guess(self, char):
+        if self.status != STATUS_ONGOING:
+            raise ValueError("The game has already ended.")
+        
+        if char in self.word and char not in self.guessed:
+            self.guessed.add(char)
+        else:
+            self.remaining_guesses -= 1
+        
+        # Check win/lose conditions
+        if all(c in self.guessed for c in self.word):
+            self.status = STATUS_WIN
+        elif self.remaining_guesses < 0:
+            self.status = STATUS_LOSE
+
+    def get_masked_word(self):
+        return ''.join(c if c in self.guessed else '_' for c in self.word)
+
+    def get_status(self):
+        return self.status
+```
+
+Wait, I need to think about edge cases:
+- What if the player guesses a letter that's already been guessed correctly? It should count as a wrong guess (decrement remaining_guesses).
+- What if the player guesses a letter not in the word? Decrement remaining_guesses.
+
+Let me reconsider: if `char in self.word and char not in self.guessed` → correct guess, add to guessed set. Otherwise (either not in word, or already guessed) → wrong guess, decrement remaining_guesses.
+
+This looks correct. Let me finalize.

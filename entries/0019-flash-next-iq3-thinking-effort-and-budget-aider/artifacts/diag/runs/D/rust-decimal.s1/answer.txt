@@ -1,0 +1,298 @@
+Looking at this problem, I need to implement an arbitrary-precision decimal arithmetic type in Rust. I'll represent decimals as a sign, a vector of digits (most significant first), and a scale (number of digits after the decimal point). I'll implement `PartialEq`, `Eq`, `PartialOrd`, `Ord`, `Add`, `Sub`, and `Mul`.
+
+Key design decisions:
+- Store digits as `Vec<u8>` (each element 0-9), most significant first
+- Track `sign` (bool), `digits`, and `scale`
+- Normalize by stripping leading/trailing zeros
+- For addition/subtraction: align scales, then operate on digit arrays
+- For multiplication: grade-school multiplication with carry
+
+lib.rs
+```
+use std::cmp::Ordering;
+use std::ops::{Add, Mul, Sub};
+
+/// Type implementing arbitrary-precision decimal arithmetic
+#[derive(Debug, Clone)]
+pub struct Decimal {
+    sign: bool,        // true = negative
+    digits: Vec<u8>,   // absolute value digits, most significant first
+    scale: usize,      // number of digits after the decimal point
+}
+
+impl Decimal {
+    pub fn try_from(input: &str) -> Option<Decimal> {
+        let input = input.trim();
+        if input.is_empty() {
+            return None;
+        }
+
+        let (sign, rest) = if let Some(r) = input.strip_prefix('-') {
+            (true, r)
+        } else if let Some(r) = input.strip_prefix('+') {
+            (false, r)
+        } else {
+            (false, input)
+        };
+
+        let (int_part, frac_part) = match rest.find('.') {
+            Some(pos) => (&rest[..pos], &rest[pos + 1..]),
+            None => (rest, ""),
+        };
+
+        // Validate all characters are digits
+        for c in int_part.chars() {
+            if !c.is_ascii_digit() {
+                return None;
+            }
+        }
+        for c in frac_part.chars() {
+            if !c.is_ascii_digit() {
+                return None;
+            }
+        }
+
+        if int_part.is_empty() && frac_part.is_empty() {
+            return None;
+        }
+
+        let mut digits: Vec<u8> = Vec::with_capacity(int_part.len() + frac_part.len());
+        for c in int_part.chars() {
+            digits.push(c as u8 - b'0');
+        }
+        for c in frac_part.chars() {
+            digits.push(c as u8 - b'0');
+        }
+
+        let scale = frac_part.len();
+
+        if digits.is_empty() {
+            digits.push(0);
+        }
+
+        let mut dec = Decimal { sign, digits, scale };
+        dec.normalize();
+        Some(dec)
+    }
+
+    fn normalize(&mut self) {
+        // Remove leading zeros
+        while self.digits.len() > 1 && self.digits[0] == 0 {
+            self.digits.remove(0);
+        }
+        // Remove trailing zeros (reduce scale)
+        while self.scale > 0 && self.digits.len() > 1 && *self.digits.last().unwrap() == 0 {
+            self.digits.pop();
+            self.scale -= 1;
+        }
+        // Handle zero case
+        if self.digits.len() == 1 && self.digits[0] == 0 {
+            self.scale = 0;
+            self.sign = false;
+        }
+    }
+
+    fn is_zero(&self) -> bool {
+        self.digits.len() == 1 && self.digits[0] == 0
+    }
+
+    /// Align two digit arrays to the same scale by padding the shorter-scale one with trailing zeros
+    fn align_scales(a: &Decimal, b: &Decimal) -> (Vec<u8>, Vec<u8>, usize) {
+        let scale = a.scale.max(b.scale);
+        let mut da = a.digits.clone();
+        let mut db = b.digits.clone();
+        da.resize(da.len() + (scale - a.scale), 0);
+        db.resize(db.len() + (scale - b.scale), 0);
+        (da, db, scale)
+    }
+
+    /// Compare two absolute values (digits with same length after alignment)
+    fn cmp_abs(da: &[u8], db: &[u8]) -> Ordering {
+        da.cmp(db)
+    }
+
+    /// Add two unsigned digit arrays (same length after alignment)
+    fn add_unsigned(a: &[u8], b: &[u8]) -> Vec<u8> {
+        let len = a.len().max(b.len());
+        let mut result = Vec::with_capacity(len + 1);
+        let mut carry: u8 = 0;
+        for i in 0..len {
+            let ai = a.len() - 1 - i;
+            let bi = b.len() - 1 - i;
+            let da = if i < a.len() { a[ai] } else { 0 };
+            let db = if i < b.len() { b[bi] } else { 0 };
+            let sum = da + db + carry;
+            result.push(sum % 10);
+            carry = sum / 10;
+        }
+        if carry > 0 {
+            result.push(carry);
+        }
+        result.reverse();
+        // Remove leading zeros
+        while result.len() > 1 && result[0] == 0 {
+            result.remove(0);
+        }
+        result
+    }
+
+    /// Subtract b from a (assumes a >= b in absolute value), both same length
+    fn sub_unsigned(a: &[u8], b: &[u8]) -> Vec<u8> {
+        let len = a.len();
+        let mut result = Vec::with_capacity(len);
+        let mut borrow: i16 = 0;
+        for i in (0..len).rev() {
+            let da = a[i] as i16;
+            let db = if i < b.len() { b[i] as i16 } else { 0 };
+            let mut diff = da - db - borrow;
+            if diff < 0 {
+                diff += 10;
+                borrow = 1;
+            } else {
+                borrow = 0;
+            }
+            result.push(diff as u8);
+        }
+        result.reverse();
+        while result.len() > 1 && result[0] == 0 {
+            result.remove(0);
+        }
+        if result.is_empty() {
+            result.push(0);
+        }
+        result
+    }
+
+    /// Multiply two unsigned digit arrays
+    fn mul_unsigned(a: &[u8], b: &[u8]) -> Vec<u8> {
+        if (a.len() == 1 && a[0] == 0) || (b.len() == 1 && b[0] == 0) {
+            return vec![0];
+        }
+        let mut result = vec![0u32; a.len() + b.len()];
+        for i in (0..a.len()).rev() {
+            for j in (0..b.len()).rev() {
+                let mul = (a[i] as u32) * (b[j] as u32) + result[i + j + 1];
+                result[i + j + 1] = mul % 10;
+                result[i + j] += mul / 10;
+            }
+        }
+        let mut res: Vec<u8> = result.iter().map(|&x| x as u8).collect();
+        while res.len() > 1 && res[0] == 0 {
+            res.remove(0);
+        }
+        res
+    }
+}
+
+impl PartialEq for Decimal {
+    fn eq(&self, other: &Self) -> bool {
+        self.cmp(other) == Ordering::Equal
+    }
+}
+
+impl Eq for Decimal {}
+
+impl PartialOrd for Decimal {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl Ord for Decimal {
+    fn cmp(&self, other: &Self) -> Ordering {
+        // Handle zero cases
+        let self_zero = self.is_zero();
+        let other_zero = other.is_zero();
+        if self_zero && other_zero {
+            return Ordering::Equal;
+        }
+        if self_zero {
+            return if other.sign { Ordering::Greater } else { Ordering::Less };
+        }
+        if other_zero {
+            return if self.sign { Ordering::Less } else { Ordering::Greater };
+        }
+
+        // Different signs
+        if self.sign != other.sign {
+            return if self.sign { Ordering::Less } else { Ordering::Greater };
+        }
+
+        // Same sign: compare absolute values
+        let (da, db, _) = Self::align_scales(self, other);
+        let ord = Self::cmp_abs(&da, &db);
+        if self.sign {
+            ord.reverse()
+        } else {
+            ord
+        }
+    }
+}
+
+impl Add for Decimal {
+    type Output = Decimal;
+
+    fn add(self, rhs: Decimal) -> Decimal {
+        let (da, db, scale) = Self::align_scales(&self, &rhs);
+
+        if self.sign == rhs.sign {
+            // Same sign: add magnitudes
+            let digits = Self::add_unsigned(&da, &db);
+            let mut result = Decimal {
+                sign: self.sign,
+                digits,
+                scale,
+            };
+            result.normalize();
+            result
+        } else {
+            // Different signs: subtract smaller magnitude from larger
+            let (da_aligned, db_aligned, _): (Vec<u8>, Vec<u8>, usize) =
+                (da.clone(), db.clone(), scale);
+            match Self::cmp_abs(&da_aligned, &db_aligned) {
+                Ordering::Equal => {
+                    Decimal { sign: false, digits: vec![0], scale: 0 }
+                }
+                Ordering::Greater => {
+                    let digits = Self::sub_unsigned(&da_aligned, &db_aligned);
+                    let mut result = Decimal { sign: self.sign, digits, scale };
+                    result.normalize();
+                    result
+                }
+                Ordering::Less => {
+                    let digits = Self::sub_unsigned(&db_aligned, &da_aligned);
+                    let mut result = Decimal { sign: rhs.sign, digits, scale };
+                    result.normalize();
+                    result
+                }
+            }
+        }
+    }
+}
+
+impl Sub for Decimal {
+    type Output = Decimal;
+
+    fn sub(self, rhs: Decimal) -> Decimal {
+        let negated = Decimal {
+            sign: if rhs.is_zero() { false } else { !rhs.sign },
+            digits: rhs.digits.clone(),
+            scale: rhs.scale,
+        };
+        self.add(negated)
+    }
+}
+
+impl Mul for Decimal {
+    type Output = Decimal;
+
+    fn mul(self, rhs: Decimal) -> Decimal {
+        let digits = Self::mul_unsigned(&self.digits, &rhs.digits);
+        let scale = self.scale + rhs.scale;
+        let sign = (self.sign != rhs.sign) && !(digits.len() == 1 && digits[0] == 0);
+        let mut result = Decimal { sign, digits, scale };
+        result.normalize();
+        result
+    }
+}
+```

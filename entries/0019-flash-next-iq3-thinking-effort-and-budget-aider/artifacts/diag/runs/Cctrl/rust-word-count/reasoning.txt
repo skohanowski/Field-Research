@@ -1,0 +1,66 @@
+The user wants me to implement the `word_count` function in Rust. Let me analyze the requirements:
+
+1. Count occurrences of words in a string
+2. Words are separated by punctuation (except apostrophes in contractions) or whitespace
+3. Contractions (with apostrophes) are single words
+4. Numbers are words
+5. Case insensitive
+6. Only ASCII characters
+
+My approach:
+1. Convert the string to lowercase
+2. Split the string into words - I need to handle that apostrophes within words are kept, but apostrophes at the start/end of words are stripped (like in `'PASSWORD'`)
+3. Count occurrences
+
+For splitting: I'll iterate through characters and build words. A word consists of alphanumeric characters and apostrophes (but apostrophes only when they're between alphanumeric characters, i.e., in contractions).
+
+Actually, let me think more carefully. The rules say:
+- Words can be separated by any form of punctuation or whitespace
+- The only punctuation that does not separate words is the apostrophe in contractions
+
+So apostrophes within words (contractions) are kept, but apostrophes used as quotes (like `'PASSWORD'`) are separators.
+
+A good approach:
+1. Lowercase the string
+2. Replace all non-alphanumeric, non-apostrophe characters with spaces
+3. Split by whitespace
+4. Trim apostrophes from the start and end of each word (to handle cases like `'PASSWORD'`)
+5. Count occurrences
+
+Let me implement this:
+
+```rust
+use std::collections::HashMap;
+
+pub fn word_count(words: &str) -> HashMap<String, u32> {
+    let mut counts = HashMap::new();
+    
+    let lower = words.to_lowercase();
+    
+    // Replace non-alphanumeric, non-apostrophe chars with spaces
+    let cleaned: String = lower.chars().map(|c| {
+        if c.is_alphanumeric() || c == '\'' {
+            c
+        } else {
+            ' '
+        }
+    }).collect();
+    
+    for word in cleaned.split_whitespace() {
+        // Trim apostrophes from start and end
+        let trimmed = word.trim_matches('\'');
+        if !trimmed.is_empty() {
+            *counts.entry(trimmed.to_string()).or_insert(0) += 1;
+        }
+    }
+    
+    counts
+}
+```
+
+This should handle all the cases:
+- Contractions like "that's" keep the apostrophe
+- Quoted words like `'PASSWORD'` get the apostrophes trimmed
+- Numbers are kept as words
+- Case insensitive via to_lowercase()
+- Various punctuation and whitespace as separators

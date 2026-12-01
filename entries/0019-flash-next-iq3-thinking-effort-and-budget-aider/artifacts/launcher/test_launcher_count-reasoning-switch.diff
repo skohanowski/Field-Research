@@ -1,0 +1,31 @@
+--- tests/test_launcher_count.sh.pre-reasoning-20261130	2026-11-30 19:09:17.598267599 +0000
++++ tests/test_launcher_count.sh.pre-sampler-20261201	2026-11-30 21:14:44.570695790 +0000
+@@ -79,6 +79,28 @@
+ t "2d7 dry-run, hf download running (stub rc0) => 17" 17 env -i PATH=$PATH SS_CMD=$T/ss_free.sh PGREP_CMD=$T/pg_run.sh MODELS_ROOT=$DR QUANTS="QA QB" VERIFY_MD=$T/d_ok.md RUN_DIR=$T/dryrun MODEL_DIR=$DR/QA MODEL_FILE=QA-00001-of-00001.gguf ALIAS=a CTX=229376 KV_UNIFIED=1 SAMPLING=service BUDGET_S=600 $MX/start_fn_vulkan.sh --dry-run
+ t "2d8 dry-run, 8401 in use => 16" 16 env -i PATH=$PATH SS_CMD=$T/ss_busy.sh PGREP_CMD=$T/pg_none.sh MODELS_ROOT=$DR QUANTS="QA QB" VERIFY_MD=$T/d_ok.md RUN_DIR=$T/dryrun MODEL_DIR=$DR/QA MODEL_FILE=QA-00001-of-00001.gguf ALIAS=a CTX=229376 KV_UNIFIED=1 SAMPLING=service BUDGET_S=600 $MX/start_fn_vulkan.sh --dry-run
+ t "2d9 dry-run, clock rule broken (BUDGET_S=999999) => 19" 19 env -i PATH=$PATH SS_CMD=$T/ss_free.sh PGREP_CMD=$T/pg_none.sh MODELS_ROOT=$DR QUANTS="QA QB" VERIFY_MD=$T/d_ok.md RUN_DIR=$T/dryrun MODEL_DIR=$DR/QA MODEL_FILE=QA-00001-of-00001.gguf ALIAS=a CTX=229376 KV_UNIFIED=1 SAMPLING=service BUDGET_S=999999 $MX/start_fn_vulkan.sh --dry-run
++echo "--- REASONING switch (dry-run command line; old launcher = start_fn_vulkan.sh.pre-reasoning-20261130 in the same folder)"
++RD() { # RD LAUNCHER SAMPLING [extra env...] : prints the dry-run launch line
++  local L=$1 S=$2; shift 2
++  env -i PATH=$PATH SS_CMD=$T/ss_free.sh PGREP_CMD=$T/pg_none.sh MODELS_ROOT=$DR QUANTS="QA QB" VERIFY_MD=$T/d_ok.md RUN_DIR=$T/dryrun MODEL_DIR=$DR/QA MODEL_FILE=QA-00001-of-00001.gguf ALIAS=a CTX=196608 KV_UNIFIED=0 SAMPLING=$S BUDGET_S=600 "$@" $L --dry-run | grep '^\[dry-run\] launch:'
++}
++OLD=$MX/start_fn_vulkan.sh.pre-reasoning-20261130
++for S in matrix service; do
++  RD $OLD $S > $T/old_$S.txt; RD $MX/start_fn_vulkan.sh $S > $T/new_unset_$S.txt; RD $MX/start_fn_vulkan.sh $S REASONING=off > $T/new_off_$S.txt
++  [ -s $T/old_$S.txt ] && cmp -s $T/old_$S.txt $T/new_unset_$S.txt && echo "PASS 6a REASONING unset == previous command line byte for byte ($S)" || { echo "FAIL 6a unset differs from previous ($S)"; fail=1; }
++  [ -s $T/old_$S.txt ] && cmp -s $T/old_$S.txt $T/new_off_$S.txt && echo "PASS 6a REASONING=off == previous command line byte for byte ($S)" || { echo "FAIL 6a off differs from previous ($S)"; fail=1; }
++  RD $MX/start_fn_vulkan.sh $S REASONING=on > $T/new_on_$S.txt
++done
++grep -q -- '--reasoning off --reasoning-budget 0 --reasoning-format none --temp 0 -lv 4' $T/new_off_matrix.txt && echo "PASS 6b0 matrix off keeps '--reasoning off --reasoning-budget 0 --reasoning-format none --temp 0'" || { echo "FAIL 6b0"; fail=1; }
++grep -q -- '--reasoning on --reasoning-budget -1 --reasoning-format deepseek --temp 0 -lv 4' $T/new_on_matrix.txt && ! grep -qE -- '--reasoning off|--reasoning-budget 0|--reasoning-format none' $T/new_on_matrix.txt && echo "PASS 6b1 matrix on => '--reasoning on --reasoning-budget -1 --reasoning-format deepseek --temp 0', no off/none/budget 0" || { echo "FAIL 6b1: $(cat $T/new_on_matrix.txt)"; fail=1; }
++grep -q -- '--reasoning on --reasoning-budget -1 --reasoning-format deepseek --temp 0.7 --top-p 0.8 --top-k 20 --min-p 0.0 --presence-penalty 1.5 -n 8192 -lv 4' $T/new_on_service.txt && ! grep -qE -- '--reasoning off|--reasoning-budget 0 ' $T/new_on_service.txt && echo "PASS 6b2 service on => reasoning on, budget -1, deepseek, service sampling kept" || { echo "FAIL 6b2: $(cat $T/new_on_service.txt)"; fail=1; }
++sed -e 's/--reasoning off --reasoning-budget 0 --reasoning-format none/X/' $T/new_off_matrix.txt > $T/a.txt; sed -e 's/--reasoning on --reasoning-budget -1 --reasoning-format deepseek/X/' $T/new_on_matrix.txt > $T/b.txt
++cmp -s $T/a.txt $T/b.txt && echo "PASS 6b3 matrix on differs from off only in the three reasoning flags" || { echo "FAIL 6b3 other differences"; fail=1; }
++for V in ON yes 1 true "" "off " auto; do
++  t "6c REASONING='$V' => rc 2, refused before any check" 2 env -i PATH=$PATH SS_CMD=$T/ss_free.sh PGREP_CMD=$T/pg_none.sh MODELS_ROOT=$DR QUANTS="QA QB" VERIFY_MD=$T/d_ok.md RUN_DIR=$T/dryrun MODEL_DIR=$DR/QA MODEL_FILE=QA-00001-of-00001.gguf ALIAS=a CTX=196608 KV_UNIFIED=0 SAMPLING=matrix BUDGET_S=600 "REASONING=$V" $MX/start_fn_vulkan.sh --dry-run
++done
++t "6d invalid REASONING refused even without --dry-run (nothing created)" 2 env -i PATH=$PATH RUN_DIR=$T/never MODEL_DIR=$DR/QA MODEL_FILE=QA-00001-of-00001.gguf ALIAS=a CTX=196608 KV_UNIFIED=0 SAMPLING=matrix BUDGET_S=600 REASONING=maybe $MX/start_fn_vulkan.sh
++[ ! -e $T/never ] && echo "PASS 6e refused launch created no RUN_DIR" || { echo "FAIL 6e RUN_DIR created"; fail=1; }
+ echo "--- count_requests.sh"
+ cat > $T/server.log <<'LOG'
+ 1.00.000.000 I srv  started

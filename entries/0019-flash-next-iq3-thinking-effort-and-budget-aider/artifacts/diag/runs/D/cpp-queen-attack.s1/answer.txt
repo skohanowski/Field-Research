@@ -1,0 +1,78 @@
+I need to implement the Queen Attack exercise. This requires:
+
+1. A `chess_position` class to represent a queen's position (row, column) with validation (0-7).
+2. A `queen_attack` class that holds white and black queen positions and determines if they can attack each other (same row, column, or diagonal).
+
+Here are the updated files:
+
+queen_attack.h
+```
+#if !defined(QUEEN_ATTACK_H)
+#define QUEEN_ATTACK_H
+
+#include <stdexcept>
+
+namespace queen_attack {
+
+class chess_position {
+public:
+    chess_position(int row, int column) : row_(row), column_(column) {
+        if (row < 0 || row > 7 || column < 0 || column > 7) {
+            throw std::domain_error("Position must be between 0 and 7");
+        }
+    }
+
+    int row() const { return row_; }
+    int column() const { return column_; }
+
+private:
+    int row_;
+    int column_;
+};
+
+class queen_attack {
+public:
+    queen_attack(chess_position white, chess_position black)
+        : white_(white), black_(black) {
+        if (white.row() == black.row() && white.column() == black.column()) {
+            throw std::domain_error("Queens must be on different positions");
+        }
+    }
+
+    chess_position white() const { return white_; }
+    chess_position black() const { return black_; }
+
+    bool can_attack() const {
+        int row_diff = white_.row() - black_.row();
+        int col_diff = white_.column() - black_.column();
+
+        if (row_diff == 0) return true;           // same row
+        if (col_diff == 0) return true;           // same column
+        if (row_diff == col_diff) return true;    // same diagonal
+        if (row_diff == -col_diff) return true;   // same diagonal
+
+        return false;
+    }
+
+private:
+    chess_position white_;
+    chess_position black_;
+};
+
+}  // namespace queen_attack
+
+#endif // QUEEN_ATTACK_H
+```
+
+queen_attack.cpp
+```
+#include "queen_attack.h"
+
+namespace queen_attack {
+
+}  // namespace queen_attack
+```
+
+The implementation:
+- **`chess_position`**: Stores row and column, validating they are between 0 and 7. Throws `std::domain_error` for out-of-range values.
+- **`queen_attack`**: Takes two `chess_position` objects. Throws `std::domain_error` if both queens are on the same square. The `can_attack()` method checks if they share a row, column, or diagonal (using the absolute difference trick: `|row_diff| == |col_diff|` means same diagonal, which I handled by checking both `row_diff == col_diff` and `row_diff == -col_diff`).

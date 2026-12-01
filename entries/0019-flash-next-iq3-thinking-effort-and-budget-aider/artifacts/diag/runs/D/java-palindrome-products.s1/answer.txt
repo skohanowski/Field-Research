@@ -1,0 +1,90 @@
+Looking at this problem, I need to:
+
+1. Iterate through all pairs of factors in the given range
+2. Check if their product is a palindrome
+3. Track the smallest and largest palindrome products and their factor pairs
+4. Return results in a `SortedMap` (using `TreeMap`)
+
+Here's the implementation:
+
+PalindromeCalculator.java
+```
+import java.util.ArrayList;
+import java.util.List;
+import java.util.SortedMap;
+import java.util.TreeMap;
+
+class PalindromeCalculator {
+
+    SortedMap<Long, List<List<Integer>>> getPalindromeProductsWithFactors(int minFactor, int maxFactor) {
+        if (minFactor > maxFactor) {
+            throw new IllegalArgumentException("min must be <= max");
+        }
+
+        SortedMap<Long, List<List<Integer>>> result = new TreeMap<>();
+
+        long smallest = Long.MAX_VALUE;
+        long largest = Long.MIN_VALUE;
+        List<List<Integer>> smallestFactors = new ArrayList<>();
+        List<List<Integer>> largestFactors = new ArrayList<>();
+
+        for (long i = minFactor; i <= maxFactor; i++) {
+            for (long j = i; j <= maxFactor; j++) {
+                long product = i * j;
+                if (isPalindrome(product)) {
+                    if (product < smallest) {
+                        smallest = product;
+                        smallestFactors.clear();
+                        smallestFactors.add(List.of((int) i, (int) j));
+                    } else if (product == smallest) {
+                        smallestFactors.add(List.of((int) i, (int) j));
+                    }
+
+                    if (product > largest) {
+                        largest = product;
+                        largestFactors.clear();
+                        largestFactors.add(List.of((int) i, (int) j));
+                    } else if (product == largest) {
+                        largestFactors.add(List.of((int) i, (int) j));
+                    }
+                }
+            }
+        }
+
+        if (smallest == Long.MAX_VALUE) {
+            return result;
+        }
+
+        result.put(smallest, smallestFactors);
+        if (largest != smallest) {
+            result.put(largest, largestFactors);
+        }
+
+        return result;
+    }
+
+    private boolean isPalindrome(long n) {
+        if (n < 0) {
+            return false;
+        }
+        String s = Long.toString(n);
+        int left = 0;
+        int right = s.length() - 1;
+        while (left < right) {
+            if (s.charAt(left) != s.charAt(right)) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+}
+```
+
+Key points of the implementation:
+- **Double loop**: iterates over all pairs `(i, j)` where `minFactor <= i <= j <= maxFactor` to avoid duplicate factor pairs.
+- **Palindrome check**: converts the number to a string and checks characters from both ends inward.
+- **Tracking smallest/largest**: whenever a new smaller (or larger) palindrome is found, the previous factors list is cleared and restarted; if equal, the factor pair is added.
+- **SortedMap (TreeMap)**: naturally orders entries by key (the palindrome value), giving us smallest first and largest last.
+- **Edge cases**: throws `IllegalArgumentException` if `minFactor > maxFactor`, and returns an empty map if no palindromes exist in the range.

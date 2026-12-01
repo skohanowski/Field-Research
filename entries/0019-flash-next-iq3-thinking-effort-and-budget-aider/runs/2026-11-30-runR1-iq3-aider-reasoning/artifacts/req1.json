@@ -1,0 +1,1 @@
+{"model":"local-flash-next-iq3-vulkan","messages":[{"role":"user","content":"Write a Python function is_palindrome(s) that ignores case and non-alphanumeric characters. Show the code only."}],"temperature":0,"stream":false}

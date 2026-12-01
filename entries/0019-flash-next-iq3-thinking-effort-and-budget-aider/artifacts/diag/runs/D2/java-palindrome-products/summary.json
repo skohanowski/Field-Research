@@ -1,0 +1,41 @@
+{
+ "prompt": "aider-java-palindrome-products",
+ "body_extra": {
+  "temperature": 0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.05,
+  "chat_template_kwargs": {
+   "reasoning_effort": "medium"
+  }
+ },
+ "max_tokens": 9000,
+ "reasoning_chunks": 770,
+ "content_chunks": 380,
+ "thinking_ended_and_answer": true,
+ "finish_reason": "stop",
+ "early_stop": null,
+ "wall_s": 72.1,
+ "decode_tps_client": 16.59,
+ "usage": {
+  "completion_tokens": 1197,
+  "prompt_tokens": 1285,
+  "total_tokens": 2482,
+  "prompt_tokens_details": {
+   "cached_tokens": 290
+  }
+ },
+ "timings": {
+  "cache_n": 290,
+  "prompt_n": 995,
+  "prompt_ms": 2743.754,
+  "prompt_per_token_ms": 2.7575417085427136,
+  "prompt_per_second": 362.64184033991387,
+  "predicted_n": 1197,
+  "predicted_ms": 69275.348,
+  "predicted_per_token_ms": 57.92253177257525,
+  "predicted_per_second": 17.26443871490909
+ },
+ "first_reasoning_s": 2.7901697158813477,
+ "first_content_s": 50.040733337402344
+}

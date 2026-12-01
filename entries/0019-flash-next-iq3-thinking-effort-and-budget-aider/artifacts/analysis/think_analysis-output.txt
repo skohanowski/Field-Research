@@ -1,0 +1,120 @@
+== R1 (aider window: requests after server-log line 312)
+requests 40, finished 8, cancelled by the client 32, never released 0, truncated=1 0
+of the cancelled: 4 cancelled at or after the operator's stop decision (4999.3 s after launch), 28 before it; walls of those before it 565.7 to 601.1 s, tokens at cancel 10562 to 11323
+completion tokens (all, at cancel for cancelled): min 403 median 11071.5 p90 11280 max 11323 sum 363157; over 9000: 31
+completion tokens, finished only: min 403 median 2158.0 p90 7300 max 10204
+wall s: min 25.4 median 600.5 max 601.1; over 540 s: 30; over 600 s: 25
+per-stream decode, tg_3s progress lines in the window: median 18.76 t/s (6367 lines)
+(grouping below: only the cancellations before the operator's stop decision)
+cancelled requests by prompt tokens:
+  prompt 1323 tokens: 8 cancelled, wall 600.0 to 601.1 s, tokens at cancel 10851 to 11292
+  prompt 2001 tokens: 7 cancelled, wall 599.6 to 601.1 s, tokens at cancel 10993 to 11323
+  prompt 2258 tokens: 6 cancelled, wall 600.3 to 601.0 s, tokens at cancel 10958 to 11307
+  prompt 1244 tokens: 5 cancelled, wall 565.7 to 601.0 s, tokens at cancel 10562 to 11278
+  prompt 1280 tokens: 1 cancelled, wall 600.2 to 600.2 s, tokens at cancel 11073 to 11073
+  prompt 1332 tokens: 1 cancelled, wall 600.1 to 600.1 s, tokens at cancel 11073 to 11073
+reasoning ended by itself (natural end lines in the window): 0
+thinking cap reached (budget exhausted lines): 0 in the log, 0 in the aider window
+
+== R2 (aider window: requests after server-log line 345)
+requests 287, finished 267, cancelled by the client 20, never released 0, truncated=1 0
+completion tokens (all, at cancel for cancelled): min 330 median 643 p90 4749 max 20389 sum 521362; over 9000: 12
+completion tokens, finished only: min 330 median 608 p90 2411 max 10122
+wall s: min 15.0 median 50.7 max 605.2; over 540 s: 20; over 600 s: 13
+per-stream decode, tg_3s progress lines in the window: median 18.75 t/s (9544 lines)
+cancelled requests by prompt tokens:
+  prompt 4603 tokens: 16 cancelled, wall 580.0 to 605.2 s, tokens at cancel 7161 to 20389
+  prompt 6016 tokens: 4 cancelled, wall 575.6 to 601.0 s, tokens at cancel 8106 to 10316
+reasoning ended by itself (natural end lines in the window): 0
+thinking cap reached (budget exhausted lines): 0 in the log, 0 in the aider window
+
+== R3 (aider window: requests after server-log line 393)
+requests 273, finished 273, cancelled by the client 0, never released 0, truncated=1 0
+completion tokens (all, at cancel for cancelled): min 198 median 589 p90 2719 max 6377 sum 307661; over 9000: 0
+completion tokens, finished only: min 198 median 589 p90 2719 max 6377
+wall s: min 14.2 median 48.1 max 502.6; over 540 s: 0; over 600 s: 0
+per-stream decode, tg_3s progress lines in the window: median 18.85 t/s (6020 lines)
+reasoning ended by itself (natural end lines in the window): 266
+thinking cap reached (budget exhausted lines): 8 in the log, 7 in the aider window
+  line 380: task 0 (n_gen 4045 at its last progress line before the cap), prompt 1323 tokens, completion 4643 tokens (547 after 4096), wall 138.1 s, before aider
+  line 4073: task 17378 (n_gen 4064 at its last progress line before the cap), prompt 3416 tokens, completion 4887 tokens (791 after 4096), wall 427.1 s, aider window
+  line 5774: task 27099 (n_gen 4049 at its last progress line before the cap), prompt 1009 tokens, completion 5404 tokens (1308 after 4096), wall 338.3 s, aider window
+  line 5829: task 27247 (n_gen 4048 at its last progress line before the cap), prompt 4574 tokens, completion 5051 tokens (955 after 4096), wall 311.8 s, aider window
+  line 6254: task 29041 (n_gen 4067 at its last progress line before the cap), prompt 1924 tokens, completion 5520 tokens (1424 after 4096), wall 362.9 s, aider window
+  line 7722: task 35300 (n_gen 4064 at its last progress line before the cap), prompt 4737 tokens, completion 4099 tokens (3 after 4096), wall 312.4 s, aider window
+  line 10403: task 45941 (n_gen 4056 at its last progress line before the cap), prompt 3017 tokens, completion 4844 tokens (748 after 4096), wall 353.1 s, aider window
+  line 17291: task 75251 (n_gen 4024 at its last progress line before the cap), prompt 2196 tokens, completion 6377 tokens (2281 after 4096), wall 502.6 s, aider window
+
+== M2 (entry 0016, thinking off) (aider window: requests after server-log line 1838)
+requests 301, finished 300, cancelled by the client 1, never released 0, truncated=1 0
+completion tokens (all, at cancel for cancelled): min 134 median 394 p90 1818 max 7287 sum 252526; over 9000: 0
+completion tokens, finished only: min 134 median 391.5 p90 1818 max 5694
+wall s: min 5.4 median 44.2 max 601.0; over 540 s: 3; over 600 s: 1
+per-stream decode, tg_3s progress lines in the window: median 17.10 t/s (5638 lines)
+cancelled requests by prompt tokens:
+  prompt 4897 tokens: 1 cancelled, wall 601.0 to 601.0 s, tokens at cancel 7287 to 7287
+reasoning ended by itself (natural end lines in the window): 0
+thinking cap reached (budget exhausted lines): 0 in the log, 0 in the aider window
+
+== per-exercise outcomes (.aider.results.json, tests_outcomes)
+M2: 60 exercises with a results file, 46 passed within two tries, 23 on the first try
+R1: 3 exercises with a results file, 3 passed within two tries, 2 on the first try
+R2: 60 exercises with a results file, 47 passed within two tries, 25 on the first try
+R3: 60 exercises with a results file, 47 passed within two tries, 26 on the first try
+M2 vs R2 on 60 common exercises: passed only in M2 4 ['go/react', 'java/palindrome-products', 'javascript/wordy', 'rust/bowling']; passed only in R2 5 ['java/connect', 'python/bowling', 'python/pov', 'rust/decimal', 'rust/react']; differ in 9; first-try outcome differs in 10
+M2 vs R3 on 60 common exercises: passed only in M2 4 ['cpp/kindergarten-garden', 'cpp/parallel-letter-frequency', 'java/palindrome-products', 'javascript/twelve-days']; passed only in R3 5 ['cpp/circular-buffer', 'python/bowling', 'python/pov', 'rust/decimal', 'rust/react']; differ in 9; first-try outcome differs in 9
+R2 vs R3 on 60 common exercises: passed only in R2 4 ['cpp/kindergarten-garden', 'cpp/parallel-letter-frequency', 'java/connect', 'javascript/twelve-days']; passed only in R3 4 ['cpp/circular-buffer', 'go/react', 'javascript/wordy', 'rust/bowling']; differ in 8; first-try outcome differs in 11
+M2 failed within two tries: ['cpp/circular-buffer', 'go/hexadecimal', 'go/poker', 'go/robot-simulator', 'java/connect', 'java/hangman', 'java/rational-numbers', 'java/sgf-parsing', 'python/bowling', 'python/forth', 'python/pov', 'rust/decimal', 'rust/forth', 'rust/react']
+R2 failed within two tries: ['cpp/circular-buffer', 'go/hexadecimal', 'go/poker', 'go/react', 'go/robot-simulator', 'java/hangman', 'java/palindrome-products', 'java/rational-numbers', 'java/sgf-parsing', 'javascript/wordy', 'python/forth', 'rust/bowling', 'rust/forth']
+R3 failed within two tries: ['cpp/kindergarten-garden', 'cpp/parallel-letter-frequency', 'go/hexadecimal', 'go/poker', 'go/robot-simulator', 'java/connect', 'java/hangman', 'java/palindrome-products', 'java/rational-numbers', 'java/sgf-parsing', 'javascript/twelve-days', 'python/forth', 'rust/forth']
+
+== diagnosis runs (summary.json)
+batch/prompt | body fields | reasoning chunks | completion tokens | thinking ended and answered | finish | early stop | wall s
+A/cpp-allergies | {"temperature": 0} | 1854 | 2330 | True | stop | None | 130.7
+A/cpp-queen-attack | {"temperature": 0} | 2261 | 2800 | True | stop | None | 174.0
+A/java-palindrome-products | {"temperature": 0} | 15635 | 16000 | False | length | None | 1345.8
+A/rust-decimal | {"temperature": 0} | 15721 | None | False | None | repeat200x5 | 1345.4
+Actrl/python-hangman | {"temperature": 0} | 11599 | None | False | None | repeat200x5 | 711.6
+Actrl/rust-word-count | {"temperature": 0} | 2421 | None | False | None | repeat200x5 | 139.8
+B/cpp-allergies | {"seed": 1, "temperature": 1.0, "top_k": 20, "top_p": 0.95} | 1261 | 1992 | True | stop | None | 105.5
+B/cpp-queen-attack | {"seed": 1, "temperature": 1.0, "top_k": 20, "top_p": 0.95} | 8582 | 9425 | True | stop | None | 689.5
+B/java-palindrome-products | {"seed": 1, "temperature": 1.0, "top_k": 20, "top_p": 0.95} | 15681 | 16000 | False | length | None | 1072.9
+B/rust-decimal | {"seed": 1, "temperature": 1.0, "top_k": 20, "top_p": 0.95} | 15597 | 16000 | False | length | None | 1073.0
+Bctrl/python-hangman | {"seed": 1, "temperature": 1.0, "top_k": 20, "top_p": 0.95} | 14456 | 15314 | True | stop | None | 579.1
+Bctrl/rust-word-count | {"seed": 1, "temperature": 1.0, "top_k": 20, "top_p": 0.95} | 10703 | 11279 | True | stop | None | 456.5
+C/cpp-allergies | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "temperature": 0} | 273 | 838 | True | stop | None | 49.0
+C/cpp-queen-attack | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "temperature": 0} | 194 | 642 | True | stop | None | 104.2
+C/java-palindrome-products | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "temperature": 0} | 632 | 1240 | True | stop | None | 70.0
+C/rust-decimal | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "temperature": 0} | 5522 | 8317 | True | stop | None | 484.9
+Cctrl/python-hangman | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "temperature": 0} | 1471 | 1860 | True | stop | None | 100.1
+Cctrl/rust-word-count | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "temperature": 0} | 532 | 863 | True | stop | None | 55.1
+Clow/java-palindrome-products | {"chat_template_kwargs": {"reasoning_effort": "low"}, "temperature": 0} | 730 | 1274 | True | stop | None | 109.7
+Clow/rust-decimal | {"chat_template_kwargs": {"reasoning_effort": "low"}, "temperature": 0} | 5459 | 8106 | True | stop | None | 366.5
+D/cpp-allergies.s1 | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0, "seed": 1, "temperature": 1.0, "top_k": 20, "top_p": 0.95} | 183 | 735 | True | stop | None | 50.9
+D/cpp-allergies.s2 | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0, "seed": 2, "temperature": 1.0, "top_k": 20, "top_p": 0.95} | 286 | 985 | True | stop | None | 52.6
+D/cpp-queen-attack.s1 | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0, "seed": 1, "temperature": 1.0, "top_k": 20, "top_p": 0.95} | 264 | 915 | True | stop | None | 62.6
+D/cpp-queen-attack.s2 | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0, "seed": 2, "temperature": 1.0, "top_k": 20, "top_p": 0.95} | 195 | 632 | True | stop | None | 37.8
+D/java-palindrome-products.s1 | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0, "seed": 1, "temperature": 1.0, "top_k": 20, "top_p": 0.95} | 1150 | 1975 | True | stop | None | 121.2
+D/java-palindrome-products.s2 | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0, "seed": 2, "temperature": 1.0, "top_k": 20, "top_p": 0.95} | 1021 | 1494 | True | stop | None | 84.2
+D/python-hangman.s1 | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0, "seed": 1, "temperature": 1.0, "top_k": 20, "top_p": 0.95} | 310 | 619 | True | stop | None | 42.5
+D/python-hangman.s2 | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0, "seed": 2, "temperature": 1.0, "top_k": 20, "top_p": 0.95} | 304 | 672 | True | stop | None | 39.5
+D/rust-decimal.s1 | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0, "seed": 1, "temperature": 1.0, "top_k": 20, "top_p": 0.95} | 3267 | 6081 | True | stop | None | 349.9
+D/rust-decimal.s2 | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0, "seed": 2, "temperature": 1.0, "top_k": 20, "top_p": 0.95} | 1107 | 2277 | True | stop | None | 129.6
+D/rust-word-count.s1 | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0, "seed": 1, "temperature": 1.0, "top_k": 20, "top_p": 0.95} | 1260 | 1766 | True | stop | None | 97.7
+D/rust-word-count.s2 | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0, "seed": 2, "temperature": 1.0, "top_k": 20, "top_p": 0.95} | 559 | 817 | True | stop | None | 47.5
+D2/cpp-allergies | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0.05, "temperature": 0, "top_k": 20, "top_p": 0.95} | 726 | 1427 | True | stop | None | 84.0
+D2/cpp-queen-attack | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0.05, "temperature": 0, "top_k": 20, "top_p": 0.95} | 194 | 647 | True | stop | None | 35.8
+D2/java-palindrome-products | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0.05, "temperature": 0, "top_k": 20, "top_p": 0.95} | 770 | 1197 | True | stop | None | 72.1
+D2/python-hangman | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0.05, "temperature": 0, "top_k": 20, "top_p": 0.95} | 538 | 951 | True | stop | None | 54.4
+D2/rust-decimal | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0.05, "temperature": 0, "top_k": 20, "top_p": 0.95} | 3494 | 6451 | True | stop | None | 297.7
+D2/rust-word-count | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0.05, "temperature": 0, "top_k": 20, "top_p": 0.95} | 439 | 779 | True | stop | None | 45.3
+E/cpp-allergies.s1 | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0, "seed": 1, "temperature": 0.7, "top_k": 20, "top_p": 0.8} | 279 | 975 | True | stop | None | 57.8
+E/cpp-queen-attack.s1 | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0, "seed": 1, "temperature": 0.7, "top_k": 20, "top_p": 0.8} | 198 | 612 | True | stop | None | 38.9
+E/java-palindrome-products.s1 | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0, "seed": 1, "temperature": 0.7, "top_k": 20, "top_p": 0.8} | 721 | 1130 | True | stop | None | 67.9
+E/python-hangman.s1 | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0, "seed": 1, "temperature": 0.7, "top_k": 20, "top_p": 0.8} | 297 | 667 | True | stop | None | 39.1
+E/rust-decimal.s1 | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0, "seed": 1, "temperature": 0.7, "top_k": 20, "top_p": 0.8} | 803 | 3459 | True | stop | None | 145.1
+E/rust-word-count.s1 | {"chat_template_kwargs": {"reasoning_effort": "medium"}, "min_p": 0, "seed": 1, "temperature": 0.7, "top_k": 20, "top_p": 0.8} | 864 | 1251 | True | stop | None | 59.1
+effort not set (template default xhigh): 12 runs, 6 ended thinking and answered; 3 stopped at max_tokens, 3 stopped by the client's repeat detector; completion tokens of answered runs 1992 to 15314; longest answered wall 689.5 s
+effort medium: 30 runs, 30 ended thinking and answered; 0 stopped at max_tokens, 0 stopped by the client's repeat detector; completion tokens of answered runs 612 to 8317; longest answered wall 484.9 s
+effort low: 2 runs, 2 ended thinking and answered; 0 stopped at max_tokens, 0 stopped by the client's repeat detector; completion tokens of answered runs 1274 to 8106; longest answered wall 366.5 s
+

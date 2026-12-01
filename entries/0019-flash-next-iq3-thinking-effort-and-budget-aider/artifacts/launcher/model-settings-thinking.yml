@@ -1,0 +1,10 @@
+# Aider model settings for the thinking-loop matrix: a copy of the openai/local-flash-next-iq3-vulkan entry of model-settings-0016.yml
+# with exactly ONE change: use_temperature: false (aider sends no temperature, so the server's launch-time sampler applies).
+# Same entry name, everything else identical.
+- name: openai/local-flash-next-iq3-vulkan
+  edit_format: whole
+  use_repo_map: false
+  use_temperature: false
+  streaming: false
+  use_system_prompt: true
+  reminder: user

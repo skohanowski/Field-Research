@@ -1,0 +1,35 @@
+{
+    "testdir": "/results/run/python/exercises/practice/bowling",
+    "testcase": "bowling",
+    "model": "openai/local-flash-next-iq3-vulkan",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0,
+    "duration": 411.34365797042847,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 40329,
+    "completion_tokens": 3642,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "2d50950db75c910f3a0c4b443359e0ba9a75a383"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "83e073e440b9adb16f5356c65cbccd9cedbc0cd9"
+        ]
+    ]
+}

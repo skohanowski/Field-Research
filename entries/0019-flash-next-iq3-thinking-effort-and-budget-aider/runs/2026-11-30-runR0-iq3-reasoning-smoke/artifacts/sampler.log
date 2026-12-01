@@ -1,0 +1,12 @@
+t=21:16:21 el_s=2 health=503 rss_kb=220400 memavail_kb=41841736 vram_mb_sysfs="25890 26060" gtt_mb_sysfs="514 12" guard_rc=0 peer_check=OK
+t=21:16:52 el_s=32 health=503 rss_kb=760864 memavail_kb=41277048 vram_mb_sysfs="25756 26377" gtt_mb_sysfs="514 13" guard_rc=0 peer_check=OK
+t=21:17:22 el_s=63 health=200 rss_kb=771572 memavail_kb=41079312 vram_mb_sysfs="28517 29013" gtt_mb_sysfs="1020 13" guard_rc=0 peer_check=OK
+t=21:17:52 el_s=93 health=200 rss_kb=782724 memavail_kb=40998932 vram_mb_sysfs="28531 29024" gtt_mb_sysfs="1023 16" guard_rc=0 peer_check=OK
+t=21:18:22 el_s=123 health=200 rss_kb=1361416 memavail_kb=40383516 vram_mb_sysfs="28582 29073" gtt_mb_sysfs="1060 16" guard_rc=0 peer_check=OK
+t=21:18:52 el_s=153 health=200 rss_kb=1389344 memavail_kb=40369372 vram_mb_sysfs="28582 29073" gtt_mb_sysfs="1060 16" guard_rc=0 peer_check=OK
+t=21:19:23 el_s=183 health=200 rss_kb=1420552 memavail_kb=40381128 vram_mb_sysfs="28582 29073" gtt_mb_sysfs="1060 16" guard_rc=0 peer_check=OK
+t=21:19:53 el_s=214 health=200 rss_kb=1449228 memavail_kb=40369704 vram_mb_sysfs="28582 29073" gtt_mb_sysfs="1060 16" guard_rc=0 peer_check=OK
+t=21:20:23 el_s=244 health=200 rss_kb=1475160 memavail_kb=40380580 vram_mb_sysfs="28582 29073" gtt_mb_sysfs="1060 16" guard_rc=0 peer_check=OK
+t=21:20:53 el_s=274 health=200 rss_kb=1849612 memavail_kb=40013840 vram_mb_sysfs="28597 29088" gtt_mb_sysfs="1060 16" guard_rc=0 peer_check=OK
+t=21:21:23 el_s=304 health=200 rss_kb=1741448 memavail_kb=40422788 vram_mb_sysfs="28597 29088" gtt_mb_sysfs="1060 16" guard_rc=0 peer_check=OK
+t=21:21:53 sampler stopped (pid alive: no, stopping file: yes)

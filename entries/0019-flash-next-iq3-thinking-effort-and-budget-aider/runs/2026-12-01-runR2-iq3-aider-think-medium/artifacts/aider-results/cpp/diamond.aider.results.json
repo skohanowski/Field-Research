@@ -1,0 +1,43 @@
+{
+    "testdir": "/results/run/cpp/exercises/practice/diamond",
+    "testcase": "diamond",
+    "model": "openai/local-flash-next-iq3-vulkan",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0,
+    "duration": 260.41005659103394,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 2,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 10025,
+    "completion_tokens": 2617,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "ffd3eebd7c4c13d180515e8f94716399ddfa1451"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "06316825324f2e39565ccd078fba3d836766fb8b"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "e193d7229612ec68a81b6e8a0de655efc22eb111"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "9825751b6d678c523b955d37304d3f36f98338c9"
+        ]
+    ]
+}

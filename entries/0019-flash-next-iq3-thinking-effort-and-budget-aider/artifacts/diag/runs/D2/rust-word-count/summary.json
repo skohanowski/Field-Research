@@ -1,0 +1,41 @@
+{
+ "prompt": "aider-rust-word-count",
+ "body_extra": {
+  "temperature": 0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.05,
+  "chat_template_kwargs": {
+   "reasoning_effort": "medium"
+  }
+ },
+ "max_tokens": 9000,
+ "reasoning_chunks": 439,
+ "content_chunks": 296,
+ "thinking_ended_and_answer": true,
+ "finish_reason": "stop",
+ "early_stop": null,
+ "wall_s": 45.3,
+ "decode_tps_client": 17.17,
+ "usage": {
+  "completion_tokens": 779,
+  "prompt_tokens": 1242,
+  "total_tokens": 2021,
+  "prompt_tokens_details": {
+   "cached_tokens": 290
+  }
+ },
+ "timings": {
+  "cache_n": 290,
+  "prompt_n": 952,
+  "prompt_ms": 2483.589,
+  "prompt_per_token_ms": 2.608811974789916,
+  "prompt_per_second": 383.31624113329536,
+  "predicted_n": 779,
+  "predicted_ms": 42755.711,
+  "predicted_per_token_ms": 54.95592673521851,
+  "predicted_per_second": 18.196399540636804
+ },
+ "first_reasoning_s": 2.4977622032165527,
+ "first_content_s": 30.019562005996704
+}

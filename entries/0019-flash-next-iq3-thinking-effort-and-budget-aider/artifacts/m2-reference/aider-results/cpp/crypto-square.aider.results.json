@@ -1,0 +1,59 @@
+{
+    "testdir": "/results/run/cpp/exercises/practice/crypto-square",
+    "testcase": "crypto-square",
+    "model": "openai/local-flash-next-iq3-vulkan",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0,
+    "duration": 970.0496399402618,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 9,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 59005,
+    "completion_tokens": 8672,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "2103e11d5da810e836bed2ee02e9e5a4a54c59e6"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "a92d0ddc41a021480f6bdfbeebb47331f06352e1"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "73a7828037051df9a55809e67424d73e2a98850b"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "8d5a0a6e8472d516e3a75fffa49095ce525f8dc1"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "36a587df6a103b011c04689621647cc0b9846962"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "4c56337715c63fd184afc2c985e022f2773838de"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "1cad7eb1abd84ba0e98e12f0503d0faf4e5dd566"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "d392e577893c9e7b1754ba2d4fb43d1e83037371"
+        ]
+    ]
+}

@@ -1,0 +1,19 @@
+The user wants me to implement an allergies solution in C++. I need to:
+
+1. Create a class `allergies` in the `allergies` namespace that takes an unsigned integer score.
+2. Provide a method `is_allergic_to` that checks if the person is allergic to a given allergen.
+3. Provide a method `get_allergies` that returns an `unordered_set` of all allergens.
+
+The allergens and their values are:
+- eggs (1)
+- peanuts (2)
+- shellfish (4)
+- strawberries (8)
+- tomatoes (16)
+- chocolate (32)
+- pollen (64)
+- cats (128)
+
+I need to ignore bits above 128 (i.e., mask with 0xFF or just check the lower 8 bits).
+
+Let me write the header and implementation files.

@@ -1,0 +1,23 @@
+The user wants me to implement a "Queen Attack" exercise in C++. This is a common Exercism exercise where you need to:
+
+1. Create a `chess_position` class that holds the position of a queen (row and column), validating that both are within 0-7.
+2. Create a `queen_attack` class that holds two chess positions (white and black) and provides:
+   - A constructor taking two chess_positions
+   - `white()` method returning the white position
+   - `black()` method returning the black position
+   - `can_attack()` method that returns true if the queens can attack each other (same row, same column, or same diagonal)
+
+Let me implement this properly.
+
+The `chess_position` class needs:
+- A constructor that takes row and column (int)
+- Validation that row and column are in [0, 7], throwing std::domain_error if not
+- `row()` and `column()` accessors
+
+The `queen_attack` class needs:
+- A constructor taking two chess_positions (white, black)
+- Throw std::domain_error if both positions are the same
+- `white()` and `black()` accessors
+- `can_attack()` method checking same row, column, or diagonal
+
+Let me write the header and implementation files.

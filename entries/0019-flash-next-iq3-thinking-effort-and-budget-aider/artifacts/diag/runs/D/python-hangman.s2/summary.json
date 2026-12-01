@@ -1,0 +1,42 @@
+{
+ "prompt": "aider-python-hangman",
+ "body_extra": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0,
+  "seed": 2,
+  "chat_template_kwargs": {
+   "reasoning_effort": "medium"
+  }
+ },
+ "max_tokens": 9000,
+ "reasoning_chunks": 304,
+ "content_chunks": 347,
+ "thinking_ended_and_answer": true,
+ "finish_reason": "stop",
+ "early_stop": null,
+ "wall_s": 39.5,
+ "decode_tps_client": 17.82,
+ "usage": {
+  "completion_tokens": 672,
+  "prompt_tokens": 1318,
+  "total_tokens": 1990,
+  "prompt_tokens_details": {
+   "cached_tokens": 284
+  }
+ },
+ "timings": {
+  "cache_n": 284,
+  "prompt_n": 1034,
+  "prompt_ms": 2954.505,
+  "prompt_per_token_ms": 2.857354932301741,
+  "prompt_per_second": 349.9740227212342,
+  "predicted_n": 672,
+  "predicted_ms": 36483.097,
+  "predicted_per_token_ms": 54.371232488822656,
+  "predicted_per_second": 18.392078940008847
+ },
+ "first_reasoning_s": 2.997150182723999,
+ "first_content_s": 21.832303524017334
+}

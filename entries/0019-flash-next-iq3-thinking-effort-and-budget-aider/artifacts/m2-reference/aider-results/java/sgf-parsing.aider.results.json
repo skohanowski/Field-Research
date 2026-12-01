@@ -1,0 +1,35 @@
+{
+    "testdir": "/results/run/java/exercises/practice/sgf-parsing",
+    "testcase": "sgf-parsing",
+    "model": "openai/local-flash-next-iq3-vulkan",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0,
+    "duration": 353.7043044567108,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 1,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 6908,
+    "completion_tokens": 3890,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "d0d2ac0b394ec7d901aeb6cd88e5875f10c7959d"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "02998cf4707147b8ad74707fc29faa0676629be9"
+        ]
+    ]
+}

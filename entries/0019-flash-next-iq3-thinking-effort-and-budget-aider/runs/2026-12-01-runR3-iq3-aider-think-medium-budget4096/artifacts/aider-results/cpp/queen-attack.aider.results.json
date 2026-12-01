@@ -1,0 +1,59 @@
+{
+    "testdir": "/results/run/cpp/exercises/practice/queen-attack",
+    "testcase": "queen-attack",
+    "model": "openai/local-flash-next-iq3-vulkan",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0,
+    "duration": 998.7386989593506,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 8,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 43441,
+    "completion_tokens": 8608,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "5ce0eb636f87cb93b862c3fd3c0d626a2f8a9846"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "a8e96f6314d606d4bab8ad3e48aee654fb8a1f5a"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "365d74f1ae96f600fc52e161bda09f3d86cef7e9"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "873451c3258c4dca59c4b868deff867a1098d39f"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "30553fb55d8a5e55e032f0c718d6c50449bd99e1"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "007f7d60672faf0f4e4207b389c82ff36716baa3"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "4e013e9c64f197a49a0616412c0a4ed0f06baa36"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "bb49121c0a0220d0314b3261daab9b65c1cc006a"
+        ]
+    ]
+}

@@ -1,0 +1,28 @@
+{
+ "chars": 54759,
+ "frac_in_repeated_200blocks": 0.0,
+ "longest_repeated_span_chars": 90,
+ "tail_period_chars(3 repeats)": null,
+ "top_sentences": [
+  [
+   "let mut result = vec![0; a.len()+b.len()];",
+   2
+  ],
+  [
+   "result[idx] = (cur % 10) as u8;",
+   2
+  ],
+  [
+   "let bytes = input.as_bytes();",
+   2
+  ],
+  [
+   "if self.digits.is_empty() { self.digits.push(0); }",
+   2
+  ],
+  [
+   "while self.digits.len() > 1 && *self.digits.last().unwrap() == 0 { self.digits.pop(); }",
+   2
+  ]
+ ]
+}

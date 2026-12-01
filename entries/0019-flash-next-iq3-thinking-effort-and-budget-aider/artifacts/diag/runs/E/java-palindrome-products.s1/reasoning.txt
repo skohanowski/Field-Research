@@ -1,0 +1,71 @@
+The user wants me to implement the `getPalindromeProductsWithFactors` method in `PalindromeCalculator.java`. 
+
+The method should:
+1. Find all palindrome products within a given range [minFactor, maxFactor]
+2. Return a SortedMap where:
+   - Keys are the palindrome products (Long)
+   - Values are lists of factor pairs (List<List<Integer>>)
+3. The SortedMap naturally sorts by key, so the first entry will be the smallest palindrome and the last will be the largest.
+
+Wait, re-reading the instructions: "Your solution should return the largest and smallest palindromes, along with the factors of each within the range."
+
+But the return type is `SortedMap<Long, List<List<Integer>>>`. Looking at typical exercism implementations, this method returns ALL palindrome products with their factors, and the caller can get the smallest (firstKey) and largest (lastKey) from the SortedMap.
+
+Let me implement this:
+
+1. Iterate through all pairs (i, j) where minFactor <= i <= j <= maxFactor
+2. Calculate product = i * j
+3. Check if product is a palindrome
+4. If yes, add the factor pair to the map under the product key
+
+For checking palindrome: convert to string and check if it reads the same forwards and backwards.
+
+Let me write the implementation:
+
+```java
+import java.util.List;
+import java.util.SortedMap;
+import java.util.TreeMap;
+import java.util.ArrayList;
+
+class PalindromeCalculator {
+
+    SortedMap<Long, List<List<Integer>>> getPalindromeProductsWithFactors(int minFactor, int maxFactor) {
+        SortedMap<Long, List<List<Integer>>> result = new TreeMap<>();
+        
+        for (long i = minFactor; i <= maxFactor; i++) {
+            for (long j = i; j <= maxFactor; j++) {
+                long product = i * j;
+                if (isPalindrome(product)) {
+                    result.computeIfAbsent(product, k -> new ArrayList<>()).add(List.of((int)i, (int)j));
+                }
+            }
+        }
+        
+        return result;
+    }
+    
+    private boolean isPalindrome(long number) {
+        String str = Long.toString(number);
+        int left = 0, right = str.length() - 1;
+        while (left < right) {
+            if (str.charAt(left) != str.charAt(right)) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+}
+```
+
+Wait, I need to be careful with the types. The parameters are `int` but the return type uses `Long` for keys. I should use `long` for the product calculation to avoid overflow, but the factors are `int`. Let me use `long` for i and j in the loop to handle potential overflow, but cast back to int for the factor list.
+
+Actually, since minFactor and maxFactor are ints, i and j will fit in int. But the product could overflow int, so I'll use long for the product. Let me keep i and j as int but cast the product to long.
+
+Let me also consider: should I use `List.of()` or `Arrays.asList()`? `List.of()` is available since Java 9. I'll use `List.of()` for immutability.
+
+Let me also handle edge cases: if minFactor > maxFactor, return an empty map. Actually, the loops naturally handle this.
+
+I need to add imports for TreeMap and ArrayList.

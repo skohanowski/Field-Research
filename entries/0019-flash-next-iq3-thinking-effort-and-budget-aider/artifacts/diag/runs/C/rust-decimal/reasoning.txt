@@ -1,0 +1,528 @@
+The user wants me to implement an arbitrary-precision `Decimal` type in Rust. Let me think about the design:
+
+1. **Representation**: I'll store the decimal as a `Vec<u8>` of digits (or a `Vec<u32>` for efficiency) along with a scale (number of decimal places) and a sign. Actually, let me think more carefully.
+
+A good approach:
+- Store the number as a sign (+/-), a vector of digits (as u8 or u32), and a scale (number of digits after the decimal point).
+- For arithmetic, I'll align scales and perform digit-by-digit operations.
+
+Let me think about the structure:
+- `sign: bool` (true = negative)
+- `digits: Vec<u8>` - the digits of the number (most significant first or least significant first?)
+- `scale: usize` - number of digits after the decimal point
+
+Actually, let me use a simpler approach:
+- Store as a `Vec<u8>` of digits (least significant first for easier arithmetic)
+- `scale: usize` - number of decimal places
+- `negative: bool`
+
+For `try_from`:
+- Parse the string, handle optional sign, integer part, optional decimal point, fractional part.
+- Store digits and scale.
+
+For arithmetic:
+- `Add`: align scales, add or subtract depending on signs
+- `Sub`: negate and add
+- `Mul`: multiply digit arrays, add scales
+- `PartialEq`: compare after normalizing
+- `PartialOrd`: compare after normalizing
+
+Let me think about the digit storage. I'll store digits in a `Vec<u8>` where each element is 0-9, with the least significant digit first. The `scale` tells how many of those digits are after the decimal point.
+
+For example, `123.45` would be stored as:
+- digits: [5, 4, 3, 2, 1] (least significant first)
+- scale: 2
+- negative: false
+
+For `0.1 + 0.2`:
+- 0.1: digits [1], scale 1, negative false
+- 0.2: digits [2], scale 1, negative false
+- Result: digits [3], scale 1 → 0.3 ✓
+
+Let me implement this step by step.
+
+For addition of same-sign numbers: add digit by digit with carry.
+For subtraction of same-sign numbers (or addition of different signs): subtract digit by digit with borrow.
+
+For multiplication: standard long multiplication of digit arrays.
+
+For comparison: first compare signs, then if same sign compare magnitudes.
+
+Let me also handle normalization: remove trailing zeros from the integer part (leading zeros in our least-significant-first representation).
+
+Let me code this up:
+
+```rust
+use std::cmp::Ordering;
+use std::ops::{Add, Mul, Sub};
+
+#[derive(Clone, Debug)]
+pub struct Decimal {
+    negative: bool,
+    digits: Vec<u8>, // least significant first, each 0-9
+    scale: usize,    // number of digits after decimal point
+}
+
+impl Decimal {
+    pub fn try_from(input: &str) -> Option<Decimal> {
+        let input = input.trim();
+        if input.is_empty() {
+            return None;
+        }
+        
+        let (negative, rest) = if let Some(r) = input.strip_prefix('-') {
+            (true, r)
+        } else if let Some(r) = input.strip_prefix('+') {
+            (false, r)
+        } else {
+            (false, input)
+        };
+        
+        // Split on '.'
+        let parts: Vec<&str> = rest.split('.').collect();
+        if parts.len() > 2 {
+            return None;
+        }
+        
+        let int_part = parts[0];
+        let frac_part = if parts.len() == 2 { parts[1] } else { "" };
+        
+        // Validate: at least one digit somewhere
+        if int_part.is_empty() && frac_part.is_empty() {
+            return None;
+        }
+        
+        // Validate all chars are digits
+        if !int_part.chars().all(|c| c.is_ascii_digit()) {
+            return None;
+        }
+        if !frac_part.chars().all(|c| c.is_ascii_digit()) {
+            return None;
+        }
+        
+        let scale = frac_part.len();
+        
+        // Build digits: least significant first
+        // frac_part is most significant first, int_part is most significant first
+        // Combined number: int_part.frac_part
+        // Least significant digit is the last of frac_part (or last of int_part if no frac)
+        
+        let mut digits = Vec::new();
+        
+        // Add fractional digits (least significant first)
+        for &c in frac_part.as_bytes().iter().rev() {
+            digits.push(c - b'0');
+        }
+        
+        // Add integer digits (least significant first)
+        for &c in int_part.as_bytes().iter().rev() {
+            digits.push(c - b'0');
+        }
+        
+        let mut result = Decimal { negative, digits, scale };
+        result.normalize();
+        Some(result)
+    }
+    
+    fn normalize(&mut self) {
+        // Remove leading zeros (which are trailing in our least-significant-first representation)
+        while self.digits.len() > self.scale + 1 && self.digits.last() == Some(&0) {
+            self.digits.pop();
+        }
+        // If all digits are zero, make it positive zero
+        if self.digits.iter().all(|&d| d == 0) {
+            self.negative = false;
+            self.digits = vec![0];
+            self.scale = 0;
+        }
+    }
+    
+    fn is_zero(&self) -> bool {
+        self.digits.iter().all(|&d| d == 0)
+    }
+    
+    fn cmp_magnitude(&self, other: &Decimal) -> Ordering {
+        // Compare absolute values
+        // First compare by number of integer digits
+        let self_int_digits = self.digits.len() - self.scale;
+        let other_int_digits = other.digits.len() - other.scale;
+        
+        if self_int_digits != other_int_digits {
+            return self_int_digits.cmp(&other_int_digits);
+        }
+        
+        // Same number of integer digits, compare from most significant
+        // Most significant is at the end of our vec
+        let max_len = self.digits.len().max(other.digits.len());
+        for i in (0..max_len).rev() {
+            let a = if i < self.digits.len() { self.digits[i] } else { 0 };
+            let b = if i < other.digits.len() { other.digits[i] } else { 0 };
+            if a != b {
+                return a.cmp(&b);
+            }
+        }
+        Ordering::Equal
+    }
+    
+    fn add_magnitudes(&self, other: &Decimal) -> Decimal {
+        // Add two positive numbers (ignoring sign)
+        let max_scale = self.scale.max(other.scale);
+        
+        // Align scales
+        let mut a = self.digits.clone();
+        let mut b = other.digits.clone();
+        
+        // Pad with zeros to align scales
+        while a.len() < self.digits.len() + (max_scale - self.scale) {
+            a.push(0);
+        }
+        while b.len() < other.digits.len() + (max_scale - other.scale) {
+            b.push(0);
+        }
+        
+        let max_len = a.len().max(b.len());
+        let mut result = Vec::with_capacity(max_len + 1);
+        let mut carry = 0u8;
+        
+        for i in 0..max_len {
+            let da = if i < a.len() { a[i] } else { 0 };
+            let db = if i < b.len() { b[i] } else { 0 };
+            let sum = da + db + carry;
+            result.push(sum % 10);
+            carry = sum / 10;
+        }
+        
+        if carry > 0 {
+            result.push(carry);
+        }
+        
+        Decimal {
+            negative: false,
+            digits: result,
+            scale: max_scale,
+        }
+    }
+    
+    fn sub_magnitudes(&self, other: &Decimal) -> (Decimal, bool) {
+        // Subtract smaller magnitude from larger. Returns (result, swapped)
+        // where swapped=true means other > self
+        let max_scale = self.scale.max(other.scale);
+        
+        let mut a = self.digits.clone();
+        let mut b = other.digits.clone();
+        
+        while a.len() < self.digits.len() + (max_scale - self.scale) {
+            a.push(0);
+        }
+        while b.len() < other.digits.len() + (max_scale - other.scale) {
+            b.push(0);
+        }
+        
+        // Determine which is larger
+        let max_len = a.len().max(b.len());
+        let mut a_larger = true;
+        for i in (0..max_len).rev() {
+            let da = if i < a.len() { a[i] } else { 0 };
+            let db = if i < b.len() { b[i] } else { 0 };
+            if da > db { a_larger = true; break; }
+            if da < db { a_larger = false; break; }
+        }
+        
+        let (big, small) = if a_larger { (&a, &b) } else { (&b, &a) };
+        
+        let mut result = Vec::with_capacity(max_len);
+        let mut borrow = 0i8;
+        
+        for i in 0..max_len {
+            let db = if i < big.len() { big[i] as i8 } else { 0 };
+            let ds = if i < small.len() { small[i] as i8 } else { 0 };
+            let mut diff = db - ds - borrow;
+            if diff < 0 {
+                diff += 10;
+                borrow = 1;
+            } else {
+                borrow = 0;
+            }
+            result.push(diff as u8);
+        }
+        
+        let mut dec = Decimal {
+            negative: false,
+            digits: result,
+            scale: max_scale,
+        };
+        dec.normalize();
+        (dec, !a_larger)
+    }
+}
+
+impl PartialEq for Decimal {
+    fn eq(&self, other: &Self) -> bool {
+        self.cmp(other) == Ordering::Equal
+    }
+}
+
+impl Eq for Decimal {}
+
+impl PartialOrd for Decimal {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl Ord for Decimal {
+    fn cmp(&self, other: &Self) -> Ordering {
+        if self.is_zero() && other.is_zero() {
+            return Ordering::Equal;
+        }
+        if self.negative && !other.negative {
+            return Ordering::Less;
+        }
+        if !self.negative && other.negative {
+            return Ordering::Greater;
+        }
+        // Same sign
+        let ord = self.cmp_magnitude(other);
+        if self.negative {
+            ord.reverse()
+        } else {
+            ord
+        }
+    }
+}
+
+impl Add for Decimal {
+    type Output = Decimal;
+    fn add(self, other: Decimal) -> Decimal {
+        if self.negative == other.negative {
+            let mut result = self.add_magnitudes(&other);
+            result.negative = self.negative;
+            result.normalize();
+            result
+        } else {
+            let (mut result, swapped) = self.sub_magnitudes(&other);
+            if swapped {
+                result.negative = other.negative;
+            } else {
+                result.negative = self.negative;
+            }
+            result.normalize();
+            result
+        }
+    }
+}
+
+impl Sub for Decimal {
+    type Output = Decimal;
+    fn sub(self, other: Decimal) -> Decimal {
+        let neg_other = Decimal {
+            negative: !other.negative,
+            digits: other.digits,
+            scale: other.scale,
+        };
+        self + neg_other
+    }
+}
+
+impl Mul for Decimal {
+    type Output = Decimal;
+    fn mul(self, other: Decimal) -> Decimal {
+        let negative = self.negative != other.negative;
+        let scale = self.scale + other.scale;
+        
+        let mut result = vec![0u8; self.digits.len() + other.digits.len()];
+        
+        for (i, &a) in self.digits.iter().enumerate() {
+            let mut carry = 0u16;
+            for (j, &b) in other.digits.iter().enumerate() {
+                let pos = i + j;
+                let sum = result[pos] as u16 + (a as u16) * (b as u16) + carry;
+                result[pos] = (sum % 10) as u8;
+                carry = sum / 10;
+            }
+            let mut pos = i + other.digits.len();
+            while carry > 0 {
+                let sum = result[pos] as u16 + carry;
+                result[pos] = (sum % 10) as u8;
+                carry = sum / 10;
+                pos += 1;
+            }
+        }
+        
+        let mut dec = Decimal { negative, digits: result, scale };
+        dec.normalize();
+        dec
+    }
+}
+```
+
+Wait, I need to be careful with the `normalize` function. When all digits are zero, I set scale to 0 and digits to [0]. But what about the case where we have something like 0.00? After normalization it should be 0.
+
+Also, I need to handle the edge case in `normalize` where `self.digits.len() > self.scale + 1` - this condition means we keep at least `scale + 1` digits. But if scale is 0, we keep at least 1 digit. If scale is 2, we keep at least 3 digits. Hmm, that's not quite right. We should keep at least `scale` digits (the fractional part) plus at least 1 integer digit. Actually, we should keep at least `max(scale, 1)` digits total... no.
+
+Let me reconsider. The digits vector has `scale` fractional digits at the beginning (least significant) and the rest are integer digits. We want to remove leading zeros from the integer part. So we want to remove trailing zeros from the vector, but keep at least `scale + 1` digits (to ensure we have at least one integer digit). Actually, if the number is zero, we just set it to [0] with scale 0.
+
+Let me fix normalize:
+```rust
+fn normalize(&mut self) {
+    // Remove leading zeros (trailing in our representation) from integer part
+    while self.digits.len() > self.scale + 1 && self.digits.last() == Some(&0) {
+        self.digits.pop();
+    }
+    // If all digits are zero, normalize to positive zero
+    if self.digits.iter().all(|&d| d == 0) {
+        self.negative = false;
+        self.digits = vec![0];
+        self.scale = 0;
+    }
+}
+```
+
+This looks correct. If scale is 2 and we have digits [5, 0, 0, 0, 0], we'd pop until we have [5, 0, 0] (len = 3 = scale + 1). That represents 0.05. Good.
+
+If scale is 0 and we have [0, 0, 1, 0, 0], we'd pop the trailing zeros to get [0, 0, 1] (len = 3 > 0 + 1). That represents 100. Good.
+
+If scale is 0 and we have [0, 0, 0], all zeros, we set to [0]. Good.
+
+Let me also double-check the `try_from` for edge cases:
+- "0" → digits [0], scale 0, negative false → normalize → [0], scale 0 ✓
+- "0.0" → digits [0, 0], scale 1 → normalize: len 2 > 1+1? No (2 > 2 is false). All zeros → [0], scale 0 ✓
+- "0.10" → digits [0, 1, 0], scale 2 → normalize: len 3 > 2+1? No. Not all zeros. Result: 0.10. Hmm, should this be 0.1? The problem says arbitrary precision, so 0.10 == 0.1 should work via comparison. Let me check: 0.10 has digits [0, 1, 0] scale 2, 0.1 has digits [1, 0] scale 1. In cmp_magnitude, we'd compare... hmm, this could be tricky.
+
+Actually wait, for comparison I should align scales first. Let me reconsider `cmp_magnitude`.
+
+Actually, let me think about this differently. For comparison, I should align the scales and then compare digit by digit from most significant to least significant.
+
+Let me rewrite `cmp_magnitude`:
+
+```rust
+fn cmp_magnitude(&self, other: &Decimal) -> Ordering {
+    let max_scale = self.scale.max(other.scale);
+    
+    // Align scales by padding with zeros
+    let self_len = self.digits.len() + (max_scale - self.scale);
+    let other_len = other.digits.len() + (max_scale - other.scale);
+    let max_len = self_len.max(other_len);
+    
+    for i in (0..max_len).rev() {
+        let a = if i >= (max_scale - self.scale) && i - (max_scale - self.scale) < self.digits.len() {
+            self.digits[i - (max_scale - self.scale)]
+        } else {
+            0
+        };
+        let b = if i >= (max_scale - other.scale) && i - (max_scale - other.scale) < other.digits.len() {
+            other.digits[i - (max_scale - other.scale)]
+        } else {
+            0
+        };
+        if a != b {
+            return a.cmp(&b);
+        }
+    }
+    Ordering::Equal
+}
+```
+
+Hmm, this is getting complicated. Let me think of a cleaner approach.
+
+Actually, let me just pad both digit vectors to the same scale and same length, then compare from the end (most significant) to the beginning (least significant).
+
+```rust
+fn cmp_magnitude(&self, other: &Decimal) -> Ordering {
+    let max_scale = self.scale.max(other.scale);
+    
+    // Create aligned digit vectors (least significant first)
+    let mut a: Vec<u8> = vec![0; max_scale - self.scale];
+    a.extend_from_slice(&self.digits);
+    
+    let mut b: Vec<u8> = vec![0; max_scale - other.scale];
+    b.extend_from_slice(&other.digits);
+    
+    let max_len = a.len().max(b.len());
+    a.resize(max_len, 0);
+    b.resize(max_len, 0);
+    
+    // Compare from most significant (end) to least significant (beginning)
+    for i in (0..max_len).rev() {
+        if a[i] != b[i] {
+            return a[i].cmp(&b[i]);
+        }
+    }
+    Ordering::Equal
+}
+```
+
+This is cleaner. Let me use this approach.
+
+Now let me also make sure the `add_magnitudes` and `sub_magnitudes` work correctly with the padding.
+
+For `add_magnitudes`:
+- Align scales by prepending zeros (since least significant is first, prepending zeros means adding zeros at the fractional end... wait no.
+
+Actually, if digits are least significant first, and scale is the number of fractional digits, then:
+- digits[0..scale] are fractional digits
+- digits[scale..] are integer digits
+
+To align scales, if self has scale 1 and other has scale 2, I need to add a zero at position 0 of self's digits (making it less significant). Wait no - if self is 0.1 (digits [1], scale 1) and other is 0.01 (digits [1, 0], scale 2), to align to scale 2, self becomes 0.10 which is digits [0, 1], scale 2. So I prepend a zero.
+
+Yes, prepending zeros to the least-significant-first vector aligns the scales. Let me verify:
+- 0.1: digits [1], scale 1. To make scale 2: prepend 0 → [0, 1], scale 2. This represents 0.10 = 0.1. ✓
+- 1.5: digits [5, 1], scale 1. To make scale 2: prepend 0 → [0, 5, 1], scale 2. This represents 1.50 = 1.5. ✓
+
+Good. So in `add_magnitudes`:
+```rust
+let max_scale = self.scale.max(other.scale);
+let mut a = vec![0u8; max_scale - self.scale];
+a.extend_from_slice(&self.digits);
+let mut b = vec![0u8; max_scale - other.scale];
+b.extend_from_slice(&other.digits);
+```
+
+Then add digit by digit.
+
+For `sub_magnitudes`, same alignment, then subtract.
+
+Let me also handle the case in `sub_magnitudes` where the result is zero - we need to make sure the sign is positive.
+
+Let me also think about the `normalize` function more carefully. After subtraction, we might have leading zeros in the integer part. The normalize function handles that.
+
+One more thing: in `try_from`, what about inputs like ".5" or "5."? Let me handle those:
+- ".5" → int_part is "", frac_part is "5" → digits [5], scale 1 → 0.5 ✓
+- "5." → int_part is "5", frac_part is "" → digits [5], scale 0 → 5 ✓
+- "." → int_part is "", frac_part is "" → both empty → return None ✓
+
+What about "007.10"? → int_part "007", frac_part "10" → digits [0, 1, 7, 0, 0], scale 2 → normalize: pop trailing zeros → [0, 1, 7], scale 2 → 7.10. Hmm, but 7.10 should equal 7.1. The comparison should handle this since we align scales.
+
+Actually wait, after normalize, [0, 1, 7] with scale 2 represents 7.10. And 7.1 would be [1, 7] with scale 1. In cmp_magnitude with max_scale 2: a = [0, 0, 1, 7] (wait no).
+
+Let me trace through cmp_magnitude for 7.10 (digits [0, 1, 7], scale 2) vs 7.1 (digits [1, 7], scale 1):
+- max_scale = 2
+- a = vec![0; 0] + [0, 1, 7] = [0, 1, 7]
+- b = vec![0; 1] + [1, 7] = [0, 1, 7]
+- max_len = 3
+- Compare from i=2: a[2]=7, b[2]=7 → equal
+- i=1: a[1]=1, b[1]=1 → equal
+- i=0: a[0]=0, b[0]=0 → equal
+- Equal ✓
+
+Great, the comparison works correctly.
+
+Now let me also think about negative zero. In `normalize`, if all digits are zero, we set negative to false. Good.
+
+What about `-0.0`? try_from would parse it as negative=true, digits=[0,0], scale=1. Then normalize: all zeros → negative=false, digits=[0], scale=0. Good.
+
+Let me also think about the `Sub` implementation. `self - other` = `self + (-other)`. If other is zero, negating it gives negative=true but normalize would fix it... actually no, in my Sub impl I just flip the sign without normalizing. Let me make sure that's okay.
+
+Actually, if other is 0 (negative=false, digits=[0], scale=0), then neg_other has negative=true, digits=[0], scale=0. Then in Add, since self.negative != neg_other.negative (assuming self is positive), we go to sub_magnitudes. self has magnitude 5, neg_other has magnitude 0. sub_magnitudes: a_larger=true (5 > 0), result = 5, swapped=false. Then result.negative = self.negative = false. Good.
+
+But what if self is also 0? Then both are zero, sub_magnitudes gives 0, and we set negative based on self.negative. If self is 0 (negative=false), result is 0 with negative=false. Good.
+
+I think the implementation is solid. Let me write the final version.
+
+One more edge case: what about very large numbers? Since we're using Vec<u8>, we can handle arbitrarily large numbers. Good.
+
+Let me also make sure I handle the case where `try_from` gets an empty string or just a sign. "−" alone should return None. Let me check: input="-", after stripping '-', rest="". parts=[""], int_part="", frac_part="". Both empty → return None. ✓
+
+What about "abc"? int_part="abc", not all digits → return None. ✓
+
+I think this is complete. Let me write the final code.

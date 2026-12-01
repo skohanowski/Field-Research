@@ -1,0 +1,87 @@
+I'll implement the allergies solution using bit manipulation to check allergens and an `unordered_set` to store the list of allergies.
+
+allergies.h
+```
+#if !defined(ALLERGIES_H)
+#define ALLERGIES_H
+
+#include <string>
+#include <unordered_set>
+
+namespace allergies {
+
+class allergy_test {
+public:
+    allergy_test(unsigned int score);
+    bool is_allergic_to(const std::string& allergen) const;
+    std::unordered_set<std::string> get_allergies() const;
+
+private:
+    unsigned int score_;
+};
+
+}  // namespace allergies
+
+#endif // ALLERGIES_H
+```
+
+allergies.cpp
+```
+#include "allergies.h"
+
+#include <unordered_map>
+#include <string>
+
+namespace allergies {
+
+allergy_test::allergy_test(unsigned int score) : score_(score & 255) {}
+
+bool allergy_test::is_allergic_to(const std::string& allergen) const {
+    static const std::unordered_map<std::string, unsigned int> allergen_values = {
+        {"eggs", 1},
+        {"peanuts", 2},
+        {"shellfish", 4},
+        {"strawberries", 8},
+        {"tomatoes", 16},
+        {"chocolate", 32},
+        {"pollen", 64},
+        {"cats", 128}
+    };
+
+    auto it = allergen_values.find(allergen);
+    if (it == allergen_values.end()) {
+        return false;
+    }
+    return (score_ & it->second) != 0;
+}
+
+std::unordered_set<std::string> allergy_test::get_allergies() const {
+    std::unordered_set<std::string> result;
+
+    static const std::pair<std::string, unsigned int> allergens[] = {
+        {"eggs", 1},
+        {"peanuts", 2},
+        {"shellfish", 4},
+        {"strawberries", 8},
+        {"tomatoes", 16},
+        {"chocolate", 32},
+        {"pollen", 64},
+        {"cats", 128}
+    };
+
+    for (const auto& [name, value] : allergens) {
+        if (score_ & value) {
+            result.emplace(name);
+        }
+    }
+
+    return result;
+}
+
+}  // namespace allergies
+```
+
+The implementation:
+- **Constructor**: Takes an `unsigned int` score and masks it with `255` (0xFF) to ignore any bits representing allergens not in the list (scores 256+).
+- **`is_allergic_to`**: Uses a static map of allergen names to their bit values, then performs a bitwise AND to check if the person is allergic to that specific item.
+- **`get_allergies`**: Iterates through all known allergens and uses bitwise AND to determine which ones the person is allergic to, adding them to an `unordered_set` via `emplace`.

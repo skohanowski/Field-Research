@@ -1,0 +1,30 @@
+The user wants me to implement an allergies exercise in C++. I need to:
+
+1. Create a class `allergy_list` in the `allergies` namespace that:
+   - Takes an unsigned int score in its constructor
+   - Has a method `is_allergic_to(string)` that returns bool
+   - Has a method `get_allergies()` that returns an `unordered_set<string>`
+
+2. The allergens and their values are:
+   - eggs (1)
+   - peanuts (2)
+   - shellfish (4)
+   - strawberries (8)
+   - tomatoes (16)
+   - chocolate (32)
+   - pollen (64)
+   - cats (128)
+
+3. Ignore any bits above 128 (i.e., mask with 255).
+
+Let me implement this:
+
+- `allergies.h`: Define the class with the constructor, `is_allergic_to`, and `get_allergies` methods.
+- `allergies.cpp`: Implement the methods.
+
+The class needs:
+- A constructor taking `unsigned int`
+- `bool is_allergic_to(const std::string&) const`
+- `std::unordered_set<std::string> get_allergies() const`
+
+I'll store the score and use bitwise AND to check allergies.

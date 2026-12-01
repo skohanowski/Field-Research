@@ -1,0 +1,59 @@
+{
+    "testdir": "/results/run/cpp/exercises/practice/kindergarten-garden",
+    "testcase": "kindergarten-garden",
+    "model": "openai/local-flash-next-iq3-vulkan",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0,
+    "duration": 1475.6430292129517,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 13,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 133247,
+    "completion_tokens": 10652,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "f7aa69d56b978b46d341f2b41ebf7b24d9add3b2"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "0e4727cf3099603294a7312bc10b8ba75c0f26fe"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "0e4727cf3099603294a7312bc10b8ba75c0f26fe"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "c9ae3d3e95e2d11182a0a1ed71820dda94e7171f"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "d415e014487fd8d65101db59aa2af2c9a4735e95"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "ba8699de7374ff2105d56143c738474195d57fd6"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "26cf0cf61ec1a8f9bf94912d7f65a8c3e2b4c12a"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "b9bf1e03b94fb926e79228a12089352179bba3e8"
+        ]
+    ]
+}

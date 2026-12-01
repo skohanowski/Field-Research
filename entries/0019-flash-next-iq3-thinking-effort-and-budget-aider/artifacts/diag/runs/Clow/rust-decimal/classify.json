@@ -1,0 +1,28 @@
+{
+ "chars": 19098,
+ "frac_in_repeated_200blocks": 0.0,
+ "longest_repeated_span_chars": 181,
+ "tail_period_chars(3 repeats)": null,
+ "top_sentences": [
+  [
+   "let mut result = Decimal { digits, scale, negative };",
+   3
+  ],
+  [
+   "if self.digits.iter().all(|&d| d == 0) {",
+   3
+  ],
+  [
+   "digits.push(ch as u8 - b'0');",
+   2
+  ],
+  [
+   "let max_len = a.len().max(b.len());",
+   2
+  ],
+  [
+   "while self.digits.len() > 1 && self.digits[0] == 0 {",
+   2
+  ]
+ ]
+}

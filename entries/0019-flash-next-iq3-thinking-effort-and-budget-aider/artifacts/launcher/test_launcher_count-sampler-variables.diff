@@ -1,0 +1,130 @@
+--- tests/test_launcher_count.sh.pre-sampler-20261201	2026-11-30 21:14:44.570695790 +0000
++++ tests/test_launcher_count.sh	2026-12-01 04:59:11.621766932 +0000
+@@ -101,6 +101,127 @@
+ done
+ t "6d invalid REASONING refused even without --dry-run (nothing created)" 2 env -i PATH=$PATH RUN_DIR=$T/never MODEL_DIR=$DR/QA MODEL_FILE=QA-00001-of-00001.gguf ALIAS=a CTX=196608 KV_UNIFIED=0 SAMPLING=matrix BUDGET_S=600 REASONING=maybe $MX/start_fn_vulkan.sh
+ [ ! -e $T/never ] && echo "PASS 6e refused launch created no RUN_DIR" || { echo "FAIL 6e RUN_DIR created"; fail=1; }
++echo "--- optional thinking/sampler settings (dry-run; old launcher = start_fn_vulkan.sh.pre-sampler-20261201 in the same folder)"
++OLD2=$MX/start_fn_vulkan.sh.pre-sampler-20261201; NEW=$MX/start_fn_vulkan.sh
++RDA() { # RDA LAUNCHER SAMPLING [extra env...] : full dry-run output
++  local L=$1 S=$2; shift 2
++  env -i PATH=$PATH SS_CMD=$T/ss_free.sh PGREP_CMD=$T/pg_none.sh MODELS_ROOT=$DR QUANTS="QA QB" VERIFY_MD=$T/d_ok.md RUN_DIR=$T/dryrun MODEL_DIR=$DR/QA MODEL_FILE=QA-00001-of-00001.gguf ALIAS=a CTX=196608 KV_UNIFIED=0 SAMPLING=$S BUDGET_S=600 "$@" $L --dry-run
++}
++# 7a: nothing set => launch line and invariants header lines identical to the pre-change launcher, all 12 existing mode combinations
++OLDEXTRACT=$(grep -E '^    echo "(alias=|launch_env:)' $OLD2 | sed 's/^ *//')
++n7a=0; bad7a=0
++for S in matrix service; do for KV in 0 1; do for RS in unset off on; do
++  ex=(KV_UNIFIED=$KV); [ $RS != unset ] && ex+=(REASONING=$RS)
++  o=$(RDA $OLD2 $S "${ex[@]}" | grep '^\[dry-run\] launch:'); n=$(RDA $NEW $S "${ex[@]}" | grep '^\[dry-run\] launch:')
++  want=$(bash -c "ALIAS=a CTX=196608 KV_UNIFIED=$KV SAMPLING=$S REASONING=$([ $RS = unset ] && echo off || echo $RS) BATCH=4096 UBATCH=1024 BUDGET_S=600 RUN_DIR=$T/dryrun MODEL_DIR=$DR/QA MODEL_FILE=QA-00001-of-00001.gguf QUANTS='QA QB' MODELS_ROOT=$DR VKDEV=0,1 NP=4 HOST=localhost PORT_FIXED=8401; $OLDEXTRACT")
++  got=$(RDA $NEW $S "${ex[@]}" | grep '^\[dry-run\] invariants:' | sed 's/^\[dry-run\] invariants: //')
++  n7a=$((n7a+1))
++  if [ -n "$o" ] && [ "$o" = "$n" ] && [ -n "$want" ] && [ "$want" = "$got" ]; then :; else bad7a=$((bad7a+1)); echo "FAIL 7a $S KV=$KV REASONING=$RS differs from the pre-change launcher"; fail=1; fi
++done; done; done
++[ "$n7a" = 12 ] && [ "$bad7a" = 0 ] && echo "PASS 7a nothing set => launch line AND invariants header lines identical to the pre-change launcher in all $n7a modes (matrix/service x KV 0/1 x REASONING unset/off/on)"
++BOFF=$(<$T/new_off_matrix.txt); BON=$(<$T/new_on_matrix.txt)
++chk() { # chk NAME BASE FROM TO ENV... : the dry-run launch line must equal BASE with FROM replaced by TO (and FROM must occur in BASE)
++  local name=$1 base=$2 from=$3 to=$4; shift 4; local got want
++  got=$(RDA $NEW matrix "$@" | grep '^\[dry-run\] launch:'); want=${base/"$from"/"$to"}
++  [ "$want" != "$base" ] && [ "$got" = "$want" ] && echo "PASS $name" || { echo "FAIL $name"; echo "     want: $want"; echo "     got:  $got"; fail=1; }
++}
++Q() { printf '%q' "$1"; }
++# 7b: each variable alone => exactly its flag(s), nothing else changes
++chk "7b SAMP_TEMP=0.6 replaces '--temp 0' (reasoning off)" "$BOFF" '--temp 0 -lv' '--temp 0.6 -lv' SAMP_TEMP=0.6
++chk "7b SAMP_TEMP=0 (explicit) leaves the line unchanged" "$BOFF-x" '-x' '' SAMP_TEMP=0
++chk "7b SAMP_TEMP=1.0 replaces '--temp 0' (reasoning on)" "$BON" '--temp 0 -lv' '--temp 1.0 -lv' REASONING=on SAMP_TEMP=1.0
++chk "7b SAMP_TOP_P=0.95 appends --top-p" "$BOFF" ' -lv 4 ' ' --top-p 0.95 -lv 4 ' SAMP_TOP_P=0.95
++chk "7b SAMP_TOP_K=20 appends --top-k" "$BOFF" ' -lv 4 ' ' --top-k 20 -lv 4 ' SAMP_TOP_K=20
++chk "7b SAMP_MIN_P=0 appends --min-p" "$BOFF" ' -lv 4 ' ' --min-p 0 -lv 4 ' SAMP_MIN_P=0
++chk "7b SAMP_PRESENCE=0.5 appends --presence-penalty" "$BOFF" ' -lv 4 ' ' --presence-penalty 0.5 -lv 4 ' SAMP_PRESENCE=0.5
++chk "7b SAMP_REPEAT_LAST_N=4096 appends --repeat-last-n" "$BOFF" ' -lv 4 ' ' --repeat-last-n 4096 -lv 4 ' SAMP_REPEAT_LAST_N=4096
++chk "7b SAMP_DRY_MULT=0.6 appends --dry-multiplier" "$BOFF" ' -lv 4 ' ' --dry-multiplier 0.6 -lv 4 ' SAMP_DRY_MULT=0.6
++chk "7b SAMP_DRY_BASE=1.75 appends --dry-base" "$BOFF" ' -lv 4 ' ' --dry-base 1.75 -lv 4 ' SAMP_DRY_BASE=1.75
++chk "7b SAMP_DRY_ALLOWED_LEN=4 appends --dry-allowed-length" "$BOFF" ' -lv 4 ' ' --dry-allowed-length 4 -lv 4 ' SAMP_DRY_ALLOWED_LEN=4
++chk "7b SAMP_TOP_K=20 with reasoning on" "$BON" ' -lv 4 ' ' --top-k 20 -lv 4 ' REASONING=on SAMP_TOP_K=20
++chk "7b REASONING_EFFORT=low adds the chat-template kwarg after the budget" "$BON" '--reasoning-budget -1 ' "--reasoning-budget -1 --chat-template-kwargs $(Q '{"reasoning_effort":"low"}') " REASONING=on REASONING_EFFORT=low
++chk "7b REASONING_EFFORT=xhigh" "$BON" '--reasoning-budget -1 ' "--reasoning-budget -1 --chat-template-kwargs $(Q '{"reasoning_effort":"xhigh"}') " REASONING=on REASONING_EFFORT=xhigh
++chk "7b REASONING_BUDGET=8192 replaces the -1" "$BON" '--reasoning-budget -1 ' '--reasoning-budget 8192 ' REASONING=on REASONING_BUDGET=8192
++chk "7b REASONING_BUDGET + MSG adds --reasoning-budget-message" "$BON" '--reasoning-budget -1 ' "--reasoning-budget 8192 --reasoning-budget-message $(Q 'Wrap up now.') " REASONING=on REASONING_BUDGET=8192 "REASONING_BUDGET_MSG=Wrap up now."
++# 7c: combined case with the model card's thinking sampler; the expected line is written out in full from the old launcher's own line
++want7c=${BON/'--reasoning-budget -1 --reasoning-format deepseek --temp 0 -lv 4 '/"--reasoning-budget -1 --chat-template-kwargs $(Q '{"reasoning_effort":"medium"}') --reasoning-format deepseek --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 -lv 4 "}
++got7c=$(RDA $NEW matrix REASONING=on REASONING_EFFORT=medium SAMP_TEMP=1.0 SAMP_TOP_P=0.95 SAMP_TOP_K=20 SAMP_MIN_P=0 | grep '^\[dry-run\] launch:')
++[ "$want7c" != "$BON" ] && [ "$got7c" = "$want7c" ] && echo "PASS 7c combined: REASONING=on EFFORT=medium TEMP=1.0 TOP_P=0.95 TOP_K=20 MIN_P=0 gives the exact expected command line" || { echo "FAIL 7c"; echo "     want: $want7c"; echo "     got:  $got7c"; fail=1; }
++echo "     7c line: $got7c" | cut -c1-900
++# 7d: invalid values / combinations => rc 2 and nothing created, even with a budget that would trip the clock rule (rc 19) if the check came later
++INV() { # INV SAMPLING env... : real (non --dry-run) call; an accepted invalid value would end at the clock gate (rc 19) before any side effect
++  local S=$1; shift
++  env -i PATH=$PATH SS_CMD=$T/ss_free.sh PGREP_CMD=$T/pg_none.sh MODELS_ROOT=$DR QUANTS="QA QB" VERIFY_MD=$T/d_ok.md RUN_DIR=$T/never7d MODEL_DIR=$DR/QA MODEL_FILE=QA-00001-of-00001.gguf ALIAS=a CTX=196608 KV_UNIFIED=0 SAMPLING=$S BUDGET_S=999999 "$@" $MX/start_fn_vulkan.sh
++}
++L0=$(cat $MX/LAST_START)
++while IFS='|' read -r S desc rest; do
++  [ -n "$S" ] || continue
++  eval "t \"7d refused rc 2: \$desc\" 2 INV $S $rest"
++done <<'CASES'
++matrix|SAMP_TEMP=abc|SAMP_TEMP=abc
++matrix|SAMP_TEMP=-1|SAMP_TEMP=-1
++matrix|SAMP_TEMP=1e3|SAMP_TEMP=1e3
++matrix|SAMP_TEMP=2.5 (range)|SAMP_TEMP=2.5
++matrix|SAMP_TEMP empty|SAMP_TEMP=
++matrix|SAMP_TEMP=.5|SAMP_TEMP=.5
++matrix|SAMP_TOP_P=1.5|SAMP_TOP_P=1.5
++matrix|SAMP_TOP_P empty|SAMP_TOP_P=
++matrix|SAMP_TOP_K=20.5|SAMP_TOP_K=20.5
++matrix|SAMP_TOP_K=-1|SAMP_TOP_K=-1
++matrix|SAMP_TOP_K=201|SAMP_TOP_K=201
++matrix|SAMP_TOP_K empty|SAMP_TOP_K=
++matrix|SAMP_MIN_P=abc|SAMP_MIN_P=abc
++matrix|SAMP_MIN_P=1.1|SAMP_MIN_P=1.1
++matrix|SAMP_MIN_P empty|SAMP_MIN_P=
++matrix|SAMP_PRESENCE=-0.5|SAMP_PRESENCE=-0.5
++matrix|SAMP_PRESENCE empty|SAMP_PRESENCE=
++matrix|SAMP_REPEAT_LAST_N=x|SAMP_REPEAT_LAST_N=x
++matrix|SAMP_REPEAT_LAST_N empty|SAMP_REPEAT_LAST_N=
++matrix|SAMP_DRY_MULT=3|SAMP_DRY_MULT=3
++matrix|SAMP_DRY_MULT empty|SAMP_DRY_MULT=
++matrix|SAMP_DRY_BASE=0.5|SAMP_DRY_BASE=0.5
++matrix|SAMP_DRY_BASE empty|SAMP_DRY_BASE=
++matrix|SAMP_DRY_ALLOWED_LEN=0|SAMP_DRY_ALLOWED_LEN=0
++matrix|SAMP_DRY_ALLOWED_LEN empty|SAMP_DRY_ALLOWED_LEN=
++matrix|REASONING_EFFORT=high (on)|REASONING=on REASONING_EFFORT=high
++matrix|REASONING_EFFORT=minimal (on)|REASONING=on REASONING_EFFORT=minimal
++matrix|REASONING_EFFORT=max (on)|REASONING=on REASONING_EFFORT=max
++matrix|REASONING_EFFORT=default (on)|REASONING=on REASONING_EFFORT=default
++matrix|REASONING_EFFORT empty (on)|REASONING=on REASONING_EFFORT=
++matrix|REASONING_EFFORT=medium with REASONING=off|REASONING=off REASONING_EFFORT=medium
++matrix|REASONING_EFFORT=medium with REASONING unset|REASONING_EFFORT=medium
++matrix|REASONING_BUDGET=0|REASONING=on REASONING_BUDGET=0
++matrix|REASONING_BUDGET=-1|REASONING=on REASONING_BUDGET=-1
++matrix|REASONING_BUDGET=abc|REASONING=on REASONING_BUDGET=abc
++matrix|REASONING_BUDGET=1.5|REASONING=on REASONING_BUDGET=1.5
++matrix|REASONING_BUDGET empty|REASONING=on REASONING_BUDGET=
++matrix|REASONING_BUDGET=100 with REASONING=off|REASONING=off REASONING_BUDGET=100
++matrix|REASONING_BUDGET_MSG without budget|REASONING=on "REASONING_BUDGET_MSG=Wrap up"
++matrix|REASONING_BUDGET_MSG with a quote|REASONING=on REASONING_BUDGET=100 "REASONING_BUDGET_MSG=a\"b"
++matrix|REASONING_BUDGET_MSG empty|REASONING=on REASONING_BUDGET=100 REASONING_BUDGET_MSG=
++service|SAMP_TEMP with SAMPLING=service|SAMP_TEMP=0.7
++service|SAMP_TOP_P with SAMPLING=service|SAMP_TOP_P=0.8
++service|SAMP_TOP_K with SAMPLING=service|SAMP_TOP_K=20
++service|SAMP_MIN_P with SAMPLING=service|SAMP_MIN_P=0
++service|SAMP_PRESENCE with SAMPLING=service|SAMP_PRESENCE=1.5
++service|SAMP_REPEAT_LAST_N with SAMPLING=service|SAMP_REPEAT_LAST_N=64
++service|SAMP_DRY_MULT with SAMPLING=service|SAMP_DRY_MULT=0.6
++service|SAMP_DRY_BASE with SAMPLING=service|SAMP_DRY_BASE=1.75
++service|SAMP_DRY_ALLOWED_LEN with SAMPLING=service|SAMP_DRY_ALLOWED_LEN=2
++service|SAMP_TOP_K with SAMPLING=service and REASONING=on|REASONING=on SAMP_TOP_K=20
++CASES
++[ ! -e $T/never7d ] && [ "$(cat $MX/LAST_START)" = "$L0" ] && echo "PASS 7d no run folder and no LAST_START change after all refused launches" || { echo "FAIL 7d run folder or LAST_START touched"; fail=1; }
++t "7d valid combined settings pass the validation (reach the clock gate => rc 19, nothing else)" 19 INV matrix REASONING=on REASONING_EFFORT=low REASONING_BUDGET=4096 "REASONING_BUDGET_MSG=Wrap up." SAMP_TEMP=1.0 SAMP_TOP_P=0.95 SAMP_TOP_K=20 SAMP_MIN_P=0 SAMP_PRESENCE=1.5 SAMP_REPEAT_LAST_N=4096 SAMP_DRY_MULT=0.6 SAMP_DRY_BASE=1.75 SAMP_DRY_ALLOWED_LEN=4
++# 7e: every variable that is set is recorded in invariants.txt (the dry run prints the exact header lines the real launch writes)
++ALLSET=(REASONING=on REASONING_EFFORT=low REASONING_BUDGET=4096 "REASONING_BUDGET_MSG=Wrap up." SAMP_TEMP=1.0 SAMP_TOP_P=0.95 SAMP_TOP_K=20 SAMP_MIN_P=0 SAMP_PRESENCE=1.5 SAMP_REPEAT_LAST_N=4096 SAMP_DRY_MULT=0.6 SAMP_DRY_BASE=1.75 SAMP_DRY_ALLOWED_LEN=4)
++INVL=$(RDA $NEW matrix "${ALLSET[@]}" | grep '^\[dry-run\] invariants:'); ok7e=1
++for kv in REASONING_EFFORT=low REASONING_BUDGET=4096 "REASONING_BUDGET_MSG=Wrap up." SAMP_TEMP=1.0 SAMP_TOP_P=0.95 SAMP_TOP_K=20 SAMP_MIN_P=0 SAMP_PRESENCE=1.5 SAMP_REPEAT_LAST_N=4096 SAMP_DRY_MULT=0.6 SAMP_DRY_BASE=1.75 SAMP_DRY_ALLOWED_LEN=4; do
++  [ "$(grep -cF -- " $kv " <<<"$INVL")" = 2 ] || { echo "FAIL 7e '$kv' is not recorded in both header lines (alias= and launch_env:)"; ok7e=0; fail=1; }
++done
++[ "$(wc -l <<<"$INVL")" = 2 ] && grep -qF 'REASONING=on REASONING_EFFORT=low REASONING_BUDGET=4096 REASONING_BUDGET_MSG=Wrap up. SAMP_TEMP=1.0 SAMP_TOP_P=0.95 SAMP_TOP_K=20 SAMP_MIN_P=0 SAMP_PRESENCE=1.5 SAMP_REPEAT_LAST_N=4096 SAMP_DRY_MULT=0.6 SAMP_DRY_BASE=1.75 SAMP_DRY_ALLOWED_LEN=4 BUDGET_S=600' <<<"$INVL" || { echo "FAIL 7e launch_env line lacks the full ordered record"; ok7e=0; fail=1; }
++[ $ok7e = 1 ] && echo "PASS 7e all 12 optional variables recorded in the alias= line and the launch_env: line (same lines as REASONING)"
++echo "     7e launch_env: $(grep 'launch_env' <<<"$INVL" | sed 's/.*launch_env: //' | cut -c1-700)"
++RDA $NEW matrix SAMP_TOP_K=20 | grep -q '^\[dry-run\] invariants: alias=.* reasoning=off SAMP_TOP_K=20 batch=' && echo "PASS 7e a single variable is recorded right after reasoning=" || { echo "FAIL 7e single record"; fail=1; }
+ echo "--- count_requests.sh"
+ cat > $T/server.log <<'LOG'
+ 1.00.000.000 I srv  started

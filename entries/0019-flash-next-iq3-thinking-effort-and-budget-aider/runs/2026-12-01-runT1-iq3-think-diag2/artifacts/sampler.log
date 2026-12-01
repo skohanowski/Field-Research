@@ -1,0 +1,24 @@
+t=05:51:26 el_s=2 health=503 rss_kb=220088 memavail_kb=41444188 vram_mb_sysfs="25886 26060" gtt_mb_sysfs="514 12" guard_rc=0 peer_check=OK
+t=05:51:56 el_s=32 health=503 rss_kb=760744 memavail_kb=40922868 vram_mb_sysfs="25756 26196" gtt_mb_sysfs="514 13" guard_rc=0 peer_check=OK
+t=05:52:26 el_s=63 health=503 rss_kb=767852 memavail_kb=40909064 vram_mb_sysfs="25756 26688" gtt_mb_sysfs="510 12" guard_rc=0 peer_check=OK
+t=05:52:56 el_s=93 health=200 rss_kb=1724044 memavail_kb=39887732 vram_mb_sysfs="28556 29043" gtt_mb_sysfs="1049 16" guard_rc=0 peer_check=UNVERIFIED
+t=05:53:27 el_s=123 health=200 rss_kb=2577464 memavail_kb=39147876 vram_mb_sysfs="28563 29066" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=05:53:57 el_s=153 health=200 rss_kb=2574600 memavail_kb=39279076 vram_mb_sysfs="28600 29095" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=05:54:27 el_s=183 health=200 rss_kb=2757388 memavail_kb=39152856 vram_mb_sysfs="28600 29095" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=05:54:57 el_s=214 health=200 rss_kb=2578920 memavail_kb=39368344 vram_mb_sysfs="28600 29096" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=05:55:27 el_s=244 health=200 rss_kb=2501948 memavail_kb=39415980 vram_mb_sysfs="28600 29096" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=05:55:58 el_s=274 health=200 rss_kb=2680532 memavail_kb=39354276 vram_mb_sysfs="28600 29096" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=05:56:28 el_s=304 health=200 rss_kb=2948728 memavail_kb=39113644 vram_mb_sysfs="28603 29098" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=05:56:58 el_s=334 health=200 rss_kb=2983076 memavail_kb=39119824 vram_mb_sysfs="28603 29098" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=05:57:28 el_s=365 health=200 rss_kb=3006964 memavail_kb=39129288 vram_mb_sysfs="28606 29101" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=05:57:58 el_s=395 health=200 rss_kb=3027524 memavail_kb=39160872 vram_mb_sysfs="28606 29101" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=05:58:29 el_s=425 health=200 rss_kb=3060420 memavail_kb=39157372 vram_mb_sysfs="28606 29101" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=05:58:59 el_s=455 health=200 rss_kb=3088044 memavail_kb=39038192 vram_mb_sysfs="28606 29101" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=05:59:29 el_s=485 health=200 rss_kb=3110868 memavail_kb=39105712 vram_mb_sysfs="28606 29101" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=05:59:59 el_s=516 health=200 rss_kb=3130292 memavail_kb=39109176 vram_mb_sysfs="28606 29101" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=06:00:29 el_s=546 health=200 rss_kb=3158600 memavail_kb=39131612 vram_mb_sysfs="28606 29101" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=06:01:00 el_s=576 health=200 rss_kb=3187668 memavail_kb=39151784 vram_mb_sysfs="28606 29101" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=06:01:30 el_s=606 health=200 rss_kb=3201828 memavail_kb=39165500 vram_mb_sysfs="28606 29101" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=06:02:00 el_s=636 health=200 rss_kb=3213776 memavail_kb=39153920 vram_mb_sysfs="28606 29101" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=06:02:30 el_s=667 health=200 rss_kb=3218348 memavail_kb=39197348 vram_mb_sysfs="28606 29101" gtt_mb_sysfs="1060 19" guard_rc=0 peer_check=UNVERIFIED
+t=06:03:00 sampler stopped (pid alive: no, stopping file: yes)

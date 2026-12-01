@@ -1,0 +1,28 @@
+{
+ "chars": 61505,
+ "frac_in_repeated_200blocks": 0.0,
+ "longest_repeated_span_chars": 171,
+ "tail_period_chars(3 repeats)": null,
+ "top_sentences": [
+  [
+   "if (isPalindrome(product)) {",
+   5
+  ],
+  [
+   "SortedMap<Long, List<List<Integer>>> result = new TreeMap<>();",
+   3
+  ],
+  [
+   "long smallest = Long.MAX_VALUE;",
+   3
+  ],
+  [
+   "for (long j = i; j <= maxFactor; j++) {",
+   3
+  ],
+  [
+   "assertThatThrownBy(() -> calculator.getPalindromeProductsWithFactors(1, 1)).isInstanceOf(IllegalArgumentException.class)",
+   2
+  ]
+ ]
+}

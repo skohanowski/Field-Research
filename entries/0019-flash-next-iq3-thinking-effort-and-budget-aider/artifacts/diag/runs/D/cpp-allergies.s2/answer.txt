@@ -1,0 +1,72 @@
+I'll implement the allergies exercise. I need to:
+
+1. Add an `allergy_test` class to the `allergies` namespace that stores an allergy score and can check if someone is allergic to a specific item or return the full list of allergies.
+2. Use `unsigned int` for the score, `const` for parameters, and `unordered_set<string>` for the allergies list.
+
+allergies.h
+```
+#if !defined(ALLERGIES_H)
+#define ALLERGIES_H
+
+#include <string>
+#include <unordered_set>
+
+namespace allergies {
+
+class allergy_test {
+private:
+    unsigned int score;
+public:
+    allergy_test(unsigned int score);
+    bool is_allergic_to(const std::string& allergen) const;
+    std::unordered_set<std::string> get_allergies() const;
+};
+
+}  // namespace allergies
+
+#endif // ALLERGIES_H
+```
+
+allergies.cpp
+```
+#include "allergies.h"
+
+namespace allergies {
+
+allergy_test::allergy_test(unsigned int score) : score(score) {}
+
+bool allergy_test::is_allergic_to(const std::string& allergen) const {
+    if (allergen == "eggs") return score & 1;
+    if (allergen == "peanuts") return score & 2;
+    if (allergen == "shellfish") return score & 4;
+    if (allergen == "strawberries") return score & 8;
+    if (allergen == "tomatoes") return score & 16;
+    if (allergen == "chocolate") return score & 32;
+    if (allergen == "pollen") return score & 64;
+    if (allergen == "cats") return score & 128;
+    return false;
+}
+
+std::unordered_set<std::string> allergy_test::get_allergies() const {
+    std::unordered_set<std::string> result;
+
+    if (score & 1) result.emplace("eggs");
+    if (score & 2) result.emplace("peanuts");
+    if (score & 4) result.emplace("shellfish");
+    if (score & 8) result.emplace("strawberries");
+    if (score & 16) result.emplace("tomatoes");
+    if (score & 32) result.emplace("chocolate");
+    if (score & 64) result.emplace("pollen");
+    if (score & 128) result.emplace("cats");
+
+    return result;
+}
+
+}  // namespace allergies
+```
+
+Key design decisions:
+- Used `unsigned int` for the score to match the instructions' suggestion.
+- Used bitwise AND (`&`) to check individual bits, which naturally ignores bits above 128 (e.g., a score of 257 will only match eggs since we only check bits 0–7).
+- Used `const` on method parameters and the methods themselves since they don't modify state.
+- Used `emplace` to add elements to the `unordered_set`.

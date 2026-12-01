@@ -1,0 +1,59 @@
+{
+    "testdir": "/results/run/cpp/exercises/practice/allergies",
+    "testcase": "allergies",
+    "model": "openai/local-flash-next-iq3-vulkan",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0,
+    "duration": 1081.7006466388702,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 8,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 91619,
+    "completion_tokens": 8392,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "2739ca2fd0d913bdbab75e1441ba53624c5515d1"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "70d0b42b614344da052786853043c56032f9ebbd"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "a129fd847c23141a79373d86b2afffb97d12035e"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "ed8b6b7b2e50b17f60a93ed6a233538a65840523"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "d54ef1a2c557db854409673190cfeee9bd6ef6d0"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "557413655cb5aa181e264aed8181078d4044b235"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "699cc63c9eaca3205f54da15ebc5a332fcfc6402"
+        ],
+        [
+            "b34f9042410df2013f67c6542103bf2a7e2ece0e",
+            "aa290875e672c09ab56a006cc105e8476e858418"
+        ]
+    ]
+}

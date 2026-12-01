@@ -1,0 +1,42 @@
+Looking at the requirements, I need to implement `word_count` that:
+1. Converts to lowercase (case insensitive)
+2. Splits on any non-alphanumeric, non-apostrophe characters
+3. Treats apostrophes within contractions as part of the word
+4. Strips leading/trailing apostrophes (e.g., `'PASSWORD'` → `password`)
+5. Counts occurrences of each resulting word
+
+lib.rs
+```
+use std::collections::HashMap;
+
+/// Count occurrences of words.
+pub fn word_count(words: &str) -> HashMap<String, u32> {
+    let mut map = HashMap::new();
+    let lower = words.to_lowercase();
+
+    let mut current_word = String::new();
+
+    for ch in lower.chars() {
+        if ch.is_alphanumeric() || ch == '\'' {
+            current_word.push(ch);
+        } else {
+            if !current_word.is_empty() {
+                let trimmed = current_word.trim_matches('\'');
+                if !trimmed.is_empty() {
+                    *map.entry(trimmed.to_string()).or_insert(0) += 1;
+                }
+                current_word.clear();
+            }
+        }
+    }
+
+    if !current_word.is_empty() {
+        let trimmed = current_word.trim_matches('\'');
+        if !trimmed.is_empty() {
+            *map.entry(trimmed.to_string()).or_insert(0) += 1;
+        }
+    }
+
+    map
+}
+```

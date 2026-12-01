@@ -1,0 +1,59 @@
+The user wants me to implement the `word_count` function in Rust. Let me analyze the requirements:
+
+1. Count occurrences of words in a string
+2. Words are separated by punctuation (except apostrophes in contractions) or whitespace
+3. Contractions (with apostrophes) are single words
+4. Numbers are words
+5. Case insensitive
+6. Only ASCII characters
+
+My approach:
+1. Convert the string to lowercase
+2. Split the string into words - I need to handle that apostrophes within words are kept, but apostrophes at the start/end of words (used as quotes) are removed
+3. Count occurrences
+
+Strategy for splitting:
+- Replace all non-alphanumeric, non-apostrophe characters with spaces
+- Split by whitespace
+- Trim apostrophes from the start and end of each word (to handle quoted words like 'PASSWORD')
+- Filter out empty strings
+- Count occurrences
+
+Let me implement this:
+
+```rust
+use std::collections::HashMap;
+
+pub fn word_count(words: &str) -> HashMap<String, u32> {
+    let mut counts = HashMap::new();
+    
+    let lower = words.to_lowercase();
+    
+    // Replace non-alphanumeric, non-apostrophe, non-whitespace chars with space
+    let cleaned: String = lower.chars().map(|c| {
+        if c.is_alphanumeric() || c == '\'' || c.is_whitespace() {
+            c
+        } else {
+            ' '
+        }
+    }).collect();
+    
+    for word in cleaned.split_whitespace() {
+        // Trim apostrophes from start and end
+        let trimmed = word.trim_matches('\'');
+        if !trimmed.is_empty() {
+            *counts.entry(trimmed.to_string()).or_insert(0) += 1;
+        }
+    }
+    
+    counts
+}
+```
+
+This should handle:
+- "that's" → "that's" (apostrophe in middle kept)
+- "'password'" → "password" (apostrophes at edges trimmed)
+- "123" → "123" (numbers are words)
+- Case insensitive via to_lowercase()
+- Various punctuation as separators
+- Various whitespace as separators

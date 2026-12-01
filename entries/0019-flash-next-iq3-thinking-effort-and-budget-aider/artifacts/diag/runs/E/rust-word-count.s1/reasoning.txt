@@ -1,0 +1,90 @@
+The user wants me to implement the `word_count` function in Rust. Let me analyze the requirements:
+
+1. Count occurrences of words in a string
+2. Words are separated by punctuation (except apostrophes in contractions) or whitespace
+3. Contractions (like "they're", "it's") are single words
+4. Numbers are words
+5. Case insensitive
+6. Only apostrophes within contractions don't separate words
+7. Apostrophes used as quotes (like 'PASSWORD') should be stripped
+
+Let me think about the approach:
+- Convert to lowercase
+- Split the string into words - words are sequences of alphanumeric characters and apostrophes (but apostrophes only count as part of a word if they're between alphanumeric characters, i.e., in contractions)
+- Actually, looking more carefully: words can contain alphanumeric characters and apostrophes (for contractions). Other punctuation separates words.
+- Need to handle leading/trailing apostrophes (like 'PASSWORD' should become "password")
+
+Approach:
+1. Convert to lowercase
+2. Split by non-alphanumeric, non-apostrophe characters (treating apostrophes as part of words)
+3. For each resulting token, strip leading and trailing apostrophes
+4. Count occurrences
+
+Let me think about splitting: I'll iterate through the string and collect characters that are alphanumeric or apostrophes. When I hit a character that's neither, I end the current word. Then I trim apostrophes from the start and end of each word.
+
+Let me code this:
+
+```rust
+use std::collections::HashMap;
+
+pub fn word_count(words: &str) -> HashMap<String, u32> {
+    let mut map = HashMap::new();
+    let lower = words.to_lowercase();
+    
+    let mut current_word = String::new();
+    
+    for ch in lower.chars() {
+        if ch.is_alphanumeric() || ch == '\'' {
+            current_word.push(ch);
+        } else {
+            if !current_word.is_empty() {
+                let trimmed = current_word.trim_matches('\'');
+                if !trimmed.is_empty() {
+                    *map.entry(trimmed.to_string()).or_insert(0) += 1;
+                }
+                current_word.clear();
+            }
+        }
+    }
+    // Don't forget the last word
+    if !current_word.is_empty() {
+        let trimmed = current_word.trim_matches('\'');
+        if !trimmed.is_empty() {
+            *map.entry(trimmed.to_string()).or_insert(0) += 1;
+        }
+    }
+    
+    map
+}
+```
+
+This should handle:
+- Case insensitivity (to_lowercase)
+- Contractions (apostrophe kept as part of word)
+- Numbers (is_alphanumeric includes digits)
+- Punctuation as separators (non-alphanumeric, non-apostrophe chars split)
+- Leading/trailing apostrophes stripped (trim_matches)
+- Various whitespace as separators (they're non-alphanumeric, non-apostrophe)
+
+Let me verify with the example:
+`"That's the password: <mask> 123'!", cried the Special Agent.\nSo I fled.`
+
+Lowercased: `"that's the password: <mask> 123'!", cried the special agent.\nso i fled.`
+
+Splitting by non-alphanumeric, non-apostrophe:
+- "that's" -> "that's" ✓
+- "the" -> "the" ✓
+- "password" -> "password" ✓
+- "'password" -> trimmed -> "password" ✓
+- "123'" -> trimmed -> "123" ✓
+- "cried" -> "cried" ✓
+- "the" -> "the" ✓
+- "special" -> "special" ✓
+- "agent" -> "agent" ✓
+- "so" -> "so" ✓
+- "i" -> "i" ✓
+- "fled" -> "fled" ✓
+
+Counts: password: 2, the: 2, that's: 1, 123: 1, cried: 1, special: 1, agent: 1, so: 1, i: 1, fled: 1 ✓
+
+Looks good!

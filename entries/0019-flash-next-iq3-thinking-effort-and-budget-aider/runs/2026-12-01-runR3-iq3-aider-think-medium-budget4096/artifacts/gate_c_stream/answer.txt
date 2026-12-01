@@ -1,0 +1,82 @@
+PalindromeCalculator.java
+```
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.SortedMap;
+import java.util.TreeMap;
+
+class PalindromeCalculator {
+
+    SortedMap<Long, List<List<Integer>>> getPalindromeProductsWithFactors(int minFactor, int maxFactor) {
+        if (minFactor > maxFactor) {
+            throw new IllegalArgumentException("minFactor must be less than or equal to maxFactor");
+        }
+
+        long smallestPalindrome = Long.MAX_VALUE;
+        long largestPalindrome = Long.MIN_VALUE;
+
+        List<List<Integer>> smallestFactors = new ArrayList<>();
+        List<List<Integer>> largestFactors = new ArrayList<>();
+
+        for (int i = minFactor; i <= maxFactor; i++) {
+            for (int j = i; j <= maxFactor; j++) {
+                long product = (long) i * j;
+
+                if (!isPalindrome(product)) {
+                    continue;
+                }
+
+                List<Integer> factors = Arrays.asList(i, j);
+
+                if (product < smallestPalindrome) {
+                    smallestPalindrome = product;
+                    smallestFactors = new ArrayList<>();
+                    smallestFactors.add(factors);
+                } else if (product == smallestPalindrome) {
+                    smallestFactors.add(factors);
+                }
+
+                if (product > largestPalindrome) {
+                    largestPalindrome = product;
+                    largestFactors = new ArrayList<>();
+                    largestFactors.add(factors);
+                } else if (product == largestPalindrome) {
+                    largestFactors.add(factors);
+                }
+            }
+        }
+
+        if (smallestPalindrome == Long.MAX_VALUE) {
+            throw new IllegalArgumentException("No palindrome products found in the given range");
+        }
+
+        SortedMap<Long, List<List<Integer>>> result = new TreeMap<>();
+
+        if (smallestPalindrome == largestPalindrome) {
+            result.put(smallestPalindrome, smallestFactors);
+        } else {
+            result.put(smallestPalindrome, smallestFactors);
+            result.put(largestPalindrome, largestFactors);
+        }
+
+        return result;
+    }
+
+    private boolean isPalindrome(long number) {
+        if (number < 0) {
+            return false;
+        }
+
+        long original = number;
+        long reversed = 0;
+
+        while (number > 0) {
+            reversed = reversed * 10 + number % 10;
+            number /= 10;
+        }
+
+        return original == reversed;
+    }
+}
+```

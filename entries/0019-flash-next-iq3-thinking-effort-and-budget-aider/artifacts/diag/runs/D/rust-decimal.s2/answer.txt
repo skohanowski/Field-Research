@@ -1,0 +1,156 @@
+Looking at this, I need to implement a `Decimal` type that:
+1. Stores a mantissa and scale (number of decimal places)
+2. Implements parsing via `try_from`
+3. Implements `PartialEq`, `Eq`, `PartialOrd`, `Ord`, `Add`, `Sub`, and `Mul`
+
+I'll use `i128` as the mantissa (giving ~38 digits of precision) and a `u32` for the scale. Operations align scales before comparing/adding, and multiply mantissas/add scales for multiplication.
+
+lib.rs
+```
+use std::cmp::Ordering;
+use std::ops::{Add, Mul, Sub};
+
+/// Type implementing arbitrary-precision decimal arithmetic
+#[derive(Debug, Clone)]
+pub struct Decimal {
+    mantissa: i128,
+    scale: u32,
+}
+
+impl Decimal {
+    pub fn try_from(input: &str) -> Option<Decimal> {
+        let input = input.trim();
+        let mut chars = input.chars().peekable();
+
+        // Handle sign
+        let mut negative = false;
+        if let Some(&c) = chars.peek() {
+            match c {
+                '-' => {
+                    negative = true;
+                    chars.next();
+                }
+                '+' => {
+                    chars.next();
+                }
+                _ => {}
+            }
+        }
+
+        // Parse integer and fractional parts
+        let mut integer_part = String::new();
+        let mut fractional_part = String::new();
+        let mut has_dot = false;
+
+        for c in chars {
+            match c {
+                '.' => {
+                    if has_dot {
+                        return None;
+                    }
+                    has_dot = true;
+                }
+                '0'..='9' => {
+                    if has_dot {
+                        fractional_part.push(c);
+                    } else {
+                        integer_part.push(c);
+                    }
+                }
+                _ => return None,
+            }
+        }
+
+        if integer_part.is_empty() && fractional_part.is_empty() {
+            return None;
+        }
+
+        let scale = fractional_part.len() as u32;
+        let digits_str = format!("{}{}", integer_part, fractional_part);
+
+        let mantissa: i128 = digits_str.parse().ok()?;
+        let mantissa = if negative { -mantissa } else { mantissa };
+
+        let mut result = Decimal { mantissa, scale };
+        result.normalize();
+        Some(result)
+    }
+
+    fn normalize(&mut self) {
+        while self.scale > 0 && self.mantissa % 10 == 0 {
+            self.mantissa /= 10;
+            self.scale -= 1;
+        }
+    }
+
+    fn aligned(&self, other: &Decimal) -> (i128, i128, u32) {
+        let max_scale = self.scale.max(other.scale);
+        let a_scaled = self.mantissa * 10i128.pow(max_scale - self.scale);
+        let b_scaled = other.mantissa * 10i128.pow(max_scale - other.scale);
+        (a_scaled, b_scaled, max_scale)
+    }
+}
+
+impl PartialEq for Decimal {
+    fn eq(&self, other: &Self) -> bool {
+        let (a, b, _) = self.aligned(other);
+        a == b
+    }
+}
+
+impl Eq for Decimal {}
+
+impl PartialOrd for Decimal {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl Ord for Decimal {
+    fn cmp(&self, other: &Self) -> Ordering {
+        let (a, b, _) = self.aligned(other);
+        a.cmp(&b)
+    }
+}
+
+impl Add for Decimal {
+    type Output = Decimal;
+
+    fn add(self, other: Self) -> Decimal {
+        let (a, b, scale) = self.aligned(&other);
+        let mut result = Decimal {
+            mantissa: a + b,
+            scale,
+        };
+        result.normalize();
+        result
+    }
+}
+
+impl Sub for Decimal {
+    type Output = Decimal;
+
+    fn sub(self, other: Self) -> Decimal {
+        let (a, b, scale) = self.aligned(&other);
+        let mut result = Decimal {
+            mantissa: a - b,
+            scale,
+        };
+        result.normalize();
+        result
+    }
+}
+
+impl Mul for Decimal {
+    type Output = Decimal;
+
+    fn mul(self, other: Self) -> Decimal {
+        let mut result = Decimal {
+            mantissa: self.mantissa * other.mantissa,
+            scale: self.scale + other.scale,
+        };
+        result.normalize();
+        result
+    }
+}
+```

@@ -1,0 +1,42 @@
+{
+    "testdir": "/results/run/cpp/exercises/practice/dnd-character",
+    "testcase": "dnd-character",
+    "model": "openai/local-flash-next-iq3-vulkan",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.0,
+    "duration": 450.6762042045593,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 8,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 13200,
+    "completion_tokens": 3486,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "cbbfdb9c9720f13e34a20d54ec7c0d122bbda09d"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "2aa82e1ea8902862d0623c4e35ca965cd0728119"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "4125c2ce792085514fd40821055dcd0331bfeef5"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "66f2a7efd11094f9e5cdcd20378255f17ddca0cb"
+        ]
+    ]
+}

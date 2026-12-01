@@ -1,0 +1,30 @@
+The user wants me to implement the Hangman game logic in Python. Let me analyze what's needed:
+
+1. The `Hangman` class needs to:
+   - Track the word to guess
+   - Track remaining guesses (starts at 9)
+   - Track which characters have been correctly guessed
+   - Track the game status (ongoing, win, lose)
+
+2. `guess(char)` method:
+   - Raise ValueError("The game has already ended.") if game is over
+   - If the character is in the word, mark it as revealed
+   - If the character is not in the word, decrement remaining_guesses
+   - If remaining_guesses reaches 0, set status to LOSE
+   - If all characters are revealed, set status to WIN
+   - If guessing a character that was already guessed (correctly), it should count as a miss
+
+3. `get_masked_word()` method:
+   - Return the word with unguessed characters replaced by underscores
+
+4. `get_status()` method:
+   - Return the current status
+
+Key logic considerations:
+- If the game is already over (win or lose), calling guess() should raise ValueError
+- If a correct character is already revealed, guessing it again should count as a miss (decrement remaining_guesses)
+- If an incorrect character is guessed again, it should also count as a miss
+- Win condition: all characters in the word have been revealed
+- Lose condition: remaining_guesses reaches 0
+
+Let me implement this:

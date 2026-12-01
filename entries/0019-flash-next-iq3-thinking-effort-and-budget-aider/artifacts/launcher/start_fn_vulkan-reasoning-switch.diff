@@ -1,0 +1,50 @@
+--- start_fn_vulkan.sh.pre-reasoning-20261130	2026-11-30 19:08:24.551015239 +0000
++++ start_fn_vulkan.sh.pre-sampler-20261201	2026-11-30 21:14:17.907287372 +0000
+@@ -10,7 +10,9 @@
+ #   KV_UNIFIED     0|1   (1 adds --kv-unified right after -c, as start.sh:79)
+ #   SAMPLING       matrix|service  (matrix: --reasoning-format none --temp 0 ; service: start.sh:81 --reasoning-format deepseek ... -n 8192)
+ #   BUDGET_S       upper budget of this run in seconds (the clock rule needs it; a missing budget = do not start)
+-# Optional: BATCH (4096), UBATCH (1024).
++# Optional: BATCH (4096), UBATCH (1024), REASONING (off|on, default off; anything else exits 2 before anything starts).
++#   REASONING=off keeps `--reasoning off --reasoning-budget 0` and the SAMPLING's own --reasoning-format (command line unchanged).
++#   REASONING=on  uses `--reasoning on --reasoning-budget -1` (unlimited thinking) and forces `--reasoning-format deepseek` (thoughts go to message.reasoning_content, content holds the answer only).
+ # Refusals: port 8400 (PORT env set to anything but 8401), 8401 in use, a running `hf download`, downloads VERIFY.md not
+ #   showing every shard of ALL listed quants matched, the clock rule (now + BUDGET_S + 15 min must be <= 13:30 UTC 2026-11-30), a running llama-server,
+ #   a start gap < 900 s, a bad device list, a guard failure (guard_fn.sh --since-baseline).
+@@ -132,7 +134,8 @@
+   for v in RUN_DIR MODEL_DIR MODEL_FILE ALIAS CTX KV_UNIFIED SAMPLING BUDGET_S; do
+     [ -n "${!v:-}" ] || die 2 "required env $v is not set"
+   done
+-  BATCH=${BATCH:-4096}; UBATCH=${UBATCH:-1024}
++  BATCH=${BATCH:-4096}; UBATCH=${UBATCH:-1024}; REASONING=${REASONING-off}
++  case "$REASONING" in off|on) ;; *) die 2 "REASONING must be off or on (got '$REASONING')" ;; esac
+   [[ "$CTX" =~ ^[1-9][0-9]*$ && "$BATCH" =~ ^[1-9][0-9]*$ && "$UBATCH" =~ ^[1-9][0-9]*$ ]] || die 2 "CTX, BATCH, UBATCH must be positive integers"
+   case "$KV_UNIFIED" in 0|1) ;; *) die 2 "KV_UNIFIED must be 0 or 1" ;; esac
+   case "$SAMPLING" in matrix|service) ;; *) die 2 "SAMPLING must be matrix or service" ;; esac
+@@ -153,9 +156,14 @@
+   [ "$KV_UNIFIED" = 1 ] && KVF=(--kv-unified)
+   if [ "$SAMPLING" = matrix ]; then SAMP=(--reasoning-format none --temp 0)
+   else SAMP=(--reasoning-format deepseek --temp 0.7 --top-p 0.8 --top-k 20 --min-p 0.0 --presence-penalty 1.5 -n 8192); fi
++  local RSN=(--reasoning off --reasoning-budget 0)
++  if [ "$REASONING" = on ]; then
++    RSN=(--reasoning on --reasoning-budget -1)
++    [ "$SAMPLING" = matrix ] && SAMP=(--reasoning-format deepseek --temp 0)   # matrix default is `none` (thoughts inline); deepseek splits them into reasoning_content
++  fi
+   local COMMON=(--host "$HOST" --port "$PORT_FIXED" -np "$NP" -c "$CTX" "${KVF[@]}" -b "$BATCH" -ub "$UBATCH" -t 8 -tb 8 -ctk q8_0 -ctv q8_0 -fa on
+         --no-cache-idle-slots -cram 0 --ctx-checkpoints 4 --no-context-shift --metrics --slots --jinja
+-        --reasoning off --reasoning-budget 0 "${SAMP[@]}" -lv 4)
++        "${RSN[@]}" "${SAMP[@]}" -lv 4)
+   local FLASH=(-dev Vulkan0,Vulkan1 -ngl 99 --split-mode layer --tensor-split 1,1 --lazy-mode on --load-mode none --spec-type none)
+   local CMD=("$BIN" -m "$MODEL" --alias "$ALIAS" "${FLASH[@]}" "${COMMON[@]}")
+   local ENVV=(env "GGML_VK_VISIBLE_DEVICES=$VKDEV" "LD_LIBRARY_PATH=$BINDIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}")
+@@ -188,8 +196,8 @@
+   grep -E '^(MemAvailable|Cached|MemFree)' /proc/meminfo > "$RUN_DIR/meminfo_at_launch.txt"
+   awk '$3=="sda"{print $6}' /proc/diskstats > "$RUN_DIR/sda_base.txt"
+   {
+-    echo "alias=$ALIAS ggml_vk_visible_devices=$VKDEV dev=Vulkan0,Vulkan1 np=$NP ctx=$CTX kv_unified=$KV_UNIFIED sampling=$SAMPLING batch=$BATCH ubatch=$UBATCH host=$HOST port=$PORT_FIXED"
+-    echo "launch_env: QUANTS=$QUANTS MODELS_ROOT=$MODELS_ROOT RUN_DIR=$RUN_DIR MODEL_DIR=$MODEL_DIR MODEL_FILE=$MODEL_FILE ALIAS=$ALIAS CTX=$CTX KV_UNIFIED=$KV_UNIFIED SAMPLING=$SAMPLING BATCH=$BATCH UBATCH=$UBATCH BUDGET_S=$BUDGET_S GGML_VK_VISIBLE_DEVICES=$VKDEV"
++    echo "alias=$ALIAS ggml_vk_visible_devices=$VKDEV dev=Vulkan0,Vulkan1 np=$NP ctx=$CTX kv_unified=$KV_UNIFIED sampling=$SAMPLING reasoning=$REASONING batch=$BATCH ubatch=$UBATCH host=$HOST port=$PORT_FIXED"
++    echo "launch_env: QUANTS=$QUANTS MODELS_ROOT=$MODELS_ROOT RUN_DIR=$RUN_DIR MODEL_DIR=$MODEL_DIR MODEL_FILE=$MODEL_FILE ALIAS=$ALIAS CTX=$CTX KV_UNIFIED=$KV_UNIFIED SAMPLING=$SAMPLING BATCH=$BATCH UBATCH=$UBATCH REASONING=$REASONING BUDGET_S=$BUDGET_S GGML_VK_VISIBLE_DEVICES=$VKDEV"
+     echo "binary=$BIN sha256=$(sha256sum "$BIN" | cut -d' ' -f1)"
+     echo "llama_cpp_vulkan_git_head=$(git -C "$SRC" rev-parse HEAD) dirty_entries=$(git -C "$SRC" --no-optional-locks status --porcelain 2>/dev/null | wc -l)"
+     echo "model=$MODEL"

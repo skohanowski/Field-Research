@@ -1,0 +1,37 @@
+lib.rs
+```
+use std::collections::HashMap;
+
+/// Count occurrences of words.
+pub fn word_count(words: &str) -> HashMap<String, u32> {
+    let mut counts = HashMap::new();
+    let chars: Vec<char> = words.to_lowercase().chars().collect();
+    let mut current = String::new();
+
+    for i in 0..chars.len() {
+        let c = chars[i];
+
+        if c.is_ascii_alphanumeric() {
+            current.push(c);
+        } else if c == '\''
+            && i > 0
+            && chars[i - 1].is_ascii_alphabetic()
+            && i + 1 < chars.len()
+            && chars[i + 1].is_ascii_alphabetic()
+        {
+            current.push(c);
+        } else {
+            if !current.is_empty() {
+                *counts.entry(current.clone()).or_insert(0) += 1;
+                current.clear();
+            }
+        }
+    }
+
+    if !current.is_empty() {
+        *counts.entry(current).or_insert(0) += 1;
+    }
+
+    counts
+}
+```

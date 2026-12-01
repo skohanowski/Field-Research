@@ -1,0 +1,42 @@
+{
+ "prompt": "aider-cpp-queen-attack",
+ "body_extra": {
+  "temperature": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "min_p": 0,
+  "seed": 1,
+  "chat_template_kwargs": {
+   "reasoning_effort": "medium"
+  }
+ },
+ "max_tokens": 9000,
+ "reasoning_chunks": 198,
+ "content_chunks": 408,
+ "thinking_ended_and_answer": true,
+ "finish_reason": "stop",
+ "early_stop": null,
+ "wall_s": 38.9,
+ "decode_tps_client": 16.56,
+ "usage": {
+  "completion_tokens": 612,
+  "prompt_tokens": 1124,
+  "total_tokens": 1736,
+  "prompt_tokens_details": {
+   "cached_tokens": 290
+  }
+ },
+ "timings": {
+  "cache_n": 290,
+  "prompt_n": 834,
+  "prompt_ms": 2365.717,
+  "prompt_per_token_ms": 2.8365911270983215,
+  "prompt_per_second": 352.53582740454584,
+  "predicted_n": 612,
+  "predicted_ms": 36527.89,
+  "predicted_per_token_ms": 59.78378068739771,
+  "predicted_per_second": 16.726944808473743
+ },
+ "first_reasoning_s": 2.380223035812378,
+ "first_content_s": 15.397826194763184
+}

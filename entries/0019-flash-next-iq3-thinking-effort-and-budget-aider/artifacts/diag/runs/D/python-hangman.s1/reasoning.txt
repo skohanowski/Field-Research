@@ -1,0 +1,25 @@
+Let me implement the Hangman game logic in Python. Based on the instructions and the existing structure, I need to:
+
+1. Store the word and track guessed letters
+2. Implement `guess(char)` - handles a guess, decreases remaining guesses if wrong, raises ValueError if game already ended
+3. Implement `get_masked_word()` - returns the word with unguessed letters masked (as underscores)
+4. Implement `get_status()` - returns the current status (win, lose, or ongoing)
+
+Game rules:
+- Player has 9 remaining guesses
+- If all letters are guessed, status is WIN
+- If remaining_guesses drops below 0, status is LOSE
+- If the game has already ended (win or lose), any guess raises ValueError("The game has already ended.")
+- Repeated guesses of already-guessed letters should also count as wrong guesses (decrement remaining_guesses)
+
+Let me implement this:
+
+- `__init__`: store the word, initialize remaining_guesses to 9, status to ongoing, and a set of guessed letters
+- `guess`: check if game ended, check if char is in word (add to guessed set), if not in word or already guessed, decrement remaining_guesses, check win/lose conditions
+- `get_masked_word`: return word with unguessed letters as '_'
+- `get_status`: return current status
+
+For win condition: all letters in the word have been guessed
+For lose condition: remaining_guesses < 0
+
+Let me write the implementation.

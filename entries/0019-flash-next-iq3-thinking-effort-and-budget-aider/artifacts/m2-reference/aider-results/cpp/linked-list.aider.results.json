@@ -1,0 +1,42 @@
+{
+    "testdir": "/results/run/cpp/exercises/practice/linked-list",
+    "testcase": "linked-list",
+    "model": "openai/local-flash-next-iq3-vulkan",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        true
+    ],
+    "cost": 0.0,
+    "duration": 626.8031313419342,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 4,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 21556,
+    "completion_tokens": 4749,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "46e1dbcdbc5dae8b6dda85d7e1728e543c479d69"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "504ddec39f4925016e2211c2a70eb49c7788b38c"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "d244fd7627b0d972b5176cd7680dc221590c9670"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "fc78b96a21c9b2cc52f03eb2a2d5584dcfd034bb"
+        ]
+    ]
+}

@@ -1,0 +1,62 @@
+hangman.py
+```
+# Game status categories
+# Change the values as you see fit
+STATUS_WIN = 'win'
+STATUS_LOSE = 'lose'
+STATUS_ONGOING = 'ongoing'
+
+
+class Hangman:
+    def __init__(self, word):
+        self.word = word
+        self.word_lower = word.lower()
+        self.letters = {char.lower() for char in word if char.isalpha()}
+        self.guessed_letters = set()
+
+        self.remaining_guesses = 9
+        self.status = STATUS_ONGOING
+
+        if not self.letters:
+            self.status = STATUS_WIN
+
+    def _register_miss(self):
+        self.remaining_guesses -= 1
+        if self.remaining_guesses <= 0:
+            self.remaining_guesses = 0
+            self.status = STATUS_LOSE
+
+    def guess(self, char):
+        if self.status != STATUS_ONGOING:
+            raise ValueError("The game has already ended.")
+
+        guess_lower = char.lower()
+
+        if not guess_lower:
+            self._register_miss()
+            return
+
+        if guess_lower in self.word_lower:
+            if guess_lower.isalpha():
+                self.guessed_letters.add(guess_lower)
+                if self.letters.issubset(self.guessed_letters):
+                    self.status = STATUS_WIN
+            return
+
+        self._register_miss()
+
+    def get_masked_word(self):
+        return ''.join(
+            char if not char.isalpha() or char.lower() in self.guessed_letters else '_'
+            for char in self.word
+        )
+
+    def get_status(self):
+        if self.status == STATUS_ONGOING:
+            if self.letters.issubset(self.guessed_letters):
+                self.status = STATUS_WIN
+            elif self.remaining_guesses <= 0:
+                self.status = STATUS_LOSE
+
+        return self.status
+```

@@ -1,0 +1,49 @@
+Looking at this problem, I need to:
+1. Convert to lowercase for case-insensitive matching
+2. Split words by whitespace and punctuation, but keep apostrophes that are part of contractions (between alphanumeric characters)
+3. Count occurrences of each resulting word
+
+Here's my implementation:
+
+lib.rs
+```
+use std::collections::HashMap;
+
+/// Count occurrences of words.
+pub fn word_count(words: &str) -> HashMap<String, u32> {
+    let mut counts: HashMap<String, u32> = HashMap::new();
+    let chars: Vec<char> = words.to_lowercase().chars().collect();
+    let mut current_word = String::new();
+
+    for i in 0..chars.len() {
+        let c = chars[i];
+        if c.is_alphanumeric() {
+            current_word.push(c);
+        } else if c == '\''
+            && i > 0
+            && i < chars.len() - 1
+            && chars[i - 1].is_alphanumeric()
+            && chars[i + 1].is_alphanumeric()
+        {
+            current_word.push(c);
+        } else {
+            if !current_word.is_empty() {
+                *counts.entry(current_word.clone()).or_insert(0) += 1;
+                current_word.clear();
+            }
+        }
+    }
+
+    if !current_word.is_empty() {
+        *counts.entry(current_word).or_insert(0) += 1;
+    }
+
+    counts
+}
+```
+
+The key logic is:
+- Alphanumeric characters (`a-z`, `A-Z`, `0-9`) are part of words
+- An apostrophe is only part of a word when it sits between two alphanumeric characters (forming a contraction like `that's`, `they're`)
+- All other characters (spaces, punctuation like `:`, `!`, `?`, quotes, periods, newlines, tabs, etc.) act as word separators
+- Everything is lowercased first for case-insensitive counting

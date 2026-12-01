@@ -1,0 +1,67 @@
+allergies.h
+```
+#if !defined(ALLERGIES_H)
+#define ALLERGIES_H
+
+#include <string>
+#include <unordered_set>
+
+namespace allergies {
+
+class allergy_list {
+public:
+    allergy_list(unsigned int score);
+
+    bool is_allergic_to(const std::string& allergen) const;
+    std::unordered_set<std::string> get_allergies() const;
+
+private:
+    std::unordered_set<std::string> allergies_;
+};
+
+}  // namespace allergies
+
+#endif // ALLERGIES_H
+```
+
+allergies.cpp
+```
+#include "allergies.h"
+
+#include <string>
+#include <unordered_set>
+#include <utility>
+
+namespace allergies {
+
+allergy_list::allergy_list(unsigned int score) {
+    const unsigned int relevant_score = score & 255u;
+
+    const std::pair<const char*, unsigned int> allergens[] = {
+        {"eggs", 1u},
+        {"peanuts", 2u},
+        {"shellfish", 4u},
+        {"strawberries", 8u},
+        {"tomatoes", 16u},
+        {"chocolate", 32u},
+        {"pollen", 64u},
+        {"cats", 128u}
+    };
+
+    for (const auto& allergen : allergens) {
+        if ((relevant_score & allergen.second) != 0) {
+            allergies_.emplace(allergen.first);
+        }
+    }
+}
+
+bool allergy_list::is_allergic_to(const std::string& allergen) const {
+    return allergies_.find(allergen) != allergies_.end();
+}
+
+std::unordered_set<std::string> allergy_list::get_allergies() const {
+    return allergies_;
+}
+
+}  // namespace allergies
+```

@@ -1,0 +1,22 @@
+Let me implement the Hangman game logic in Python. I need to:
+
+1. Store the word and track which characters have been guessed
+2. Implement `guess(char)` - handle correct/incorrect guesses, decrement remaining guesses, update status
+3. Implement `get_masked_word()` - return the word with unguessed characters replaced by underscores
+4. Implement `get_status()` - return current game status
+5. Raise ValueError if the game has already ended when a guess is made
+
+Key logic:
+- Start with 9 remaining guesses
+- If a guessed character is in the word, mark it as guessed
+- If a guessed character is NOT in the word, decrement remaining_guesses
+- If remaining_guesses reaches 0, status becomes STATUS_LOSE
+- If all characters in the word have been guessed, status becomes STATUS_WIN
+- If the game is over (win or lose) and a guess is attempted, raise ValueError("The game has already ended.")
+- Repeated guesses of the same character should not decrement remaining_guesses (need to track already-guessed characters)
+
+Let me think about the masked word: characters that have been guessed correctly are shown, others are replaced with '_'.
+
+For the FRP aspect - since Python doesn't require a library, I'll implement it in a functional style where the state is derived from the history of guesses. But practically, I'll track the set of guessed characters and derive the state from that.
+
+Let me implement this:

@@ -1,0 +1,85 @@
+The user wants me to implement the `getPalindromeProductsWithFactors` method in `PalindromeCalculator.java`.
+
+The method should:
+1. Take a range [minFactor, maxFactor]
+2. Find all products of two numbers within that range that are palindromes
+3. Return a SortedMap<Long, List<List<Integer>>> where:
+   - Keys are the smallest and largest palindrome products
+   - Values are lists of factor pairs that produce that palindrome
+
+Let me think about the implementation:
+
+1. Iterate through all pairs (i, j) where minFactor <= i <= j <= maxFactor
+2. Compute the product i * j
+3. Check if the product is a palindrome
+4. If it is, store it in a map with the factor pair
+5. At the end, return only the smallest and largest palindrome entries
+
+For checking if a number is a palindrome, I can convert it to a string and check if it reads the same forwards and backwards.
+
+The return type is `SortedMap<Long, List<List<Integer>>>` - so I need to use a TreeMap (which implements SortedMap).
+
+Let me think about edge cases:
+- If minFactor > maxFactor, should throw an IllegalArgumentException
+- If no palindromes are found, return an empty map
+
+Let me write the implementation:
+
+```java
+import java.util.*;
+
+class PalindromeCalculator {
+
+    SortedMap<Long, List<List<Integer>>> getPalindromeProductsWithFactors(int minFactor, int maxFactor) {
+        if (minFactor > maxFactor) {
+            throw new IllegalArgumentException("min must be <= max");
+        }
+        
+        SortedMap<Long, List<List<Integer>>> result = new TreeMap<>();
+        
+        for (int i = minFactor; i <= maxFactor; i++) {
+            for (int j = i; j <= maxFactor; j++) {
+                long product = (long) i * j;
+                if (isPalindrome(product)) {
+                    result.computeIfAbsent(product, k -> new ArrayList<>()).add(Arrays.asList(i, j));
+                }
+            }
+        }
+        
+        // Keep only smallest and largest
+        if (result.isEmpty()) {
+            return result;
+        }
+        
+        long smallest = result.firstKey();
+        long largest = result.lastKey();
+        
+        SortedMap<Long, List<List<Integer>>> finalResult = new TreeMap<>();
+        finalResult.put(smallest, result.get(smallest));
+        if (largest != smallest) {
+            finalResult.put(largest, result.get(largest));
+        }
+        
+        return finalResult;
+    }
+    
+    private boolean isPalindrome(long number) {
+        String s = Long.toString(number);
+        int left = 0, right = s.length() - 1;
+        while (left < right) {
+            if (s.charAt(left) != s.charAt(right)) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+}
+```
+
+This looks correct. Let me verify with the examples:
+- Range [1, 9]: smallest palindrome is 1 (factors [1,1]), largest is 9 (factors [1,9] and [3,3]) ✓
+- Range [10, 99]: smallest palindrome is 121 (factors [11,11]), largest is 9009 (factors [91,99]) ✓
+
+I need to make sure I import the right classes. The original file imports `java.util.List` and `java.util.SortedMap`. I'll need to add more imports.

@@ -1,0 +1,73 @@
+I'll implement the queen attack problem. The solution needs:
+1. A `chess_position` class to represent a position on the board (with validation that coordinates are 0-7)
+2. A `queen_attack` class that takes two positions and determines if the queens can attack each other (same row, column, or diagonal)
+
+queen_attack.h
+```
+#if !defined(QUEEN_ATTACK_H)
+#define QUEEN_ATTACK_H
+
+#include <stdexcept>
+
+namespace queen_attack {
+
+class chess_position {
+public:
+    chess_position(int row, int col) : row_(row), col_(col) {
+        if (row < 0 || row > 7 || col < 0 || col > 7) {
+            throw std::domain_error("Position out of bounds");
+        }
+    }
+
+    int row() const { return row_; }
+    int column() const { return col_; }
+
+private:
+    int row_;
+    int col_;
+};
+
+class queen_attack {
+public:
+    queen_attack(chess_position white, chess_position black)
+        : white_(white), black_(black) {}
+
+    bool can_attack() const;
+
+private:
+    chess_position white_;
+    chess_position black_;
+};
+
+}  // namespace queen_attack
+
+#endif // QUEEN_ATTACK_H
+```
+
+queen_attack.cpp
+```
+#include "queen_attack.h"
+#include <cstdlib>
+
+namespace queen_attack {
+
+bool queen_attack::can_attack() const {
+    int white_row = white_.row();
+    int white_col = white_.column();
+    int black_row = black_.row();
+    int black_col = black_.column();
+
+    // Same row
+    if (white_row == black_row) return true;
+
+    // Same column
+    if (white_col == black_col) return true;
+
+    // Same diagonal
+    if (std::abs(white_row - black_row) == std::abs(white_col - black_col)) return true;
+
+    return false;
+}
+
+}  // namespace queen_attack
+```

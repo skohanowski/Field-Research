@@ -1,0 +1,28 @@
+{
+ "chars": 35576,
+ "frac_in_repeated_200blocks": 0.0,
+ "longest_repeated_span_chars": 179,
+ "tail_period_chars(3 repeats)": null,
+ "top_sentences": [
+  [
+   "#if !defined(QUEEN_ATTACK_H)",
+   8
+  ],
+  [
+   "chess(const position& white, const position& black);",
+   5
+  ],
+  [
+   "using position = std::pair<int,int>;",
+   4
+  ],
+  [
+   "throw std::domain_error(\"invalid position\");",
+   3
+  ],
+  [
+   "bool chess::can_attack() const {",
+   3
+  ]
+ ]
+}

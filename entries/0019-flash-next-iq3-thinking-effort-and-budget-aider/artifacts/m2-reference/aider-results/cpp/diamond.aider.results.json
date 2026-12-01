@@ -1,0 +1,59 @@
+{
+    "testdir": "/results/run/cpp/exercises/practice/diamond",
+    "testcase": "diamond",
+    "model": "openai/local-flash-next-iq3-vulkan",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0,
+    "duration": 837.5923278331757,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 0,
+    "num_user_asks": 13,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 43676,
+    "completion_tokens": 6556,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "9306f53b9b9d9f31026681ac22549966f9aae8ad"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "9fb3d66b3bef08207ed22ba53de6ac8056957472"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "e58a179eff286901ec8d5c9f9e423570722249cb"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "e58a179eff286901ec8d5c9f9e423570722249cb"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "15b671f2f98d1c53518378ab904f3b68ccc41460"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "7254fb77e138e5ae5d9d085883eb554b41bdbac5"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "7254fb77e138e5ae5d9d085883eb554b41bdbac5"
+        ],
+        [
+            "58eed66d8f428c6ed6e38d62893af7942c5c3335",
+            "1253845b79eb12a32645e59751d03c0b0dfb4776"
+        ]
+    ]
+}

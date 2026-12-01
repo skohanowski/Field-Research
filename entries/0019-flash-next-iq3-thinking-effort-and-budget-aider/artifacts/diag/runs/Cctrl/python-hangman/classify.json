@@ -1,0 +1,16 @@
+{
+ "chars": 5576,
+ "frac_in_repeated_200blocks": 0.0,
+ "longest_repeated_span_chars": 109,
+ "tail_period_chars(3 repeats)": null,
+ "top_sentences": [
+  [
+   "- remaining_guesses starts at 9",
+   5
+  ],
+  [
+   "- Each wrong guess: remaining_guesses -= 1",
+   2
+  ]
+ ]
+}

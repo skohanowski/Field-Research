@@ -1,0 +1,84 @@
+queen_attack.h
+```
+#if !defined(QUEEN_ATTACK_H)
+#define QUEEN_ATTACK_H
+
+#include <utility>
+
+namespace queen_attack {
+
+class chess {
+ public:
+  using position = std::pair<int, int>;
+
+  chess(const position& white, const position& black);
+  chess(int white_x, int white_y, int black_x, int black_y);
+
+  position white() const;
+  position black() const;
+
+  bool can_attack() const;
+
+ private:
+  position white_;
+  position black_;
+};
+
+}  // namespace queen_attack
+
+#endif  // QUEEN_ATTACK_H
+```
+
+queen_attack.cpp
+```
+#include "queen_attack.h"
+
+#include <stdexcept>
+#include <utility>
+
+namespace queen_attack {
+namespace {
+
+bool valid(const std::pair<int, int>& position) {
+  return position.first >= 0 && position.first <= 7 &&
+         position.second >= 0 && position.second <= 7;
+}
+
+int absolute(int value) {
+  return value < 0 ? -value : value;
+}
+
+}  // namespace
+
+chess::chess(const position& white, const position& black)
+    : white_(white), black_(black) {
+  if (!valid(white_) || !valid(black_)) {
+    throw std::domain_error("Queens must be placed on a standard chess board.");
+  }
+
+  if (white_ == black_) {
+    throw std::domain_error("Queens cannot occupy the same square.");
+  }
+}
+
+chess::chess(int white_x, int white_y, int black_x, int black_y)
+    : chess(std::make_pair(white_x, white_y),
+            std::make_pair(black_x, black_y)) {}
+
+chess::position chess::white() const {
+  return white_;
+}
+
+chess::position chess::black() const {
+  return black_;
+}
+
+bool chess::can_attack() const {
+  const int dx = absolute(white_.first - black_.first);
+  const int dy = absolute(white_.second - black_.second);
+
+  return dx == 0 || dy == 0 || dx == dy;
+}
+
+}  // namespace queen_attack
+```

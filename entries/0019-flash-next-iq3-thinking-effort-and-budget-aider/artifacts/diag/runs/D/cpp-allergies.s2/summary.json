@@ -1,0 +1,42 @@
+{
+ "prompt": "aider-cpp-allergies",
+ "body_extra": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0,
+  "seed": 2,
+  "chat_template_kwargs": {
+   "reasoning_effort": "medium"
+  }
+ },
+ "max_tokens": 9000,
+ "reasoning_chunks": 286,
+ "content_chunks": 675,
+ "thinking_ended_and_answer": true,
+ "finish_reason": "stop",
+ "early_stop": null,
+ "wall_s": 52.6,
+ "decode_tps_client": 19.21,
+ "usage": {
+  "completion_tokens": 985,
+  "prompt_tokens": 1294,
+  "total_tokens": 2279,
+  "prompt_tokens_details": {
+   "cached_tokens": 284
+  }
+ },
+ "timings": {
+  "cache_n": 284,
+  "prompt_n": 1010,
+  "prompt_ms": 2606.181,
+  "prompt_per_token_ms": 2.580377227722772,
+  "prompt_per_second": 387.5402360772333,
+  "predicted_n": 985,
+  "predicted_ms": 49978.547,
+  "predicted_per_token_ms": 50.79120630081301,
+  "predicted_per_second": 19.688447525295203
+ },
+ "first_reasoning_s": 2.62214732170105,
+ "first_content_s": 18.303617000579834
+}

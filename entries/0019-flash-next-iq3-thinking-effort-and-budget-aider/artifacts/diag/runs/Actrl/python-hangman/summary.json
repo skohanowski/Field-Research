@@ -1,0 +1,18 @@
+{
+ "prompt": "aider-python-hangman",
+ "body_extra": {
+  "temperature": 0
+ },
+ "max_tokens": 16000,
+ "reasoning_chunks": 11599,
+ "content_chunks": 0,
+ "thinking_ended_and_answer": false,
+ "finish_reason": null,
+ "early_stop": "repeat200x5",
+ "wall_s": 711.6,
+ "decode_tps_client": 20.39,
+ "usage": null,
+ "timings": null,
+ "first_reasoning_s": 142.84466648101807,
+ "first_content_s": null
+}

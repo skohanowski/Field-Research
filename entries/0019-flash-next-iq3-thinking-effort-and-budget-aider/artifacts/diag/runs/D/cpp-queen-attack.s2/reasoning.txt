@@ -1,0 +1,12 @@
+The user wants me to implement the Queen Attack exercise in C++. I need to:
+
+1. Create a `chess_position` class that represents a position on a chess board with row and column coordinates (0-7), with validation.
+2. Create a `queen_attack` class that takes two chess_positions (white and black) and can determine if they attack each other (same row, same column, or same diagonal).
+
+Let me implement the header file with the class declarations and the cpp file with the implementations.
+
+For the queen attack exercise (this is an Exercism exercise), the typical interface is:
+- `chess_position` class with constructor taking (row, column), methods `row()` and `column()`, throwing `domain_error` if out of bounds.
+- `queen_attack` class with constructor taking two `chess_position` objects (white, black), and method `can_attack()` returning bool.
+
+Let me implement this.

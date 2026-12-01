@@ -1,0 +1,99 @@
+allergies.h
+```
+#if !defined(ALLERGIES_H)
+#define ALLERGIES_H
+
+#include <string>
+#include <unordered_set>
+
+namespace allergies {
+
+class allergy_test {
+public:
+    allergy_test(unsigned int score);
+
+    bool is_allergic_to(const std::string& allergen) const;
+
+    std::unordered_set<std::string> get_allergies() const;
+
+private:
+    unsigned int score_;
+};
+
+}  // namespace allergies
+
+#endif // ALLERGIES_H
+```
+
+allergies.cpp
+```
+#include "allergies.h"
+
+namespace allergies {
+
+allergy_test::allergy_test(unsigned int score)
+    : score_(score & 255u) {
+}
+
+bool allergy_test::is_allergic_to(const std::string& allergen) const {
+    if (allergen == "eggs") {
+        return (score_ & 1u) != 0;
+    }
+    if (allergen == "peanuts") {
+        return (score_ & 2u) != 0;
+    }
+    if (allergen == "shellfish") {
+        return (score_ & 4u) != 0;
+    }
+    if (allergen == "strawberries") {
+        return (score_ & 8u) != 0;
+    }
+    if (allergen == "tomatoes") {
+        return (score_ & 16u) != 0;
+    }
+    if (allergen == "chocolate") {
+        return (score_ & 32u) != 0;
+    }
+    if (allergen == "pollen") {
+        return (score_ & 64u) != 0;
+    }
+    if (allergen == "cats") {
+        return (score_ & 128u) != 0;
+    }
+
+    return false;
+}
+
+std::unordered_set<std::string> allergy_test::get_allergies() const {
+    std::unordered_set<std::string> allergies;
+
+    if (score_ & 1u) {
+        allergies.emplace("eggs");
+    }
+    if (score_ & 2u) {
+        allergies.emplace("peanuts");
+    }
+    if (score_ & 4u) {
+        allergies.emplace("shellfish");
+    }
+    if (score_ & 8u) {
+        allergies.emplace("strawberries");
+    }
+    if (score_ & 16u) {
+        allergies.emplace("tomatoes");
+    }
+    if (score_ & 32u) {
+        allergies.emplace("chocolate");
+    }
+    if (score_ & 64u) {
+        allergies.emplace("pollen");
+    }
+    if (score_ & 128u) {
+        allergies.emplace("cats");
+    }
+
+    return allergies;
+}
+
+}  // namespace allergies
+```

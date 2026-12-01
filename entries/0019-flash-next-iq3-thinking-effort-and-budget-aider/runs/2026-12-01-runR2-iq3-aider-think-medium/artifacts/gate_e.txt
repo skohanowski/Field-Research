@@ -1,0 +1,1 @@
+gate_e: aider first requests show temp 0.7/top_p 0.8/top_k 20/min_p 0 at server.log line ~359 (task 682 n_tokens 1438)

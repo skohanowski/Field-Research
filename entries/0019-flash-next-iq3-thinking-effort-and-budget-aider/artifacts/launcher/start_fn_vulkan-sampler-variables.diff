@@ -1,0 +1,116 @@
+--- start_fn_vulkan.sh.pre-sampler-20261201	2026-11-30 21:14:17.907287372 +0000
++++ start_fn_vulkan.sh	2026-12-01 04:59:11.619766895 +0000
+@@ -13,6 +13,16 @@
+ # Optional: BATCH (4096), UBATCH (1024), REASONING (off|on, default off; anything else exits 2 before anything starts).
+ #   REASONING=off keeps `--reasoning off --reasoning-budget 0` and the SAMPLING's own --reasoning-format (command line unchanged).
+ #   REASONING=on  uses `--reasoning on --reasoning-budget -1` (unlimited thinking) and forces `--reasoning-format deepseek` (thoughts go to message.reasoning_content, content holds the answer only).
++# Optional thinking/sampler settings (all unset = the command line is byte-for-byte unchanged; every invalid value or combination exits 2 before anything starts;
++#   a variable that is set but empty is invalid; every one that is set is recorded in invariants.txt, in the alias= line and the launch_env: line):
++#   REASONING_EFFORT   xhigh|medium|low (the model template accepts only these), needs REASONING=on; passed as --chat-template-kwargs '{"reasoning_effort":"<v>"}'
++#   REASONING_BUDGET   integer >= 1, replaces the -1 after --reasoning-budget, needs REASONING=on
++#   REASONING_BUDGET_MSG  text [A-Za-z0-9 .,]{1,200} for --reasoning-budget-message, needs REASONING_BUDGET
++#   SAMPLING=matrix only (any of these with SAMPLING=service exits 2):
++#   SAMP_TEMP (0-2) replaces the value of --temp 0; each of the following appends its flag once, in this order:
++#   SAMP_TOP_P (0-1) --top-p, SAMP_TOP_K (int 0-200) --top-k, SAMP_MIN_P (0-1) --min-p, SAMP_PRESENCE (0-2) --presence-penalty,
++#   SAMP_REPEAT_LAST_N (int 0-32768) --repeat-last-n, SAMP_DRY_MULT (0-2) --dry-multiplier, SAMP_DRY_BASE (1-4) --dry-base, SAMP_DRY_ALLOWED_LEN (int 1-16) --dry-allowed-length
++#   Decimals are ^[0-9]+(\.[0-9]+)?$ (no sign, no exponent).
+ # Refusals: port 8400 (PORT env set to anything but 8401), 8401 in use, a running `hf download`, downloads VERIFY.md not
+ #   showing every shard of ALL listed quants matched, the clock rule (now + BUDGET_S + 15 min must be <= 13:30 UTC 2026-11-30), a running llama-server,
+ #   a start gap < 900 s, a bad device list, a guard failure (guard_fn.sh --since-baseline).
+@@ -96,6 +106,48 @@
+   done
+   [ "$found" = 1 ] || die 18 "MODEL_DIR $md is not one of the listed quants ($QUANTS under $MODELS_ROOT)"
+ }
++# ---- optional thinking/sampler settings: validated before anything starts; EXTRA_ENV is the record suffix for invariants.txt ----
++EXTRA_VARS="REASONING_EFFORT REASONING_BUDGET REASONING_BUDGET_MSG SAMP_TEMP SAMP_TOP_P SAMP_TOP_K SAMP_MIN_P SAMP_PRESENCE SAMP_REPEAT_LAST_N SAMP_DRY_MULT SAMP_DRY_BASE SAMP_DRY_ALLOWED_LEN"
++dec_in() { [[ "$1" =~ ^[0-9]+(\.[0-9]+)?$ ]] && awk -v v="$1" -v lo="$2" -v hi="$3" 'BEGIN{exit !(v+0>=lo+0 && v+0<=hi+0)}'; }
++int_in() { [[ "$1" =~ ^[0-9]+$ ]] && [ "${#1}" -le 9 ] && [ "$((10#$1))" -ge "$2" ] && [ "$((10#$1))" -le "$3" ]; }
++check_extra() {                 # check_extra REASONING SAMPLING : die 2 on any invalid value or combination; sets EXTRA_ENV
++  local rsn=$1 smp=$2 v n
++  EXTRA_ENV=""
++  for v in $EXTRA_VARS; do
++    [ -z "${!v+x}" ] && continue
++    [ -n "${!v}" ] || die 2 "$v is set but empty"
++    EXTRA_ENV+=" $v=${!v}"
++  done
++  if [ -n "${REASONING_EFFORT+x}" ]; then
++    case "$REASONING_EFFORT" in xhigh|medium|low) ;; *) die 2 "REASONING_EFFORT must be xhigh, medium or low (got '$REASONING_EFFORT')" ;; esac
++    [ "$rsn" = on ] || die 2 "REASONING_EFFORT needs REASONING=on"
++  fi
++  if [ -n "${REASONING_BUDGET+x}" ]; then
++    int_in "$REASONING_BUDGET" 1 999999999 || die 2 "REASONING_BUDGET must be an integer >= 1 (got '$REASONING_BUDGET')"
++    [ "$rsn" = on ] || die 2 "REASONING_BUDGET needs REASONING=on"
++  fi
++  if [ -n "${REASONING_BUDGET_MSG+x}" ]; then
++    local re='^[A-Za-z0-9 .,]{1,200}$'
++    [[ "$REASONING_BUDGET_MSG" =~ $re ]] || die 2 "REASONING_BUDGET_MSG must match [A-Za-z0-9 .,]{1,200}"
++    [ -n "${REASONING_BUDGET+x}" ] || die 2 "REASONING_BUDGET_MSG needs REASONING_BUDGET"
++  fi
++  n=0; for v in SAMP_TEMP SAMP_TOP_P SAMP_TOP_K SAMP_MIN_P SAMP_PRESENCE SAMP_REPEAT_LAST_N SAMP_DRY_MULT SAMP_DRY_BASE SAMP_DRY_ALLOWED_LEN; do [ -n "${!v+x}" ] && n=$((n+1)); done
++  [ "$n" = 0 ] || [ "$smp" = matrix ] || die 2 "SAMP_* settings are accepted only with SAMPLING=matrix (SAMPLING=$smp)"
++  [ -z "${SAMP_TEMP+x}" ] || dec_in "$SAMP_TEMP" 0 2 || die 2 "SAMP_TEMP must be a decimal in 0..2 (got '$SAMP_TEMP')"
++  [ -z "${SAMP_TOP_P+x}" ] || dec_in "$SAMP_TOP_P" 0 1 || die 2 "SAMP_TOP_P must be a decimal in 0..1 (got '$SAMP_TOP_P')"
++  [ -z "${SAMP_TOP_K+x}" ] || int_in "$SAMP_TOP_K" 0 200 || die 2 "SAMP_TOP_K must be an integer in 0..200 (got '$SAMP_TOP_K')"
++  [ -z "${SAMP_MIN_P+x}" ] || dec_in "$SAMP_MIN_P" 0 1 || die 2 "SAMP_MIN_P must be a decimal in 0..1 (got '$SAMP_MIN_P')"
++  [ -z "${SAMP_PRESENCE+x}" ] || dec_in "$SAMP_PRESENCE" 0 2 || die 2 "SAMP_PRESENCE must be a decimal in 0..2 (got '$SAMP_PRESENCE')"
++  [ -z "${SAMP_REPEAT_LAST_N+x}" ] || int_in "$SAMP_REPEAT_LAST_N" 0 32768 || die 2 "SAMP_REPEAT_LAST_N must be an integer in 0..32768 (got '$SAMP_REPEAT_LAST_N')"
++  [ -z "${SAMP_DRY_MULT+x}" ] || dec_in "$SAMP_DRY_MULT" 0 2 || die 2 "SAMP_DRY_MULT must be a decimal in 0..2 (got '$SAMP_DRY_MULT')"
++  [ -z "${SAMP_DRY_BASE+x}" ] || dec_in "$SAMP_DRY_BASE" 1 4 || die 2 "SAMP_DRY_BASE must be a decimal in 1..4 (got '$SAMP_DRY_BASE')"
++  [ -z "${SAMP_DRY_ALLOWED_LEN+x}" ] || int_in "$SAMP_DRY_ALLOWED_LEN" 1 16 || die 2 "SAMP_DRY_ALLOWED_LEN must be an integer in 1..16 (got '$SAMP_DRY_ALLOWED_LEN')"
++  return 0
++}
++inv_head_lines() {              # the two header lines of invariants.txt (used by the real launch and echoed by --dry-run); needs main's locals
++  echo "alias=$ALIAS ggml_vk_visible_devices=$VKDEV dev=Vulkan0,Vulkan1 np=$NP ctx=$CTX kv_unified=$KV_UNIFIED sampling=$SAMPLING reasoning=$REASONING${EXTRA_ENV} batch=$BATCH ubatch=$UBATCH host=$HOST port=$PORT_FIXED"
++  echo "launch_env: QUANTS=$QUANTS MODELS_ROOT=$MODELS_ROOT RUN_DIR=$RUN_DIR MODEL_DIR=$MODEL_DIR MODEL_FILE=$MODEL_FILE ALIAS=$ALIAS CTX=$CTX KV_UNIFIED=$KV_UNIFIED SAMPLING=$SAMPLING BATCH=$BATCH UBATCH=$UBATCH REASONING=$REASONING${EXTRA_ENV} BUDGET_S=$BUDGET_S GGML_VK_VISIBLE_DEVICES=$VKDEV"
++}
+ check_clock() {                 # check_clock NOW_EPOCH BUDGET_S : now + budget + 15 min <= 13:30 UTC 2026-11-30
+   local now=$1 budget=$2 dl
+   [[ "$now" =~ ^[0-9]+$ ]] || die 19 "clock unreadable ('$now')"
+@@ -139,6 +191,7 @@
+   [[ "$CTX" =~ ^[1-9][0-9]*$ && "$BATCH" =~ ^[1-9][0-9]*$ && "$UBATCH" =~ ^[1-9][0-9]*$ ]] || die 2 "CTX, BATCH, UBATCH must be positive integers"
+   case "$KV_UNIFIED" in 0|1) ;; *) die 2 "KV_UNIFIED must be 0 or 1" ;; esac
+   case "$SAMPLING" in matrix|service) ;; *) die 2 "SAMPLING must be matrix or service" ;; esac
++  check_extra "$REASONING" "$SAMPLING"
+   [[ "$ALIAS" =~ ^[A-Za-z0-9._-]+$ ]] || die 2 "ALIAS has characters outside [A-Za-z0-9._-]"
+   [[ "$MODEL_FILE" != */* ]] || die 2 "MODEL_FILE must be a file name only"
+   [[ "$RUN_DIR" == /* ]] || die 2 "RUN_DIR must be absolute"
+@@ -160,6 +213,21 @@
+   if [ "$REASONING" = on ]; then
+     RSN=(--reasoning on --reasoning-budget -1)
+     [ "$SAMPLING" = matrix ] && SAMP=(--reasoning-format deepseek --temp 0)   # matrix default is `none` (thoughts inline); deepseek splits them into reasoning_content
++    [ -n "${REASONING_BUDGET+x}" ] && RSN=(--reasoning on --reasoning-budget "$REASONING_BUDGET")
++    [ -n "${REASONING_BUDGET_MSG+x}" ] && RSN+=(--reasoning-budget-message "$REASONING_BUDGET_MSG")
++    [ -n "${REASONING_EFFORT+x}" ] && RSN+=(--chat-template-kwargs "{\"reasoning_effort\":\"$REASONING_EFFORT\"}")
++  fi
++  if [ "$SAMPLING" = matrix ]; then   # SAMP_* are refused for service in check_extra
++    local i2
++    if [ -n "${SAMP_TEMP+x}" ]; then for ((i2=0;i2<${#SAMP[@]};i2++)); do [ "${SAMP[i2]}" = --temp ] && SAMP[i2+1]=$SAMP_TEMP; done; fi
++    [ -n "${SAMP_TOP_P+x}" ] && SAMP+=(--top-p "$SAMP_TOP_P")
++    [ -n "${SAMP_TOP_K+x}" ] && SAMP+=(--top-k "$SAMP_TOP_K")
++    [ -n "${SAMP_MIN_P+x}" ] && SAMP+=(--min-p "$SAMP_MIN_P")
++    [ -n "${SAMP_PRESENCE+x}" ] && SAMP+=(--presence-penalty "$SAMP_PRESENCE")
++    [ -n "${SAMP_REPEAT_LAST_N+x}" ] && SAMP+=(--repeat-last-n "$SAMP_REPEAT_LAST_N")
++    [ -n "${SAMP_DRY_MULT+x}" ] && SAMP+=(--dry-multiplier "$SAMP_DRY_MULT")
++    [ -n "${SAMP_DRY_BASE+x}" ] && SAMP+=(--dry-base "$SAMP_DRY_BASE")
++    [ -n "${SAMP_DRY_ALLOWED_LEN+x}" ] && SAMP+=(--dry-allowed-length "$SAMP_DRY_ALLOWED_LEN")
+   fi
+   local COMMON=(--host "$HOST" --port "$PORT_FIXED" -np "$NP" -c "$CTX" "${KVF[@]}" -b "$BATCH" -ub "$UBATCH" -t 8 -tb 8 -ctk q8_0 -ctv q8_0 -fa on
+         --no-cache-idle-slots -cram 0 --ctx-checkpoints 4 --no-context-shift --metrics --slots --jinja
+@@ -181,6 +249,7 @@
+   if [ "$DRY" = 1 ]; then
+     echo "[dry-run] checks passed: clock, no hf download, 8401 free, VERIFY.md, no llama-server, gap. Not run: guard, device list, marker write."
+     printf '[dry-run] launch: setsid nohup'; printf ' %q' "${ENVV[@]}" "${CMD[@]}"; printf ' > %q 2>&1 < /dev/null &\n' "$RUN_DIR/server.log"
++    inv_head_lines | sed 's/^/[dry-run] invariants: /'
+     return 0
+   fi
+ 
+@@ -196,8 +265,7 @@
+   grep -E '^(MemAvailable|Cached|MemFree)' /proc/meminfo > "$RUN_DIR/meminfo_at_launch.txt"
+   awk '$3=="sda"{print $6}' /proc/diskstats > "$RUN_DIR/sda_base.txt"
+   {
+-    echo "alias=$ALIAS ggml_vk_visible_devices=$VKDEV dev=Vulkan0,Vulkan1 np=$NP ctx=$CTX kv_unified=$KV_UNIFIED sampling=$SAMPLING reasoning=$REASONING batch=$BATCH ubatch=$UBATCH host=$HOST port=$PORT_FIXED"
+-    echo "launch_env: QUANTS=$QUANTS MODELS_ROOT=$MODELS_ROOT RUN_DIR=$RUN_DIR MODEL_DIR=$MODEL_DIR MODEL_FILE=$MODEL_FILE ALIAS=$ALIAS CTX=$CTX KV_UNIFIED=$KV_UNIFIED SAMPLING=$SAMPLING BATCH=$BATCH UBATCH=$UBATCH REASONING=$REASONING BUDGET_S=$BUDGET_S GGML_VK_VISIBLE_DEVICES=$VKDEV"
++    inv_head_lines
+     echo "binary=$BIN sha256=$(sha256sum "$BIN" | cut -d' ' -f1)"
+     echo "llama_cpp_vulkan_git_head=$(git -C "$SRC" rev-parse HEAD) dirty_entries=$(git -C "$SRC" --no-optional-locks status --porcelain 2>/dev/null | wc -l)"
+     echo "model=$MODEL"

@@ -1,0 +1,316 @@
+Looking at this problem, I need to implement an arbitrary-precision `Decimal` type in Rust that supports comparison and arithmetic operations. I'll represent decimals as a vector of digits with a scale (number of decimal places) and a sign.
+
+Key design decisions:
+- Store digits as `Vec<u8>` (most significant first), a `scale` for decimal places, and a `negative` flag
+- Implement `normalize()` to strip leading/trailing zeros
+- Implement digit-by-digit arithmetic for add/sub/mul
+- Implement `Ord`/`PartialOrd` by comparing signs then magnitudes
+
+lib.rs
+```
+use std::cmp::Ordering;
+use std::ops::{Add, Mul, Sub};
+
+/// Type implementing arbitrary-precision decimal arithmetic
+#[derive(Clone, Debug)]
+pub struct Decimal {
+    digits: Vec<u8>,
+    scale: usize,
+    negative: bool,
+}
+
+impl Decimal {
+    pub fn try_from(input: &str) -> Option<Decimal> {
+        let input = input.trim();
+        if input.is_empty() {
+            return None;
+        }
+
+        let (negative, rest) = if let Some(r) = input.strip_prefix('-') {
+            (true, r)
+        } else if let Some(r) = input.strip_prefix('+') {
+            (false, r)
+        } else {
+            (false, input)
+        };
+
+        let mut parts = rest.splitn(2, '.');
+        let int_part = parts.next().unwrap_or("");
+        let frac_part = parts.next().unwrap_or("");
+
+        if parts.next().is_some() {
+            return None;
+        }
+
+        let mut digits = Vec::new();
+        for ch in int_part.chars() {
+            if !ch.is_ascii_digit() {
+                return None;
+            }
+            digits.push(ch as u8 - b'0');
+        }
+        for ch in frac_part.chars() {
+            if !ch.is_ascii_digit() {
+                return None;
+            }
+            digits.push(ch as u8 - b'0');
+        }
+
+        if digits.is_empty() {
+            return None;
+        }
+
+        let scale = frac_part.len();
+
+        let mut result = Decimal {
+            digits,
+            scale,
+            negative,
+        };
+        result.normalize();
+        Some(result)
+    }
+
+    fn normalize(&mut self) {
+        // Remove leading zeros
+        while self.digits.len() > 1 && self.digits[0] == 0 {
+            self.digits.remove(0);
+        }
+        // Remove trailing zeros
+        while self.digits.len() > 1 && self.digits.last() == Some(&0) {
+            self.digits.pop();
+            if self.scale > 0 {
+                self.scale -= 1;
+            }
+        }
+        // If all digits are zero, normalize to positive zero
+        if self.digits.iter().all(|&d| d == 0) {
+            self.digits = vec![0];
+            self.scale = 0;
+            self.negative = false;
+        }
+    }
+
+    fn is_zero(&self) -> bool {
+        self.digits.len() == 1 && self.digits[0] == 0
+    }
+
+    fn align_scales(a: &Decimal, b: &Decimal) -> (Vec<u8>, Vec<u8>, usize) {
+        let max_scale = a.scale.max(b.scale);
+        let mut a_digits = a.digits.clone();
+        let mut b_digits = b.digits.clone();
+
+        let a_pad = max_scale - a.scale;
+        let b_pad = max_scale - b.scale;
+        a_digits.extend(std::iter::repeat(0).take(a_pad));
+        b_digits.extend(std::iter::repeat(0).take(b_pad));
+
+        (a_digits, b_digits, max_scale)
+    }
+
+    fn cmp_magnitude(a: &[u8], b: &[u8]) -> Ordering {
+        let max_len = a.len().max(b.len());
+        let a_padded: Vec<u8> = std::iter::repeat(0)
+            .take(max_len - a.len())
+            .chain(a.iter().copied())
+            .collect();
+        let b_padded: Vec<u8> = std::iter::repeat(0)
+            .take(max_len - b.len())
+            .chain(b.iter().copied())
+            .collect();
+
+        a_padded.cmp(&b_padded)
+    }
+
+    fn add_magnitudes(a: &[u8], b: &[u8]) -> Vec<u8> {
+        let max_len = a.len().max(b.len());
+        let mut result = Vec::with_capacity(max_len + 1);
+        let mut carry = 0u8;
+
+        for i in 0..max_len {
+            let da = if i < a.len() {
+                a[a.len() - 1 - i]
+            } else {
+                0
+            };
+            let db = if i < b.len() {
+                b[b.len() - 1 - i]
+            } else {
+                0
+            };
+            let sum = da + db + carry;
+            carry = sum / 10;
+            result.push(sum % 10);
+        }
+        if carry > 0 {
+            result.push(carry);
+        }
+
+        result.reverse();
+        result
+    }
+
+    fn sub_magnitudes(a: &[u8], b: &[u8]) -> Vec<u8> {
+        let max_len = a.len().max(b.len());
+        let mut result = Vec::with_capacity(max_len);
+        let mut borrow = 0i8;
+
+        for i in 0..max_len {
+            let da = if i < a.len() {
+                a[a.len() - 1 - i] as i8
+            } else {
+                0
+            };
+            let db = if i < b.len() {
+                b[b.len() - 1 - i] as i8
+            } else {
+                0
+            };
+            let mut diff = da - db - borrow;
+            if diff < 0 {
+                diff += 10;
+                borrow = 1;
+            } else {
+                borrow = 0;
+            }
+            result.push(diff as u8);
+        }
+
+        result.reverse();
+        while result.len() > 1 && result[0] == 0 {
+            result.remove(0);
+        }
+        result
+    }
+}
+
+impl PartialEq for Decimal {
+    fn eq(&self, other: &Self) -> bool {
+        self.cmp(other) == Ordering::Equal
+    }
+}
+
+impl Eq for Decimal {}
+
+impl PartialOrd for Decimal {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl Ord for Decimal {
+    fn cmp(&self, other: &Self) -> Ordering {
+        if self.is_zero() && other.is_zero() {
+            return Ordering::Equal;
+        }
+
+        if self.negative != other.negative {
+            if self.negative {
+                return Ordering::Less;
+            } else {
+                return Ordering::Greater;
+            }
+        }
+
+        let (a_digits, b_digits, _) = Self::align_scales(self, other);
+        let ord = Self::cmp_magnitude(&a_digits, &b_digits);
+
+        if self.negative {
+            ord.reverse()
+        } else {
+            ord
+        }
+    }
+}
+
+impl Add for Decimal {
+    type Output = Decimal;
+
+    fn add(self, other: Decimal) -> Decimal {
+        let (a_digits, b_digits, scale) = Self::align_scales(&self, &other);
+
+        let (digits, negative) = if self.negative == other.negative {
+            (
+                Self::add_magnitudes(&a_digits, &b_digits),
+                self.negative,
+            )
+        } else {
+            match Self::cmp_magnitude(&a_digits, &b_digits) {
+                Ordering::Greater => (
+                    Self::sub_magnitudes(&a_digits, &b_digits),
+                    self.negative,
+                ),
+                Ordering::Less => (
+                    Self::sub_magnitudes(&b_digits, &a_digits),
+                    other.negative,
+                ),
+                Ordering::Equal => (vec![0], false),
+            }
+        };
+
+        let mut result = Decimal {
+            digits,
+            scale,
+            negative,
+        };
+        result.normalize();
+        result
+    }
+}
+
+impl Sub for Decimal {
+    type Output = Decimal;
+
+    fn sub(self, other: Decimal) -> Decimal {
+        let negated = Decimal {
+            digits: other.digits,
+            scale: other.scale,
+            negative: !other.negative && !(other.digits.len() == 1 && other.digits[0] == 0),
+        };
+        self + negated
+    }
+}
+
+impl Mul for Decimal {
+    type Output = Decimal;
+
+    fn mul(self, other: Decimal) -> Decimal {
+        if self.is_zero() || other.is_zero() {
+            return Decimal {
+                digits: vec![0],
+                scale: 0,
+                negative: false,
+            };
+        }
+
+        let scale = self.scale + other.scale;
+        let negative = self.negative != other.negative;
+
+        let a = &self.digits;
+        let b = &other.digits;
+
+        let mut result = vec![0u16; a.len() + b.len()];
+
+        for i in 0..a.len() {
+            for j in 0..b.len() {
+                result[i + j + 1] += (a[i] as u16) * (b[j] as u16);
+            }
+        }
+
+        for i in (1..result.len()).rev() {
+            result[i - 1] += result[i] / 10;
+            result[i] %= 10;
+        }
+
+        let digits: Vec<u8> = result.iter().map(|&d| d as u8).collect();
+
+        let mut result = Decimal {
+            digits,
+            scale,
+            negative,
+        };
+        result.normalize();
+        result
+    }
+}
+```

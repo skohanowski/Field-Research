@@ -1,0 +1,18 @@
+{
+ "prompt": "aider-rust-word-count",
+ "body_extra": {
+  "temperature": 0
+ },
+ "max_tokens": 16000,
+ "reasoning_chunks": 2421,
+ "content_chunks": 0,
+ "thinking_ended_and_answer": false,
+ "finish_reason": null,
+ "early_stop": "repeat200x5",
+ "wall_s": 139.8,
+ "decode_tps_client": 17.83,
+ "usage": null,
+ "timings": null,
+ "first_reasoning_s": 4.104092597961426,
+ "first_content_s": null
+}

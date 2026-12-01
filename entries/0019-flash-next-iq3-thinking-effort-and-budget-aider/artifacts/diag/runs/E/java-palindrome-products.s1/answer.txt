@@ -1,0 +1,47 @@
+I'll implement the `getPalindromeProductsWithFactors` method to find all palindrome products in the given range, mapping each palindrome to its list of factor pairs.
+
+The approach:
+1. Iterate over all pairs `(i, j)` where `minFactor <= i <= j <= maxFactor`
+2. Compute the product and check if it's a palindrome
+3. If it is, add the factor pair to a `TreeMap` (which is a `SortedMap`) keyed by the product
+
+PalindromeCalculator.java
+```
+import java.util.ArrayList;
+import java.util.List;
+import java.util.SortedMap;
+import java.util.TreeMap;
+
+class PalindromeCalculator {
+
+    SortedMap<Long, List<List<Integer>>> getPalindromeProductsWithFactors(int minFactor, int maxFactor) {
+        SortedMap<Long, List<List<Integer>>> result = new TreeMap<>();
+
+        for (int i = minFactor; i <= maxFactor; i++) {
+            for (int j = i; j <= maxFactor; j++) {
+                long product = (long) i * j;
+                if (isPalindrome(product)) {
+                    result.computeIfAbsent(product, k -> new ArrayList<>()).add(List.of(i, j));
+                }
+            }
+        }
+
+        return result;
+    }
+
+    private boolean isPalindrome(long number) {
+        String str = Long.toString(number);
+        int left = 0;
+        int right = str.length() - 1;
+        while (left < right) {
+            if (str.charAt(left) != str.charAt(right)) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+
+}
+```

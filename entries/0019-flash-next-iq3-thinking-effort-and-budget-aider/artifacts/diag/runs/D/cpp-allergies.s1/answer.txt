@@ -1,0 +1,75 @@
+I'll implement the allergies solution with an `allergies` class that stores the score and provides methods to check individual allergies and get the full list.
+
+allergies.h
+```
+#if !defined(ALLERGIES_H)
+#define ALLERGIES_H
+
+#include <string>
+#include <unordered_set>
+
+namespace allergies {
+
+class allergy_test {
+public:
+    allergy_test(unsigned int score);
+    bool is_allergic_to(const std::string& allergen) const;
+    std::unordered_set<std::string> get_allergies() const;
+
+private:
+    unsigned int score;
+};
+
+}  // namespace allergies
+
+#endif // ALLERGIES_H
+```
+
+allergies.cpp
+```
+#include "allergies.h"
+
+#include <string>
+#include <unordered_set>
+#include <unordered_map>
+
+namespace allergies {
+
+static const std::unordered_map<std::string, unsigned int> allergen_scores = {
+    {"eggs", 1},
+    {"peanuts", 2},
+    {"shellfish", 4},
+    {"strawberries", 8},
+    {"tomatoes", 16},
+    {"chocolate", 32},
+    {"pollen", 64},
+    {"cats", 128}
+};
+
+allergy_test::allergy_test(unsigned int score) : score(score & 0xFF) {}
+
+bool allergy_test::is_allergic_to(const std::string& allergen) const {
+    auto it = allergen_scores.find(allergen);
+    if (it == allergen_scores.end()) {
+        return false;
+    }
+    return (score & it->second) != 0;
+}
+
+std::unordered_set<std::string> allergy_test::get_allergies() const {
+    std::unordered_set<std::string> result;
+    for (const auto& pair : allergen_scores) {
+        if (score & pair.second) {
+            result.emplace(pair.first);
+        }
+    }
+    return result;
+}
+
+}  // namespace allergies
+```
+
+Key points of the implementation:
+- The constructor masks the score with `0xFF` (255) to ignore any allergens beyond the 8 listed ones.
+- `is_allergic_to` uses a bitwise AND to check if a specific allergen bit is set.
+- `get_allergies` iterates through all known allergens and adds matching ones to an `unordered_set` using `emplace`.

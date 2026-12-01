@@ -1,0 +1,56 @@
+Looking at the code, I need to implement the `getPalindromeProductsWithFactors` method that:
+1. Iterates through all pairs in the range [minFactor, maxFactor]
+2. Finds palindromic products
+3. Returns the smallest and largest palindromes with their factor pairs in a SortedMap
+
+Here's my implementation:
+
+PalindromeCalculator.java
+```
+import java.util.ArrayList;
+import java.util.List;
+import java.util.SortedMap;
+import java.util.TreeMap;
+
+class PalindromeCalculator {
+
+    SortedMap<Long, List<List<Integer>>> getPalindromeProductsWithFactors(int minFactor, int maxFactor) {
+        if (minFactor > maxFactor) {
+            throw new IllegalArgumentException("minFactor must be <= maxFactor");
+        }
+
+        SortedMap<Long, List<List<Integer>>> palindromeMap = new TreeMap<>();
+
+        for (long i = minFactor; i <= maxFactor; i++) {
+            for (long j = i; j <= maxFactor; j++) {
+                long product = i * j;
+                if (isPalindrome(product)) {
+                    palindromeMap.computeIfAbsent(product, k -> new ArrayList<>())
+                            .add(List.of((int) i, (int) j));
+                }
+            }
+        }
+
+        if (palindromeMap.isEmpty()) {
+            return palindromeMap;
+        }
+
+        long smallest = palindromeMap.firstKey();
+        long largest = palindromeMap.lastKey();
+
+        SortedMap<Long, List<List<Integer>>> result = new TreeMap<>();
+        result.put(smallest, palindromeMap.get(smallest));
+        if (largest != smallest) {
+            result.put(largest, palindromeMap.get(largest));
+        }
+
+        return result;
+    }
+
+    private boolean isPalindrome(long number) {
+        String str = Long.toString(number);
+        String reversed = new StringBuilder(str).reverse().toString();
+        return str.equals(reversed);
+    }
+}
+```
