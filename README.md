@@ -4,7 +4,7 @@ Field test results and data on what worked and what did not, in various scenario
 
 ## How to read it
 
-Start at [FINDINGS.md](FINDINGS.md). For each hardware profile it says what to use, what to avoid and the workaround, and compares every measured configuration in one table. Each clause links to an entry under `entries/`, whose first two or three sentences say what happened and what to do. [INDEX.md](INDEX.md) lists every entry by number, tag and hardware.
+Start at [FINDINGS.md](FINDINGS.md), which lists one findings file per research question under `findings/`. The first, [model performance](findings/model-performance.md), says for each hardware profile what to use, what to avoid and the workaround, and compares every measured configuration in one table. Each clause links to an entry under `entries/`, whose first two or three sentences say what happened and what to do. [INDEX.md](INDEX.md) lists every entry by number, tag and hardware.
 
 Failures, aborted runs and skipped runs are published next to the successes.
 
@@ -14,7 +14,7 @@ Everything here comes from a single operator and is unverified unless a reproduc
 
 ## Hardware
 
-One profile so far: [v620x2-vm](hardware/v620x2-vm.md), two AMD Radeon Pro V620 (gfx1030, 30704 MiB (29.98 GiB) each with GPU ECC on, as in the older entries, and 32752 MiB (31.98 GiB) each with it off, as in [entry 0018](entries/0018-flash-next-iq3-long-context-ecc-off/)) and 16 vCPUs of a Threadripper PRO 3945WX with 46.5 GiB of memory in a KVM guest, Ubuntu 24.04.5, Linux 6.8.0-149-generic for the older entries and 6.8.0-151-generic from 2026-11-29 (entries 0016 and 0018), amdgpu 7.1.9.31600000. The profile lists each value with its capture date. How throughput and the aider benchmark were measured is in [method/README.md](method/README.md).
+One profile so far: [v620x2-vm](hardware/v620x2-vm.md), two AMD Radeon Pro V620 (gfx1030, 32752 MiB (31.98 GiB) each: GPU ECC has been off since 2026-11-30, and entries [0018](entries/0018-flash-next-iq3-long-context-ecc-off/) and 0019 were measured with it off; entries before 0018 were measured with it on, at 30704 MiB (29.98 GiB) each) and 16 vCPUs of a Threadripper PRO 3945WX with 46.5 GiB of memory in a KVM guest, Ubuntu 24.04.5, Linux 6.8.0-149-generic for the older entries and 6.8.0-151-generic from 2026-11-29 (entries 0016, 0018 and 0019, and the client of entry 0017), amdgpu 7.1.9.31600000. The profile lists each value with its capture date. How throughput and the aider benchmark were measured is in [method/README.md](method/README.md).
 
 ## Adding to it
 
@@ -22,7 +22,7 @@ Rules, the entry shape and the commands are in [CONTRIBUTING.md](CONTRIBUTING.md
 
 ## Status
 
-The repository is private for now and will be made public later. It is scrubbed as if public already.
+The repository is public. Every file is scrubbed of hostnames, addresses, local paths, personal names and credential paths before it is committed.
 
 ## Licence
 

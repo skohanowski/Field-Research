@@ -1,0 +1,10 @@
+1795980396.613517 <host> kernel: workqueue: amdgpu_gfx_profile_idle_work_handler [amdgpu] hogged CPU for >10000us 64 times, consider switching to WQ_UNBOUND
+1795980792.442534 <host> kernel: amdgpu 0000:01:00.0: Dumping IP State
+1795980792.457028 <host> kernel: amdgpu 0000:01:00.0: Dumping IP State Completed
+1795980792.457319 <host> kernel: amdgpu 0000:01:00.0: [drm] AMDGPU device coredump file has been created
+1795980792.457427 <host> kernel: amdgpu 0000:01:00.0: [drm] Check your /sys/class/drm/card0/device/devcoredump/data
+1795980792.457535 <host> kernel: amdgpu 0000:01:00.0: ring comp_1.2.0 timeout, signaled seq=51257, emitted seq=51259
+1795980792.457627 <host> kernel: amdgpu 0000:01:00.0:  Process llama-server pid 135793 thread llama-server pid 135793
+1795980792.457707 <host> kernel: amdgpu 0000:01:00.0: Starting comp_1.2.0 ring reset
+1795980792.457788 <host> kernel: amdgpu 0000:01:00.0: Ring comp_1.2.0 reset succeeded
+1795980792.457875 <host> kernel: amdgpu 0000:01:00.0: [drm] device wedged, but recovered through reset

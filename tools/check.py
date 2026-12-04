@@ -249,6 +249,7 @@ def main():
     if not seen:
         err("entries", 0, "no entries found")
     linked = [ROOT / f for f in ("README.md", "FINDINGS.md", "INDEX.md", "CONTRIBUTING.md", "method/README.md")]
+    linked += [p for p in sorted((ROOT / "findings").glob("*.md"))]
     linked += [p for p in sorted(base.glob("*/README.md")) + sorted(base.glob("*/procedure.md"))
                + sorted((ROOT / "hardware").glob("*.md")) if not p.is_symlink()]
     for p in linked:

@@ -11,7 +11,7 @@ Staying in bounds:
 
 Safety lines:
 
-- Scrub before anything is pushed: no hostnames, private IPs, home or other absolute local paths, personal names or emails, credential paths, session or agent ids. The repository is private now and public later; write as if it were public. Keep hardware, kernel, driver, hypervisor and build-commit details.
+- Scrub before anything is pushed: no hostnames, private IPs, home or other absolute local paths, personal names or emails, credential paths, session or agent ids. The repository is public; write every file as if anyone will read it. Keep hardware, kernel, driver, hypervisor and build-commit details.
 - Never invent a number. A value the sources do not support is written `unknown` or left out. Failed and aborted runs are published.
 - No symbolic links, anywhere. Copy content as a regular file.
 - Run `python3 tools/index.py` and `python3 tools/check.py` before finishing; both must exit 0. Private strings go in the git-ignored `tools/scrub-patterns.local.txt`, never in the shared `tools/scrub-patterns.txt`.

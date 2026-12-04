@@ -1,0 +1,9 @@
+2026-11-29T20:58:09+00:00 <host> kernel: amdgpu 0000:01:00.0: Dumping IP State
+2026-11-29T20:58:09+00:00 <host> kernel: amdgpu 0000:01:00.0: Dumping IP State Completed
+2026-11-29T20:58:09+00:00 <host> kernel: amdgpu 0000:01:00.0: [drm] AMDGPU device coredump file has been created
+2026-11-29T20:58:09+00:00 <host> kernel: amdgpu 0000:01:00.0: [drm] Check your /sys/class/drm/card0/device/devcoredump/data
+2026-11-29T20:58:09+00:00 <host> kernel: amdgpu 0000:01:00.0: ring comp_1.2.0 timeout, signaled seq=38813, emitted seq=38815
+2026-11-29T20:58:09+00:00 <host> kernel: amdgpu 0000:01:00.0:  Process llama-server pid 151743 thread llama-server pid 151743
+2026-11-29T20:58:09+00:00 <host> kernel: amdgpu 0000:01:00.0: Starting comp_1.2.0 ring reset
+2026-11-29T20:58:09+00:00 <host> kernel: amdgpu 0000:01:00.0: Ring comp_1.2.0 reset succeeded
+2026-11-29T20:58:09+00:00 <host> kernel: amdgpu 0000:01:00.0: [drm] device wedged, but recovered through reset

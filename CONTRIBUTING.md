@@ -16,7 +16,7 @@ This is the only rule document. Humans and agents follow the same rules. The aim
 10. results.jsonl has one JSON object per line, with the entry number as a four-digit string in an `entry` field.
 11. Nothing private is committed: hostnames, private IPs, home or other absolute local paths, personal names or emails, credential paths, session or agent ids, symbolic links. `python3 tools/check.py` must pass, and a person or agent reads every file before merge.
 12. Once merged, a figure changes only through a dated line under Corrections.
-13. FINDINGS.md states only what its linked entries support, and every clause links to the entry that supports it.
+13. Every findings file (FINDINGS.md and each file under `findings/`) states only what its linked entries support, and every clause links to the entry that supports it. A scope is whatever question a group of entries answers; each findings file states its scope in its first lines, and an entry may be linked from more than one findings file.
 
 Why: the rules exist so a reader can tell what was measured, on what, by whom, and how far to trust it. A figure without a source file cannot be checked; a failure left out makes the rest look better than it was; a cause stated without evidence gets copied as fact. No number is ever invented: a value the sources do not support is written `unknown` or left out.
 
@@ -80,17 +80,17 @@ run.md and results.jsonl of each run folder; commands in [procedure.md](procedur
 3. Write the README in the shape above. Every figure gets a source cell; every failure and abort gets a row.
 4. Write results.jsonl with the entry number in `entry`. If the machine is new, add `hardware/<name>.md` with capture dates.
 5. Run `python3 tools/index.py`, then `python3 tools/check.py`. Both must exit 0. Private strings (a real hostname, a name) go in the git-ignored `tools/scrub-patterns.local.txt`, never in the shared list.
-6. Read every file you add, including logs and artifacts, as if the repository were public. Then add a line to FINDINGS.md if the entry changes what to use or avoid.
+6. Read every file you add, including logs and artifacts, as if the repository were public. Then add a line to the findings file whose scope it falls in if the entry changes what to use or avoid.
 
 ## What review checks
 
 Blocking (medium and above):
 
-- Facts: every number in Takeaway, Results and FINDINGS.md matches its named source, with the right unit. An after-the-fact environment is not stated as run-time fact.
+- Facts: every number in Takeaway, Results and the findings files matches its named source, with the right unit. An after-the-fact environment is not stated as run-time fact.
 - Failures: no failure, abort, failed start or differing control is left out.
 - Causes: nothing beyond the evidence; unestablished causes appear as counts.
 - Sources: no figure lacks one; "not published" appears only under rule 5.
 - Publication safety: `tools/check.py` passes and a reader of every file finds nothing private.
-- FINDINGS.md: every clause is supported by the entry it links.
+- Findings files: every clause is supported by the entry it links.
 
 Not checked: slug and title wording, citation granularity, run folder internals beyond the three files, the number of runs, the order of optional sections, README length, wording and style.
