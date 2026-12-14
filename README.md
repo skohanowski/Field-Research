@@ -4,7 +4,7 @@ Field test results and data on what worked and what did not, in various scenario
 
 ## How to read it
 
-Start at [FINDINGS.md](FINDINGS.md), which lists one findings file per research question under `findings/`. The first, [model performance](findings/model-performance.md), says for each hardware profile what to use, what to avoid and the workaround, and compares every measured configuration in one table. Each clause links to an entry under `entries/`, whose first two or three sentences say what happened and what to do. [INDEX.md](INDEX.md) lists every entry by number, tag and hardware.
+Start at [FINDINGS.md](FINDINGS.md), which lists one findings file per research question under `findings/`. The first, [model performance](findings/model-performance.md), says for each hardware profile what to use, what to avoid and the workaround, and links the [speed detail](findings/model-performance-speed.md), which tabulates the speed figures of the measured configurations, and the [quality detail](findings/model-performance-quality.md), which lists the recorded aider results, including partial runs. Each clause links to an entry under `entries/`, whose first two or three sentences say what happened and what to do. [INDEX.md](INDEX.md) lists every entry by number, tag and hardware.
 
 Failures, aborted runs and skipped runs are published next to the successes.
 
