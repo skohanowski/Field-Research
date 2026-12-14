@@ -1,0 +1,5 @@
+# Exercises in flight when the stage cap was reached and aider was killed (rc 137). Derived for this entry from the chat histories (published under aider-files/) and timeline.log.
+# chat_started = first "# aider chat started at" line of the exercise history (UTC); kill_time = the aider-stage rc line of timeline.log; elapsed = kill_time minus chat_started.
+exercise	chat_started_utc	kill_time_utc	elapsed_s	api_timeouts_printed_in_history
+java rational-numbers	2026-12-12 22:48:41	2026-12-12T23:50:45Z	3724	1
+rust decimal	2026-12-12 21:49:59	2026-12-12T23:50:45Z	7246	3

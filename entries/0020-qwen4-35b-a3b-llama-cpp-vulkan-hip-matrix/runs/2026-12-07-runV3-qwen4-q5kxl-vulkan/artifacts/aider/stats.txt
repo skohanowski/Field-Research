@@ -1,0 +1,31 @@
+───────────────────────────────── /results/run ─────────────────────────────────
+- dirname: run
+  test_cases: 60
+  model: openai/local-qwen4-35b-a3b-q5kxl-vulkan
+  edit_format: whole
+  commit_hash: 5dc9490
+  pass_rate_1: 13.3
+  pass_rate_2: 41.7
+  pass_num_1: 8
+  pass_num_2: 25
+  percent_cases_well_formed: 98.3
+  error_outputs: 3
+  num_malformed_responses: 2
+  num_with_malformed_responses: 1
+  user_asks: 57
+  lazy_comments: 3
+  syntax_errors: 0
+  indentation_errors: 0
+  exhausted_context_windows: 0
+  prompt_tokens: 711964
+  completion_tokens: 140840
+  test_timeouts: 0
+  total_tests: 60
+  command: aider --model openai/local-qwen4-35b-a3b-q5kxl-vulkan
+  date: run
+  versions: 0.86.3.dev
+  seconds_per_case: 155.6
+  total_cost: 0.0000
+
+costs: $0.0000/test-case, $0.00 total, $0.00 projected
+────────────────────────────────────────────────────────────────────────────────

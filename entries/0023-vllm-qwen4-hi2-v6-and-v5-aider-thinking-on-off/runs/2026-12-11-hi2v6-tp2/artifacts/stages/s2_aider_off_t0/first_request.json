@@ -1,0 +1,21 @@
+{
+ "url": "http://localhost:8401/v1/chat/completions",
+ "params": {
+  "model": "qwen4-35b-hi2",
+  "temperature": 0.0,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "skip_special_tokens": false
+ },
+ "expect": {
+  "think": "off",
+  "body": {
+   "temperature": 0.0,
+   "chat_template_kwargs": {
+    "enable_thinking": false
+   },
+   "skip_special_tokens": false
+  }
+ }
+}

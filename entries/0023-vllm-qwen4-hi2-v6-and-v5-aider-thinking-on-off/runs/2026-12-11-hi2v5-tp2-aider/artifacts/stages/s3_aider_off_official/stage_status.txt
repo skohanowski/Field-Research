@@ -1,0 +1,4 @@
+status: completed_with_errors
+reason: aider exited 0 but not 60 of 60 exercises or error_outputs above 0 (see stage_report.txt); the score is recorded; passed_within_2_tries_of_60: 20 of 60 (test_cases 60) first_try_passes: 8 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 3 wall 898s
+stage: s3_aider_off_official
+written_utc: 2026-12-11T06:12:53Z

@@ -1,0 +1,18 @@
+# Requests the llama.cpp server cancelled ("stop: cancel task" lines of server.log), derived for this entry.
+# Columns: server.log line number, server clock stamp, task id, last logged n_gen (tokens generated so far) and the average tg (t/s) on that line; "none" = no generation line before the cancel.
+# The client side of each timeout is in stage/wire_requests.jsonl (ReadTimeout rows). The exact server.log lines with line numbers are in server-excerpts.txt; the full log is not published.
+line	stamp	task	n_gen_last_logged	tg_t_s
+2901	15.18.465.345	3690	8281	13.98
+4279	25.13.082.592	11940	9016	15.26
+15928	94.08.285.401	64087	8804	14.95
+16696	100.21.494.737	69553	9441	15.96
+17167	104.09.794.673	72971	9605	16.01
+17188	104.10.134.681	72980	9514	16.16
+17912	110.21.011.915	79049	9505	16.2
+18461	114.10.665.455	82605	9533	15.94
+19334	120.22.971.601	88639	8611	15.42
+19649	124.10.014.396	92192	7754	12.94
+20223	130.23.303.676	97777	6739	11.36
+20386	134.11.532.143	99989	10250	17.08
+20764	144.12.632.230	110268	16581	27.73
+20920	151.33.236.344	126931	14049	32.58

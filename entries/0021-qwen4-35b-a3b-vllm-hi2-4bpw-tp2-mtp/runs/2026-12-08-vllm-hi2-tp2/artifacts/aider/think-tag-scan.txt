@@ -1,0 +1,10 @@
+# Scan of aider chat histories for a "<think" tag (entry 0021, run 2026-12-08), run read-only on 2026-12-12.
+# Run from the run folder (unpublished; the histories are not copied into this repository):
+cd <run folder>/aider/run
+find . -name .aider.chat.history.md | wc -l
+grep -l -F '<think' $(find . -name .aider.chat.history.md) | wc -l
+# output:
+60
+0
+# Meaning: 60 history files scanned (one per exercise), 0 of them contain the string "<think". The scan is of the files,
+# which are not published; this file records the command and counts only.

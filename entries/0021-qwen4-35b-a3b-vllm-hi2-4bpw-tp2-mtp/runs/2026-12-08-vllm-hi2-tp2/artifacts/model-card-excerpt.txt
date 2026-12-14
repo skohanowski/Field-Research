@@ -1,0 +1,10 @@
+# Excerpt of the model card (README.md of the model directory), copied verbatim: table lines 35 to 40, 63, 73 and 78, with their line numbers
+35:| Quantized linears | `30,981` logical tensors (`80` stacked MoE groups across `40` layers × `256` routed experts, `8` active/token, plus attention, sparse indexers, linear attention, shared experts, and `lm_head`; `34.14 B` weights, `16.93 GiB` / `18,176,620,784` B) |
+36:| Measured bpw | `4.2594` over every byte of the quantized linears (`avg_bpw = 4.2594`) |
+37:| Weight mix | `97.16 %` INT4 / `2.84 %` plain INT8 (`act_order`, `gptq` rounding, `2` refine passes, `post_gptq_col_scale`) |
+38:| Row tables (`int8row`) | `129` tables (`19.85 GiB` / `21,309,521,920` B): `embed_tokens` (`[248,320, 2048]`, `0.47 GiB`) and `128` PLE n-gram embedding shards (`[1,250,028, 128]` each, `19.37 GiB`; host-pinned via UVA at serve time) |
+39:| Non-quantized tensors | `996` tensors (norms, routers, hyper-connection mixers, conv/GDN state projections, vision tower, MTP; `dense_dtype = preserve`) |
+40:| Checkpoint | `39.93 GiB` (`42,877,019,800` B across `11` safetensors shards, `2.65x` smaller than source) |
+63:| **Pooled** | **36** | **0.03161** | **6.58 %** | **99.78 %** | **94.39 %** | **3.981 → 3.986** | **1.0013** |
+73:| Checkpoint | Format & Footprint | KLD vs BF16 | JSD | Top-1 Disagreement | Top-5 Agreement | Expected Acceptance | PPL (Ratio) |
+78:| [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) (`UD-Q4_K_XL` + `engram-Q8_0`) | Mixed-precision GGUF (`43.29 GiB` text-only, FP16/FP32 activations) | 0.02255 | 0.00530 | 5.77 % | 99.83 % | 95.19 % | 3.979 (0.9994) |

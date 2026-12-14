@@ -1,0 +1,41 @@
+stage: s2_aider_off_t0
+status: ok
+wall_s: 1023
+stats_file: stats.txt
+test_cases: 60
+total_tests: 60
+pass_num_1: 5
+pass_num_2: 15
+pass_rate_1: 8.3
+pass_rate_2: 25.0
+percent_cases_well_formed: 100.0
+error_outputs: 0
+num_malformed_responses: 0
+exhausted_context_windows: 0
+test_timeouts: 0
+prompt_tokens: 868165
+completion_tokens: 169207
+seconds_per_case: 62.2
+passed_within_2_tries_of_60: 15 of 60 (test_cases 60)
+first_try_passes: 5 of 60
+error_outputs_context_window: 0
+error_outputs_malformed_edit: 0
+wire_timeout_attempts: 0
+error_outputs_not_context_window: 0
+wire_attempts: 326
+wire_http_200: 326
+wire_http_4xx: 0
+wire_http_5xx: 0
+wire_exceptions: none
+wire_responses_with_reasoning: 1
+wire_responses_finish_length: 0
+reasoning_chars_total: 17
+reasoning_tokens_total: n/a (the server reports none without a reasoning parser)
+wire_completion_tokens_total: 209883
+wire_completion_tokens_max: 14893
+wire_request_elapsed_s_max: 274.15
+first_request_wire_params: {"chat_template_kwargs": {"enable_thinking": false}, "model": "qwen4-35b-hi2", "skip_special_tokens": false, "temperature": 0.0}
+params_verified: yes
+request_param_mismatch: no
+think_check_failed: no
+request_rejected: no

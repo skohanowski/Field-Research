@@ -1,0 +1,15 @@
+2026-12-07T01:41:09Z warmup streams=1
+2026-12-07T01:41:10Z cell=single phase=cold seed=0 streams=1
+2026-12-07T01:41:39Z cell=single phase=cold seed=1 streams=1
+2026-12-07T01:42:02Z cell=single phase=cold seed=2 streams=1
+2026-12-07T01:42:34Z cell=single phase=warm seed=0 streams=1
+2026-12-07T01:42:57Z cell=single phase=warm seed=1 streams=1
+2026-12-07T01:43:16Z cell=single phase=warm seed=2 streams=1
+2026-12-07T01:43:35Z cell=single phase=warm seed=3 streams=1
+2026-12-07T01:43:52Z cell=x4 phase=cold seed=0 streams=4
+2026-12-07T01:44:31Z cell=x4 phase=cold seed=1 streams=4
+2026-12-07T01:45:10Z cell=x4 phase=cold seed=2 streams=4
+2026-12-07T01:45:49Z cell=x4 phase=warm seed=0 streams=4
+2026-12-07T01:46:28Z cell=x4 phase=warm seed=1 streams=4
+2026-12-07T01:46:51Z cell=x4 phase=warm seed=2 streams=4
+2026-12-07T01:47:13Z cell=x4 phase=warm seed=3 streams=4

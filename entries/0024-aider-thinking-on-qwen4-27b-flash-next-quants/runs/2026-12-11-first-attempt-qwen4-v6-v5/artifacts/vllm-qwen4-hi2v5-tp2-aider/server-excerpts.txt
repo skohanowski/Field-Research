@@ -1,0 +1,2 @@
+# Engine version line of the arm's server.log (line number is that of the full log; the full log is not published).
+server.log:9: (APIServer pid=1) INFO 12-11 22:06:46 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.34.0.post2.dev114+gc534871d9

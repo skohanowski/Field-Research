@@ -1,0 +1,45 @@
+{
+ "config.json:quantization_config": {
+  "act_order": true,
+  "activation_quant": "pertok_sym_int8",
+  "bit_widths": [
+   4
+  ],
+  "codebook": "gauss_lm_i8",
+  "col_seed": 305419896,
+  "format_version": "5.0",
+  "mode": "streaming",
+  "moe_layout": "stacked",
+  "moe_stacks": {
+   "down": [
+    "down_proj"
+   ],
+   "gate_up": [
+    "gate_proj",
+    "up_proj"
+   ]
+  },
+  "post_gptq_col_scale": true,
+  "qad": true,
+  "quant_method": "hi2",
+  "refine_passes": 2,
+  "rot_in": 128,
+  "rot_out": 1,
+  "rounding": "gptq",
+  "row_group": 64,
+  "row_seed": 2654435769,
+  "row_table_quant": "int8row",
+  "smooth": 0.0,
+  "target_bpw": 4.0,
+  "tile": 128,
+  "transform": "fwht_1d"
+ },
+ "hi2v5_report.json": {
+  "actual_quant_bpw": 4.259436725978797,
+  "frac_by_bits": {
+   "4": 0.9715754101601107,
+   "8": 0.028424589839889308
+  },
+  "format_version": "5.0"
+ }
+}

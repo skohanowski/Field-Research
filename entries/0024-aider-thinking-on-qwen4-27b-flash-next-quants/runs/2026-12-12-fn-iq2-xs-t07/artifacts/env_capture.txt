@@ -1,0 +1,17 @@
+captured_utc=2026-12-12T21:19:21Z epoch=1797110361 host=<host> label=fn-iq2xs-vulkan-t07 backend=vulkan
+uptime:  21:19:21 up 4 days, 37 min,  5 users,  load average: 0.50, 0.61, 0.57
+kernel: Linux 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64
+uptime_s=347875.82
+gpu_performance_level (left as found, NOT changed by this night's scripts):
+  device pci=0000:01:00.0 power_dpm_force_performance_level=auto
+  device pci=0000:02:00.0 power_dpm_force_performance_level=auto
+gpu_vram_mb_sysfs(pci order)=16 16 gtt=12 12 gpu_power_w_publisher=11 11
+publisher: {"schema": 1, "host": "<host>", "timestamp": 1797110361.9680343, "monotonic": 347875.887, "ok": true, "missing_gpus": [], "hottest_c": 46.0, "gpus": [{"pci": "0000:01:00.0", "temps_c": {"edge": 34.0, "junction": 37.0, "mem": 42.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 11.0, "busy_pct": 0}, {"pci": "0000:02:00.0", "temps_c": {"edge": 36.0, "junction": 39.0, "mem": 46.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 11.0, "busy_pct": 0}]}
+sudo_n_dmesg: available
+journalctl_k: available
+vram.sh(sudo -n amd-smi): 16 16 12 12
+meminfo: MemTotal: 48736132 kB MemAvailable: 42877736 kB Cached: 32341068 kB 
+core_pattern=|/usr/share/apport/apport -p%p -s%s -c%c -d%d -P%P -u%u -g%g -F%F -- %E ulimit_c=0
+binary=$HOME/perf-work/llama.cpp-vulkan/build/bin/llama-server sha256=8f88bf1eb00350af83332c5bd6a1bae0a32e2bcec0b274d7721f5250a20bff9e pinned=8f88bf1eb00350af83332c5bd6a1bae0a32e2bcec0b274d7721f5250a20bff9e
+git_head=6ef57cca0890d25e883a918bfc047ce42743434f pinned=6ef57cca0890d25e883a918bfc047ce42743434f dirty_entries=0
+model_dir:  ;10946618 Qwen3.8-Flash-Next-UD-IQ2_XS-00001-of-00003.gguf;47021008288 Qwen3.8-Flash-Next-UD-IQ2_XS-00002-of-00003.gguf;28800138432 Qwen3.8-Flash-Next-UD-IQ2_XS-00003-of-00003.gguf;

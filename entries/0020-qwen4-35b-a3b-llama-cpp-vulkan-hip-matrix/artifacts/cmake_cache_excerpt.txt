@@ -1,0 +1,16 @@
+# Excerpt of CMakeCache.txt from the two build directories of 0020's new builds (upstream b13035), the cache files, last written on 2026-12-06 before V1, were read on 2026-12-07 by the operators and excerpted on 2026-12-12.
+# Only the variables the README cites are kept, one NAME:TYPE=value line each; no paths. Cache files were last written 2026-12-06 (21:02Z Vulkan, 21:11Z HIP).
+# The binaries in those directories have the sha256 values given in the README (checked on 2026-12-12).
+[Vulkan build]
+CMAKE_BUILD_TYPE:STRING=Release
+GGML_NATIVE:BOOL=ON
+GGML_VULKAN:BOOL=ON
+GGML_HIP:BOOL=OFF
+[HIP build]
+CMAKE_BUILD_TYPE:STRING=Release
+GGML_NATIVE:BOOL=ON
+GGML_VULKAN:BOOL=OFF
+GGML_HIP:BOOL=ON
+AMDGPU_TARGETS:UNINITIALIZED=gfx1030
+GGML_HIP_NO_VMM:BOOL=ON
+GGML_HIP_ROCWMMA_FATTN:UNINITIALIZED=OFF

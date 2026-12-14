@@ -1,0 +1,4 @@
+status: partial
+reason: stage cap 150 min reached (aider killed, rc 137); partial results kept; passed_within_2_tries_of_60: 48 of 60 (test_cases 59) first_try_passes: 27 of 60 wire_timeout_attempts: 13 error_outputs_not_context_window: 2 wall 9035s; kernel GPU events: none
+label: fn-q2kxl-vulkan-t07
+written_utc: 2026-12-12T21:19:21Z

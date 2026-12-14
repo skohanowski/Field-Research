@@ -1,0 +1,16 @@
+# Aider model settings for the Qwen4-35B-A3B matrix (2026-12-06), one entry per alias.
+# Each is a copy of the entries in matrix-20261129/model-settings-0016.yml.
+- name: openai/local-qwen4-35b-a3b-q4kxl-vulkan
+  edit_format: whole
+  use_repo_map: false
+  use_temperature: 0.0
+  streaming: false
+  use_system_prompt: true
+  reminder: user
+- name: openai/local-qwen4-35b-a3b-q5kxl-vulkan
+  edit_format: whole
+  use_repo_map: false
+  use_temperature: 0.0
+  streaming: false
+  use_system_prompt: true
+  reminder: user

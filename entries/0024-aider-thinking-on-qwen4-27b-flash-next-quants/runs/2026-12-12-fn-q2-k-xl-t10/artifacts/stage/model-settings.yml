@@ -1,0 +1,8 @@
+# stage s1_aider_fn_t10x of arm fn-q2kxl-vulkan-t10: the model-settings file of run R2 (orig-fn/model-settings-thinking.yml) with the entry name of this arm's alias. use_temperature false: aider sends NO temperature, top_p, top_k or min_p; the sampler is the server's (launch flags)
+- name: openai/local-flash-next-q2kxl-vulkan
+  edit_format: whole
+  use_repo_map: false
+  use_temperature: false
+  streaming: false
+  use_system_prompt: true
+  reminder: user

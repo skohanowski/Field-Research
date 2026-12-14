@@ -1,0 +1,18 @@
+captured_utc=2026-12-12T15:38:25Z epoch=1797089905 host=<host> label=vllm-qwen4-hi2v5-tp2-aider backend=vllm
+uptime:  15:38:25 up 3 days, 18:56,  5 users,  load average: 5.50, 7.55, 7.83
+kernel: Linux 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64
+uptime_s=327419.28
+gpu_performance_level (left as found, NOT changed by this night's scripts):
+  device pci=0000:01:00.0 power_dpm_force_performance_level=auto
+  device pci=0000:02:00.0 power_dpm_force_performance_level=auto
+gpu_vram_mb_sysfs(pci order)=16 16 gtt=12 12 gpu_power_w_publisher=11 11
+publisher: {"schema": 1, "host": "<host>", "timestamp": 1797089905.4321456, "monotonic": 327419.351, "ok": true, "missing_gpus": [], "hottest_c": 54.0, "gpus": [{"pci": "0000:01:00.0", "temps_c": {"edge": 36.0, "junction": 39.0, "mem": 50.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 10.0, "busy_pct": 0}, {"pci": "0000:02:00.0", "temps_c": {"edge": 38.0, "junction": 41.0, "mem": 54.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 11.0, "busy_pct": 0}]}
+sudo_n_dmesg: available
+journalctl_k: available
+vram.sh(sudo -n amd-smi): 16 16 12 12
+meminfo: MemTotal: 48736132 kB MemAvailable: 42603524 kB Cached: 31223184 kB 
+core_pattern=|/usr/share/apport/apport -p%p -s%s -c%c -d%d -P%P -u%u -g%g -F%F -- %E ulimit_c=0
+docker: Docker version 29.1.3, build 29.1.3-0ubuntu3~24.04.2
+image_digest: ghcr.io/opengfx1030/vllm-rdna@sha256:71fbd0e0d14a3d748d163f2f9802dd7b17f575e899d26467216697c242d14c88
+image_inspect: id=sha256:71fbd0e0d14a3d748d163f2f9802dd7b17f575e899d26467216697c242d14c88 created=2026-12-08T21:24:08.859522411Z size=13508507358 repo_digests=[ghcr.io/opengfx1030/vllm-rdna@sha256:71fbd0e0d14a3d748d163f2f9802dd7b17f575e899d26467216697c242d14c88]
+model_dir:  ;11544 LICENSE;7431 README-tokenizer.md;6768 README.md;4575 config.json;29 configuration.json;32745 encoding_qwen4.py;201 generation_config.json;74798 hi2v5_report.json;4225103080 model-00001-of-00011.safetensors;4225103104 model-00002-of-00011.safetensors;4225103104 model-00003-of-00011.safetensors;4225103120 model-00004-of-00011.safetensors;4060777504 model-00005-of-00011.safetensors;4262413192 model-00006-of-00011.safetensors;4175624158 model-00007-of-00011.safetensors;4058505994 model-00008-of-00011.safetensors;4292673432 model-00009-of-00011.safetensors;4274375772 model-00010-of-00011.safetensors;852237340 model-00011-of-00011.safetensors;327088 model.safetensors.index.json;476 preprocessor_config.json;31336 processing_qwen4.py;132 processor_config.json;7781 qwen4_detector.py;918835 tensor_sha256_manifest.json;4827458 tiktoken.model;14766 tokenization_qwen4.py;4096 tokenizer-compat;7334 tokenizer_config.json;471 video_preprocessor_config.json;

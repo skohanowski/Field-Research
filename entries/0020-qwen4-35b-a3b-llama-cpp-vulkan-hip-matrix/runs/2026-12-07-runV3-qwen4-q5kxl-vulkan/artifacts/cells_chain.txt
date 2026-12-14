@@ -1,0 +1,4 @@
+single cold rc=0
+single warm rc=0
+x4 cold rc=0
+x4 warm rc=0

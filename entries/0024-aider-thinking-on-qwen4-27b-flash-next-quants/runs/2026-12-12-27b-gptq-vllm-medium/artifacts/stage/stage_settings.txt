@@ -1,0 +1,10 @@
+thinking: on
+reasoning_effort: medium
+reasoning_effort_note: medium (the 27B template honours it: chat_template.jinja:47-49 accepts xhigh|medium|low)
+temperature: 0.7
+top_p: 0.8
+top_k: 20
+min_p: 0
+presence_penalty: 0
+request_timeout_s: 3600
+sampler_source: request body (proven on the wire, PARAMS_VERIFIED)

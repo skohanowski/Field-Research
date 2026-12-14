@@ -1,0 +1,4 @@
+status: partial
+reason: 2 of 4 stages ok: s1_speed=ok s2_aider_off_t0=ok s3_aider_think=completed_with_errors s4_aider_off_official=completed_with_errors; kernel GPU events: none
+label: vllm-qwen4-hi2v6-tp2
+written_utc: 2026-12-11T04:52:20Z

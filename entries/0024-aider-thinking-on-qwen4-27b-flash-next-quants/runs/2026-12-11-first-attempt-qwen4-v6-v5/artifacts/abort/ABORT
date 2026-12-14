@@ -1,0 +1,3 @@
+kind: guard
+detail: guard failed rc=1: guard mem=5G margin=36.0C 22:27:46 dmesg=ok ABORT
+when: 2026-12-11T22:27:46Z

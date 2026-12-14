@@ -1,0 +1,52 @@
+stage: s1_aider_think07_27b
+status: completed_with_errors
+wall_s: 3848
+stats_file: stats.txt
+setting_thinking: on
+setting_reasoning_effort: medium
+setting_reasoning_effort_note: medium (the 27B template honours it: chat_template.jinja:47-49 accepts xhigh|medium|low)
+setting_temperature: 0.7
+setting_top_p: 0.8
+setting_top_k: 20
+setting_min_p: 0
+setting_presence_penalty: 0
+setting_request_timeout_s: 3600
+setting_sampler_source: request body (proven on the wire, PARAMS_VERIFIED)
+test_cases: 60
+total_tests: 60
+pass_num_1: 10
+pass_num_2: 36
+pass_rate_1: 16.7
+pass_rate_2: 60.0
+percent_cases_well_formed: 98.3
+error_outputs: 1
+num_malformed_responses: 1
+exhausted_context_windows: 0
+test_timeouts: 0
+prompt_tokens: 547311
+completion_tokens: 345759
+seconds_per_case: 243.4
+passed_within_2_tries_of_60: 36 of 60 (test_cases 60)
+first_try_passes: 10 of 60
+error_outputs_context_window: 0
+error_outputs_malformed_edit: 1
+wire_timeout_attempts: 0
+error_outputs_not_context_window: 1
+wire_attempts: 258
+wire_http_200: 258
+wire_http_4xx: 0
+wire_http_5xx: 0
+wire_exceptions: none
+wire_responses_with_reasoning: 258
+wire_responses_finish_length: 0
+reasoning_chars_total: 979282
+reasoning_tokens_total: n/a (the server reports none without a reasoning parser)
+wire_completion_tokens_total: 405225
+wire_completion_tokens_max: 14761
+wire_request_elapsed_s_max: 514.229
+first_request_wire_params: {"chat_template_kwargs": {"enable_thinking": true, "reasoning_effort": "medium"}, "min_p": 0, "model": "local-qwen-3.8-27b", "presence_penalty": 0, "skip_special_tokens": false, "temperature": 0.7, "top_k": 20, "top_p": 0.8}
+server_sampler_proof: n/a (not a llama.cpp arm)
+params_verified: yes
+request_param_mismatch: no
+think_check_failed: no
+request_rejected: no

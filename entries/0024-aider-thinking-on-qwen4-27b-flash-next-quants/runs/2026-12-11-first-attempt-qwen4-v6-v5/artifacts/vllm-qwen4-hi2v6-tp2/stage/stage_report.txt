@@ -1,0 +1,52 @@
+stage: s1_aider_think07_q4
+status: completed_with_errors
+wall_s: 4711
+stats_file: stats.txt
+setting_thinking: on
+setting_reasoning_effort: high
+setting_reasoning_effort_note: high = the template default; medium (the owner's value) is rejected by the Qwen4 template (HTTP 400), so it cannot be used
+setting_temperature: 0.7
+setting_top_p: 0.8
+setting_top_k: 20
+setting_min_p: 0
+setting_presence_penalty: 0
+setting_request_timeout_s: 1800
+setting_sampler_source: request body (proven on the wire, PARAMS_VERIFIED)
+test_cases: 60
+total_tests: 60
+pass_num_1: 9
+pass_num_2: 34
+pass_rate_1: 15.0
+pass_rate_2: 56.7
+percent_cases_well_formed: 93.3
+error_outputs: 11
+num_malformed_responses: 5
+exhausted_context_windows: 6
+test_timeouts: 4
+prompt_tokens: 697237
+completion_tokens: 823506
+seconds_per_case: 278.2
+passed_within_2_tries_of_60: 34 of 60 (test_cases 60)
+first_try_passes: 9 of 60
+error_outputs_context_window: 6
+error_outputs_malformed_edit: 5
+wire_timeout_attempts: 0
+error_outputs_not_context_window: 5
+wire_attempts: 244
+wire_http_200: 242
+wire_http_4xx: 2
+wire_http_5xx: 0
+wire_exceptions: none
+wire_responses_with_reasoning: 235
+wire_responses_finish_length: 4
+reasoning_chars_total: 2481923
+reasoning_tokens_total: n/a (the server reports none without a reasoning parser)
+wire_completion_tokens_total: 1118448
+wire_completion_tokens_max: 64446
+wire_request_elapsed_s_max: 947.786
+first_request_wire_params: {"chat_template_kwargs": {"enable_thinking": true, "reasoning_effort": "high"}, "min_p": 0, "model": "qwen4-35b-hi2", "presence_penalty": 0, "skip_special_tokens": false, "temperature": 0.7, "top_k": 20, "top_p": 0.8}
+server_sampler_proof: n/a (not a llama.cpp arm)
+params_verified: yes
+request_param_mismatch: no
+think_check_failed: no
+request_rejected: no

@@ -1,0 +1,19 @@
+2026-12-11T04:52:21Z run start label=vllm-qwen4-hi2v5-tp2-aider cap_epoch=1796985141
+2026-12-11T04:52:25Z run_vllm.sh rc=0
+2026-12-11T04:55:03Z poll_vllm.sh rc=0
+2026-12-11T04:55:03Z stage s1_speed12k start (kind speed cap 2400 s)
+2026-12-11T04:55:03Z cell single12k_cold start
+2026-12-11T04:55:22Z cell single12k_cold rc=0
+2026-12-11T04:55:22Z cell single12k_warm start
+2026-12-11T04:55:40Z cell single12k_warm rc=0
+2026-12-11T04:55:40Z stage s1_speed12k -> ok
+2026-12-11T04:55:40Z stage s2_aider_think start (kind aider cap 10800 s)
+2026-12-11T04:55:40Z aider stage s2_aider_think start (cap 10800 s, thinking on, temperature 1.0, timeout 1800 s)
+2026-12-11T05:57:54Z aider stage s2_aider_think rc=0
+2026-12-11T05:57:54Z stage s2_aider_think -> completed_with_errors
+2026-12-11T05:57:54Z stage s3_aider_off_official start (kind aider cap 4500 s)
+2026-12-11T05:57:54Z aider stage s3_aider_off_official start (cap 4500 s, thinking off, temperature 0.7, timeout 600 s)
+2026-12-11T06:12:52Z aider stage s3_aider_off_official rc=0
+2026-12-11T06:12:53Z stage s3_aider_off_official -> completed_with_errors
+2026-12-11T06:13:23Z stop_vllm.sh rc=0
+2026-12-11T06:13:23Z run end outcome=partial (script rc=1)

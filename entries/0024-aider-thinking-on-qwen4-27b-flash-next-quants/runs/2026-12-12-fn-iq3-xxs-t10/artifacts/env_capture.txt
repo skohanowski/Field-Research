@@ -1,0 +1,17 @@
+captured_utc=2026-12-12T16:45:37Z epoch=1797093937 host=<host> label=fn-iq3-vulkan-t10 backend=vulkan
+uptime:  16:45:37 up 3 days, 20:04,  5 users,  load average: 3.59, 5.58, 6.01
+kernel: Linux 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64
+uptime_s=331451.77
+gpu_performance_level (left as found, NOT changed by this night's scripts):
+  device pci=0000:01:00.0 power_dpm_force_performance_level=auto
+  device pci=0000:02:00.0 power_dpm_force_performance_level=auto
+gpu_vram_mb_sysfs(pci order)=16 16 gtt=12 12 gpu_power_w_publisher=11 12
+publisher: {"schema": 1, "host": "<host>", "timestamp": 1797093937.9117205, "monotonic": 331451.831, "ok": true, "missing_gpus": [], "hottest_c": 50.0, "gpus": [{"pci": "0000:01:00.0", "temps_c": {"edge": 35.0, "junction": 38.0, "mem": 48.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 10.0, "busy_pct": 0}, {"pci": "0000:02:00.0", "temps_c": {"edge": 38.0, "junction": 40.0, "mem": 50.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 11.0, "busy_pct": 0}]}
+sudo_n_dmesg: available
+journalctl_k: available
+vram.sh(sudo -n amd-smi): 16 16 12 12
+meminfo: MemTotal: 48736132 kB MemAvailable: 44297608 kB Cached: 11711204 kB 
+core_pattern=|/usr/share/apport/apport -p%p -s%s -c%c -d%d -P%P -u%u -g%g -F%F -- %E ulimit_c=0
+binary=$HOME/perf-work/llama.cpp-qwen4/build/bin/llama-server sha256=77a66556a105024e0330650526d40adbd27d44b204d461239dcfd672674efb1c pinned=77a66556a105024e0330650526d40adbd27d44b204d461239dcfd672674efb1c
+git_head=8e821c7292c94a291e9b8e8ae4b4bf0debcb0e5b pinned=8e821c7292c94a291e9b8e8ae4b4bf0debcb0e5b dirty_entries=0
+model_dir:  ;10946618 Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf;49946027488 Qwen3.8-Flash-Next-UD-IQ3_XXS-00002-of-00004.gguf;4869325888 Qwen3.8-Flash-Next-UD-IQ3_XXS-00003-of-00004.gguf;28800138432 Qwen3.8-Flash-Next-UD-IQ3_XXS-00004-of-00004.gguf;

@@ -1,0 +1,12 @@
+# Evidence for the one HTTP 400 in the IQ3_XXS arm (cpp kindergarten-garden). Derived for this entry from the run's server.log (full log not published; the lines below are exact, with their line numbers) and the exercise's chat history (published as aider-files/cpp-kindergarten-garden/).
+
+## server.log, lines 11462 and 11472 to 11475 (line numbers of the full log)
+11462: 69.09.078.837 I slot       select: id  2 | task -1 |  - checking sim = 0.000 (3/443385) > 0.100
+11472: 69.09.079.296 I slot   operator(): id  2 | task 61791 | new prompt, n_ctx_slot = 49152, n_keep = 0, task.n_tokens = 443385
+11473: 69.09.079.302 E srv    send_error: task id = 61791, error: request (443385 tokens) exceeds the available context size (49152 tokens), try increasing it
+11475: 69.09.079.352 W srv          stop: cancel task, id_task = 61791
+
+## aider chat history of the exercise (4712322 bytes, 48970 lines)
+last aider notice: > litellm.BadRequestError: OpenAIException - request (443385 tokens) exceeds the available context size (49152 tokens), try increasing it  
+final user message: 16146 lines of build output (lines 16685 to 32830 of the history), 315 of them containing "error:"
+wire_requests.jsonl: the one row with status_code 400 (elapsed 0.443 s) has t 1797098087.42 = 2026-12-12T17:54:47Z; the exercise's .aider.results.json was written 17:54:48Z, duration 535.3 s, tests_outcomes [false, false], num_error_outputs 1.

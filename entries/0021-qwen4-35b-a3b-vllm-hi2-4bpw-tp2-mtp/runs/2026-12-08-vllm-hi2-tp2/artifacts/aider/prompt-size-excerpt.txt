@@ -1,0 +1,32 @@
+# Prompt-size excerpt for the two exhausted-context cases (entry 0021, run 2026-12-08).
+# Produced by copying whole lines, unedited, from the unpublished source run folder; each line is prefixed
+# with <source file>:<line number>. Paths are relative to the run folder (aider/run/... is aider's working tree).
+# Part 1: aider's stdout. The stdout interleaves 4 threads, so its neighbouring lines (for example "Added forth.go" above
+#   line 15136) belong to other exercises and do NOT identify the exercise; part 2 does.
+# Part 2: each exercise's own chat history, which holds the same token counts and so ties each count to its exercise.
+# Part 3: last-modified times of those histories (stat), and the two server-log lines that carry a timestamp just before
+#   each HTTP 400 (server.log lines 2535 and 2857 are in server-excerpts.txt; request lines carry no timestamp). In the full, unpublished server.log the next timestamped lines after 2531 and 2855 are 2537 (23:11:57) and 2859 (23:21:11), so each 400 lies between two timestamped lines.
+# The mapping of a 400 to an exercise is by time proximity only (a request body was not kept); UNVERIFIED beyond that.
+## part 1
+aider_stdout.txt:15136: Input tokens: ~251,502 of 0 -- possibly exhausted context window!
+aider_stdout.txt:77642: Input tokens: ~430,944 of 0 -- possibly exhausted context window!
+## part 2
+aider/run/cpp/exercises/practice/allergies/.aider.chat.history.md:22483: > Tokens: 252k sent, 0 received.  
+aider/run/cpp/exercises/practice/allergies/.aider.chat.history.md:22486: > Model openai/qwen4-35b-hi2 has hit a token limit!  
+aider/run/cpp/exercises/practice/allergies/.aider.chat.history.md:22489: > Input tokens: ~251,502 of 0 -- possibly exhausted context window!  
+aider/run/cpp/exercises/practice/allergies/.aider.chat.history.md:22491: > Total tokens: ~251,502 of 0 -- possibly exhausted context window!  
+aider/run/cpp/exercises/practice/kindergarten-garden/.aider.chat.history.md:32686: > Tokens: 431k sent, 0 received.  
+aider/run/cpp/exercises/practice/kindergarten-garden/.aider.chat.history.md:32689: > Model openai/qwen4-35b-hi2 has hit a token limit!  
+aider/run/cpp/exercises/practice/kindergarten-garden/.aider.chat.history.md:32692: > Input tokens: ~430,944 of 0 -- possibly exhausted context window!  
+aider/run/cpp/exercises/practice/kindergarten-garden/.aider.chat.history.md:32694: > Total tokens: ~430,944 of 0 -- possibly exhausted context window!  
+## part 3
+# command: stat -c "%y %n" <history file>   (run in the run folder)
+2026-12-08 23:11:55.413038016 +0000 aider/run/cpp/exercises/practice/allergies/.aider.chat.history.md
+2026-12-08 23:21:10.804778383 +0000 aider/run/cpp/exercises/practice/kindergarten-garden/.aider.chat.history.md
+server.log:2531: (Worker_TP0_EP0 pid=124) INFO 12-08 23:11:50 [qsa.py:49] mono qsa_rdna2: indexer scoring (HIP) 16 rows -> mono
+server.log:2855: (APIServer pid=1) INFO 12-08 23:21:07 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.62, Accepted throughput: 181.70 tokens/s, Drafted throughput: 224.00 tokens/s, Accepted: 1817 tokens, Drafted: 2240 tokens, Per-position acceptance rate: 0.964, 0.658, Avg Draft acceptance rate: 81.1%
+## part 4 (added 2026-12-12): the malformed-edit message quoted in the README
+# command: grep -n 'did not conform to the edit format' aider_stdout.txt   (run in the run folder; count of matching lines: 1)
+aider_stdout.txt:99959: The LLM did not conform to the edit format.
+# command: grep -rn 'did not conform to the edit format' aider/run --include=.aider.chat.history.md   (files with a match: 1)
+aider/run/cpp/exercises/practice/circular-buffer/.aider.chat.history.md:2677: > The LLM did not conform to the edit format.  

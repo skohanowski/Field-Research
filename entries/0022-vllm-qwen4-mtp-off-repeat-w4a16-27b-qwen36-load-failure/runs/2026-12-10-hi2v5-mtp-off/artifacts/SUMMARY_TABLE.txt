@@ -1,0 +1,25 @@
+RUN vllm-qwen4-hi2-tp2-nomtp
+  status.txt: status: ok | reason: all 4 cells complete with valid rows: single12k_cold single12k_warm x4_cold x4_warm; MTP absent verified from the log (speculative_config=None); kernel GPU events: none
+  vllm_config.txt: tp=2 visible_gpu=GPU0+GPU1 (PCI 01:00.0 + 02:00.0) (-e HIP_VISIBLE_DEVICES=0,1 -e ROCR_VISIBLE_DEVICES=0,1) maxlen=65536 max_num_batched_tokens=4096 mtp=0 kv_cache_dtype=auto
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[30374, 30374]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[24, 12]
+  memory record: complete
+  -- single12k_cold: 3 row(s)
+     first token s  2.33 (2.33 to 2.36, n=3)
+     decode t/s     82.33 (81.89 to 82.38, n=3)
+     prefill t/s    n/a
+  -- single12k_warm: 4 row(s)
+     first token s  0.34 (0.34 to 0.35, n=3)
+     decode t/s     82.30 (82.21 to 82.34, n=3)
+     prefill t/s    n/a
+  -- x4_cold: 12 row(s)
+     seed 0: aggregate 96.91 t/s | first token per stream ['3.6', '5.6', '8.1', '9.8'] | decode per stream ['30.9', '38.3', '49.9', '62.2'] | call wall 16.2 s
+     seed 1: aggregate 96.66 t/s | first token per stream ['3.6', '9.8', '8.1', '5.6'] | decode per stream ['30.8', '62.2', '49.9', '38.3'] | call wall 16.2 s
+     seed 2: aggregate 98.45 t/s | first token per stream ['8.1', '5.6', '9.8', '3.6'] | decode per stream ['49.7', '38.1', '61.9', '32.1'] | call wall 16.3 s
+     pooled first token s 6.88 (3.57 to 9.79, n=12) ; pooled per-call aggregate 96.91 (96.66 to 98.45, n=3)
+  -- x4_warm: 16 row(s)
+     seed 1: aggregate 209.80 t/s | first token per stream ['1.2', '0.4', '1.2', '1.2'] | decode per stream ['62.1', '55.6', '62.1', '62.1'] | call wall 7.6 s
+     seed 2: aggregate 209.30 t/s | first token per stream ['0.4', '1.2', '1.2', '1.2'] | decode per stream ['55.5', '62.0', '62.0', '62.0'] | call wall 7.6 s
+     seed 3: aggregate 209.95 t/s | first token per stream ['0.4', '1.2', '1.2', '1.2'] | decode per stream ['55.5', '62.1', '62.1', '62.1'] | call wall 7.6 s
+     pooled first token s 1.18 (0.39 to 1.19, n=12) ; pooled per-call aggregate 209.80 (209.30 to 209.95, n=3)

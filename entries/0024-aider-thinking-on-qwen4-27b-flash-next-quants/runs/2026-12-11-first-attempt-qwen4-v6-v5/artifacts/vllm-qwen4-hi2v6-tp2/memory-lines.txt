@@ -1,0 +1,3 @@
+# Exact lines behind the lowest-MemAvailable figures (line numbers are those of the raw files; GiB = kB / 1048576).
+sampler.log (published in full as sampler.log of this folder), lowest sample, line 40: 10460756 kB = 9.98 GiB
+sampler.log:40: t=21:03:10 el_s=1185 health=200 rss_kb=na memavail_kb=10460756 vram_mb_sysfs="30357 30357" gtt_mb_sysfs="24 12" power_w="134 139" kev=0

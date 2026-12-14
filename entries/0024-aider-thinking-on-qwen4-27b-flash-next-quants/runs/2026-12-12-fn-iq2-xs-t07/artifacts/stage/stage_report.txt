@@ -1,0 +1,52 @@
+stage: s1_aider_fn_t07x
+status: cap_reached
+wall_s: 9034
+stats_file: stats_partial.txt
+setting_thinking: on
+setting_reasoning_effort: medium
+setting_reasoning_effort_note: medium via --chat-template-kwargs (launch flag, as run R2); no reasoning cap (--reasoning-budget -1)
+setting_temperature: 0.7
+setting_top_p: 0.8
+setting_top_k: 20
+setting_min_p: 0
+setting_presence_penalty: 0
+setting_request_timeout_s: 600
+setting_sampler_source: server launch flags (proven from cmdline.txt and /props, SERVER_SAMPLER_VERIFIED)
+test_cases: 58
+total_tests: 60
+pass_num_1: 27
+pass_num_2: 47
+pass_rate_1: 46.6
+pass_rate_2: 81.0
+percent_cases_well_formed: 100.0
+error_outputs: 0
+num_malformed_responses: 0
+exhausted_context_windows: 0
+test_timeouts: 0
+prompt_tokens: 638929
+completion_tokens: 220462
+seconds_per_case: 374.5
+passed_within_2_tries_of_60: 47 of 60 (test_cases 58)
+first_try_passes: 27 of 60
+error_outputs_context_window: 0
+error_outputs_malformed_edit: 0
+wire_timeout_attempts: 17
+error_outputs_not_context_window: 0
+wire_attempts: 277
+wire_http_200: 260
+wire_http_4xx: 0
+wire_http_5xx: 0
+wire_exceptions: ReadTimeout x17
+wire_responses_with_reasoning: 260
+wire_responses_finish_length: 0
+reasoning_chars_total: 596323
+reasoning_tokens_total: n/a (the server reports none without a reasoning parser)
+wire_completion_tokens_total: 292295
+wire_completion_tokens_max: 6888
+wire_request_elapsed_s_max: 600.101
+first_request_wire_params: {"model": "local-flash-next-iq2xs-vulkan"}
+server_sampler_proof: SERVER_SAMPLER_PROOF=PASS
+params_verified: yes
+request_param_mismatch: no
+think_check_failed: no
+request_rejected: no

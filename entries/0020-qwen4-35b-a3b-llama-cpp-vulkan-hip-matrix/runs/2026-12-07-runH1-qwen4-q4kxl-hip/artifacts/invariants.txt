@@ -1,0 +1,19 @@
+alias=local-qwen4-35b-a3b-q4kxl-hip hip_visible_devices=0,1 hsa_enable_sdma=0 dev=none np=4 ctx=196608 kv_unified=0 sampling=matrix reasoning=off batch=4096 ubatch=1024 host=localhost port=8401
+launch_env: QUANTS=UD-Q4_K_XL UD-Q5_K_XL MODELS_ROOT=<models> RUN_DIR=<harness>/runs/2026-12-07-runH1-qwen4-q4kxl-hip MODEL_DIR=<models>/UD-Q4_K_XL MODEL_FILE=Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf ALIAS=local-qwen4-35b-a3b-q4kxl-hip CTX=196608 KV_UNIFIED=0 SAMPLING=matrix BATCH=4096 UBATCH=1024 REASONING=off BUDGET_S=9000 DEADLINE_UTC=2026-12-07 13:15:00 HIP_VISIBLE_DEVICES=0,1 HSA_ENABLE_SDMA=0 ENGINE_DIR=<llama.cpp-qwen4-hip> BACKEND=hip
+binary=<llama.cpp-qwen4-hip>/build/bin/llama-server sha256=e391adbc2031a1459b5c91903c322da01becaa0afcb399a0e45ccbfed554ba6c
+backend=hip engine_dir=<llama.cpp-qwen4-hip> engine_git_head=8e821c7292c94a291e9b8e8ae4b4bf0debcb0e5b engine_dirty_entries=0 binary_sha256=e391adbc2031a1459b5c91903c322da01becaa0afcb399a0e45ccbfed554ba6c
+model=<models>/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf
+model_file 24719106144 bytes mtime=2026-12-06 17:43:33.247902414 +0000 <models>/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf sha256_from_VERIFY.md=c70ce391c1a6bb464837e52c5c5648292cb48b7ab38fb01b2238ed0676b97cb8
+model_file 11520258240 bytes mtime=2026-12-06 17:27:23.319934560 +0000 <models>/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf sha256_from_VERIFY.md=419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4
+guard_baseline_file=<harness>/guard_baseline.txt: boot_id=<boot-id> epoch=1796063557 derived_from=1796063555.908969 <host> kernel: amdgpu 0000:02:00.0: [drm] Cannot find any crtc or sizes
+known_benign_lines_before_baseline:
+1796063555.898590 <host> kernel: amdgpu 0000:01:00.0: kiq ring mec 2 pipe 1 q 0
+1796063555.906033 <host> kernel: amdgpu 0000:02:00.0: kiq ring mec 2 pipe 1 q 0
+list_devices:
+Available devices:
+  ROCm0: AMD Radeon Pro V620 (32752 MiB, 32724 MiB free)
+  ROCm1: AMD Radeon Pro V620 (32752 MiB, 32724 MiB free)
+HIP_VISIBLE_DEVICES=0,1
+HSA_ENABLE_SDMA=0
+props: n_ctx_per_slot=49152 total_slots=4 model_alias=local-qwen4-35b-a3b-q4kxl-hip temperature=0.0 top_k=20 top_p=0.949999988079071 build_info=b13035-8e821c729 model_path=<models>/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf
+props_check=OK

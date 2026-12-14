@@ -1,0 +1,15 @@
+{
+ "think": "on",
+ "body": {
+  "temperature": 1.0,
+  "chat_template_kwargs": {
+   "enable_thinking": true,
+   "reasoning_effort": "high"
+  },
+  "skip_special_tokens": false,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0,
+  "presence_penalty": 0.0
+ }
+}

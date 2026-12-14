@@ -1,0 +1,18 @@
+# stage s3_aider_off_official of arm vllm-qwen4-hi2v5-tp2-aider, written by run_vllm_tp1.sh write_settings: thinking off, request timeout 600s. Base: the 12-07 file model-settings-qwen4-vllm.yml (orig-aider/).
+- name: openai/qwen4-35b-hi2
+  edit_format: whole
+  use_repo_map: false
+  use_temperature: 0.7
+  streaming: false
+  use_system_prompt: true
+  reminder: user
+  extra_params:
+    timeout: 600
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+      skip_special_tokens: false
+      top_p: 0.8
+      top_k: 20
+      min_p: 0.0
+      presence_penalty: 1.5

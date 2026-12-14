@@ -1,0 +1,7 @@
+RUN vllm-qwen36-35b-awq-tp2
+  status.txt: status: failed | reason: watchdog server_died: server process/container gone while the run was active; container died or run aborted during boot (poll exit 1): Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause. raise RuntimeError( RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}; kernel GPU events: none
+  vllm_config.txt: tp=2 visible_gpu=GPU0+GPU1 (PCI 01:00.0 + 02:00.0) (-e HIP_VISIBLE_DEVICES=0,1 -e ROCR_VISIBLE_DEVICES=0,1) maxlen=65536 max_num_batched_tokens=2048 mtp=2 kv_cache_dtype=auto
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[16, 16]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[12, 12]
+  memory record: incomplete (3 samples but none taken while the server was healthy)

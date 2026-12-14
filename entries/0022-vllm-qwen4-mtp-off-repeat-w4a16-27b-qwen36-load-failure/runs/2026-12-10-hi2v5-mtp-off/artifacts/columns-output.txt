@@ -1,0 +1,3 @@
+rows cold/warm1/x4warm: 3 3 12 (expect 3/3/12; anything else = UNVERIFIED)
+decode t/s 82.3323795302723 | cold first token s 2.33099977101665 | warm 1-stream TTFT s 0.34328452599584125
+x4 warm agg t/s 209.79538773085426 | mean warm multi TTFT s 0.9851313905164716

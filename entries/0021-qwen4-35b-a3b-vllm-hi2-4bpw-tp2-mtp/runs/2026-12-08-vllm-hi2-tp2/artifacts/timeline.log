@@ -1,0 +1,15 @@
+2026-12-08T23:04:04Z run start label=vllm-qwen4-hi2-tp2 cap_epoch=1796785444
+2026-12-08T23:04:09Z run_vllm.sh rc=0
+2026-12-08T23:08:50Z poll_vllm.sh rc=0
+2026-12-08T23:08:51Z cell single12k_cold start
+2026-12-08T23:09:09Z cell single12k_cold rc=0
+2026-12-08T23:09:09Z cell single12k_warm start
+2026-12-08T23:09:28Z cell single12k_warm rc=0
+2026-12-08T23:09:28Z cell x4_cold start
+2026-12-08T23:10:15Z cell x4_cold rc=0
+2026-12-08T23:10:15Z cell x4_warm start
+2026-12-08T23:10:44Z cell x4_warm rc=0
+2026-12-08T23:10:44Z aider start (cap 10800 s)
+2026-12-08T23:33:51Z aider rc=0
+2026-12-08T23:34:21Z stop_vllm.sh rc=0
+2026-12-08T23:34:22Z run end outcome=partial (script rc=0)

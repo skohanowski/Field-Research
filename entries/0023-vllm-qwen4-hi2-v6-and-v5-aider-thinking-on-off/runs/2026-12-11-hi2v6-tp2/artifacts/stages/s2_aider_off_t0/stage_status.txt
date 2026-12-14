@@ -1,0 +1,4 @@
+status: ok
+reason: 60 of 60 exercises, error_outputs 0; passed_within_2_tries_of_60: 15 of 60 (test_cases 60) first_try_passes: 5 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 0 wall 1023s
+stage: s2_aider_off_t0
+written_utc: 2026-12-11T03:20:55Z

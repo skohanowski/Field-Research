@@ -1,0 +1,1 @@
+first request carried every expected value: {"temperature": 0.7, "chat_template_kwargs": {"enable_thinking": false}, "skip_special_tokens": false, "top_p": 0.8, "top_k": 20, "min_p": 0.0, "presence_penalty": 1.5}

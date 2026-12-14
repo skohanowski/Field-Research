@@ -1,0 +1,3 @@
+2026-12-11T04:55:40Z s1_speed12k ok all 2 cells complete with valid rows: single12k_cold single12k_warm
+2026-12-11T05:57:54Z s2_aider_think completed_with_errors aider exited 0 but not 60 of 60 exercises or error_outputs above 0 (see stage_report.txt); the score is recorded; passed_within_2_tries_of_60: 34 of 60 (test_cases 60) first_try_passes: 8 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 7 wall 3734s
+2026-12-11T06:12:53Z s3_aider_off_official completed_with_errors aider exited 0 but not 60 of 60 exercises or error_outputs above 0 (see stage_report.txt); the score is recorded; passed_within_2_tries_of_60: 20 of 60 (test_cases 60) first_try_passes: 8 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 3 wall 898s

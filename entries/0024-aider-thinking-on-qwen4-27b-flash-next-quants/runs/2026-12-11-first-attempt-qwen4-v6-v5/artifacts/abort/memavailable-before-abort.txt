@@ -1,0 +1,18 @@
+# MemAvailable of the aborted v5 arm (first attempt), 30 s sampler, last samples before the guard tripped; GiB = kB / 1048576. Derived from sampler.log (published in full beside this folder).
+guard tripped 2026-12-11T22:27:46Z: "guard mem=5G" (the guard prints int(MemAvailable / 1 GiB)), floor 6 G
+time_utc	el_s	memavail_kb	memavail_gib
+22:20:18	852	13652080	13.02
+22:20:49	882	13661576	13.03
+22:21:19	912	13655632	13.02
+22:21:49	943	13608300	12.98
+22:22:19	973	13619820	12.99
+22:22:50	1003	13616080	12.99
+22:23:20	1033	13602164	12.97
+22:23:50	1064	13620452	12.99
+22:24:20	1094	13613388	12.98
+22:24:51	1124	13610432	12.98
+22:25:21	1154	13604840	12.97
+22:25:51	1185	13115752	12.51
+22:26:21	1215	11233992	10.71
+22:26:52	1245	9323312	8.89
+22:27:22	1275	7481396	7.13

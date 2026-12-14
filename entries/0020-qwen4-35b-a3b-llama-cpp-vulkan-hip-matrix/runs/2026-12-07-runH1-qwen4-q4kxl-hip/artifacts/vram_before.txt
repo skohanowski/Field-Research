@@ -1,0 +1,2 @@
+card0 vram_used_bytes=17186816 gtt_used_bytes=13553664
+card1 vram_used_bytes=17186816 gtt_used_bytes=13553664

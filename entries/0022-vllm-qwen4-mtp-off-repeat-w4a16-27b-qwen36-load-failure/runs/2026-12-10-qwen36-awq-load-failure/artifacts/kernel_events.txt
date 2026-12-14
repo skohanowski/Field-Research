@@ -1,0 +1,1 @@
+# kernel_events.txt captured 2026-12-10T20:03:22Z source=dmesg+journald baseline: dmesg_ts=167574.240236 epoch=1796932565.389850352 written_utc=2026-12-10T20:01:01Z carried_from=$HOME/perf-work/results/vllm-factors-20261210-night-now/.kmsg_carry.txt; wall_utc times are APPROXIMATE (best-effort match to journald; the dmesg_ts column is exact)

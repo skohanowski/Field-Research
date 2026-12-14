@@ -1,0 +1,6 @@
+guard mem=39G margin=64.0C 01:40:25
+card0 vram_used_bytes=17186816 gtt_used_bytes=13553664
+card1 vram_used_bytes=17186816 gtt_used_bytes=13553664
+2026-12-07T01:40:25Z launching local-qwen4-35b-a3b-q4kxl-hip
+pid 2334779
+<llama.cpp-qwen4-hip>/build/bin/llama-server -m <models>/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf --alias local-qwen4-35b-a3b-q4kxl-hip -ngl 99 --split-mode layer --tensor-split 1,1 --lazy-mode on --load-mode none --spec-type none --host localhost --port 8401 -np 4 -c 196608 -b 4096 -ub 1024 -t 8 -tb 8 -ctk q8_0 -ctv q8_0 -fa on --no-cache-idle-slots -cram 0 --ctx-checkpoints 4 --no-context-shift --metrics --slots --jinja --reasoning off --reasoning-budget 0 --reasoning-format none --temp 0 -lv 4 

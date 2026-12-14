@@ -1,0 +1,4 @@
+status: ok
+reason: all 4 cells complete with valid rows: single12k_cold single12k_warm x4_cold x4_warm; MTP verified from the log: drafted=11122 accepted=7679; kernel GPU events: none
+label: vllm-27b-gptq-tp2-newimage
+written_utc: 2026-12-10T19:56:05Z

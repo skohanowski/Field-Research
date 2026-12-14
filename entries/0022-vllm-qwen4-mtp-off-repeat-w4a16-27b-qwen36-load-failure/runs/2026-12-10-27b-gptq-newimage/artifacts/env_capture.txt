@@ -1,0 +1,18 @@
+captured_utc=2026-12-10T19:46:01Z epoch=1796931961 host=<host> label=vllm-27b-gptq-tp2-newimage backend=vllm
+uptime:  19:46:01 up 1 day, 23:04,  5 users,  load average: 0.06, 0.36, 0.93
+kernel: Linux 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64
+uptime_s=169475.09
+gpu_performance_level (left as found, NOT changed by this night's scripts):
+  device pci=0000:01:00.0 power_dpm_force_performance_level=auto
+  device pci=0000:02:00.0 power_dpm_force_performance_level=auto
+gpu_vram_mb_sysfs(pci order)=16 16 gtt=12 12 gpu_power_w_publisher=6 7
+publisher: {"schema": 1, "host": "<host>", "timestamp": 1796931961.2338958, "monotonic": 169475.153, "ok": true, "missing_gpus": [], "hottest_c": 32.0, "gpus": [{"pci": "0000:01:00.0", "temps_c": {"edge": 26.0, "junction": 30.0, "mem": 28.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 6.0, "busy_pct": 0}, {"pci": "0000:02:00.0", "temps_c": {"edge": 27.0, "junction": 30.0, "mem": 32.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 7.0, "busy_pct": 0}]}
+sudo_n_dmesg: available
+journalctl_k: available
+vram.sh(sudo -n amd-smi): 16 16 8 9
+meminfo: MemTotal: 48736132 kB MemAvailable: 42790080 kB Cached: 41164356 kB 
+core_pattern=|/usr/share/apport/apport -p%p -s%s -c%c -d%d -P%P -u%u -g%g -F%F -- %E ulimit_c=0
+docker: Docker version 29.1.3, build 29.1.3-0ubuntu3~24.04.2
+image_digest: ghcr.io/opengfx1030/vllm-rdna@sha256:2fad6139c2ea9e9e4538adc73fcd673bc9d314326ffff2bf4487503662dd8012
+image_inspect: id=sha256:2fad6139c2ea9e9e4538adc73fcd673bc9d314326ffff2bf4487503662dd8012 created=2026-12-07T03:42:09.269349159Z size=13506199140 repo_digests=[ghcr.io/opengfx1030/vllm-rdna@sha256:2fad6139c2ea9e9e4538adc73fcd673bc9d314326ffff2bf4487503662dd8012]
+model_dir:  ;8056 README.md;8952 chat_template.jinja;5020 config.json;187 generation_config.json;3353259 merges.txt;3516829256 model-00001-of-00006.safetensors;4256318608 model-00002-of-00006.safetensors;4289980688 model-00003-of-00006.safetensors;4292011064 model-00004-of-00006.safetensors;3780319696 model-00005-of-00006.safetensors;849400424 model-00006-of-00006.safetensors;229819 model.safetensors.index.json;390 preprocessor_config.json;1191 processor_config.json;13727 quantize.py;1106 quantize_config.json;19989325 tokenizer.json;1125 tokenizer_config.json;385 video_preprocessor_config.json;6722759 vocab.json;

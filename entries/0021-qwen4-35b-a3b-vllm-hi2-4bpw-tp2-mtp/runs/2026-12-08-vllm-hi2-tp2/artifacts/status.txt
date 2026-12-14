@@ -1,0 +1,4 @@
+status: partial
+reason: all 4 cells complete but the aider subset60 step failed, left no stats, did not complete all 60 exercises or had error outputs (aider.rc, aider_stdout.txt, aider/stats.txt): single12k_cold single12k_warm x4_cold x4_warm; kernel GPU events: none
+label: vllm-qwen4-hi2-tp2
+written_utc: 2026-12-08T23:34:22Z

@@ -1,0 +1,4 @@
+status: failed
+reason: watchdog server_died: server process/container gone while the run was active; container died or run aborted during boot (poll exit 1): Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause. raise RuntimeError( RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}; kernel GPU events: none
+label: vllm-qwen36-35b-awq-tp2
+written_utc: 2026-12-10T20:03:22Z

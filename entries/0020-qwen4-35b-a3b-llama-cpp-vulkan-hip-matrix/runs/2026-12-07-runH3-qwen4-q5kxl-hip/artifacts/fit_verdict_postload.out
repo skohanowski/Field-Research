@@ -1,0 +1,1 @@
+fit UNVERIFIED: no 'using device VulkanN' line in the log; KV cache #1: device lines sum to 0.00 MiB, the log says 2040.00 MiB; KV cache #2: device lines sum to 0.00 MiB, the log says 510.00 MiB; no Vulkan_Host buffer line found | B={} G={0: 5.1, 1: -0.9} H=0.00 failed_to_fit_warning=False

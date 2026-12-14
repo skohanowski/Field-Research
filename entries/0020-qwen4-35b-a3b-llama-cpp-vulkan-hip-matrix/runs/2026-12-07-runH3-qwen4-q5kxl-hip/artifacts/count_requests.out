@@ -1,0 +1,1 @@
+count=36 expect=36 window=(310,1862] log=<harness>/runs/2026-12-07-runH3-qwen4-q5kxl-hip/server.log

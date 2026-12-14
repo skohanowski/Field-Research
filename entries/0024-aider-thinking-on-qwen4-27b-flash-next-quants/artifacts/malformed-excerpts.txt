@@ -1,0 +1,84 @@
+# The reply shape of all 10 malformed-edit outputs (aider notice "No filename provided before ``` in file listing"), read from the aider chat histories, which are published under aider-files/ of each arm's artifacts folder (line numbers are those of the history file).
+# Aider's rule, read in the operator's aider checkout at commit 5dc9490 (the commit the results record): the reasoning is removed by `remove_reasoning_content` in `aider/reasoning_tags.py` (lines 29 to 38: the text up to the first closing think tag is dropped when the reply has one). Then `aider/coders/wholefile_coder.py` takes the filename for an opening code fence from the line directly before it (line 57, `lines[i - 1].strip()`, then stripping of `*`, a trailing `:`, backticks and `#` in lines 58 to 62); when that name is empty it uses a chat file named in backticks in earlier prose (lines 74 to 76 and 89 to 94) or the only chat file (lines 77 to 79), and otherwise raises `No filename provided before ``` in file listing` (lines 80 to 84). Here every one of the 10 chats held two files. For each output below: the first opening fence of the reply after the closing think tag (or of the whole reply, where the history has no think tag) and the three lines before it. "reply from line N" is the first line after the last quoted `>` line or `####` user-prompt line that precedes the reply (a `>` line inside the reasoning does not count).
+# Result: in all 10 outputs the line directly before the first opening fence is blank, so there is no filename on it. In the Q2_K_XL linked-list output a bold prose line naming linked_list.h stands two lines above the fence (line 77, separated by a blank line); that is not a filename on the line directly before the fence. No claim is made about why the models omitted the filename. What the first opening fence holds (read in the histories): in 9 of the 10 outputs (all but the Q2_K_XL linked-list output) it opens an illustration or a quoted snippet, not a file listing: in 3 of them (outputs 3, 4 and 8) the whole reply is an explanation or a question to the user and holds no file listing at all, and in 6 (outputs 1, 2, 5, 6, 7 and 10) the same reply also holds file listings later, each with the filename on the line before its fence.
+
+## 1. Qwen4 HI2 v5 on vLLM (rerun), cpp crypto-square (2026-12-12-qwen4-hi2v5-vllm-high/artifacts/aider-files/cpp-crypto-square/aider.chat.history.md)
+reply from line 2583; closing think tag at line 6209; first opening fence at line 6213; aider notice at line 6402
+6210: 
+6211: The test file calls:
+6212: 
+6213: ```cpp
+6402: > No filename provided before ``` in file listing  
+
+## 2. Qwen4 HI2 v5 on vLLM (rerun), cpp diamond (2026-12-12-qwen4-hi2v5-vllm-high/artifacts/aider-files/cpp-diamond/aider.chat.history.md)
+reply from line 785; closing think tag at line 895; first opening fence at line 901; aider notice at line 984
+898: 
+899: The correct construction, for a row whose distance from the middle is `d` (so its letter is `'A' + d`) and whose padding is `half - d`:
+900: 
+901: ```
+984: > No filename provided before ``` in file listing  
+
+## 3. Qwen4 HI2 v5 on vLLM (rerun), cpp dnd-character (2026-12-12-qwen4-hi2v5-vllm-high/artifacts/aider-files/cpp-dnd-character/aider.chat.history.md)
+reply from line 722; closing think tag at line 843; first opening fence at line 845; aider notice at line 867
+842: 
+843: Let me write the reply.</think>I've compared the marked lines against the current contents of both files, and I can't find anything wrong with them:
+844: 
+845: ```cpp
+867: > No filename provided before ``` in file listing  
+
+## 4. Qwen4 HI2 v5 on vLLM (rerun), cpp kindergarten-garden (2026-12-12-qwen4-hi2v5-vllm-high/artifacts/aider-files/cpp-kindergarten-garden/aider.chat.history.md)
+reply from line 876; closing think tag at line 1028; first opening fence at line 1032; aider notice at line 1052
+1029: 
+1030: Could you paste the full error output? Ideally something like:
+1031: 
+1032: ```text
+1052: > No filename provided before ``` in file listing  
+
+## 5. Qwen4 HI2 v5 on vLLM (rerun), cpp kindergarten-garden (2026-12-12-qwen4-hi2v5-vllm-high/artifacts/aider-files/cpp-kindergarten-garden/aider.chat.history.md)
+reply from line 2424; closing think tag at line 3081; first opening fence at line 3085; aider notice at line 3282
+3082: 
+3083: The build failure is an API mismatch, not a syntax problem. The test file expects the enum to be named **`Plants`**, not `Plant`:
+3084: 
+3085: ```text
+3282: > No filename provided before ``` in file listing  
+
+## 6. Qwen4 HI2 v5 on vLLM (rerun), cpp parallel-letter-frequency (2026-12-12-qwen4-hi2v5-vllm-high/artifacts/aider-files/cpp-parallel-letter-frequency/aider.chat.history.md)
+reply from line 847; closing think tag at line 1614; first opening fence at line 1627; aider notice at line 1674
+1624: 
+1625: Replace the inline wrapper **function** with a **using-declaration**:
+1626: 
+1627: ```cpp
+1674: > No filename provided before ``` in file listing  
+
+## 7. Qwen4 HI2 v5 on vLLM (rerun), cpp parallel-letter-frequency (2026-12-12-qwen4-hi2v5-vllm-high/artifacts/aider-files/cpp-parallel-letter-frequency/aider.chat.history.md)
+reply from line 2451; closing think tag at line 2659; first opening fence at line 2667; aider notice at line 2743
+2664: 
+2665: Looking back at the actual compiler output you pasted, **every** call site in the test file is fully qualified:
+2666: 
+2667: ```
+2743: > No filename provided before ``` in file listing  
+
+## 8. Qwen3.8-27B GPTQ on vLLM, cpp parallel-letter-frequency (2026-12-12-27b-gptq-vllm-medium/artifacts/aider-files/cpp-parallel-letter-frequency/aider.chat.history.md)
+reply from line 1422; closing think tag at line 1481; first opening fence at line 1487; aider notice at line 1502
+1484: 
+1485: However, if you're able to check your `CMakeLists.txt`, it should contain:
+1486: 
+1487: ```cmake
+1502: > No filename provided before ``` in file listing  
+
+## 9. Flash-Next UD-Q2_K_XL on llama.cpp Vulkan, sampler 0.7, cpp linked-list (2026-12-12-fn-q2-k-xl-t07/artifacts/aider-files/cpp-linked-list/aider.chat.history.md)
+reply from line 72; closing think tag at line none (no think tag in this history); first opening fence at line 79; aider notice at line 220
+76: 
+77: **`linked_list.h`** - Contains the full templated `List` class with inline implementations (since it's a template class, the implementation must be in the heade
+78: 
+79: ```cpp
+220: > No filename provided before ``` in file listing  
+
+## 10. Flash-Next UD-IQ2_XS on llama.cpp Vulkan, sampler 1.0, cpp allergies (2026-12-13-fn-iq2-xs-t10/artifacts/aider-files/cpp-allergies/aider.chat.history.md)
+reply from line 1762; closing think tag at line none (no think tag in this history); first opening fence at line 1765; aider notice at line 1847
+1762: 
+1763: I've reviewed the flagged lines 12 and 13 carefully. The method declarations:
+1764: 
+1765: ```cpp
+1847: > No filename provided before ``` in file listing  
+

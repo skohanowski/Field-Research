@@ -1,0 +1,53 @@
+{
+ "config.json:quantization_config": {
+  "activation_quant": "pertok_sym_int8",
+  "codebook": "u24_trellis",
+  "col_seed": 305419896,
+  "format_version": "6.0",
+  "mode": "streaming",
+  "moe_layout": "stacked",
+  "moe_stacks": {
+   "down": [
+    "down_proj"
+   ],
+   "gate_up": [
+    "gate_proj",
+    "up_proj"
+   ]
+  },
+  "outer_svh": true,
+  "profile": "quality",
+  "qad": true,
+  "quant_method": "hi2",
+  "requires": [
+   "plain8",
+   "u24_tri_f2_k4_d2"
+  ],
+  "rot_in": 128,
+  "rot_out": 1,
+  "rounding": "gptaq_a8",
+  "row_seed": 2654435769,
+  "row_table_quant": "int8row",
+  "target_bpw": 4.0,
+  "tile": [
+   16,
+   16
+  ],
+  "transform": "fwht_1d"
+ },
+ "hi2v6_report.json": {
+  "actual_quant_bpw": 4.410938455520421,
+  "calib_tokens": 524288,
+  "format_version": "6.0",
+  "frac_by_code": {
+   "plain8": 0.05607620218159472,
+   "u24_tri_f2_k4_d2": 0.9439237978184053
+  },
+  "mode": "streaming",
+  "modeled_bpw": 4.410938455520421,
+  "non_quantized_tensors": 1006,
+  "quantized_layers": 30971,
+  "shards": 11,
+  "total_linear_weights": 34125905920
+ }
+}

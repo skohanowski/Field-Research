@@ -1,0 +1,18 @@
+# The two HTTP 400 responses in the first attempt's Qwen4 v6 arm, as exact lines of server.log (line numbers are those of the full log and count only line feeds (`\n`): the raw log also holds 39 carriage return characters, which are not counted as line breaks here; the full log is not published).
+# The loopback client address is shown as <loopback>. The server log gives no reason for the 400; the wire rows (stage/wire_requests.jsonl rows 117 and 190) and aider's history are in context-window-mapping.txt.
+
+--- line 2780
+server.log:2778: INFO:     <loopback>:39724 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+server.log:2779: INFO:     <loopback>:34090 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+server.log:2780: INFO:     <loopback>:39724 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+server.log:2781: (APIServer pid=1) INFO 12-11 21:18:30 [loggers.py:335] Engine 000: Avg prompt throughput: 709.9 tokens/s, Avg generation throughput: 208.7 tokens/s, Running: 3 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.3%, Prefix cache hit rate: 13.5%
+server.log:2782: (APIServer pid=1) INFO 12-11 21:18:30 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.38, Accepted throughput: 120.69 tokens/s, Drafted throughput: 175.39 tokens/s, Accepted: 1207 tokens, Drafted: 1754 tokens, Per-position acceptance rate: 0.862, 0.514, Avg Draft acceptance rate: 68.8%
+--- line 3203
+server.log:3201: (APIServer pid=1) INFO 12-11 21:42:21 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 273.9 tokens/s, Running: 3 reqs, Waiting: 0 reqs, GPU KV cache usage: 10.0%, Prefix cache hit rate: 12.7%
+server.log:3202: (APIServer pid=1) INFO 12-11 21:42:21 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.54, Accepted throughput: 166.20 tokens/s, Drafted throughput: 215.09 tokens/s, Accepted: 1662 tokens, Drafted: 2151 tokens, Per-position acceptance rate: 0.942, 0.602, Avg Draft acceptance rate: 77.3%
+server.log:3203: INFO:     <loopback>:56004 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+server.log:3204: (APIServer pid=1) INFO 12-11 21:42:31 [loggers.py:335] Engine 000: Avg prompt throughput: 117.6 tokens/s, Avg generation throughput: 240.4 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 12.0%, Prefix cache hit rate: 12.7%
+server.log:3205: (APIServer pid=1) INFO 12-11 21:42:31 [metrics.py:120] SpecDecoding metrics: Mean acceptance length: 2.43, Accepted throughput: 141.59 tokens/s, Drafted throughput: 197.39 tokens/s, Accepted: 1416 tokens, Drafted: 1974 tokens, Per-position acceptance rate: 0.893, 0.542, Avg Draft acceptance rate: 71.7%
+
+--- engine version line
+server.log:9: (APIServer pid=1) INFO 12-11 20:44:07 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.34.0.post2.dev114+gc534871d9

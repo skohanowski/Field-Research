@@ -1,0 +1,13 @@
+# Scrubbing applied to the aider files published under aider-files/ in the arms' artifacts folders (chat histories and results), and to the other excerpt files of this entry.
+# tools/check.py cannot pass on these files unmodified, so every substitution is listed here; nothing else was changed (no line was added, removed or reordered).
+# 1. A home-directory prefix would be written <home>; none occurred in the published aider files.
+# 2. A string the scrub patterns read as a credential (the word token, secret, password or api key followed directly by an equals sign or a colon and 8 or more characters) has that one separator character replaced by <sep:X>, X being the removed character. In these files this is the model's own Rust enum code (Token followed by two colons and a variant name, written with <sep::> in place of the first colon) and C++ assignments to a variable named token.
+# 3. A UUID (8-4-4-4-12 hex digits) is written <uuid>; these are test-data identifiers inside the exercises' code.
+# 4. In server excerpts the loopback client address is written <loopback>, and the first dot of each llama.cpp time stamp is shown as a colon (see the header of each server-excerpts.txt).
+# Files where a substitution of type 2 or 3 was made (counts of substitutions); in no other published file was one needed:
+
+2026-12-11-first-attempt-qwen4-v6-v5/artifacts/vllm-qwen4-hi2v5-tp2-aider/aider-files/cpp-crypto-square/aider.chat.history.md: type 2 (separator) 0, type 3 (uuid) 3
+2026-12-11-first-attempt-qwen4-v6-v5/artifacts/vllm-qwen4-hi2v5-tp2-aider/aider-files/cpp-dnd-character/aider.chat.history.md: type 2 (separator) 0, type 3 (uuid) 1
+2026-12-11-first-attempt-qwen4-v6-v5/artifacts/vllm-qwen4-hi2v5-tp2-aider/aider-files/rust-forth/aider.chat.history.md: type 2 (separator) 82, type 3 (uuid) 0
+2026-12-12-qwen4-hi2v5-vllm-high/artifacts/aider-files/cpp-dnd-character/aider.chat.history.md: type 2 (separator) 0, type 3 (uuid) 1
+2026-12-12-fn-q2-k-xl-t10/artifacts/aider-files/rust-forth/aider.chat.history.md: type 2 (separator) 2, type 3 (uuid) 0

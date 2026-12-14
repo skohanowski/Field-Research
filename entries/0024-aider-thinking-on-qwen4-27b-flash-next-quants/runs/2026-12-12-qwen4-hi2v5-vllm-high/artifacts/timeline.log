@@ -1,0 +1,9 @@
+2026-12-12T15:38:25Z run start label=vllm-qwen4-hi2v5-tp2-aider cap_epoch=1797099805
+2026-12-12T15:38:29Z run_vllm.sh rc=0
+2026-12-12T15:41:32Z poll_vllm.sh rc=0
+2026-12-12T15:41:32Z stage s1_aider_think07_q4 start (kind aider cap 7200 s)
+2026-12-12T15:41:32Z aider stage s1_aider_think07_q4 start (cap 7200 s, thinking on, temperature 0.7, timeout 1800 s)
+2026-12-12T16:45:07Z aider stage s1_aider_think07_q4 rc=0
+2026-12-12T16:45:07Z stage s1_aider_think07_q4 -> completed_with_errors
+2026-12-12T16:45:37Z stop_vllm.sh rc=0
+2026-12-12T16:45:37Z run end outcome=partial (script rc=0)

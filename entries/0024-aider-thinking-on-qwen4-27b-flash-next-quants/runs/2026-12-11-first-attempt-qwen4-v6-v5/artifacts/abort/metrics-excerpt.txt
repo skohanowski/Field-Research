@@ -1,0 +1,9 @@
+# Lines 20 to 25 of the first attempt's v5 evidence/metrics.txt (the server's Prometheus /metrics scrape taken at the abort; the full file is not published)
+# 1.335877632e+09 bytes / 1073741824 = 1.24 GiB.
+
+metrics.txt:20: # TYPE process_virtual_memory_bytes gauge
+metrics.txt:21: process_virtual_memory_bytes 6.814498816e+09
+metrics.txt:22: # HELP process_resident_memory_bytes Resident memory size in bytes.
+metrics.txt:23: # TYPE process_resident_memory_bytes gauge
+metrics.txt:24: process_resident_memory_bytes 1.335877632e+09
+metrics.txt:25: # HELP process_start_time_seconds Start time of the process since unix epoch in seconds.

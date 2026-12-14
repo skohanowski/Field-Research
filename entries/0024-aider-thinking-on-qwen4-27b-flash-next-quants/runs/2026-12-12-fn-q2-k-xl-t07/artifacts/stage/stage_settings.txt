@@ -1,0 +1,10 @@
+thinking: on
+reasoning_effort: medium
+reasoning_effort_note: medium via --chat-template-kwargs (launch flag, as run R2); no reasoning cap (--reasoning-budget -1)
+temperature: 0.7
+top_p: 0.8
+top_k: 20
+min_p: 0
+presence_penalty: 0
+request_timeout_s: 600
+sampler_source: server launch flags (proven from cmdline.txt and /props, SERVER_SAMPLER_VERIFIED)

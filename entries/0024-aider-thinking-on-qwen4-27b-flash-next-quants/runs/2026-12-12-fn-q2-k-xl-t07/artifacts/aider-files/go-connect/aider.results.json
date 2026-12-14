@@ -1,0 +1,35 @@
+{
+    "testdir": "/results/run/go/exercises/practice/connect",
+    "testcase": "connect",
+    "model": "openai/local-flash-next-q2kxl-vulkan",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0,
+    "duration": 3077.0795328617096,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 1,
+    "num_user_asks": 0,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 0,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 4234,
+    "completion_tokens": 14113,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "f3d823eb407f39335e3bb6319e973dd6c657fc86",
+            "9f09bad7c2347de2ba726d85896ec1a96035a47a"
+        ],
+        [
+            "f3d823eb407f39335e3bb6319e973dd6c657fc86",
+            "0f0f49f4b62bb1cd700f52ff968d661490531376"
+        ]
+    ]
+}

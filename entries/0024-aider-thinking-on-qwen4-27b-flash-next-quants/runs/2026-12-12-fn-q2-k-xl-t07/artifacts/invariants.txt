@@ -1,0 +1,20 @@
+alias=local-flash-next-q2kxl-vulkan ggml_vk_visible_devices=0,1 dev=Vulkan0,Vulkan1 np=4 ctx=196608 kv_unified=0 sampling=matrix reasoning=on REASONING_EFFORT=medium SAMP_TEMP=0.7 SAMP_TOP_P=0.8 SAMP_TOP_K=20 SAMP_MIN_P=0 batch=4096 ubatch=1024 host=localhost port=8401
+launch_env: QUANTS=UD-IQ3_XXS UD-IQ2_XS UD-Q2_K_XL UD-Q2_0 MODELS_ROOT=<models>/flash-next RUN_DIR=$HOME/perf-work/results/think07-aider-20261212-r2/fn-q2kxl-vulkan-t07 MODEL_DIR=<models>/flash-next/UD-Q2_K_XL MODEL_FILE=Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf ALIAS=local-flash-next-q2kxl-vulkan CTX=196608 KV_UNIFIED=0 SAMPLING=matrix BATCH=4096 UBATCH=1024 REASONING=on REASONING_EFFORT=medium SAMP_TEMP=0.7 SAMP_TOP_P=0.8 SAMP_TOP_K=20 SAMP_MIN_P=0 BUDGET_S=2700 GGML_VK_VISIBLE_DEVICES=0,1
+binary=$HOME/perf-work/llama.cpp-vulkan/build/bin/llama-server sha256=8f88bf1eb00350af83332c5bd6a1bae0a32e2bcec0b274d7721f5250a20bff9e
+llama_cpp_vulkan_git_head=6ef57cca0890d25e883a918bfc047ce42743434f dirty_entries=0
+model=<models>/flash-next/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf
+model_file 10946618 bytes mtime=2026-12-11 16:35:41.096898897 +0000 <models>/flash-next/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf sha256_from_VERIFY.md=297e174dc185f2bf3ab1856461059cb8a05aa741bc27edf42461cde87e5420af
+model_file 49732486272 bytes mtime=2026-12-11 17:04:16.349427322 +0000 <models>/flash-next/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00002-of-00004.gguf sha256_from_VERIFY.md=a4782511810bb61bd6b3236607a0aad05b1bfa04b90356defd202bb17e7db16d
+model_file 1037181344 bytes mtime=2026-12-11 16:37:55.929584571 +0000 <models>/flash-next/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00003-of-00004.gguf sha256_from_VERIFY.md=4dffc4a1cea7ad484f2d5c711b747840e459b040b636cc8ddaa524d01e60662e
+model_file 28800138432 bytes mtime=2026-12-11 16:53:35.841505986 +0000 <models>/flash-next/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00004-of-00004.gguf sha256_from_VERIFY.md=5de8b5dbf89409acc39468decafd4a4a95b13c29d88a14b0356107897829ec36
+kmsg_base=dmesg_ts=327508.984277 epoch=1797101240.484302712 written_utc=2026-12-12T18:47:20Z carried_from=$HOME/perf-work/results/think07-aider-20261212-r2/.kmsg_carry.txt
+known_benign_lines_before_baseline:
+1796762495.765997 <host> kernel: amdgpu 0000:01:00.0: kiq ring mec 2 pipe 1 q 0
+1796762495.775189 <host> kernel: amdgpu 0000:02:00.0: kiq ring mec 2 pipe 1 q 0
+list_devices:
+Available devices:
+  Vulkan0: AMD Radeon Pro V620 (RADV NAVI21) (32752 MiB, 32735 MiB free)
+  Vulkan1: AMD Radeon Pro V620 (RADV NAVI21) (32752 MiB, 32735 MiB free)
+GGML_VK_VISIBLE_DEVICES=0,1
+props: n_ctx_per_slot=49152 total_slots=4 model_alias=local-flash-next-q2kxl-vulkan temperature=0.699999988079071 top_k=20 top_p=0.800000011920929 build_info=b12191-6ef57cca0 model_path=<models>/flash-next/UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00004.gguf
+props_check=OK

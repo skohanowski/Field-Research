@@ -1,0 +1,15 @@
+{
+ "config.json:quantization_config": {
+  "bits": 4,
+  "checkpoint_format": "gptq",
+  "desc_act": false,
+  "format": "gptq",
+  "group_size": 32,
+  "lm_head": false,
+  "meta": "omitted here (quantiser tool settings, not needed for this entry)",
+  "method": "gptq",
+  "pack_dtype": "int32",
+  "quant_method": "gptq",
+  "sym": true
+ }
+}

@@ -1,0 +1,47 @@
+{
+    "testdir": "/results/run/cpp/exercises/practice/crypto-square",
+    "testcase": "crypto-square",
+    "model": "openai/qwen4-35b-hi2",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        false
+    ],
+    "cost": 0.0,
+    "duration": 1082.662609577179,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 1,
+    "num_user_asks": 2,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 1,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 32555,
+    "completion_tokens": 74568,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "b047b83d02ae419e86e51515b07f9ec4a9d0e7c2",
+            "246b2151d034049c77fe49e0eec3b82fe829fab6"
+        ],
+        [
+            "b047b83d02ae419e86e51515b07f9ec4a9d0e7c2",
+            "7c0b1e5308c095b561ae765a6a278cc9dd2451a0"
+        ],
+        [
+            "b047b83d02ae419e86e51515b07f9ec4a9d0e7c2",
+            "b7bea3a6e26719f3c1957af856c0fc6c744fae24"
+        ],
+        [
+            "b047b83d02ae419e86e51515b07f9ec4a9d0e7c2",
+            "e7dc1778bd6dc06e34d8ece43568874945736d44"
+        ],
+        [
+            "b047b83d02ae419e86e51515b07f9ec4a9d0e7c2",
+            "035c74446dd044ce4913e5bc7fe993876601eda9"
+        ]
+    ]
+}

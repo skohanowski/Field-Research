@@ -1,0 +1,8 @@
+# Wire events that look like context-window outputs (finish_reason length, or status 400) against the exercises with num_exhausted_context_windows above 0, arm hi2v5.
+# Wire row = line number in stage/wire_requests.jsonl; start = t, end = t + elapsed_s. 'results written' = modification time of the exercise's .aider.results.json in the operator's copy (not a published file).
+# An event is matched to the exercise whose results file was written 0 to 5 s after the event's end and that has a count left; the match is by time, because wire rows carry no exercise id.
+
+wire row 50: start 2026-12-12T15:43:11Z, elapsed 843.112 s, end 2026-12-12T15:57:15Z, finish_reason length, 60318 completion tokens, prompt 5218 -> java/rational-numbers (results written 2026-12-12T15:57:16Z; 'has hit a token limit' at history lines 3216)
+
+Exercises and their counts: java/rational-numbers num_exhausted_context_windows 1
+Counts left unmatched after matching: none

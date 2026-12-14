@@ -1,0 +1,27 @@
+2026-12-11T02:58:44Z run start label=vllm-qwen4-hi2v6-tp2 cap_epoch=1796982824
+2026-12-11T02:58:48Z run_vllm.sh rc=0
+2026-12-11T03:01:46Z poll_vllm.sh rc=0
+2026-12-11T03:01:47Z stage s1_speed start (kind speed cap 2400 s)
+2026-12-11T03:01:47Z cell single12k_cold start
+2026-12-11T03:02:07Z cell single12k_cold rc=0
+2026-12-11T03:02:07Z cell single12k_warm start
+2026-12-11T03:02:25Z cell single12k_warm rc=0
+2026-12-11T03:02:25Z cell x4_cold start
+2026-12-11T03:03:19Z cell x4_cold rc=0
+2026-12-11T03:03:19Z cell x4_warm start
+2026-12-11T03:03:52Z cell x4_warm rc=0
+2026-12-11T03:03:52Z stage s1_speed -> ok
+2026-12-11T03:03:52Z stage s2_aider_off_t0 start (kind aider cap 4500 s)
+2026-12-11T03:03:52Z aider stage s2_aider_off_t0 start (cap 4500 s, thinking off, temperature 0.0, timeout 600 s)
+2026-12-11T03:20:55Z aider stage s2_aider_off_t0 rc=0
+2026-12-11T03:20:55Z stage s2_aider_off_t0 -> ok
+2026-12-11T03:20:55Z stage s3_aider_think start (kind aider cap 10800 s)
+2026-12-11T03:20:55Z aider stage s3_aider_think start (cap 10800 s, thinking on, temperature 1.0, timeout 1800 s)
+2026-12-11T04:35:36Z aider stage s3_aider_think rc=0
+2026-12-11T04:35:36Z stage s3_aider_think -> completed_with_errors
+2026-12-11T04:35:36Z stage s4_aider_off_official start (kind aider cap 4500 s)
+2026-12-11T04:35:36Z aider stage s4_aider_off_official start (cap 4500 s, thinking off, temperature 0.7, timeout 600 s)
+2026-12-11T04:51:50Z aider stage s4_aider_off_official rc=0
+2026-12-11T04:51:50Z stage s4_aider_off_official -> completed_with_errors
+2026-12-11T04:52:20Z stop_vllm.sh rc=0
+2026-12-11T04:52:20Z run end outcome=partial (script rc=1)

@@ -1,0 +1,7 @@
+# Every line starting with '> litellm' in every .aider.chat.history.md of the arm (the source of the api_timeouts and bad_requests columns of stage/exercise-results.tsv).
+# Format: <language>/<exercise>:<line number in that history>: <line>. Exercises with no such line are not listed.
+# 3 lines.
+
+java/rational-numbers:462: > litellm.Timeout: APITimeoutError - Request timed out. Error_str: Request timed out.  
+rust/decimal:485: > litellm.Timeout: APITimeoutError - Request timed out. Error_str: Request timed out.  
+rust/forth:509: > litellm.Timeout: APITimeoutError - Request timed out. Error_str: Request timed out.  

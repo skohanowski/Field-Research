@@ -1,0 +1,27 @@
+RUN vllm-qwen4-hi2v5-tp2-aider
+  status.txt: status: partial | reason: 1 of 3 stages ok: s1_speed12k=ok s2_aider_think=completed_with_errors s3_aider_off_official=completed_with_errors; kernel GPU events: none
+  vllm_config.txt: tp=2 visible_gpu=GPU0+GPU1 (PCI 01:00.0 + 02:00.0) (-e HIP_VISIBLE_DEVICES=0,1 -e ROCR_VISIBLE_DEVICES=0,1) maxlen=65536 max_num_batched_tokens=4096 mtp=2 kv_cache_dtype=auto
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[30949, 30949]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[24, 12]
+  memory record: complete
+  -- single12k_cold: 3 row(s)
+     first token s  2.36 (2.36 to 2.37, n=3)
+     decode t/s     128.28 (126.74 to 137.16, n=3)
+     prefill t/s    n/a
+  -- single12k_warm: 4 row(s)
+     first token s  0.35 (0.35 to 0.35, n=3)
+     decode t/s     136.59 (132.44 to 138.87, n=3)
+     prefill t/s    n/a
+  -- stages (status as recorded; an arm is ok only when every stage is ok)
+     s1_speed12k              ok                         all 2 cells complete with valid rows: single12k_cold single12k_warm
+     s2_aider_think           completed_with_errors      aider exited 0 but not 60 of 60 exercises or error_outputs above 0 (see stage_report.txt); the score is recorded; passed_within_2_tries_of_60: 34 of 60 (test_cases 60) first_try_passes: 8 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 7 wall 3734s
+       aider subset60: passed within 2 tries 34 of 60 (test_cases 60) | first try 8 of 60 | pass_rate_2 56.7 % | well formed 91.7 % | wall 3734 s | aider seconds_per_case 238.4
+       error outputs 8: context window 1, malformed edit 7, not-context-window (incl. timeouts, derived) 7 | wire timeout ATTEMPTS (not error outputs; up to 3 per call) 0 | unit-test timeouts 0
+       tokens: aider prompt 654725 completion 876449 | wire completion total 992760 (max per response 59837) | responses with reasoning 245 of 249 HTTP 200 | finish_reason length 1 | reasoning chars 2625615, reasoning tokens n/a (the server reports none without a reasoning parser)
+       wire: attempts 249, 4xx 0, 5xx 0, exceptions none, slowest request 896.512 s | params_verified yes | first request wire params {"chat_template_kwargs": {"enable_thinking": true, "reasoning_effort": "high"}, "min_p": 0.0, "model": "qwen4-35b-hi2", "presence_penalty": 0.0, "skip_special_tokens": false, "temperature": 1.0, "top_k": 20, "top_p": 0.95}
+     s3_aider_off_official    completed_with_errors      aider exited 0 but not 60 of 60 exercises or error_outputs above 0 (see stage_report.txt); the score is recorded; passed_within_2_tries_of_60: 20 of 60 (test_cases 60) first_try_passes: 8 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 3 wall 898s
+       aider subset60: passed within 2 tries 20 of 60 (test_cases 60) | first try 8 of 60 | pass_rate_2 33.3 % | well formed 95.0 % | wall 898 s | aider seconds_per_case 53.7
+       error outputs 3: context window 0, malformed edit 3, not-context-window (incl. timeouts, derived) 3 | wire timeout ATTEMPTS (not error outputs; up to 3 per call) 0 | unit-test timeouts 0
+       tokens: aider prompt 967585 completion 161942 | wire completion total 200717 (max per response 10150) | responses with reasoning 1 of 307 HTTP 200 | finish_reason length 0 | reasoning chars 3717, reasoning tokens n/a (the server reports none without a reasoning parser)
+       wire: attempts 307, 4xx 0, 5xx 0, exceptions none, slowest request 175.911 s | params_verified yes | first request wire params {"chat_template_kwargs": {"enable_thinking": false}, "min_p": 0.0, "model": "qwen4-35b-hi2", "presence_penalty": 1.5, "skip_special_tokens": false, "temperature": 0.7, "top_k": 20, "top_p": 0.8}

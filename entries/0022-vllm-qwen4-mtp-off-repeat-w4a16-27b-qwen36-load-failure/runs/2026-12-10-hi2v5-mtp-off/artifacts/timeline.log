@@ -1,0 +1,13 @@
+2026-12-10T19:26:53Z run start label=vllm-qwen4-hi2-tp2-nomtp cap_epoch=1796934413
+2026-12-10T19:26:57Z run_vllm.sh rc=0
+2026-12-10T19:29:30Z poll_vllm.sh rc=0
+2026-12-10T19:29:30Z cell single12k_cold start
+2026-12-10T19:29:55Z cell single12k_cold rc=0
+2026-12-10T19:29:55Z cell single12k_warm start
+2026-12-10T19:30:22Z cell single12k_warm rc=0
+2026-12-10T19:30:22Z cell x4_cold start
+2026-12-10T19:31:13Z cell x4_cold rc=0
+2026-12-10T19:31:13Z cell x4_warm start
+2026-12-10T19:31:46Z cell x4_warm rc=0
+2026-12-10T19:32:16Z stop_vllm.sh rc=0
+2026-12-10T19:32:16Z run end outcome=ok (script rc=0)

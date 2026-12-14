@@ -1,0 +1,9 @@
+# VERIFY
+
+## Shards
+Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf c70ce391c1a6bb464837e52c5c5648292cb48b7ab38fb01b2238ed0676b97cb8 OK
+Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf 419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4 OK
+Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf 763bd7a23d043d632ed6b98554fd29d9dfd9d2e89634c6bb805ddf1a3a4c954a OK
+Qwen4-35B-A3B-UD-Q5_K_XL-00002-of-00002.gguf 936673997e4764f046df6db5b59875c26b2b7cd0dfeb4e369458b02bb9c2f25e OK
+
+Source: sha256sum of the files on disk compared with the LFS oid of https://huggingface.co/api/models/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c/<QUANT>.

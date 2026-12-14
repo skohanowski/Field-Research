@@ -1,0 +1,4 @@
+status: partial
+reason: aider exited 0 but not 60 of 60 exercises or error_outputs above 0 (see stage_report.txt); the score is recorded; passed_within_2_tries_of_60: 34 of 60 (test_cases 60) first_try_passes: 9 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 5 wall 4711s; kernel GPU events: none
+label: vllm-qwen4-hi2v6-tp2
+written_utc: 2026-12-11T22:06:05Z

@@ -1,0 +1,102 @@
+Contention tests (2026-11-19): figures per run (read-only over the raw rows; NO verdict is drawn here)
+root: $HOME/perf-work/results/think07-aider-20261212-r2
+====================================================================================================
+RUN vllm-27b-gptq-tp2-newimage
+  status.txt: status: partial | reason: aider exited 0 but not 60 of 60 exercises or error_outputs above 0 (see stage_report.txt); the score is recorded; passed_within_2_tries_of_60: 36 of 60 (test_cases 60) first_try_passes: 10 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 1 wall 3848s; kernel GPU events: none
+  vllm_config.txt: tp=2 visible_gpu=GPU0+GPU1 (PCI 01:00.0 + 02:00.0) (-e HIP_VISIBLE_DEVICES=0,1 -e ROCR_VISIBLE_DEVICES=0,1) maxlen=131072 max_num_batched_tokens=8192 mtp=2 kv_cache_dtype=auto
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[29962, 29962]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[24, 12]
+  memory record: complete
+  -- stages (status as recorded; an arm is ok only when every stage is ok)
+     s1_aider_think07_27b     completed_with_errors      aider exited 0 but not 60 of 60 exercises or error_outputs above 0 (see stage_report.txt); the score is recorded; passed_within_2_tries_of_60: 36 of 60 (test_cases 60) first_try_passes: 10 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 1 wall 3848s
+       settings: thinking on | reasoning effort medium | temperature 0.7 | top_p 0.8 | top_k 20 | min_p 0 | presence_penalty 0 | request timeout 3600 s | sampler proven from: request body (proven on the wire, PARAMS_VERIFIED)
+       effort note: medium (the 27B template honours it: chat_template.jinja:47-49 accepts xhigh|medium|low)
+       aider subset60: passed within 2 tries 36 of 60 (test_cases 60) | first try 10 of 60 | pass_rate_2 60.0 % | well formed 98.3 % | wall 3848 s | aider seconds_per_case 243.4
+       error outputs 1: context window 0, malformed edit 1, not-context-window (incl. timeouts, derived) 1 | wire timeout ATTEMPTS (not error outputs; up to 3 per call) 0 | unit-test timeouts 0
+       tokens: aider prompt 547311 completion 345759 | wire completion total 405225 (max per response 14761) | responses with reasoning 258 of 258 HTTP 200 | finish_reason length 0 | reasoning chars 979282, reasoning tokens n/a (the server reports none without a reasoning parser)
+       wire: attempts 258, 4xx 0, 5xx 0, exceptions none, slowest request 514.229 s | params_verified yes | server sampler proof: n/a (not a llama.cpp arm) | first request wire params {"chat_template_kwargs": {"enable_thinking": true, "reasoning_effort": "medium"}, "min_p": 0, "model": "local-qwen-3.8-27b", "presence_penalty": 0, "skip_special_tokens": false, "temperature": 0.7, "top_k": 20, "top_p": 0.8}
+====================================================================================================
+RUN vllm-qwen4-hi2v5-tp2-aider
+  status.txt: status: partial | reason: aider exited 0 but not 60 of 60 exercises or error_outputs above 0 (see stage_report.txt); the score is recorded; passed_within_2_tries_of_60: 36 of 60 (test_cases 60) first_try_passes: 13 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 7 wall 3815s; kernel GPU events: none
+  vllm_config.txt: tp=2 visible_gpu=GPU0+GPU1 (PCI 01:00.0 + 02:00.0) (-e HIP_VISIBLE_DEVICES=0,1 -e ROCR_VISIBLE_DEVICES=0,1) maxlen=65536 max_num_batched_tokens=4096 mtp=2 kv_cache_dtype=auto
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[31396, 31396]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[24, 12]
+  memory record: complete
+  -- stages (status as recorded; an arm is ok only when every stage is ok)
+     s1_aider_think07_q4      completed_with_errors      aider exited 0 but not 60 of 60 exercises or error_outputs above 0 (see stage_report.txt); the score is recorded; passed_within_2_tries_of_60: 36 of 60 (test_cases 60) first_try_passes: 13 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 7 wall 3815s
+       settings: thinking on | reasoning effort high | temperature 0.7 | top_p 0.8 | top_k 20 | min_p 0 | presence_penalty 0 | request timeout 1800 s | sampler proven from: request body (proven on the wire, PARAMS_VERIFIED)
+       effort note: high = the template default; medium (the owner's value) is rejected by the Qwen4 template (HTTP 400), so it cannot be used
+       aider subset60: passed within 2 tries 36 of 60 (test_cases 60) | first try 13 of 60 | pass_rate_2 60.0 % | well formed 91.7 % | wall 3815 s | aider seconds_per_case 246.1
+       error outputs 8: context window 1, malformed edit 7, not-context-window (incl. timeouts, derived) 7 | wire timeout ATTEMPTS (not error outputs; up to 3 per call) 0 | unit-test timeouts 0
+       tokens: aider prompt 637357 completion 959214 | wire completion total 1081069 (max per response 60318) | responses with reasoning 248 of 256 HTTP 200 | finish_reason length 1 | reasoning chars 2917843, reasoning tokens n/a (the server reports none without a reasoning parser)
+       wire: attempts 256, 4xx 0, 5xx 0, exceptions none, slowest request 843.112 s | params_verified yes | server sampler proof: n/a (not a llama.cpp arm) | first request wire params {"chat_template_kwargs": {"enable_thinking": true, "reasoning_effort": "high"}, "min_p": 0, "model": "qwen4-35b-hi2", "presence_penalty": 0, "skip_special_tokens": false, "temperature": 0.7, "top_k": 20, "top_p": 0.8}
+====================================================================================================
+RUN fn-iq3-vulkan-t10
+  status.txt: status: partial | reason: aider exited 0 but not 60 of 60 exercises or error_outputs above 0 (see stage_report.txt); the score is recorded; passed_within_2_tries_of_60: 51 of 60 (test_cases 60) first_try_passes: 23 of 60 wire_timeout_attempts: 9 error_outputs_not_context_window: 3 wall 7217s; kernel GPU events: none
+  kernel GPU events: 0 line(s)
+  -- stages (status as recorded; an arm is ok only when every stage is ok)
+     s1_aider_fn_t10          completed_with_errors      aider exited 0 but not 60 of 60 exercises or error_outputs above 0 (see stage_report.txt); the score is recorded; passed_within_2_tries_of_60: 51 of 60 (test_cases 60) first_try_passes: 23 of 60 wire_timeout_attempts: 9 error_outputs_not_context_window: 3 wall 7217s
+       settings: thinking on | reasoning effort medium | temperature 1.0 | top_p 0.95 | top_k 20 | min_p 0 | presence_penalty 0 | request timeout 600 s | sampler proven from: server launch flags (proven from cmdline.txt and /props, SERVER_SAMPLER_VERIFIED)
+       effort note: medium via --chat-template-kwargs (launch flag, as run R2); no reasoning cap (--reasoning-budget -1)
+       aider subset60: passed within 2 tries 51 of 60 (test_cases 60) | first try 23 of 60 | pass_rate_2 85.0 % | well formed 100.0 % | wall 7217 s | aider seconds_per_case 449.5
+       error outputs 3: context window 0, malformed edit 0, not-context-window (incl. timeouts, derived) 3 | wire timeout ATTEMPTS (not error outputs; up to 3 per call) 9 | unit-test timeouts 0
+       tokens: aider prompt 567065 completion 269376 | wire completion total 333295 (max per response 13010) | responses with reasoning 272 of 272 HTTP 200 | finish_reason length 0 | reasoning chars 704459, reasoning tokens n/a (the server reports none without a reasoning parser)
+       wire: attempts 282, 4xx 1, 5xx 0, exceptions ReadTimeout x9, slowest request 600.101 s | params_verified yes | server sampler proof: SERVER_SAMPLER_PROOF=PASS | first request wire params {"model": "local-flash-next-iq3-vulkan"}
+====================================================================================================
+RUN fn-q2kxl-vulkan-t07
+  status.txt: status: partial | reason: stage cap 150 min reached (aider killed, rc 137); partial results kept; passed_within_2_tries_of_60: 48 of 60 (test_cases 59) first_try_passes: 27 of 60 wire_timeout_attempts: 13 error_outputs_not_context_window: 2 wall 9035s; kernel GPU events: none
+  kernel GPU events: 0 line(s)
+  -- stages (status as recorded; an arm is ok only when every stage is ok)
+     s1_aider_fn_t07x         cap_reached                stage cap 150 min reached (aider killed, rc 137); partial results kept; passed_within_2_tries_of_60: 48 of 60 (test_cases 59) first_try_passes: 27 of 60 wire_timeout_attempts: 13 error_outputs_not_context_window: 2 wall 9035s
+       settings: thinking on | reasoning effort medium | temperature 0.7 | top_p 0.8 | top_k 20 | min_p 0 | presence_penalty 0 | request timeout 600 s | sampler proven from: server launch flags (proven from cmdline.txt and /props, SERVER_SAMPLER_VERIFIED)
+       effort note: medium via --chat-template-kwargs (launch flag, as run R2); no reasoning cap (--reasoning-budget -1)
+       aider subset60: passed within 2 tries 48 of 60 (test_cases 59) | first try 27 of 60 | pass_rate_2 81.4 % | well formed 98.3 % | wall 9035 s | aider seconds_per_case 467.4
+       error outputs 2: context window 0, malformed edit 1, not-context-window (incl. timeouts, derived) 2 | wire timeout ATTEMPTS (not error outputs; up to 3 per call) 13 | unit-test timeouts 0
+       tokens: aider prompt 651954 completion 248670 | wire completion total 319113 (max per response 12166) | responses with reasoning 282 of 282 HTTP 200 | finish_reason length 0 | reasoning chars 671004, reasoning tokens n/a (the server reports none without a reasoning parser)
+       wire: attempts 295, 4xx 0, 5xx 0, exceptions ReadTimeout x13, slowest request 600.101 s | params_verified yes | server sampler proof: SERVER_SAMPLER_PROOF=PASS | first request wire params {"model": "local-flash-next-q2kxl-vulkan"}
+====================================================================================================
+RUN fn-iq2xs-vulkan-t07
+  status.txt: status: partial | reason: stage cap 150 min reached (aider killed, rc 137); partial results kept; passed_within_2_tries_of_60: 47 of 60 (test_cases 58) first_try_passes: 27 of 60 wire_timeout_attempts: 17 error_outputs_not_context_window: 0 wall 9034s; kernel GPU events: none
+  kernel GPU events: 0 line(s)
+  -- stages (status as recorded; an arm is ok only when every stage is ok)
+     s1_aider_fn_t07x         cap_reached                stage cap 150 min reached (aider killed, rc 137); partial results kept; passed_within_2_tries_of_60: 47 of 60 (test_cases 58) first_try_passes: 27 of 60 wire_timeout_attempts: 17 error_outputs_not_context_window: 0 wall 9034s
+       settings: thinking on | reasoning effort medium | temperature 0.7 | top_p 0.8 | top_k 20 | min_p 0 | presence_penalty 0 | request timeout 600 s | sampler proven from: server launch flags (proven from cmdline.txt and /props, SERVER_SAMPLER_VERIFIED)
+       effort note: medium via --chat-template-kwargs (launch flag, as run R2); no reasoning cap (--reasoning-budget -1)
+       aider subset60: passed within 2 tries 47 of 60 (test_cases 58) | first try 27 of 60 | pass_rate_2 81.0 % | well formed 100.0 % | wall 9034 s | aider seconds_per_case 374.5
+       error outputs 0: context window 0, malformed edit 0, not-context-window (incl. timeouts, derived) 0 | wire timeout ATTEMPTS (not error outputs; up to 3 per call) 17 | unit-test timeouts 0
+       tokens: aider prompt 638929 completion 220462 | wire completion total 292295 (max per response 6888) | responses with reasoning 260 of 260 HTTP 200 | finish_reason length 0 | reasoning chars 596323, reasoning tokens n/a (the server reports none without a reasoning parser)
+       wire: attempts 277, 4xx 0, 5xx 0, exceptions ReadTimeout x17, slowest request 600.101 s | params_verified yes | server sampler proof: SERVER_SAMPLER_PROOF=PASS | first request wire params {"model": "local-flash-next-iq2xs-vulkan"}
+====================================================================================================
+RUN fn-q20-vulkan-t07
+  status.txt: status: skipped_weights_incomplete | reason: weights of fn-q20-vulkan-t07 are not complete on disk: <models>/flash-next/UD-Q2_0: no such directory (GGUF not on disk)
+  kernel GPU events: not captured
+====================================================================================================
+RUN fn-q2kxl-vulkan-t10
+  status.txt: status: partial | reason: aider exited 0 but not 60 of 60 exercises or error_outputs above 0 (see stage_report.txt); the score is recorded; passed_within_2_tries_of_60: 46 of 60 (test_cases 60) first_try_passes: 22 of 60 wire_timeout_attempts: 12 error_outputs_not_context_window: 3 wall 8430s; kernel GPU events: none
+  kernel GPU events: 0 line(s)
+  -- stages (status as recorded; an arm is ok only when every stage is ok)
+     s1_aider_fn_t10x         completed_with_errors      aider exited 0 but not 60 of 60 exercises or error_outputs above 0 (see stage_report.txt); the score is recorded; passed_within_2_tries_of_60: 46 of 60 (test_cases 60) first_try_passes: 22 of 60 wire_timeout_attempts: 12 error_outputs_not_context_window: 3 wall 8430s
+       settings: thinking on | reasoning effort medium | temperature 1.0 | top_p 0.95 | top_k 20 | min_p 0 | presence_penalty 0 | request timeout 600 s | sampler proven from: server launch flags (proven from cmdline.txt and /props, SERVER_SAMPLER_VERIFIED)
+       effort note: medium via --chat-template-kwargs (launch flag, as run R2); no reasoning cap (--reasoning-budget -1)
+       aider subset60: passed within 2 tries 46 of 60 (test_cases 60) | first try 22 of 60 | pass_rate_2 76.7 % | well formed 100.0 % | wall 8430 s | aider seconds_per_case 504.9
+       error outputs 3: context window 0, malformed edit 0, not-context-window (incl. timeouts, derived) 3 | wire timeout ATTEMPTS (not error outputs; up to 3 per call) 12 | unit-test timeouts 0
+       tokens: aider prompt 610727 completion 262389 | wire completion total 328672 (max per response 12320) | responses with reasoning 271 of 271 HTTP 200 | finish_reason length 0 | reasoning chars 691963, reasoning tokens n/a (the server reports none without a reasoning parser)
+       wire: attempts 283, 4xx 0, 5xx 0, exceptions ReadTimeout x12, slowest request 600.101 s | params_verified yes | server sampler proof: SERVER_SAMPLER_PROOF=PASS | first request wire params {"model": "local-flash-next-q2kxl-vulkan"}
+====================================================================================================
+RUN fn-iq2xs-vulkan-t10
+  status.txt: status: partial | reason: stage cap 150 min reached (aider killed, rc 137); partial results kept; passed_within_2_tries_of_60: 49 of 60 (test_cases 59) first_try_passes: 25 of 60 wire_timeout_attempts: 17 error_outputs_not_context_window: 2 wall 9035s; kernel GPU events: none
+  kernel GPU events: 0 line(s)
+  -- stages (status as recorded; an arm is ok only when every stage is ok)
+     s1_aider_fn_t10x         cap_reached                stage cap 150 min reached (aider killed, rc 137); partial results kept; passed_within_2_tries_of_60: 49 of 60 (test_cases 59) first_try_passes: 25 of 60 wire_timeout_attempts: 17 error_outputs_not_context_window: 2 wall 9035s
+       settings: thinking on | reasoning effort medium | temperature 1.0 | top_p 0.95 | top_k 20 | min_p 0 | presence_penalty 0 | request timeout 600 s | sampler proven from: server launch flags (proven from cmdline.txt and /props, SERVER_SAMPLER_VERIFIED)
+       effort note: medium via --chat-template-kwargs (launch flag, as run R2); no reasoning cap (--reasoning-budget -1)
+       aider subset60: passed within 2 tries 49 of 60 (test_cases 59) | first try 25 of 60 | pass_rate_2 83.1 % | well formed 98.3 % | wall 9035 s | aider seconds_per_case 436.9
+       error outputs 2: context window 0, malformed edit 1, not-context-window (incl. timeouts, derived) 2 | wire timeout ATTEMPTS (not error outputs; up to 3 per call) 17 | unit-test timeouts 0
+       tokens: aider prompt 590178 completion 245795 | wire completion total 318533 (max per response 7995) | responses with reasoning 263 of 263 HTTP 200 | finish_reason length 0 | reasoning chars 674859, reasoning tokens n/a (the server reports none without a reasoning parser)
+       wire: attempts 280, 4xx 0, 5xx 0, exceptions ReadTimeout x17, slowest request 600.101 s | params_verified yes | server sampler proof: SERVER_SAMPLER_PROOF=PASS | first request wire params {"model": "local-flash-next-iq2xs-vulkan"}
+====================================================================================================
+RUN fn-q20-vulkan-t10
+  status.txt: status: skipped_weights_incomplete | reason: weights of fn-q20-vulkan-t10 are not complete on disk: <models>/flash-next/UD-Q2_0: no such directory (GGUF not on disk)
+  kernel GPU events: not captured

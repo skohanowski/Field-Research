@@ -1,0 +1,59 @@
+{
+    "testdir": "/results/run/cpp/exercises/practice/parallel-letter-frequency",
+    "testcase": "parallel-letter-frequency",
+    "model": "openai/local-qwen-3.8-27b",
+    "edit_format": "whole",
+    "tests_outcomes": [
+        false,
+        true
+    ],
+    "cost": 0.0,
+    "duration": 725.8664543628693,
+    "test_timeouts": 0,
+    "commit_hash": "5dc9490",
+    "num_error_outputs": 1,
+    "num_user_asks": 6,
+    "num_exhausted_context_windows": 0,
+    "num_malformed_responses": 1,
+    "syntax_errors": 0,
+    "indentation_errors": 0,
+    "lazy_comments": 0,
+    "reasoning_effort": null,
+    "prompt_tokens": 44956,
+    "completion_tokens": 11363,
+    "thinking_tokens": null,
+    "chat_hashes": [
+        [
+            "28b28d31c03bf28bde7a7fca62cf78291a7f885c",
+            "7f77a071b6b9f11335db4b83e8d333196f001bb3"
+        ],
+        [
+            "28b28d31c03bf28bde7a7fca62cf78291a7f885c",
+            "f0d610d63f217380856c3373743661d1a7c1ec6a"
+        ],
+        [
+            "28b28d31c03bf28bde7a7fca62cf78291a7f885c",
+            "33232ec5c1cd478a2ea5ceb0775b06bccabb4cf9"
+        ],
+        [
+            "28b28d31c03bf28bde7a7fca62cf78291a7f885c",
+            "9b855e2c3584ba857042694be130ca09b3643263"
+        ],
+        [
+            "28b28d31c03bf28bde7a7fca62cf78291a7f885c",
+            "e10ea4e8ffda314fa9e8f3ffc6d4ddc160ac89fe"
+        ],
+        [
+            "28b28d31c03bf28bde7a7fca62cf78291a7f885c",
+            "e7319fdab6a8020d3e8122a9c0e8a734646e4614"
+        ],
+        [
+            "28b28d31c03bf28bde7a7fca62cf78291a7f885c",
+            "2d11f9e3523fd90f5c1290d2a31f81caac902e70"
+        ],
+        [
+            "28b28d31c03bf28bde7a7fca62cf78291a7f885c",
+            "4a48c2279bd6f08542dfb46f3da02c58a8c83b89"
+        ]
+    ]
+}

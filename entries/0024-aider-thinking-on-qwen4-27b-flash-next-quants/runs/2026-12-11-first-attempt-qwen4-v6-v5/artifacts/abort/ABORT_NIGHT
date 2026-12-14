@@ -1,0 +1,2 @@
+ABORT_NIGHT 2026-12-11T22:28:44Z
+thermal/memory/publisher guard tripped in vllm-qwen4-hi2v5-tp2-aider (2026-12-11T22:27:46Z guard failed rc=1: guard mem=5G margin=36.0C 22:27:46 dmesg=ok ABORT ): owner rule, the sequence stops; check the cards before anything else

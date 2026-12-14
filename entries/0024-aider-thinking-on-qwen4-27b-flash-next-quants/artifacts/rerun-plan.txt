@@ -1,0 +1,53 @@
+# Rerun, planned arm settings (exact line-numbered excerpt, scrubbed)
+# Raw files (the rerun's harness folder, `think07-aider-20261212-r2`, in the operator's results folder):
+#   RUN.md      lines 40, 44, 45, 46, 47, 48, 49
+#   common.sh   lines 33, 42, 45, 46, 55, 61, 65, 66, 67, 69 (first 150 characters only), 171, 177, 178, 179, 180, 187, 188, 189, 190
+# Each excerpt line is `<file>:<line number>: <the raw line>`. The only changes are: model-directory paths shown as `<model-root>/`;
+# a line that is cut is marked `[...]` (only common.sh:69 is cut, at 150 characters); every other line is complete.
+# These lines are the harness plan as written, not findings of this entry: statements in them about what a chat template honours (RUN.md:46, common.sh:187) were not checked here.
+# What the two not-run UD-Q2_0 rows take from these lines:
+#   engine, build: common.sh:67 (fn-q20-vulkan-*: FNQ=UD-Q2_0, ARM_FN_SRC=$FN_SRC_OLD) with common.sh:46 (FN_SRC_OLD, whose comment says "b12191 Vulkan build") and RUN.md:48 (llama.cpp Vulkan build b12191);
+#   sampler, thinking, effort: common.sh:179 and 189 (fn-q20-vulkan-t07: 0.7 / 0.8 / 20, thinking on, medium via launch flag), common.sh:180 and 190 (fn-q20-vulkan-t10: 1.0 / 0.95 / 20, same thinking and effort), RUN.md:48 and 49;
+#   arm position: common.sh:42 (ARM_ORDER), counted below.
+# The rerun's ARM_ORDER (common.sh:42) holds 9 labels; its comment says ARM 1 was not repeated. The seven arms that ran took their settings from the same lines.
+
+## RUN.md (per-arm settings table rows)
+RUN.md:40: ONE stop of flashnext.service, then up to nine server starts in the r2 order (ARM 3, ARM 2, ARM 4, six extra arms; ARM 1 is not repeated), ONE aider subset60 thinking stage each (no speed stages: speed is already measured), ONE restore. Stages are the 12-11 stage loop with one stage per arm (`common.sh arm_stages` / `stage_vars`).
+RUN.md:44: | ARM 1 `vllm-qwen4-hi2v6-tp2` (NOT RUN in r2: completed in the first run) | vLLM, image 71fbd0e0, the 12-11 launch line (HI2 v6 4bpw, TP2+EP2, MTP2) | `s1_aider_think07_q4` (120 min) | on, **high** (see below) | temperature 0.7, top_p 0.8, top_k 20, min_p 0, presence_penalty 0 | 1800 s |
+RUN.md:45: | **ARM 2** `vllm-qwen4-hi2v5-tp2-aider` (r2: runs second, after ARM 3) | same image and line (HI2 v5 4bpw) | same stage | same | same | 1800 s |
+RUN.md:46: | **ARM 3** `vllm-27b-gptq-tp2-newimage` | vLLM, **image 2fad6139** (the 12-10 factors arm), Qwen3.8-27B GPTQ 4-bit TP2 MTP2; launch line identical to that arm's `docker_cmd.txt` (`review/launch_identity_check.txt`) | `s1_aider_think07_27b` (330 min) | on, **medium** (template honours it) | 0.7 / 0.8 / 20 / 0 / 0 | 3600 s |
+RUN.md:47: | **ARM 4** `fn-iq3-vulkan-t10` | llama.cpp **Vulkan**, `llama.cpp-qwen4` build b13035 (sha 77a66556...), Flash Next UD-IQ3_XXS, the R2 flags | `s1_aider_fn_t10` (240 min) | on, medium (`--chat-template-kwargs`), no reasoning cap | **server flags** temperature 1.0, top_p 0.95, top_k 20, min_p 0 | 600 s (as R2) |
+RUN.md:48: | **EXTRA** `fn-<q>-vulkan-t07` for q2kxl, iq2xs, q20 (that order, descending recorded aider score 41, 38, 37) | llama.cpp Vulkan, `llama.cpp-vulkan` build b12191 (sha 8f88bf1e...; only measured there) | `s1_aider_fn_t07x` (150 min) | as ARM 4 | server flags 0.7 / 0.8 / 20 / 0 (R2's) | 600 s |
+RUN.md:49: | **EXTRA** `fn-<q>-vulkan-t10` for the same three quants | same | `s1_aider_fn_t10x` (150 min) | as ARM 4 | server flags 1.0 / 0.95 / 20 / 0 | 600 s |
+
+## common.sh
+common.sh:33: V5_SPEED_IMG=ghcr.io/opengfx1030/vllm-rdna@sha256:2fad6139c2ea9e9e4538adc73fcd673bc9d314326ffff2bf4487503662dd8012   # the image the v5 speed figures were measured on; arm_stages gives the v5 arm its short speed check only while VLLM_IMG differs from it
+common.sh:42: ARM_ORDER=(vllm-27b-gptq-tp2-newimage vllm-qwen4-hi2v5-tp2-aider fn-iq3-vulkan-t10 fn-q2kxl-vulkan-t07 fn-iq2xs-vulkan-t07 fn-q20-vulkan-t07 fn-q2kxl-vulkan-t10 fn-iq2xs-vulkan-t10 fn-q20-vulkan-t10)     # 2026-12-12 RESUME RUN (think07-aider-20261212-r2): ARM 1 (vllm-qwen4-hi2v6-tp2) completed in the first run and is NOT repeated; order (owner 2026-12-12, "do the smaller models first") = ARM 3 27B, ARM 2 (HI2 v5, the arm that tripped the 6 GiB memory guard), ARM 4 Flash Next IQ3, then the six EXTRA Flash Next arms. The ARM numbers are the first run's identifiers, not positions. Previous order: 2026-12-12 (think07-aider-20261212): ARM 1 v6, ARM 2 v5, ARM 3 27B, ARM 4 Flash Next IQ3 (Vulkan, temperature 1.0), then the EXTRA Flash Next arms (the other quants, Vulkan; skipped_weights_incomplete while their GGUFs are not on disk)     # 2026-12-11 (vllm-hi2-aider-20261211): arm 1 = HI2 v6, arm 2 = HI2 v5 (aider only); the 12-10 labels below stay in the table, unused
+common.sh:45: FN_SRC_NEW=$PW/llama.cpp-qwen4; FN_SHA_NEW=77a66556a105024e0330650526d40adbd27d44b204d461239dcfd672674efb1c; FN_HEAD_NEW=8e821c7292c94a291e9b8e8ae4b4bf0debcb0e5b      # upstream b13035 Vulkan build (entry 0020 V2); sha and head verified on disk 2026-12-11
+common.sh:46: FN_SRC_OLD=$PW/llama.cpp-vulkan; FN_SHA_OLD=8f88bf1eb00350af83332c5bd6a1bae0a32e2bcec0b274d7721f5250a20bff9e; FN_HEAD_OLD=6ef57cca0890d25e883a918bfc047ce42743434f       # b12191 Vulkan build of run R2 and of entry 0016's M arms
+common.sh:55:     vllm-27b-gptq-tp2-newimage) ARM_FAMILY=gptq27; ARM_MODEL_DIR=<model-root>/vllm/Qwen3.8-27B-GPTQ-4bit; ARM_ALIAS=local-qwen-3.8-27b; ARM_MAXLEN=131072; ARM_MNBT=8192; ARM_MTP=2; ARM_IMG=$V5_SPEED_IMG   # the 8 Nov / 17 Nov recorded launch values; 2026-12-12: on the image of the 12-10 factors arm (2fad6139, the fastest measured 27B configuration), not on tonight's VLLM_IMG
+common.sh:61:     fn-iq3-vulkan-t10|fn-q2kxl-vulkan-t07|fn-iq2xs-vulkan-t07|fn-q20-vulkan-t07|fn-q2kxl-vulkan-t10|fn-iq2xs-vulkan-t10|fn-q20-vulkan-t10)     # 2026-12-12: Flash Next on llama.cpp Vulkan (the R2 launcher flags, start_fn_vulkan.sh); the sampler values come from the stage table (stage_vars), not from here
+common.sh:65:         fn-q2kxl-vulkan-*) FNQ=UD-Q2_K_XL; FNN=4; ARM_ALIAS=local-flash-next-q2kxl-vulkan; ARM_FN_SRC=$FN_SRC_OLD; ARM_FN_SHA=$FN_SHA_OLD; ARM_FN_HEAD=$FN_HEAD_OLD;;      # only measured on the old build (0016 M4)
+common.sh:66:         fn-iq2xs-vulkan-*) FNQ=UD-IQ2_XS; FNN=3; ARM_ALIAS=local-flash-next-iq2xs-vulkan; ARM_FN_SRC=$FN_SRC_OLD; ARM_FN_SHA=$FN_SHA_OLD; ARM_FN_HEAD=$FN_HEAD_OLD;;        # 0016 M1
+common.sh:67:         fn-q20-vulkan-*) FNQ=UD-Q2_0; FNN=3; ARM_ALIAS=local-flash-next-q20-vulkan; ARM_FN_SRC=$FN_SRC_OLD; ARM_FN_SHA=$FN_SHA_OLD; ARM_FN_HEAD=$FN_HEAD_OLD;;                # 0016 M3
+common.sh:69:       ARM_MODEL_DIR=$FN_ROOT/$FNQ; ARM_MODEL_FILE=$(printf 'Qwen3.8-Flash-Next-%s-00001-of-%05d.gguf' "$FNQ" "$FNN"); ARM_FILES=$(for i in $(seq 1 $FN [...]
+common.sh:171: AIDER_TIMEOUT_Q4_S=1800; AIDER_TIMEOUT_27B_S=3600; AIDER_TIMEOUT_FN_S=600     # request timeouts (owner): Qwen4 1800 s, 27B 3600 s, Flash Next as run R2 = aider's default 600 s (R2's settings file has no timeout key)
+common.sh:177:   vllm-27b-gptq-tp2-newimage) echo "s1_aider_think07_27b";;
+common.sh:178:   fn-iq3-vulkan-t10) echo "s1_aider_fn_t10";;
+common.sh:179:   fn-q2kxl-vulkan-t07|fn-iq2xs-vulkan-t07|fn-q20-vulkan-t07) echo "s1_aider_fn_t07x";;
+common.sh:180:   fn-q2kxl-vulkan-t10|fn-iq2xs-vulkan-t10|fn-q20-vulkan-t10) echo "s1_aider_fn_t10x";;
+common.sh:187:     s1_aider_think07_27b) STG_KIND=aider; STG_CAP_S=$CAP_T07_27B_S; STG_THINK=on; STG_EFFORT=medium; STG_EFFORT_NOTE="medium (the 27B template honours it: chat_template.jinja:47-49 accepts xhigh|medium|low)"; STG_TEMP=0.7; STG_TOPP=0.8; STG_TOPK=20; STG_MINP=0; STG_PRES=0; STG_TIMEOUT=$AIDER_TIMEOUT_27B_S;;
+common.sh:188:     s1_aider_fn_t10)      STG_KIND=aider; STG_CAP_S=$CAP_FN_T10_S;  STG_THINK=on; STG_SERVER=1; STG_EFFORT=medium; STG_EFFORT_NOTE="medium via --chat-template-kwargs (launch flag, as run R2); no reasoning cap (--reasoning-budget -1)"; STG_TEMP=1.0; STG_TOPP=0.95; STG_TOPK=20; STG_MINP=0; STG_PRES=0; STG_TIMEOUT=$AIDER_TIMEOUT_FN_S;;
+common.sh:189:     s1_aider_fn_t07x)     STG_KIND=aider; STG_CAP_S=$CAP_FN_X_S;    STG_THINK=on; STG_SERVER=1; STG_EFFORT=medium; STG_EFFORT_NOTE="medium via --chat-template-kwargs (launch flag, as run R2); no reasoning cap (--reasoning-budget -1)"; STG_TEMP=0.7; STG_TOPP=0.8; STG_TOPK=20; STG_MINP=0; STG_PRES=0; STG_TIMEOUT=$AIDER_TIMEOUT_FN_S;;
+common.sh:190:     s1_aider_fn_t10x)     STG_KIND=aider; STG_CAP_S=$CAP_FN_X_S;    STG_THINK=on; STG_SERVER=1; STG_EFFORT=medium; STG_EFFORT_NOTE="medium via --chat-template-kwargs (launch flag, as run R2); no reasoning cap (--reasoning-budget -1)"; STG_TEMP=1.0; STG_TOPP=0.95; STG_TOPK=20; STG_MINP=0; STG_PRES=0; STG_TIMEOUT=$AIDER_TIMEOUT_FN_S;;
+
+## Position in ARM_ORDER (derived here by counting the words of common.sh:42; not a raw line)
+1 of 9: vllm-27b-gptq-tp2-newimage
+2 of 9: vllm-qwen4-hi2v5-tp2-aider
+3 of 9: fn-iq3-vulkan-t10
+4 of 9: fn-q2kxl-vulkan-t07
+5 of 9: fn-iq2xs-vulkan-t07
+6 of 9: fn-q20-vulkan-t07
+7 of 9: fn-q2kxl-vulkan-t10
+8 of 9: fn-iq2xs-vulkan-t10
+9 of 9: fn-q20-vulkan-t10

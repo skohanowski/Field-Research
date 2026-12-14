@@ -1,0 +1,14 @@
+cold0 rc=0
+cold1 rc=0
+cold2 rc=0
+warm0 rc=0
+warm1 rc=0
+warm2 rc=0
+warm3 rc=0
+cold0 rc=0
+cold1 rc=0
+cold2 rc=0
+warm0 rc=0
+warm1 rc=0
+warm2 rc=0
+warm3 rc=0

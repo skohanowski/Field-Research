@@ -1,0 +1,42 @@
+RUN vllm-qwen4-hi2v6-tp2
+  status.txt: status: partial | reason: 2 of 4 stages ok: s1_speed=ok s2_aider_off_t0=ok s3_aider_think=completed_with_errors s4_aider_off_official=completed_with_errors; kernel GPU events: none
+  vllm_config.txt: tp=2 visible_gpu=GPU0+GPU1 (PCI 01:00.0 + 02:00.0) (-e HIP_VISIBLE_DEVICES=0,1 -e ROCR_VISIBLE_DEVICES=0,1) maxlen=65536 max_num_batched_tokens=4096 mtp=2 kv_cache_dtype=auto
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[30737, 30737]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[24, 12]
+  memory record: complete
+  -- single12k_cold: 3 row(s)
+     first token s  2.77 (2.77 to 2.80, n=3)
+     decode t/s     109.31 (108.04 to 110.06, n=3)
+     prefill t/s    n/a
+  -- single12k_warm: 4 row(s)
+     first token s  0.40 (0.39 to 0.40, n=3)
+     decode t/s     116.01 (113.11 to 118.21, n=3)
+     prefill t/s    n/a
+  -- x4_cold: 12 row(s)
+     seed 0: aggregate 89.82 t/s | first token per stream ['4.2', '11.2', '9.3', '6.5'] | decode per stream ['29.0', '65.3', '50.3', '38.5'] | call wall 17.3 s
+     seed 1: aggregate 90.28 t/s | first token per stream ['4.2', '6.5', '9.3', '11.2'] | decode per stream ['29.4', '37.1', '50.7', '66.1'] | call wall 17.3 s
+     seed 2: aggregate 91.82 t/s | first token per stream ['9.3', '4.2', '11.2', '6.5'] | decode per stream ['49.2', '31.0', '67.1', '38.3'] | call wall 17.2 s
+     pooled first token s 7.91 (4.22 to 11.22, n=12) ; pooled per-call aggregate 90.28 (89.82 to 91.82, n=3)
+  -- x4_warm: 16 row(s)
+     seed 1: aggregate 206.66 t/s | first token per stream ['1.3', '0.5', '1.3', '1.3'] | decode per stream ['62.2', '55.6', '64.8', '64.8'] | call wall 7.6 s
+     seed 2: aggregate 196.87 t/s | first token per stream ['1.3', '1.3', '1.3', '0.4'] | decode per stream ['61.4', '61.6', '65.7', '57.4'] | call wall 7.8 s
+     seed 3: aggregate 201.38 t/s | first token per stream ['0.5', '1.3', '1.3', '1.3'] | decode per stream ['53.7', '60.5', '64.2', '67.9'] | call wall 7.9 s
+     pooled first token s 1.33 (0.45 to 1.33, n=12) ; pooled per-call aggregate 201.38 (196.87 to 206.66, n=3)
+  -- stages (status as recorded; an arm is ok only when every stage is ok)
+     s1_speed                 ok                         all 4 cells complete with valid rows: single12k_cold single12k_warm x4_cold x4_warm
+     s2_aider_off_t0          ok                         60 of 60 exercises, error_outputs 0; passed_within_2_tries_of_60: 15 of 60 (test_cases 60) first_try_passes: 5 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 0 wall 1023s
+       aider subset60: passed within 2 tries 15 of 60 (test_cases 60) | first try 5 of 60 | pass_rate_2 25.0 % | well formed 100.0 % | wall 1023 s | aider seconds_per_case 62.2
+       error outputs 0: context window 0, malformed edit 0, not-context-window (incl. timeouts, derived) 0 | wire timeout ATTEMPTS (not error outputs; up to 3 per call) 0 | unit-test timeouts 0
+       tokens: aider prompt 868165 completion 169207 | wire completion total 209883 (max per response 14893) | responses with reasoning 1 of 326 HTTP 200 | finish_reason length 0 | reasoning chars 17, reasoning tokens n/a (the server reports none without a reasoning parser)
+       wire: attempts 326, 4xx 0, 5xx 0, exceptions none, slowest request 274.15 s | params_verified yes | first request wire params {"chat_template_kwargs": {"enable_thinking": false}, "model": "qwen4-35b-hi2", "skip_special_tokens": false, "temperature": 0.0}
+     s3_aider_think           completed_with_errors      aider exited 0 but not 60 of 60 exercises or error_outputs above 0 (see stage_report.txt); the score is recorded; passed_within_2_tries_of_60: 40 of 60 (test_cases 60) first_try_passes: 16 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 3 wall 4481s
+       aider subset60: passed within 2 tries 40 of 60 (test_cases 60) | first try 16 of 60 | pass_rate_2 66.7 % | well formed 95.0 % | wall 4481 s | aider seconds_per_case 289.8
+       error outputs 4: context window 1, malformed edit 3, not-context-window (incl. timeouts, derived) 3 | wire timeout ATTEMPTS (not error outputs; up to 3 per call) 0 | unit-test timeouts 0
+       tokens: aider prompt 576968 completion 955127 | wire completion total 1064207 (max per response 57606) | responses with reasoning 230 of 233 HTTP 200 | finish_reason length 1 | reasoning chars 2894619, reasoning tokens n/a (the server reports none without a reasoning parser)
+       wire: attempts 233, 4xx 0, 5xx 0, exceptions none, slowest request 955.404 s | params_verified yes | first request wire params {"chat_template_kwargs": {"enable_thinking": true, "reasoning_effort": "high"}, "min_p": 0.0, "model": "qwen4-35b-hi2", "presence_penalty": 0.0, "skip_special_tokens": false, "temperature": 1.0, "top_k": 20, "top_p": 0.95}
+     s4_aider_off_official    completed_with_errors      aider exited 0 but not 60 of 60 exercises or error_outputs above 0 (see stage_report.txt); the score is recorded; passed_within_2_tries_of_60: 17 of 60 (test_cases 60) first_try_passes: 7 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 1 wall 974s
+       aider subset60: passed within 2 tries 17 of 60 (test_cases 60) | first try 7 of 60 | pass_rate_2 28.3 % | well formed 98.3 % | wall 974 s | aider seconds_per_case 55.8
+       error outputs 1: context window 0, malformed edit 1, not-context-window (incl. timeouts, derived) 1 | wire timeout ATTEMPTS (not error outputs; up to 3 per call) 0 | unit-test timeouts 1
+       tokens: aider prompt 908346 completion 149947 | wire completion total 187537 (max per response 5145) | responses with reasoning 0 of 307 HTTP 200 | finish_reason length 0 | reasoning chars 0, reasoning tokens n/a (the server reports none without a reasoning parser)
+       wire: attempts 307, 4xx 0, 5xx 0, exceptions none, slowest request 85.67 s | params_verified yes | first request wire params {"chat_template_kwargs": {"enable_thinking": false}, "min_p": 0.0, "model": "qwen4-35b-hi2", "presence_penalty": 1.5, "skip_special_tokens": false, "temperature": 0.7, "top_k": 20, "top_p": 0.8}

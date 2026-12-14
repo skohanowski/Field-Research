@@ -1,0 +1,9 @@
+2026-12-12T14:30:41Z run start label=vllm-27b-gptq-tp2-newimage cap_epoch=1797108341
+2026-12-12T14:30:45Z run_vllm.sh rc=0
+2026-12-12T14:33:48Z poll_vllm.sh rc=0
+2026-12-12T14:33:48Z stage s1_aider_think07_27b start (kind aider cap 19800 s)
+2026-12-12T14:33:48Z aider stage s1_aider_think07_27b start (cap 19800 s, thinking on, temperature 0.7, timeout 3600 s)
+2026-12-12T15:37:56Z aider stage s1_aider_think07_27b rc=0
+2026-12-12T15:37:56Z stage s1_aider_think07_27b -> completed_with_errors
+2026-12-12T15:38:24Z stop_vllm.sh rc=0
+2026-12-12T15:38:25Z run end outcome=partial (script rc=0)

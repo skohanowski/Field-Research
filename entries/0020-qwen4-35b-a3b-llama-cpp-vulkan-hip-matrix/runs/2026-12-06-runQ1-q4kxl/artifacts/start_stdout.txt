@@ -1,0 +1,5 @@
+guard mem=39G margin=72.0C 20:32:17
+card0 vram_used_bytes=17186816 gtt_used_bytes=13553664
+card1 vram_used_bytes=17186816 gtt_used_bytes=13553664
+2026-12-06T20:32:17Z launching local-qwen4-35b-a3b-q4kxl-vulkan
+ABORT: expected exactly one llama-server after launch, found: 

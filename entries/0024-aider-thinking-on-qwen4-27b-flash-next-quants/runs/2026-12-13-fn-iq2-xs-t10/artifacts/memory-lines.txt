@@ -1,0 +1,12 @@
+# Exact lines behind the lowest-MemAvailable figures (line numbers are those of the raw files; GiB = kB / 1048576).
+sampler.log (published in full as sampler.log of this folder), lowest sample, line 265: 38797048 kB = 37.00 GiB
+sampler.log:265: t=04:26:09 el_s=7980 health=200 rss_kb=9017672 memavail_kb=38797048 vram_mb_sysfs="26049 24623" gtt_mb_sysfs="885 19" power_w="78 69" kev=0
+
+memwatch.log (5 s, HOST lines; the full file is not published because its PROC lines carry process command lines)
+memwatch.log:1: 2026-12-13T02:13:11Z NOTE memwatch start: interval 5s, cap 67108864 bytes, sampler pid 143121
+lowest HOST sample, line 15931: 38853148 kB = 37.05 GiB (of 1816 HOST samples); the HOST lines around it:
+memwatch.log:15911: 2026-12-13T04:25:57Z HOST memavail_kb=39497764 memfree_kb=629368 buffers_kb=92672 cached_kb=38493936 shmem_kb=1480 anonpages_kb=4434276 slab_kb=1143612 sunreclaim_kb=254036 unevictable_kb=27316 mlocked_kb=27316
+memwatch.log:15921: 2026-12-13T04:26:02Z HOST memavail_kb=39683008 memfree_kb=812944 buffers_kb=92672 cached_kb=38495604 shmem_kb=1480 anonpages_kb=4221088 slab_kb=1143640 sunreclaim_kb=254064 unevictable_kb=27316 mlocked_kb=27316
+memwatch.log:15931: 2026-12-13T04:26:07Z HOST memavail_kb=38853148 memfree_kb=471204 buffers_kb=90092 cached_kb=38010068 shmem_kb=1480 anonpages_kb=4933472 slab_kb=1143616 sunreclaim_kb=254040 unevictable_kb=27316 mlocked_kb=27316
+memwatch.log:15941: 2026-12-13T04:26:12Z HOST memavail_kb=39049996 memfree_kb=671244 buffers_kb=90092 cached_kb=38006812 shmem_kb=1480 anonpages_kb=4434672 slab_kb=1143692 sunreclaim_kb=254036 unevictable_kb=27316 mlocked_kb=27316
+memwatch.log:15951: 2026-12-13T04:26:17Z HOST memavail_kb=39300972 memfree_kb=921316 buffers_kb=90092 cached_kb=38007696 shmem_kb=1480 anonpages_kb=4319164 slab_kb=1143684 sunreclaim_kb=254028 unevictable_kb=27316 mlocked_kb=27316

@@ -1,0 +1,66 @@
+Contention tests (2026-11-19): figures per run (read-only over the raw rows; NO verdict is drawn here)
+root: $HOME/perf-work/results/think07-aider-20261212
+====================================================================================================
+RUN vllm-qwen4-hi2v6-tp2
+  status.txt: status: partial | reason: aider exited 0 but not 60 of 60 exercises or error_outputs above 0 (see stage_report.txt); the score is recorded; passed_within_2_tries_of_60: 34 of 60 (test_cases 60) first_try_passes: 9 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 5 wall 4711s; kernel GPU events: none
+  vllm_config.txt: tp=2 visible_gpu=GPU0+GPU1 (PCI 01:00.0 + 02:00.0) (-e HIP_VISIBLE_DEVICES=0,1 -e ROCR_VISIBLE_DEVICES=0,1) maxlen=65536 max_num_batched_tokens=4096 mtp=2 kv_cache_dtype=auto
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[31447, 31447]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[24, 12]
+  memory record: complete
+  -- stages (status as recorded; an arm is ok only when every stage is ok)
+     s1_aider_think07_q4      completed_with_errors      aider exited 0 but not 60 of 60 exercises or error_outputs above 0 (see stage_report.txt); the score is recorded; passed_within_2_tries_of_60: 34 of 60 (test_cases 60) first_try_passes: 9 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 5 wall 4711s
+       settings: thinking on | reasoning effort high | temperature 0.7 | top_p 0.8 | top_k 20 | min_p 0 | presence_penalty 0 | request timeout 1800 s | sampler proven from: request body (proven on the wire, PARAMS_VERIFIED)
+       effort note: high = the template default; medium (the owner's value) is rejected by the Qwen4 template (HTTP 400), so it cannot be used
+       aider subset60: passed within 2 tries 34 of 60 (test_cases 60) | first try 9 of 60 | pass_rate_2 56.7 % | well formed 93.3 % | wall 4711 s | aider seconds_per_case 278.2
+       error outputs 11: context window 6, malformed edit 5, not-context-window (incl. timeouts, derived) 5 | wire timeout ATTEMPTS (not error outputs; up to 3 per call) 0 | unit-test timeouts 4
+       tokens: aider prompt 697237 completion 823506 | wire completion total 1118448 (max per response 64446) | responses with reasoning 235 of 242 HTTP 200 | finish_reason length 4 | reasoning chars 2481923, reasoning tokens n/a (the server reports none without a reasoning parser)
+       wire: attempts 244, 4xx 2, 5xx 0, exceptions none, slowest request 947.786 s | params_verified yes | server sampler proof: n/a (not a llama.cpp arm) | first request wire params {"chat_template_kwargs": {"enable_thinking": true, "reasoning_effort": "high"}, "min_p": 0, "model": "qwen4-35b-hi2", "presence_penalty": 0, "skip_special_tokens": false, "temperature": 0.7, "top_k": 20, "top_p": 0.8}
+====================================================================================================
+RUN vllm-qwen4-hi2v5-tp2-aider
+  status.txt: status: failed | reason: watchdog guard: guard failed rc=1: guard mem=5G margin=36.0C 22:27:46 dmesg=ok ABORT; aborted by the watchdog (guard), aider rc 137; passed_within_2_tries_of_60: 10 of 60 (test_cases 18) first_try_passes: 5 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 1 wall 1127s; kernel GPU events: none
+  vllm_config.txt: tp=2 visible_gpu=GPU0+GPU1 (PCI 01:00.0 + 02:00.0) (-e HIP_VISIBLE_DEVICES=0,1 -e ROCR_VISIBLE_DEVICES=0,1) maxlen=65536 max_num_batched_tokens=4096 mtp=2 kv_cache_dtype=auto
+  kernel GPU events: 0 line(s)
+  VRAM used: pre-start MiB per card=[16, 16]; peak MiB per card=[30467, 30469]
+  GTT used: pre-start MiB per card=[12, 12]; peak MiB per card=[24, 12]
+  memory record: complete
+  -- stages (status as recorded; an arm is ok only when every stage is ok)
+     s1_aider_think07_q4      failed                     aborted by the watchdog (guard), aider rc 137; passed_within_2_tries_of_60: 10 of 60 (test_cases 18) first_try_passes: 5 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 1 wall 1127s
+       settings: thinking on | reasoning effort high | temperature 0.7 | top_p 0.8 | top_k 20 | min_p 0 | presence_penalty 0 | request timeout 1800 s | sampler proven from: request body (proven on the wire, PARAMS_VERIFIED)
+       effort note: high = the template default; medium (the owner's value) is rejected by the Qwen4 template (HTTP 400), so it cannot be used
+       aider subset60: passed within 2 tries 10 of 60 (test_cases 18) | first try 5 of 60 | pass_rate_2 55.6 % | well formed 94.4 % | wall 1127 s | aider seconds_per_case 143.4
+       error outputs 1: context window 0, malformed edit 1, not-context-window (incl. timeouts, derived) 1 | wire timeout ATTEMPTS (not error outputs; up to 3 per call) 0 | unit-test timeouts 0
+       tokens: aider prompt 136373 completion 176429 | wire completion total 287109 (max per response 38147) | responses with reasoning 77 of 78 HTTP 200 | finish_reason length 0 | reasoning chars 816480, reasoning tokens n/a (the server reports none without a reasoning parser)
+       wire: attempts 78, 4xx 0, 5xx 0, exceptions none, slowest request 548.985 s | params_verified yes | server sampler proof: n/a (not a llama.cpp arm) | first request wire params {"chat_template_kwargs": {"enable_thinking": true, "reasoning_effort": "high"}, "min_p": 0, "model": "qwen4-35b-hi2", "presence_penalty": 0, "skip_special_tokens": false, "temperature": 0.7, "top_k": 20, "top_p": 0.8}
+====================================================================================================
+RUN vllm-27b-gptq-tp2-newimage
+  status.txt: status: skipped | reason: sequence aborted: ABORT_NIGHT 2026-12-11T22:28:44Z thermal/memory/publisher guard tripped in vllm-qwen4-hi2v5-tp2-aider (2026-12-11T22:27:46Z guard failed rc=1: guard mem=5G margin=36.0C 22:27:46 dmesg=ok ABORT ): owne
+  kernel GPU events: not captured
+====================================================================================================
+RUN fn-iq3-vulkan-t10
+  status.txt: status: skipped | reason: sequence aborted: ABORT_NIGHT 2026-12-11T22:28:44Z thermal/memory/publisher guard tripped in vllm-qwen4-hi2v5-tp2-aider (2026-12-11T22:27:46Z guard failed rc=1: guard mem=5G margin=36.0C 22:27:46 dmesg=ok ABORT ): owne
+  kernel GPU events: not captured
+====================================================================================================
+RUN fn-q2kxl-vulkan-t07
+  status.txt: status: skipped | reason: sequence aborted: ABORT_NIGHT 2026-12-11T22:28:44Z thermal/memory/publisher guard tripped in vllm-qwen4-hi2v5-tp2-aider (2026-12-11T22:27:46Z guard failed rc=1: guard mem=5G margin=36.0C 22:27:46 dmesg=ok ABORT ): owne
+  kernel GPU events: not captured
+====================================================================================================
+RUN fn-iq2xs-vulkan-t07
+  status.txt: status: skipped | reason: sequence aborted: ABORT_NIGHT 2026-12-11T22:28:44Z thermal/memory/publisher guard tripped in vllm-qwen4-hi2v5-tp2-aider (2026-12-11T22:27:46Z guard failed rc=1: guard mem=5G margin=36.0C 22:27:46 dmesg=ok ABORT ): owne
+  kernel GPU events: not captured
+====================================================================================================
+RUN fn-q20-vulkan-t07
+  status.txt: status: skipped | reason: sequence aborted: ABORT_NIGHT 2026-12-11T22:28:44Z thermal/memory/publisher guard tripped in vllm-qwen4-hi2v5-tp2-aider (2026-12-11T22:27:46Z guard failed rc=1: guard mem=5G margin=36.0C 22:27:46 dmesg=ok ABORT ): owne
+  kernel GPU events: not captured
+====================================================================================================
+RUN fn-q2kxl-vulkan-t10
+  status.txt: status: skipped | reason: sequence aborted: ABORT_NIGHT 2026-12-11T22:28:44Z thermal/memory/publisher guard tripped in vllm-qwen4-hi2v5-tp2-aider (2026-12-11T22:27:46Z guard failed rc=1: guard mem=5G margin=36.0C 22:27:46 dmesg=ok ABORT ): owne
+  kernel GPU events: not captured
+====================================================================================================
+RUN fn-iq2xs-vulkan-t10
+  status.txt: status: skipped | reason: sequence aborted: ABORT_NIGHT 2026-12-11T22:28:44Z thermal/memory/publisher guard tripped in vllm-qwen4-hi2v5-tp2-aider (2026-12-11T22:27:46Z guard failed rc=1: guard mem=5G margin=36.0C 22:27:46 dmesg=ok ABORT ): owne
+  kernel GPU events: not captured
+====================================================================================================
+RUN fn-q20-vulkan-t10
+  status.txt: status: skipped | reason: sequence aborted: ABORT_NIGHT 2026-12-11T22:28:44Z thermal/memory/publisher guard tripped in vllm-qwen4-hi2v5-tp2-aider (2026-12-11T22:27:46Z guard failed rc=1: guard mem=5G margin=36.0C 22:27:46 dmesg=ok ABORT ): owne
+  kernel GPU events: not captured

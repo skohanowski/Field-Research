@@ -1,0 +1,3 @@
+# Lowest host MemAvailable (kB; GiB = kB / 1048576), derived for this entry from the run's own sampler files.
+sampler.log (30 s samples): lowest sample is 10460756 kB = 9.98 GiB
+  t=21:03:10 el_s=1185 health=200 rss_kb=na memavail_kb=10460756 vram_mb_sysfs="30357 30357" gtt_mb_sysfs="24 12" power_w="134 139" kev=0

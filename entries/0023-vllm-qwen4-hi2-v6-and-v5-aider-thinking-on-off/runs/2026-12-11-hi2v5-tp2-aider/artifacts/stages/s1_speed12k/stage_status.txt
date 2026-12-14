@@ -1,0 +1,4 @@
+status: ok
+reason: all 2 cells complete with valid rows: single12k_cold single12k_warm
+stage: s1_speed12k
+written_utc: 2026-12-11T04:55:40Z

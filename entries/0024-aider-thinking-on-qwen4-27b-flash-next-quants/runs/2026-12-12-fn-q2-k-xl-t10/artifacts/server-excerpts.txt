@@ -1,0 +1,41 @@
+# Requests the llama.cpp server cancelled, as exact lines of the arm's server.log (line numbers are those of the full log; the full log is not published).
+# For each 'stop: cancel task, id_task = N' line, the last 'print_timing ... task N | n_gen' line before it (or a note that there is none).
+# The first dot of each time stamp is shown as a colon (e.g. 44:38.542.117) so tools/check.py does not read the stamp as an IP address; the digits are the log's own.
+# 12 cancel lines in this arm.
+
+--- cancel line 4188, task 9507
+server.log:4151: 24:52.846.047 I slot print_timing: id  3 | task 9507 | n_gen =   7243, tg =  12.31 t/s, tg_3s =  17.80 t/s
+server.log:4188: 24:55.453.449 W srv          stop: cancel task, id_task = 9507
+--- cancel line 5836, task 16819
+server.log:5827: 34:53.840.436 I slot print_timing: id  1 | task 16819 | n_gen =   7924, tg =  14.26 t/s, tg_3s =   3.76 t/s
+server.log:5836: 34:56.010.943 W srv          stop: cancel task, id_task = 16819
+--- cancel line 7455, task 25293
+server.log:7439: 44:54.235.058 I slot print_timing: id  1 | task 25293 | n_gen =   7836, tg =  13.22 t/s, tg_3s =   4.31 t/s
+server.log:7455: 44:57.067.387 W srv          stop: cancel task, id_task = 25293
+--- cancel line 8864, task 33156
+server.log:8849: 54:54.986.522 I slot print_timing: id  1 | task 33156 | n_gen =   8740, tg =  14.62 t/s, tg_3s =  11.27 t/s
+server.log:8864: 54:57.439.063 W srv          stop: cancel task, id_task = 33156
+--- cancel line 10300, task 41921
+server.log:10297: 64:56.164.633 I slot print_timing: id  1 | task 41921 | n_gen =   8863, tg =  14.81 t/s, tg_3s =  17.69 t/s
+server.log:10300: 64:57.030.925 W srv          stop: cancel task, id_task = 41921
+--- cancel line 11167, task 47859
+server.log:11161: 71:35.692.950 I slot print_timing: id  3 | task 47859 | n_gen =   8895, tg =  15.50 t/s, tg_3s =  17.77 t/s
+server.log:11167: 71:36.956.444 W srv          stop: cancel task, id_task = 47859
+--- cancel line 13655, task 62041
+server.log:13653: 86:57.358.394 I slot print_timing: id  1 | task 62041 | n_gen =   8221, tg =  13.93 t/s, tg_3s =  17.65 t/s
+server.log:13655: 86:57.828.984 W srv          stop: cancel task, id_task = 62041
+--- cancel line 15344, task 70308
+server.log:15336: 96:58.724.196 I slot print_timing: id  0 | task 70308 | n_gen =   7695, tg =  13.27 t/s, tg_3s =  17.58 t/s
+server.log:15344: 96:59.249.660 W srv          stop: cancel task, id_task = 70308
+--- cancel line 16884, task 78169
+server.log:16876: 106:57.650.840 I slot print_timing: id  1 | task 78169 | n_gen =   7795, tg =  13.89 t/s, tg_3s =  17.81 t/s
+server.log:16884: 107:00.225.616 W srv          stop: cancel task, id_task = 78169
+--- cancel line 17950, task 84396
+server.log:17947: 114:21.440.316 I slot print_timing: id  0 | task 84396 | n_gen =   8947, tg =  15.19 t/s, tg_3s =   4.95 t/s
+server.log:17950: 114:23.865.788 W srv          stop: cancel task, id_task = 84396
+--- cancel line 19210, task 93422
+server.log:19207: 124:24.597.727 I slot print_timing: id  0 | task 93422 | n_gen =   7263, tg =  12.10 t/s, tg_3s =   6.57 t/s
+server.log:19210: 124:25.415.022 W srv          stop: cancel task, id_task = 93422
+--- cancel line 19838, task 100711
+server.log:19817: 134:24.469.485 I slot print_timing: id  2 | task 100711 | n_gen =  11780, tg =  19.96 t/s, tg_3s =  32.46 t/s
+server.log:19838: 134:26.442.798 W srv          stop: cancel task, id_task = 100711

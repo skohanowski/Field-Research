@@ -1,0 +1,4 @@
+status: skipped_weights_incomplete
+reason: weights of fn-q20-vulkan-t10 are not complete on disk: <models>/flash-next/UD-Q2_0: no such directory (GGUF not on disk)
+label: fn-q20-vulkan-t10
+written_utc: 2026-12-13T04:44:59Z

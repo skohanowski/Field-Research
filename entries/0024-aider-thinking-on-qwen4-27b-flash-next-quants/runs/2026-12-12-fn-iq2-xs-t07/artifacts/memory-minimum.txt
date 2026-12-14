@@ -1,0 +1,5 @@
+# Lowest host MemAvailable (kB; GiB = kB / 1048576), derived for this entry from the run's own sampler files.
+sampler.log (30 s samples): lowest sample is 39081864 kB = 37.27 GiB
+  t=22:54:36 el_s=5714 health=200 rss_kb=6965016 memavail_kb=39081864 vram_mb_sysfs="26038 24611" gtt_mb_sysfs="885 19" power_w="76 84" kev=0
+memwatch.log (5 s samples, 1816 HOST samples; the exact lines are in memory-lines.txt; the full file is not published): lowest sample is 38891256 kB = 37.09 GiB
+  2026-12-12T22:04:06Z HOST memavail_kb=38891256 memfree_kb=373788 buffers_kb=70824 cached_kb=38167684 shmem_kb=1480 anonpages_kb=5019372 slab_kb=1140356 sunreclaim_kb=253584 unevictable_kb=27316 mlocked_kb=27316

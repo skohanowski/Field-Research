@@ -1,0 +1,4 @@
+status: failed
+reason: watchdog guard: guard failed rc=1: guard mem=5G margin=36.0C 22:27:46 dmesg=ok ABORT; aborted by the watchdog (guard), aider rc 137; passed_within_2_tries_of_60: 10 of 60 (test_cases 18) first_try_passes: 5 of 60 wire_timeout_attempts: 0 error_outputs_not_context_window: 1 wall 1127s; kernel GPU events: none
+label: vllm-qwen4-hi2v5-tp2-aider
+written_utc: 2026-12-11T22:28:44Z

@@ -1,0 +1,14 @@
+# Aider model settings for the vLLM night: the entry of matrix-20261206/model-settings-qwen4.yml with the recipe's served name and ONE addition, extra_params: thinking off per request
+# (last night's llama-server had --reasoning off server-wide; this vLLM launch has no server-side default and the chat template, tokenizer-compat/chat_template.jinja:94-111, defaults to effort "high").
+# UNVERIFIED: that the aider in the aider-benchmark image forwards extra_body to the server.
+- name: openai/qwen4-35b-hi2
+  edit_format: whole
+  use_repo_map: false
+  use_temperature: 0.0
+  streaming: false
+  use_system_prompt: true
+  reminder: user
+  extra_params:
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
