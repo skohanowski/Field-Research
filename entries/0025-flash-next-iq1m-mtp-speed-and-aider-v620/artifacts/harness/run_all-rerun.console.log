@@ -1,0 +1,17 @@
+early run restored (RESTORE_STATUS=OK) and no early run_all.sh alive
+2026-12-15T16:46:45Z starting fn-iq1m-base-speed (run_vllm_tp1.sh --label fn-iq1m-base-speed) cap 85 min
+2026-12-15T17:06:08Z fn-iq1m-base-speed -> ok: all 5 cells complete with valid rows: single12k_cold single12k_warm x4_cold x4_warm interference_2x40k; DRAFTING_PROOF=PASS mode=base completed=39 draft_n=0 accepted=0 acceptance_rate=n/a; kernel GPU events: none
+2026-12-15T17:06:08Z fn-iq1m-base-speed 
+2026-12-15T17:06:08Z starting fn-iq1m-mtp-speed (run_vllm_tp1.sh --label fn-iq1m-mtp-speed) cap 120 min
+2026-12-15T17:27:40Z fn-iq1m-mtp-speed -> ok: all 5 cells complete with valid rows: single12k_cold single12k_warm x4_cold x4_warm interference_2x40k; DRAFTING_PROOF=PASS mode=mtp completed=39 draft_n=14750 accepted=9779 acceptance_rate=0.6630; kernel GPU events: none
+2026-12-15T17:27:40Z fn-iq1m-mtp-speed 
+2026-12-15T17:27:40Z starting fn-iq1m-mtp-t07 (run_vllm_tp1.sh --label fn-iq1m-mtp-t07) cap 195 min
+2026-12-15T19:59:31Z fn-iq1m-mtp-t07 -> partial: stage cap 150 min reached (aider killed, rc 137); partial results kept; passed_within_2_tries_of_60: 33 of 60 (test_cases 45) first_try_passes: 20 of 60 wire_timeout_attempts: 13 error_outputs_not_context_window: 0 wall 9035s; DRAFTING_PROOF=INCOMPLETE_COVERAGE (stage cap_reached): no contradiction in the kept records (mode=mtp completed=201 draft_n=166908 accepted=138612 acceptance_rate=0.8305); kernel GPU events: none
+2026-12-15T19:59:31Z fn-iq1m-mtp-t07 
+2026-12-15T19:59:31Z starting fn-iq1m-mtp-t10 (run_vllm_tp1.sh --label fn-iq1m-mtp-t10) cap 195 min
+2026-12-15T22:31:21Z fn-iq1m-mtp-t10 -> partial: stage cap 150 min reached (aider killed, rc 137); partial results kept; passed_within_2_tries_of_60: 16 of 60 (test_cases 21) first_try_passes: 6 of 60 wire_timeout_attempts: 35 error_outputs_not_context_window: 7 wall 9035s; DRAFTING_PROOF=INCOMPLETE_COVERAGE (stage cap_reached): no contradiction in the kept records (mode=mtp completed=101 draft_n=97820 accepted=78554 acceptance_rate=0.8030); kernel GPU events: none
+2026-12-15T22:31:21Z fn-iq1m-mtp-t10 
+2026-12-15T22:31:21Z restore: starting flashnext.service
+2026-12-15T22:31:21Z restore: systemctl start rc=0
+RESTORE_STATUS=OK health=200 active=active at 2026-12-15T22:32:22Z
+run_all finished 2026-12-15T22:32:22Z; see $RUN2/SUMMARY.md and $RUN2/SUMMARY_TABLE.txt

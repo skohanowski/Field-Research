@@ -1,0 +1,14 @@
+props temperature = 1.0 (expected 1.0)
+props top_p = 0.949999988079071 (expected 0.95)
+props top_k = 20 (expected 20)
+props min_p = 0.0 (expected 0)
+props presence_penalty = 0.0 (expected 0)
+launch line --temp 1.0: present
+launch line --top-p 0.95: present
+launch line --top-k 20: present
+launch line --min-p 0: present
+launch line --reasoning on: present
+launch line --reasoning-budget -1: present
+launch line --reasoning-format deepseek: present
+launch line --chat-template-kwargs {"reasoning_effort":"medium"}: present
+SERVER_SAMPLER_PROOF=PASS

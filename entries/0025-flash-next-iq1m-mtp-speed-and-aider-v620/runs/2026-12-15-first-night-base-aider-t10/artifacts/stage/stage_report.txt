@@ -1,0 +1,52 @@
+stage: s1_aider_fn_t10x
+status: ok
+wall_s: 5642
+stats_file: stats.txt
+setting_thinking: on
+setting_reasoning_effort: medium
+setting_reasoning_effort_note: medium via --chat-template-kwargs (launch flag, as run R2); no reasoning cap (--reasoning-budget -1)
+setting_temperature: 1.0
+setting_top_p: 0.95
+setting_top_k: 20
+setting_min_p: 0
+setting_presence_penalty: 0
+setting_request_timeout_s: 600
+setting_sampler_source: server launch flags (proven from cmdline.txt and /props, SERVER_SAMPLER_VERIFIED)
+test_cases: 60
+total_tests: 60
+pass_num_1: 25
+pass_num_2: 48
+pass_rate_1: 41.7
+pass_rate_2: 80.0
+percent_cases_well_formed: 100.0
+error_outputs: 0
+num_malformed_responses: 0
+exhausted_context_windows: 0
+test_timeouts: 0
+prompt_tokens: 496958
+completion_tokens: 253168
+seconds_per_case: 363.7
+passed_within_2_tries_of_60: 48 of 60 (test_cases 60)
+first_try_passes: 25 of 60
+error_outputs_context_window: 0
+error_outputs_malformed_edit: 0
+wire_timeout_attempts: 2
+error_outputs_not_context_window: 0
+wire_attempts: 250
+wire_http_200: 248
+wire_http_4xx: 0
+wire_http_5xx: 0
+wire_exceptions: ReadTimeout x2
+wire_responses_with_reasoning: 248
+wire_responses_finish_length: 0
+reasoning_chars_total: 697836
+reasoning_tokens_total: n/a (the server reports none without a reasoning parser)
+wire_completion_tokens_total: 321912
+wire_completion_tokens_max: 9027
+wire_request_elapsed_s_max: 600.094
+first_request_wire_params: {"model": "local-flash-next-iq1m"}
+server_sampler_proof: SERVER_SAMPLER_PROOF=PASS
+params_verified: yes
+request_param_mismatch: no
+think_check_failed: no
+request_rejected: no

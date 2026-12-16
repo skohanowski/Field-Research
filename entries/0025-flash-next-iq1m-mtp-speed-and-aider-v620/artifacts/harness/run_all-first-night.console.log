@@ -1,0 +1,28 @@
+early run restored (RESTORE_STATUS=OK) and no early run_all.sh alive
+2026-12-14T22:58:00Z starting fn-iq1m-base-t07 (run_vllm_tp1.sh --label fn-iq1m-base-t07) cap 195 min
+2026-12-15T01:29:50Z fn-iq1m-base-t07 -> partial: stage cap 150 min reached (aider killed, rc 137); partial results kept; passed_within_2_tries_of_60: 47 of 60 (test_cases 58) first_try_passes: 22 of 60 wire_timeout_attempts: 22 error_outputs_not_context_window: 0 wall 9034s; DRAFTING_PROOF=PASS mode=base completed=266 draft_n=0 accepted=0 acceptance_rate=n/a; kernel GPU events: none
+2026-12-15T01:29:50Z fn-iq1m-base-t07 
+2026-12-15T01:29:51Z starting fn-iq1m-base-t10 (run_vllm_tp1.sh --label fn-iq1m-base-t10) cap 195 min
+2026-12-15T03:05:08Z fn-iq1m-base-t10 -> ok: 60 of 60 exercises, error_outputs 0; passed_within_2_tries_of_60: 48 of 60 (test_cases 60) first_try_passes: 25 of 60 wire_timeout_attempts: 2 error_outputs_not_context_window: 0 wall 5642s; DRAFTING_PROOF=PASS mode=base completed=248 draft_n=0 accepted=0 acceptance_rate=n/a; kernel GPU events: none
+2026-12-15T03:05:08Z fn-iq1m-base-t10 
+2026-12-15T03:05:08Z starting fn-iq1m-base-speed (run_vllm_tp1.sh --label fn-iq1m-base-speed) cap 85 min
+2026-12-15T03:10:59Z fn-iq1m-base-speed -> partial: watchdog hang: health/models endpoint not 200 on 3 consecutive polls (last=000) during x4_cold seed 0 1797304139; DRAFTING PROOF FAILED (base): DRAFTING_PROOF=FAIL mode=base: x4_warm: no bench.jsonl (cell not proven); interference_2x40k: no bench.jsonl (cell not proven); the stage had ended failed: cell x4_cold rc=28 (mode=cold body chars=47034 est/real tokens=12002 (tokenize-url) ABORT file present after seed 0); cells complete: single12k_cold single12k_warm; 2 cell(s) completed with valid rows before the stop; kernel GPU events: none
+2026-12-15T03:10:59Z fn-iq1m-base-speed 
+2026-12-15T03:10:59Z fn-iq1m-mtp-speed: waiting 550s for the 900 s spacing
+2026-12-15T03:11:59Z fn-iq1m-mtp-speed: waiting 490s for the 900 s spacing
+2026-12-15T03:12:59Z fn-iq1m-mtp-speed: waiting 430s for the 900 s spacing
+2026-12-15T03:13:59Z fn-iq1m-mtp-speed: waiting 370s for the 900 s spacing
+2026-12-15T03:14:59Z fn-iq1m-mtp-speed: waiting 310s for the 900 s spacing
+2026-12-15T03:15:59Z fn-iq1m-mtp-speed: waiting 250s for the 900 s spacing
+2026-12-15T03:16:59Z fn-iq1m-mtp-speed: waiting 190s for the 900 s spacing
+2026-12-15T03:17:59Z fn-iq1m-mtp-speed: waiting 130s for the 900 s spacing
+2026-12-15T03:18:59Z fn-iq1m-mtp-speed: waiting 70s for the 900 s spacing
+2026-12-15T03:19:59Z fn-iq1m-mtp-speed: waiting 10s for the 900 s spacing
+2026-12-15T03:20:09Z starting fn-iq1m-mtp-speed (run_vllm_tp1.sh --label fn-iq1m-mtp-speed) cap 120 min
+2026-12-15T03:25:29Z fn-iq1m-mtp-speed -> partial: watchdog hang: health/models endpoint not 200 on 3 consecutive polls (last=000) during x4_cold seed 0 1797305022; DRAFTING PROOF FAILED (mtp): DRAFTING_PROOF=FAIL mode=mtp: x4_warm: no bench.jsonl (cell not proven); interference_2x40k: no bench.jsonl (cell not proven); x4_cold: summed draft_n is 0 in an MTP arm (nothing drafted); the stage had ended failed: cell x4_cold rc=28 (mode=cold body chars=47034 est/real tokens=12002 (tokenize-url) ABORT file present after seed 0); cells complete: single12k_cold single12k_warm; 2 cell(s) completed with valid rows before the stop; kernel GPU events: non
+2026-12-15T03:25:29Z fn-iq1m-mtp-speed 
+2026-12-15T03:25:30Z restore: waiting 610 s for the 900 s start gap
+2026-12-15T03:35:40Z restore: starting flashnext.service
+2026-12-15T03:35:40Z restore: systemctl start rc=0
+RESTORE_STATUS=OK health=200 active=active at 2026-12-15T03:36:40Z
+run_all finished 2026-12-15T03:36:40Z; see $RUN1/SUMMARY.md and $RUN1/SUMMARY_TABLE.txt

@@ -1,0 +1,4 @@
+status: partial
+reason: watchdog hang: health/models endpoint not 200 on 3 consecutive polls (last=000) during x4_cold seed 0 1797304139; DRAFTING PROOF FAILED (base): DRAFTING_PROOF=FAIL mode=base: x4_warm: no bench.jsonl (cell not proven); interference_2x40k: no bench.jsonl (cell not proven); the stage had ended failed: cell x4_cold rc=28 (mode=cold body chars=47034 est/real tokens=12002 (tokenize-url) ABORT file present after seed 0); cells complete: single12k_cold single12k_warm; 2 cell(s) completed with valid rows before the stop; kernel GPU events: none
+label: fn-iq1m-base-speed
+written_utc: 2026-12-15T03:10:59Z

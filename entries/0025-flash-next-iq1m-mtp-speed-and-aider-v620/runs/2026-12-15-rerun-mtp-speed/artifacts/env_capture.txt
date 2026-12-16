@@ -1,0 +1,18 @@
+captured_utc=2026-12-15T17:06:08Z epoch=1797354368 host=<host> label=fn-iq1m-mtp-speed backend=vulkan
+uptime:  17:06:08 up 6 days, 20:24,  5 users,  load average: 0.53, 0.37, 0.24
+kernel: Linux 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64
+uptime_s=591882.87
+gpu_performance_level (left as found, NOT changed by this night's scripts):
+  device pci=0000:01:00.0 power_dpm_force_performance_level=auto
+  device pci=0000:02:00.0 power_dpm_force_performance_level=auto
+gpu_vram_mb_sysfs(pci order)=16 16 gtt=12 12 gpu_power_w_publisher=11 11
+publisher: {"schema": 1, "host": "<host>", "timestamp": 1797354369.0214913, "monotonic": 591882.941, "ok": true, "missing_gpus": [], "hottest_c": 44.0, "gpus": [{"pci": "0000:01:00.0", "temps_c": {"edge": 34.0, "junction": 37.0, "mem": 40.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 11.0, "busy_pct": 0}, {"pci": "0000:02:00.0", "temps_c": {"edge": 35.0, "junction": 38.0, "mem": 44.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 11.0, "busy_pct": 0}]}
+sudo_n_dmesg: available
+journalctl_k: available
+vram.sh(sudo -n amd-smi): 16 16 12 12
+meminfo: MemTotal: 48736132 kB MemAvailable: 40896528 kB Cached: 37060280 kB 
+core_pattern=|/usr/share/apport/apport -p%p -s%s -c%c -d%d -P%P -u%u -g%g -F%F -- %E ulimit_c=0
+binary=<build>/llama-server sha256=ea2916a647365c3a358197f6dea3baa12723d467fbf2bd01b8953996dcd22687 pinned=ea2916a647365c3a358197f6dea3baa12723d467fbf2bd01b8953996dcd22687
+fatal: not a git repository (or any of the parent directories): .git
+git_head= pinned=d967bd480 dirty_entries=0
+model_dir:  ;1169 DOWNLOAD-VERIFY.txt;10946618 Qwen3.8-Flash-Next-UD-IQ1_M-00001-of-00003.gguf;39196009888 Qwen3.8-Flash-Next-UD-IQ1_M-00002-of-00003.gguf;28800138432 Qwen3.8-Flash-Next-UD-IQ1_M-00003-of-00003.gguf;

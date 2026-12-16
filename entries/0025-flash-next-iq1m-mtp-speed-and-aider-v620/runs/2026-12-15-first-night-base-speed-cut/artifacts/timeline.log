@@ -1,0 +1,13 @@
+2026-12-15T03:05:08Z run start label=fn-iq1m-base-speed cap_epoch=1797309008
+2026-12-15T03:05:11Z run_vllm.sh rc=0
+2026-12-15T03:05:52Z poll_vllm.sh rc=0
+2026-12-15T03:05:53Z stage s1_speed_fn start (kind speed cap 2400 s)
+2026-12-15T03:05:53Z cell single12k_cold start
+2026-12-15T03:07:33Z cell single12k_cold rc=0
+2026-12-15T03:07:33Z cell single12k_warm start
+2026-12-15T03:08:59Z cell single12k_warm rc=0
+2026-12-15T03:08:59Z cell x4_cold start
+2026-12-15T03:10:13Z cell x4_cold rc=28
+2026-12-15T03:10:13Z stage s1_speed_fn -> failed
+2026-12-15T03:10:59Z stop_llama.sh rc=0
+2026-12-15T03:10:59Z run end outcome=partial (script rc=0)

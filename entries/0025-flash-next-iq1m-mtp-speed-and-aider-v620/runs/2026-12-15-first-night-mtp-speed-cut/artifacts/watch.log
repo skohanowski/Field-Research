@@ -1,0 +1,3 @@
+2026-12-15T03:20:12Z watchdog start engine=llama cap_epoch=1797312009 interval=30 hang_s=300
+2026-12-15T03:24:43Z WATCHDOG TRIP kind=hang detail=health/models endpoint not 200 on 3 consecutive polls (last=000) during x4_cold seed 0 1797305022
+2026-12-15T03:25:08Z watchdog stop rc=0

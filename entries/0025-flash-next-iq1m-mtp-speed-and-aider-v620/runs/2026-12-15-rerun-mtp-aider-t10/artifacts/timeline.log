@@ -1,0 +1,9 @@
+2026-12-15T19:59:31Z run start label=fn-iq1m-mtp-t10 cap_epoch=1797376471
+2026-12-15T19:59:33Z run_vllm.sh rc=0
+2026-12-15T20:00:24Z poll_vllm.sh rc=0
+2026-12-15T20:00:24Z stage s1_aider_fn_t10x start (kind aider cap 9000 s)
+2026-12-15T20:00:24Z aider stage s1_aider_fn_t10x start (cap 9000 s, thinking on, temperature 1.0, timeout 600 s)
+2026-12-15T22:30:54Z aider stage s1_aider_fn_t10x rc=137
+2026-12-15T22:30:59Z stage s1_aider_fn_t10x -> cap_reached
+2026-12-15T22:31:21Z stop_llama.sh rc=0
+2026-12-15T22:31:21Z run end outcome=partial (script rc=0)

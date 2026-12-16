@@ -1,0 +1,8 @@
+(Excerpt of the launch record; review references and quotations removed.)
+launch UTC: 2026-12-14T22:57:32Z
+cwd: $RUN1
+command: cd $RUN1 && setsid nohup ./run_all.sh --execute > run_all.console.log 2>&1 < /dev/null &
+(form recorded in think07-aider-20261212-r2/RUN.md line 32)
+PID/PGID/SID:  245086 245086 245086
+output file: $RUN1/run_all.console.log
+gate status: the independent gate of this harness was waived by the owner; not a PASS (see review/REVIEW-STATUS.md)

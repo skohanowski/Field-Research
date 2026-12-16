@@ -1,0 +1,4 @@
+status: cap_reached
+reason: stage cap 150 min reached (aider killed, rc 137); partial results kept; passed_within_2_tries_of_60: 16 of 60 (test_cases 21) first_try_passes: 6 of 60 wire_timeout_attempts: 35 error_outputs_not_context_window: 7 wall 9035s; DRAFTING_PROOF=INCOMPLETE_COVERAGE (stage cap_reached): no contradiction in the kept records (mode=mtp completed=101 draft_n=97820 accepted=78554 acceptance_rate=0.8030)
+stage: s1_aider_fn_t10x
+written_utc: 2026-12-15T22:30:59Z

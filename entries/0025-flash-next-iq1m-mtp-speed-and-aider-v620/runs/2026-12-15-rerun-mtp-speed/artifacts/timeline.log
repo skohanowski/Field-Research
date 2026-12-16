@@ -1,0 +1,17 @@
+2026-12-15T17:06:08Z run start label=fn-iq1m-mtp-speed cap_epoch=1797361568
+2026-12-15T17:06:11Z run_vllm.sh rc=0
+2026-12-15T17:07:02Z poll_vllm.sh rc=0
+2026-12-15T17:07:03Z stage s1_speed_fn_mtp start (kind speed cap 4500 s)
+2026-12-15T17:07:03Z cell single12k_cold start
+2026-12-15T17:08:33Z cell single12k_cold rc=0
+2026-12-15T17:08:33Z cell single12k_warm start
+2026-12-15T17:09:42Z cell single12k_warm rc=0
+2026-12-15T17:09:42Z cell x4_cold start
+2026-12-15T17:16:09Z cell x4_cold rc=0
+2026-12-15T17:16:09Z cell x4_warm start
+2026-12-15T17:21:06Z cell x4_warm rc=0
+2026-12-15T17:21:06Z cell interference_2x40k start
+2026-12-15T17:27:17Z cell interference_2x40k rc=0
+2026-12-15T17:27:17Z stage s1_speed_fn_mtp -> ok
+2026-12-15T17:27:39Z stop_llama.sh rc=0
+2026-12-15T17:27:39Z run end outcome=ok (script rc=0)

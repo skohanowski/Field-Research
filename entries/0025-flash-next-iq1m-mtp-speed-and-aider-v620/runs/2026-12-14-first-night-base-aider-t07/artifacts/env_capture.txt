@@ -1,0 +1,18 @@
+captured_utc=2026-12-14T22:58:00Z epoch=1797289080 host=<host> label=fn-iq1m-base-t07 backend=vulkan
+uptime:  22:58:00 up 6 days,  2:16,  4 users,  load average: 0.10, 0.06, 0.03
+kernel: Linux 6.8.0-151-generic #151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026 x86_64
+uptime_s=526594.56
+gpu_performance_level (left as found, NOT changed by this night's scripts):
+  device pci=0000:01:00.0 power_dpm_force_performance_level=auto
+  device pci=0000:02:00.0 power_dpm_force_performance_level=auto
+gpu_vram_mb_sysfs(pci order)=16 16 gtt=12 12 gpu_power_w_publisher=7 8
+publisher: {"schema": 1, "host": "<host>", "timestamp": 1797289080.7099473, "monotonic": 526594.629, "ok": true, "missing_gpus": [], "hottest_c": 30.0, "gpus": [{"pci": "0000:01:00.0", "temps_c": {"edge": 25.0, "junction": 29.0, "mem": 26.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 7.0, "busy_pct": 0}, {"pci": "0000:02:00.0", "temps_c": {"edge": 26.0, "junction": 29.0, "mem": 30.0}, "limits_c": {"edge": {"crit": 100.0, "emergency": 105.0}, "junction": {"crit": 100.0, "emergency": 105.0}, "mem": {"crit": 98.0, "emergency": 103.0}}, "power_w": 8.0, "busy_pct": 0}]}
+sudo_n_dmesg: available
+journalctl_k: available
+vram.sh(sudo -n amd-smi): 16 16 8 10
+meminfo: MemTotal: 48736132 kB MemAvailable: 42248824 kB Cached: 36540428 kB 
+core_pattern=|/usr/share/apport/apport -p%p -s%s -c%c -d%d -P%P -u%u -g%g -F%F -- %E ulimit_c=0
+binary=<build>/llama-server sha256=ea2916a647365c3a358197f6dea3baa12723d467fbf2bd01b8953996dcd22687 pinned=ea2916a647365c3a358197f6dea3baa12723d467fbf2bd01b8953996dcd22687
+fatal: not a git repository (or any of the parent directories): .git
+git_head= pinned=d967bd480 dirty_entries=0
+model_dir:  ;1169 DOWNLOAD-VERIFY.txt;10946618 Qwen3.8-Flash-Next-UD-IQ1_M-00001-of-00003.gguf;39196009888 Qwen3.8-Flash-Next-UD-IQ1_M-00002-of-00003.gguf;28800138432 Qwen3.8-Flash-Next-UD-IQ1_M-00003-of-00003.gguf;

@@ -1,0 +1,4 @@
+status: skipped
+reason: A2 (fn-iq1m-mtp-speed) did not end ok (partial): the MTP aider arms are not run
+label: fn-iq1m-mtp-t10
+written_utc: 2026-12-15T03:25:29Z

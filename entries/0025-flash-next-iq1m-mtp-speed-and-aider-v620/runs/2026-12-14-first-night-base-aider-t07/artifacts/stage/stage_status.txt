@@ -1,0 +1,4 @@
+status: cap_reached
+reason: stage cap 150 min reached (aider killed, rc 137); partial results kept; passed_within_2_tries_of_60: 47 of 60 (test_cases 58) first_try_passes: 22 of 60 wire_timeout_attempts: 22 error_outputs_not_context_window: 0 wall 9034s; DRAFTING_PROOF=PASS mode=base completed=266 draft_n=0 accepted=0 acceptance_rate=n/a
+stage: s1_aider_fn_t07x
+written_utc: 2026-12-15T01:29:28Z

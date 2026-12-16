@@ -1,0 +1,19 @@
+alias=local-flash-next-iq1m ggml_vk_visible_devices=0,1 dev=Vulkan0,Vulkan1 np=4 ctx=196608 kv_unified=0 sampling=matrix reasoning=on REASONING_EFFORT=medium SAMP_TEMP=1.0 SAMP_TOP_P=0.95 SAMP_TOP_K=20 SAMP_MIN_P=0 batch=4096 ubatch=1024 host=localhost port=8401
+launch_env: QUANTS=UD-IQ3_XXS UD-IQ2_XS UD-Q2_K_XL UD-Q2_0 MODELS_ROOT=<models> RUN_DIR=$RUN2/fn-iq1m-mtp-t10 MODEL_DIR=<models>/UD-IQ1_M MODEL_FILE=Qwen3.8-Flash-Next-UD-IQ1_M-00001-of-00003.gguf ALIAS=local-flash-next-iq1m CTX=196608 KV_UNIFIED=0 SAMPLING=matrix BATCH=4096 UBATCH=1024 REASONING=on REASONING_EFFORT=medium SAMP_TEMP=1.0 SAMP_TOP_P=0.95 SAMP_TOP_K=20 SAMP_MIN_P=0 BUDGET_S=2700 GGML_VK_VISIBLE_DEVICES=0,1
+binary=<build>/llama-server sha256=ea2916a647365c3a358197f6dea3baa12723d467fbf2bd01b8953996dcd22687
+llama_cpp_vulkan_git_head= dirty_entries=0
+model=<models>/UD-IQ1_M/Qwen3.8-Flash-Next-UD-IQ1_M-00001-of-00003.gguf
+model_file 10946618 bytes mtime=2026-12-14 18:47:37.835214190 +0000 <models>/UD-IQ1_M/Qwen3.8-Flash-Next-UD-IQ1_M-00001-of-00003.gguf sha256_from_VERIFY.md=b0d883bb9464021f31074145af74bfc2aa2d4bf0cf506f26f6f5107f4ca6ce17
+model_file 39196009888 bytes mtime=2026-12-14 18:47:20.148899443 +0000 <models>/UD-IQ1_M/Qwen3.8-Flash-Next-UD-IQ1_M-00002-of-00003.gguf sha256_from_VERIFY.md=bddcd79634ccddbb2e0951345c73c6ae8bd7b12594f55a2a529474701757391e
+model_file 28800138432 bytes mtime=2026-12-11 21:08:41.728566652 +0000 <models>/UD-IQ1_M/Qwen3.8-Flash-Next-UD-IQ1_M-00003-of-00003.gguf sha256_from_VERIFY.md=05716382c280d999b81afff92b2d527fadbfd926ac225ffdc273f2d1d13331c6
+kmsg_base=dmesg_ts=602251.754356 epoch=1797364770.884729799 written_utc=2026-12-15T19:59:31Z carried_from=$RUN2/.kmsg_carry.txt
+known_benign_lines_before_baseline:
+1796762495.765997 <host> kernel: amdgpu 0000:01:00.0: kiq ring mec 2 pipe 1 q 0
+1796762495.775189 <host> kernel: amdgpu 0000:02:00.0: kiq ring mec 2 pipe 1 q 0
+list_devices:
+Available devices:
+  Vulkan0: AMD Radeon Pro V620 (RADV NAVI21) (32752 MiB, 32735 MiB free)
+  Vulkan1: AMD Radeon Pro V620 (RADV NAVI21) (32752 MiB, 32735 MiB free)
+GGML_VK_VISIBLE_DEVICES=0,1
+props: n_ctx_per_slot=49152 total_slots=4 model_alias=local-flash-next-iq1m temperature=1.0 top_k=20 top_p=0.949999988079071 build_info=b13171-d967bd480 model_path=<models>/UD-IQ1_M/Qwen3.8-Flash-Next-UD-IQ1_M-00001-of-00003.gguf
+props_check=OK

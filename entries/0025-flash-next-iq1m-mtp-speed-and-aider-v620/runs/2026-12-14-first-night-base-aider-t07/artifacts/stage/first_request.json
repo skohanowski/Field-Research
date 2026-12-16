@@ -1,0 +1,10 @@
+{
+ "url": "http://localhost:8401/v1/chat/completions",
+ "params": {
+  "model": "local-flash-next-iq1m"
+ },
+ "expect": {
+  "think": "on",
+  "body": {}
+ }
+}

@@ -1,0 +1,4 @@
+status: failed
+reason: DRAFTING PROOF FAILED (base): DRAFTING_PROOF=FAIL mode=base: x4_warm: no bench.jsonl (cell not proven); interference_2x40k: no bench.jsonl (cell not proven); the stage had ended failed: cell x4_cold rc=28 (mode=cold body chars=47034 est/real tokens=12002 (tokenize-url) ABORT file present after seed 0); cells complete: single12k_cold single12k_warm
+stage: s1_speed_fn
+written_utc: 2026-12-15T03:10:13Z

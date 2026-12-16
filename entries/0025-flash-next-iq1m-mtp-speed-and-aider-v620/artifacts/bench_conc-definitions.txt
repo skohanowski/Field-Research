@@ -1,0 +1,52 @@
+# Excerpt of the benchmark client bench_conc.py (the client itself is not published), with its line numbers. Lines 178-195: per-stream metrics; 459: the primer flag; 487-505: per-call (batch) metrics; 504-505: the fields copied onto every row.
+172: def finalize(args, rec, st, t0):
+173:     """Compute metrics and the status: ok | error | truncated | no_usage | reasoning_leak."""
+174:     end = time.monotonic()
+175:     first, first_content, last = st["first"], st["first_content"], st["last"]
+176:     chunks, reason = st["chunks"], st["reason"]
+177:     rec["end"] = rec["start"] + (end - t0)
+178:     rec["ttft_s"] = (first - t0) if first else None            # first content OR reasoning token
+179:     rec["ttft_content_s"] = (first_content - t0) if first_content else None
+180:     rec["first_content_ts"] = (rec["start"] + (first_content - t0)) if first_content else None
+181:     rec["last_content_ts"] = (rec["start"] + (st["last_content"] - t0)) if st.get("last_content") else None
+182:     rec["total_s"] = end - t0
+183:     rec["out_chunks"] = chunks
+184:     rec["reasoning_chunks"] = reason
+185:     rec["finish_seen"], rec["done_seen"] = st["finish"], st["done"]
+186:     n_tok = chunks + reason
+187:     tm, us = rec.get("timings") or {}, rec.get("usage") or {}
+188:     rec["completion_tokens"] = us.get("completion_tokens") or tm.get("predicted_n")
+189:     ct = rec["completion_tokens"]
+190:     # chunk-based rate is a diagnostic only; decode_tps is token-based and NULL when the server gave no token count
+191:     rec["decode_tps_chunks"] = (n_tok - 1) / (last - first) if first and n_tok > 1 and last > first else None
+192:     rec["decode_tps_tokens"] = ct / (end - first) if ct and first and end > first else None
+193:     rec["decode_tps"] = rec["decode_tps_tokens"]
+194:     rec["tokens_per_chunk"] = ct / n_tok if ct and n_tok else None
+195:     rec["cached_tokens"] = (us.get("prompt_tokens_details") or {}).get("cached_tokens")
+...
+457:             recs = [{"mode": mode, "conc": c, "run": r, "stream": i, "model": args.model,
+458:                      "prompt_tokens_est": n, "max_tokens": args.max_tokens,
+459:                      "primer": bool(args.warm and first_stream and i == 0 and r == 0)} for i in range(c)]
+460:             first_stream = False
+...
+486:             n_bad += len(recs) - len(ok)
+487:             n_partial += sum(1 for x in recs if x["status"] == "window_partial")
+488:             good = [x for x in recs if x["status"] in ("ok", "window_partial")]   # http-successful rows: throughput stats
+489:             toks = sum(x["completion_tokens"] for x in good)   # no chunk-count fallback: ok rows always have a server count
+490:             ovl_mean = summarize_overlap(recs)   # status==ok rows only
+491:             sum_stream = sum(x["decode_tps"] for x in good if x["decode_tps"])
+492:             r_chunks = sum(x["reasoning_chunks"] for x in good)
+493:             c_chunks = sum(x["out_chunks"] for x in good)
+494:             tpcs = [x["tokens_per_chunk"] for x in good if x["tokens_per_chunk"]]
+495:             run = {"conc": c, "run": r, "wall_s": wall, "ok": len(ok), "n": c,
+496:                    "agg_tps": toks / wall if wall else None, "sum_stream_tps": sum_stream,
+497:                    "reasoning_chunks": r_chunks, "content_chunks": c_chunks,
+498:                    "tok_per_chunk": statistics.mean(tpcs) if tpcs else None,
+499:                    "med_decode": statistics.median([x["decode_tps"] for x in good if x["decode_tps"]] or [float("nan")]),
+500:                    "ttft_p50": pct([x["ttft_s"] for x in good], 50), "ttft_p95": pct([x["ttft_s"] for x in good], 95),
+501:                    "toks": toks, "overlap_decode_tps": ovl_mean, "window_partial": sum(1 for x in recs if x["status"] == "window_partial"),
+502:                    "statuses": [x["status"] for x in recs]}
+503:             summary.append(run)
+504:             for x in recs:
+505:                 x["run_wall_s"], x["run_agg_tps"] = wall, run["agg_tps"]
+...

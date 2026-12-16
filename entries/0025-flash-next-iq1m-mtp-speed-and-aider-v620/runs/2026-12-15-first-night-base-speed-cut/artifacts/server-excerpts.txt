@@ -1,0 +1,15 @@
+# Selected lines of the server log, with line numbers (full log not published). Scrubbed: model directory, host name.
+2: 0.00.036.141 I cmn  common_param: common_params_print_info: build 13171 (d967bd480) with GNU 13.3.0 for Linux x86_64 (Compiled by the Unsloth team)
+7: 0.00.036.501 I cmn  common_param:   - CPU     : AMD Ryzen Threadripper PRO 3945WX 12-Cores (47593 MiB, 47593 MiB free)
+8: 0.00.036.561 I cmn  common_param: system_info: n_threads = 8 (n_threads_batch = 8) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+12: 0.00.038.454 I srv    load_model: loading model '<models>/UD-IQ1_M/Qwen3.8-Flash-Next-UD-IQ1_M-00001-of-00003.gguf'
+13: 0.00.038.458 I srv    load_model: local path '<models>/UD-IQ1_M/Qwen3.8-Flash-Next-UD-IQ1_M-00001-of-00003.gguf'
+110: 0.00.576.250 I print_info: file type   = IQ1_M - 1.75 bpw
+111: 0.00.576.251 I print_info: file size   = 63.33 GiB (3.07 BPW) 
+166: 0.00.762.785 I print_info: model params          = 176.94 B
+167: 0.00.762.786 I print_info: general.name          = Qwen3.8 Flash Next
+193: 0.00.779.653 I load_tensors: offloaded 49/49 layers to GPU
+194: 0.00.779.657 I load_tensors:      Vulkan0 model buffer size = 18740.45 MiB
+195: 0.00.779.658 I load_tensors:      Vulkan1 model buffer size = 18317.63 MiB
+196: 0.00.779.659 I load_tensors:  Vulkan_Host model buffer size =   322.07 MiB
+197: 0.00.779.660 I load_tensors:   CPU_Mapped model buffer size = 27465.95 MiB

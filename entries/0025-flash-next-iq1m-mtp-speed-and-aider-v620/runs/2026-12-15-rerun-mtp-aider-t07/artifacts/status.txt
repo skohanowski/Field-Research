@@ -1,0 +1,4 @@
+status: partial
+reason: stage cap 150 min reached (aider killed, rc 137); partial results kept; passed_within_2_tries_of_60: 33 of 60 (test_cases 45) first_try_passes: 20 of 60 wire_timeout_attempts: 13 error_outputs_not_context_window: 0 wall 9035s; DRAFTING_PROOF=INCOMPLETE_COVERAGE (stage cap_reached): no contradiction in the kept records (mode=mtp completed=201 draft_n=166908 accepted=138612 acceptance_rate=0.8305); kernel GPU events: none
+label: fn-iq1m-mtp-t07
+written_utc: 2026-12-15T19:59:31Z

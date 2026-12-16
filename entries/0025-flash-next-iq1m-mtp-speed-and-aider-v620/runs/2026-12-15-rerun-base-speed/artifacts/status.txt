@@ -1,0 +1,4 @@
+status: ok
+reason: all 5 cells complete with valid rows: single12k_cold single12k_warm x4_cold x4_warm interference_2x40k; DRAFTING_PROOF=PASS mode=base completed=39 draft_n=0 accepted=0 acceptance_rate=n/a; kernel GPU events: none
+label: fn-iq1m-base-speed
+written_utc: 2026-12-15T17:06:08Z
