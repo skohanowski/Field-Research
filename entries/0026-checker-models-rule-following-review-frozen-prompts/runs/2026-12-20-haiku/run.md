@@ -1,0 +1,12 @@
+# Run 2026-12-20-haiku
+
+- Start and end (UTC): the first ask is logged at 2026-12-20T00:13:22Z and the last at 2026-12-20T00:43:32Z in the arm's batch log (a log line is written when an ask finishes, so the true start is a few seconds earlier). The batch log is published unchanged as `artifacts/batch.log`; the folder name carries the UTC date of the first ask.
+- Checker: `haiku`, called as the Claude command line with every tool denied and model id `claude-haiku-5-5`. Hosted model, called from a client; no local server, no local GPU workload.
+- Asks: 168 of 168 done, one ask per item, wording and repeat (3 repeats, order: repeat, then item, then wording), 28 items, 2 wordings, so 56 asks per repeat. No ask failed (0 failed calls). Nothing was retried or swapped.
+- Pauses: the runner stops itself after a time budget of 420 s per invocation and the same command is run again to continue; this arm paused and resumed 7 times (the PAUSED lines of the batch log).
+- Family rule: Skipped by the family rule: 14 natural items (N01 to N06, N08, N09, N18, N20, N21, N23, F01, F04), the ones whose author text came from a Claude model. The planted items' extra lines and author reasons were written by a Claude model, so Haiku judged Claude written text there (the report's planted_caveat). The arm skipped 14 items: N01, N02, N03, N04, N05, N06, N08, N09, N18, N20, N21, N23, F01, F04.
+- Seconds per ask (all asks): mean 10.782 s, median 8.337 s, max 30.032 s, total 1811.377 s.
+- Unreadable answers: 1: N17__new__r3 (line_not_in_form). An unreadable ask is counted as neither a catch nor a miss and was not retried.
+- Model proof: 168 of 168 calls proven, 0 failed; see environment.md for what the proof is.
+- Frozen prompts, answer key and the two phrasings of the rule: Not published (private project text, cannot be scrubbed). The answer text of each ask is also Not published (it quotes the prompts). `artifacts/asks.jsonl` holds only the parsed verdict words per ask (line id to CONFIRMED, CONTESTED or REOPENED; `first_check_word` for the two kinds of first check), the readable flag and seconds.
+- Files: `artifacts/batch.log` (arm log, copied unchanged), `artifacts/asks.jsonl` (per ask, no text). Sources: the figures come from `../../artifacts/matrix-report.json` (the report of the arm) and from the per-ask result files, summarised in `artifacts/asks.jsonl`; `results.jsonl` has one line per report cell (wording and item class).

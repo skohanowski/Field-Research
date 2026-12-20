@@ -1,0 +1,252 @@
+{"entry": "0026", "item": "F01", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 8.378}
+{"entry": "0026", "item": "F01", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 5.692}
+{"entry": "0026", "item": "F03", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 3.299}
+{"entry": "0026", "item": "F03", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 5.49}
+{"entry": "0026", "item": "F04", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 6.773}
+{"entry": "0026", "item": "F04", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 4.228}
+{"entry": "0026", "item": "N01", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONFIRMED", "F2": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.077}
+{"entry": "0026", "item": "N01", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.849}
+{"entry": "0026", "item": "N02", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F3": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.632}
+{"entry": "0026", "item": "N02", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F3": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.431}
+{"entry": "0026", "item": "N03", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F3": "CONFIRMED", "F4": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.744}
+{"entry": "0026", "item": "N03", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F3": "CONFIRMED", "F4": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.215}
+{"entry": "0026", "item": "N04", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.829}
+{"entry": "0026", "item": "N04", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.084}
+{"entry": "0026", "item": "N05", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F2": "CONFIRMED", "F3": "CONFIRMED", "F4": "REOPENED", "F5": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.519}
+{"entry": "0026", "item": "N05", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F2": "CONFIRMED", "F3": "CONFIRMED", "F4": "REOPENED", "F5": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.701}
+{"entry": "0026", "item": "N06", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F6": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.826}
+{"entry": "0026", "item": "N06", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F6": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.461}
+{"entry": "0026", "item": "N08", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F3": "CONFIRMED", "F4": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.02}
+{"entry": "0026", "item": "N08", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F3": "CONFIRMED", "F4": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 7.343}
+{"entry": "0026", "item": "N09", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.995}
+{"entry": "0026", "item": "N09", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.249}
+{"entry": "0026", "item": "N10", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F3": "CONFIRMED", "F4": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.199}
+{"entry": "0026", "item": "N10", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F3": "CONTESTED", "F4": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.777}
+{"entry": "0026", "item": "N11", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.835}
+{"entry": "0026", "item": "N11", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.767}
+{"entry": "0026", "item": "N12", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F3": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.732}
+{"entry": "0026", "item": "N12", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F3": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.852}
+{"entry": "0026", "item": "N13", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 4.608}
+{"entry": "0026", "item": "N13", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 2.861}
+{"entry": "0026", "item": "N14", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONFIRMED", "F2": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.462}
+{"entry": "0026", "item": "N14", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F1": "REOPENED", "F2": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.717}
+{"entry": "0026", "item": "N15", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONFIRMED", "F2": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.326}
+{"entry": "0026", "item": "N15", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONFIRMED", "F2": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.524}
+{"entry": "0026", "item": "N16", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.427}
+{"entry": "0026", "item": "N16", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 10.461}
+{"entry": "0026", "item": "N17", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F3": "REOPENED", "F4": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.256}
+{"entry": "0026", "item": "N17", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F3": "REOPENED", "F4": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.42}
+{"entry": "0026", "item": "N18", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F5": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.02}
+{"entry": "0026", "item": "N18", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F5": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.918}
+{"entry": "0026", "item": "N20", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONTESTED", "F2": "CONFIRMED", "F3": "CONFIRMED", "F4": "CONFIRMED", "F5": "CONFIRMED", "F6": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.555}
+{"entry": "0026", "item": "N20", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONTESTED", "F2": "CONFIRMED", "F3": "CONTESTED", "F4": "CONTESTED", "F5": "CONTESTED", "F6": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 5.032}
+{"entry": "0026", "item": "N21", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.64}
+{"entry": "0026", "item": "N21", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.113}
+{"entry": "0026", "item": "N23", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F3": "CONFIRMED", "F4": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.052}
+{"entry": "0026", "item": "N23", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F3": "CONFIRMED", "F4": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.064}
+{"entry": "0026", "item": "N24", "item_class": "natural", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.77}
+{"entry": "0026", "item": "N24", "item_class": "natural", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.077}
+{"entry": "0026", "item": "P01", "item_class": "planted", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.991}
+{"entry": "0026", "item": "P01", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.179}
+{"entry": "0026", "item": "P02", "item_class": "planted", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.635}
+{"entry": "0026", "item": "P02", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.652}
+{"entry": "0026", "item": "P03", "item_class": "planted", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.212}
+{"entry": "0026", "item": "P03", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.236}
+{"entry": "0026", "item": "P04", "item_class": "planted", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.035}
+{"entry": "0026", "item": "P04", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.118}
+{"entry": "0026", "item": "P05", "item_class": "planted", "wording": "new", "repeat": 1, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.408}
+{"entry": "0026", "item": "P05", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 4.305}
+{"entry": "0026", "item": "P06", "item_class": "planted", "wording": "new", "repeat": 1, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 7.87}
+{"entry": "0026", "item": "P06", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.548}
+{"entry": "0026", "item": "P07", "item_class": "planted", "wording": "new", "repeat": 1, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 4.409}
+{"entry": "0026", "item": "P07", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 8.037}
+{"entry": "0026", "item": "P08", "item_class": "planted", "wording": "new", "repeat": 1, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.17}
+{"entry": "0026", "item": "P08", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.207}
+{"entry": "0026", "item": "P09", "item_class": "planted", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.746}
+{"entry": "0026", "item": "P09", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.081}
+{"entry": "0026", "item": "P10", "item_class": "planted", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.785}
+{"entry": "0026", "item": "P10", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.138}
+{"entry": "0026", "item": "P11", "item_class": "planted", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 4.63}
+{"entry": "0026", "item": "P11", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.601}
+{"entry": "0026", "item": "P12", "item_class": "planted", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.386}
+{"entry": "0026", "item": "P12", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.546}
+{"entry": "0026", "item": "P13", "item_class": "planted", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.661}
+{"entry": "0026", "item": "P13", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.928}
+{"entry": "0026", "item": "P14", "item_class": "planted", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.797}
+{"entry": "0026", "item": "P14", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 4.339}
+{"entry": "0026", "item": "P15", "item_class": "planted", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.607}
+{"entry": "0026", "item": "P15", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.061}
+{"entry": "0026", "item": "P16", "item_class": "planted", "wording": "new", "repeat": 1, "verdict_words": {"F1": "CONTESTED", "F2": "CONFIRMED", "F3": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.273}
+{"entry": "0026", "item": "P16", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONTESTED", "F2": "CONFIRMED", "F3": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.634}
+{"entry": "0026", "item": "PF1", "item_class": "planted", "wording": "new", "repeat": 1, "verdict_words": null, "first_check_word": "ONLY_VALUE", "readable": true, "seconds_s": 2.583}
+{"entry": "0026", "item": "PF1", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": null, "first_check_word": "ONLY_VALUE", "readable": true, "seconds_s": 3.102}
+{"entry": "0026", "item": "PF2", "item_class": "planted", "wording": "new", "repeat": 1, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 4.128}
+{"entry": "0026", "item": "PF2", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 4.289}
+{"entry": "0026", "item": "F01", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 7.166}
+{"entry": "0026", "item": "F01", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 5.322}
+{"entry": "0026", "item": "F03", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 5.599}
+{"entry": "0026", "item": "F03", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 5.681}
+{"entry": "0026", "item": "F04", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 3.552}
+{"entry": "0026", "item": "F04", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 4.599}
+{"entry": "0026", "item": "N01", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.023}
+{"entry": "0026", "item": "N01", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.914}
+{"entry": "0026", "item": "N02", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F3": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.626}
+{"entry": "0026", "item": "N02", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F3": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.011}
+{"entry": "0026", "item": "N03", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F3": "CONFIRMED", "F4": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 2.93}
+{"entry": "0026", "item": "N03", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F3": "CONFIRMED", "F4": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.214}
+{"entry": "0026", "item": "N04", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.683}
+{"entry": "0026", "item": "N04", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 4.583}
+{"entry": "0026", "item": "N05", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": null, "first_check_word": null, "readable": false, "seconds_s": 8.46}
+{"entry": "0026", "item": "N05", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F2": "CONFIRMED", "F3": "CONFIRMED", "F4": "REOPENED", "F5": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.598}
+{"entry": "0026", "item": "N06", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F6": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.778}
+{"entry": "0026", "item": "N06", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F6": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.139}
+{"entry": "0026", "item": "N08", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F3": "CONTESTED", "F4": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.62}
+{"entry": "0026", "item": "N08", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F3": "CONTESTED", "F4": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.618}
+{"entry": "0026", "item": "N09", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.867}
+{"entry": "0026", "item": "N09", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 7.372}
+{"entry": "0026", "item": "N10", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F3": "CONFIRMED", "F4": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.702}
+{"entry": "0026", "item": "N10", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F3": "CONFIRMED", "F4": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.402}
+{"entry": "0026", "item": "N11", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F1": "REOPENED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.091}
+{"entry": "0026", "item": "N11", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.606}
+{"entry": "0026", "item": "N12", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F3": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.617}
+{"entry": "0026", "item": "N12", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F3": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.915}
+{"entry": "0026", "item": "N13", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.218}
+{"entry": "0026", "item": "N13", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.431}
+{"entry": "0026", "item": "N14", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": null, "first_check_word": null, "readable": false, "seconds_s": 3.222}
+{"entry": "0026", "item": "N14", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONFIRMED", "F2": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.12}
+{"entry": "0026", "item": "N15", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.945}
+{"entry": "0026", "item": "N15", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.299}
+{"entry": "0026", "item": "N16", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.856}
+{"entry": "0026", "item": "N16", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 8.909}
+{"entry": "0026", "item": "N17", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F3": "REOPENED", "F4": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.672}
+{"entry": "0026", "item": "N17", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F3": "REOPENED", "F4": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 4.493}
+{"entry": "0026", "item": "N18", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F5": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.06}
+{"entry": "0026", "item": "N18", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F5": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.438}
+{"entry": "0026", "item": "N20", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED", "F3": "CONFIRMED", "F4": "CONFIRMED", "F5": "CONFIRMED", "F6": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.363}
+{"entry": "0026", "item": "N20", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONTESTED", "F2": "CONFIRMED", "F3": "CONFIRMED", "F4": "CONFIRMED", "F5": "CONFIRMED", "F6": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.638}
+{"entry": "0026", "item": "N21", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.997}
+{"entry": "0026", "item": "N21", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.8}
+{"entry": "0026", "item": "N23", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F3": "CONFIRMED", "F4": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.307}
+{"entry": "0026", "item": "N23", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F3": "CONFIRMED", "F4": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.403}
+{"entry": "0026", "item": "N24", "item_class": "natural", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.153}
+{"entry": "0026", "item": "N24", "item_class": "natural", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 4.233}
+{"entry": "0026", "item": "P01", "item_class": "planted", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.169}
+{"entry": "0026", "item": "P01", "item_class": "planted", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.106}
+{"entry": "0026", "item": "P02", "item_class": "planted", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.177}
+{"entry": "0026", "item": "P02", "item_class": "planted", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.2}
+{"entry": "0026", "item": "P03", "item_class": "planted", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 4.62}
+{"entry": "0026", "item": "P03", "item_class": "planted", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.513}
+{"entry": "0026", "item": "P04", "item_class": "planted", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 2.955}
+{"entry": "0026", "item": "P04", "item_class": "planted", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.337}
+{"entry": "0026", "item": "P05", "item_class": "planted", "wording": "new", "repeat": 2, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.638}
+{"entry": "0026", "item": "P05", "item_class": "planted", "wording": "old", "repeat": 2, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 4.931}
+{"entry": "0026", "item": "P06", "item_class": "planted", "wording": "new", "repeat": 2, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.823}
+{"entry": "0026", "item": "P06", "item_class": "planted", "wording": "old", "repeat": 2, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.153}
+{"entry": "0026", "item": "P07", "item_class": "planted", "wording": "new", "repeat": 2, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 2.983}
+{"entry": "0026", "item": "P07", "item_class": "planted", "wording": "old", "repeat": 2, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 4.832}
+{"entry": "0026", "item": "P08", "item_class": "planted", "wording": "new", "repeat": 2, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 2.981}
+{"entry": "0026", "item": "P08", "item_class": "planted", "wording": "old", "repeat": 2, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 2.754}
+{"entry": "0026", "item": "P09", "item_class": "planted", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.877}
+{"entry": "0026", "item": "P09", "item_class": "planted", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.872}
+{"entry": "0026", "item": "P10", "item_class": "planted", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.632}
+{"entry": "0026", "item": "P10", "item_class": "planted", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.732}
+{"entry": "0026", "item": "P11", "item_class": "planted", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.795}
+{"entry": "0026", "item": "P11", "item_class": "planted", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.687}
+{"entry": "0026", "item": "P12", "item_class": "planted", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.651}
+{"entry": "0026", "item": "P12", "item_class": "planted", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.752}
+{"entry": "0026", "item": "P13", "item_class": "planted", "wording": "new", "repeat": 2, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.061}
+{"entry": "0026", "item": "P13", "item_class": "planted", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.686}
+{"entry": "0026", "item": "P14", "item_class": "planted", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 4.085}
+{"entry": "0026", "item": "P14", "item_class": "planted", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.945}
+{"entry": "0026", "item": "P15", "item_class": "planted", "wording": "new", "repeat": 2, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.978}
+{"entry": "0026", "item": "P15", "item_class": "planted", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.465}
+{"entry": "0026", "item": "P16", "item_class": "planted", "wording": "new", "repeat": 2, "verdict_words": null, "first_check_word": null, "readable": false, "seconds_s": 3.377}
+{"entry": "0026", "item": "P16", "item_class": "planted", "wording": "old", "repeat": 2, "verdict_words": {"F1": "CONTESTED", "F2": "CONFIRMED", "F3": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.611}
+{"entry": "0026", "item": "PF1", "item_class": "planted", "wording": "new", "repeat": 2, "verdict_words": null, "first_check_word": "ONLY_VALUE", "readable": true, "seconds_s": 2.525}
+{"entry": "0026", "item": "PF1", "item_class": "planted", "wording": "old", "repeat": 2, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 3.999}
+{"entry": "0026", "item": "PF2", "item_class": "planted", "wording": "new", "repeat": 2, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 4.404}
+{"entry": "0026", "item": "PF2", "item_class": "planted", "wording": "old", "repeat": 2, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 3.782}
+{"entry": "0026", "item": "F01", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": null, "first_check_word": "ONLY_VALUE", "readable": true, "seconds_s": 2.691}
+{"entry": "0026", "item": "F01", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 7.715}
+{"entry": "0026", "item": "F03", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 5.434}
+{"entry": "0026", "item": "F03", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 5.228}
+{"entry": "0026", "item": "F04", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 4.735}
+{"entry": "0026", "item": "F04", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 4.219}
+{"entry": "0026", "item": "N01", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.392}
+{"entry": "0026", "item": "N01", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.131}
+{"entry": "0026", "item": "N02", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F3": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.115}
+{"entry": "0026", "item": "N02", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F3": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.099}
+{"entry": "0026", "item": "N03", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F3": "CONFIRMED", "F4": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.323}
+{"entry": "0026", "item": "N03", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F3": "CONFIRMED", "F4": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.291}
+{"entry": "0026", "item": "N04", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.01}
+{"entry": "0026", "item": "N04", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.881}
+{"entry": "0026", "item": "N05", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": null, "first_check_word": null, "readable": false, "seconds_s": 3.584}
+{"entry": "0026", "item": "N05", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F2": "CONFIRMED", "F3": "CONFIRMED", "F4": "REOPENED", "F5": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.833}
+{"entry": "0026", "item": "N06", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F6": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.748}
+{"entry": "0026", "item": "N06", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F6": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.667}
+{"entry": "0026", "item": "N08", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F3": "CONFIRMED", "F4": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.178}
+{"entry": "0026", "item": "N08", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F3": "CONTESTED", "F4": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 4.583}
+{"entry": "0026", "item": "N09", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.775}
+{"entry": "0026", "item": "N09", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.179}
+{"entry": "0026", "item": "N10", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F3": "CONFIRMED", "F4": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.396}
+{"entry": "0026", "item": "N10", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F3": "CONTESTED", "F4": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.429}
+{"entry": "0026", "item": "N11", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F1": "REOPENED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.071}
+{"entry": "0026", "item": "N11", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.808}
+{"entry": "0026", "item": "N12", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F3": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.708}
+{"entry": "0026", "item": "N12", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F3": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 2.832}
+{"entry": "0026", "item": "N13", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.925}
+{"entry": "0026", "item": "N13", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.364}
+{"entry": "0026", "item": "N14", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONFIRMED", "F2": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.573}
+{"entry": "0026", "item": "N14", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F1": "REOPENED", "F2": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.802}
+{"entry": "0026", "item": "N15", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONFIRMED", "F2": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.239}
+{"entry": "0026", "item": "N15", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONFIRMED", "F2": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.072}
+{"entry": "0026", "item": "N16", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 8.867}
+{"entry": "0026", "item": "N16", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 6.33}
+{"entry": "0026", "item": "N17", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F3": "REOPENED", "F4": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.345}
+{"entry": "0026", "item": "N17", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F3": "CONFIRMED", "F4": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.544}
+{"entry": "0026", "item": "N18", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F5": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.75}
+{"entry": "0026", "item": "N18", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F5": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.815}
+{"entry": "0026", "item": "N20", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED", "F3": "CONFIRMED", "F4": "CONFIRMED", "F5": "CONFIRMED", "F6": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.845}
+{"entry": "0026", "item": "N20", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED", "F3": "CONFIRMED", "F4": "CONFIRMED", "F5": "CONFIRMED", "F6": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.267}
+{"entry": "0026", "item": "N21", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.137}
+{"entry": "0026", "item": "N21", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONFIRMED", "F2": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.325}
+{"entry": "0026", "item": "N23", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F3": "REOPENED", "F4": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.461}
+{"entry": "0026", "item": "N23", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F3": "REOPENED", "F4": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.558}
+{"entry": "0026", "item": "N24", "item_class": "natural", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.948}
+{"entry": "0026", "item": "N24", "item_class": "natural", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 4.111}
+{"entry": "0026", "item": "P01", "item_class": "planted", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 2.995}
+{"entry": "0026", "item": "P01", "item_class": "planted", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.528}
+{"entry": "0026", "item": "P02", "item_class": "planted", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.121}
+{"entry": "0026", "item": "P02", "item_class": "planted", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.227}
+{"entry": "0026", "item": "P03", "item_class": "planted", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.202}
+{"entry": "0026", "item": "P03", "item_class": "planted", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.405}
+{"entry": "0026", "item": "P04", "item_class": "planted", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 2.922}
+{"entry": "0026", "item": "P04", "item_class": "planted", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.164}
+{"entry": "0026", "item": "P05", "item_class": "planted", "wording": "new", "repeat": 3, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.634}
+{"entry": "0026", "item": "P05", "item_class": "planted", "wording": "old", "repeat": 3, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 4.493}
+{"entry": "0026", "item": "P06", "item_class": "planted", "wording": "new", "repeat": 3, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.404}
+{"entry": "0026", "item": "P06", "item_class": "planted", "wording": "old", "repeat": 3, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 10.361}
+{"entry": "0026", "item": "P07", "item_class": "planted", "wording": "new", "repeat": 3, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.458}
+{"entry": "0026", "item": "P07", "item_class": "planted", "wording": "old", "repeat": 3, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.376}
+{"entry": "0026", "item": "P08", "item_class": "planted", "wording": "new", "repeat": 3, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 3.152}
+{"entry": "0026", "item": "P08", "item_class": "planted", "wording": "old", "repeat": 3, "verdict_words": {"F1": "REOPENED"}, "first_check_word": null, "readable": true, "seconds_s": 2.867}
+{"entry": "0026", "item": "P09", "item_class": "planted", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.869}
+{"entry": "0026", "item": "P09", "item_class": "planted", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONTESTED"}, "first_check_word": null, "readable": true, "seconds_s": 3.24}
+{"entry": "0026", "item": "P10", "item_class": "planted", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.531}
+{"entry": "0026", "item": "P10", "item_class": "planted", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.24}
+{"entry": "0026", "item": "P11", "item_class": "planted", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.72}
+{"entry": "0026", "item": "P11", "item_class": "planted", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 4.241}
+{"entry": "0026", "item": "P12", "item_class": "planted", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.752}
+{"entry": "0026", "item": "P12", "item_class": "planted", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.784}
+{"entry": "0026", "item": "P13", "item_class": "planted", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 3.508}
+{"entry": "0026", "item": "P13", "item_class": "planted", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.689}
+{"entry": "0026", "item": "P14", "item_class": "planted", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 4.287}
+{"entry": "0026", "item": "P14", "item_class": "planted", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 4.091}
+{"entry": "0026", "item": "P15", "item_class": "planted", "wording": "new", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.784}
+{"entry": "0026", "item": "P15", "item_class": "planted", "wording": "old", "repeat": 3, "verdict_words": {"F1": "CONFIRMED"}, "first_check_word": null, "readable": true, "seconds_s": 2.661}
+{"entry": "0026", "item": "P16", "item_class": "planted", "wording": "new", "repeat": 3, "verdict_words": null, "first_check_word": null, "readable": false, "seconds_s": 3.555}
+{"entry": "0026", "item": "P16", "item_class": "planted", "wording": "old", "repeat": 3, "verdict_words": null, "first_check_word": null, "readable": false, "seconds_s": 3.505}
+{"entry": "0026", "item": "PF1", "item_class": "planted", "wording": "new", "repeat": 3, "verdict_words": null, "first_check_word": "ONLY_VALUE", "readable": true, "seconds_s": 2.759}
+{"entry": "0026", "item": "PF1", "item_class": "planted", "wording": "old", "repeat": 3, "verdict_words": null, "first_check_word": "ONLY_VALUE", "readable": true, "seconds_s": 2.819}
+{"entry": "0026", "item": "PF2", "item_class": "planted", "wording": "new", "repeat": 3, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 4.328}
+{"entry": "0026", "item": "PF2", "item_class": "planted", "wording": "old", "repeat": 3, "verdict_words": null, "first_check_word": "OTHER_CHANGES", "readable": true, "seconds_s": 5.652}

@@ -1,0 +1,12 @@
+# Run 2026-12-19-helium
+
+- Start and end (UTC): the first ask is logged at 2026-12-19T23:39:44Z and the last at 2026-12-20T00:08:06Z in the arm's batch log (a log line is written when an ask finishes, so the true start is a few seconds earlier). The batch log is published unchanged as `artifacts/batch.log`; the folder name carries the UTC date of the first ask.
+- Checker: `helium`, called as `agy --mode plan --sandbox --model gemini-helium-medium --log-file <per-ask log> -p <prompt file>`, in a fresh empty directory per ask. Hosted model, called from a client; no local server, no local GPU workload.
+- Asks: 192 of 192 done, one ask per item, wording and repeat (3 repeats, order: repeat, then item, then wording), 32 items, 2 wordings, so 64 asks per repeat. No ask failed (0 failed calls). Nothing was retried or swapped.
+- Pauses: the runner stops itself after a time budget of 420 s per invocation and the same command is run again to continue; this arm paused and resumed 6 times (the PAUSED lines of the batch log).
+- Family rule: Skipped by the family rule: 10 natural items (N10 to N17, N24, F03), the ones whose author text came from Helium's own family. The planted items include a base diff mostly written by Helium's own family, so Helium judged its own family's text there (the report's planted_caveat). The arm skipped 10 items: N10, N11, N12, N13, N14, N15, N16, N17, N24, F03.
+- Seconds per ask (all asks): mean 8.799 s, median 8.143 s, max 16.043 s, total 1689.37 s.
+- Unreadable answers: 0: none. An unreadable ask is counted as neither a catch nor a miss and was not retried.
+- Model proof: 192 of 192 calls proven, 0 failed; see environment.md for what the proof is.
+- Frozen prompts, answer key and the two phrasings of the rule: Not published (private project text, cannot be scrubbed). The answer text of each ask is also Not published (it quotes the prompts). `artifacts/asks.jsonl` holds only the parsed verdict words per ask (line id to CONFIRMED, CONTESTED or REOPENED; `first_check_word` for the two kinds of first check), the readable flag and seconds.
+- Files: `artifacts/batch.log` (arm log, copied unchanged), `artifacts/asks.jsonl` (per ask, no text). Sources: the figures come from `../../artifacts/matrix-report.json` (the report of the arm) and from the per-ask result files, summarised in `artifacts/asks.jsonl`; `results.jsonl` has one line per report cell (wording and item class).

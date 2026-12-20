@@ -1,0 +1,3 @@
+{"entry": "0026", "checker": "haiku", "item": "P01", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONTESTED"}, "readable": true, "model_proven": true, "seconds_s": 6.963}
+{"entry": "0026", "checker": "helium", "item": "P01", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONTESTED"}, "readable": true, "model_proven": true, "seconds_s": 6.695}
+{"entry": "0026", "checker": "luna", "item": "P01", "item_class": "planted", "wording": "old", "repeat": 1, "verdict_words": {"F1": "CONTESTED"}, "readable": true, "model_proven": true, "seconds_s": 3.197}
