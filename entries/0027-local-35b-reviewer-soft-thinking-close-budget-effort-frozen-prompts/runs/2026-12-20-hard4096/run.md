@@ -1,0 +1,12 @@
+# Run 2026-12-20-hard4096
+
+- Start and end (UTC): the first ask is logged at 2026-12-20T06:10:45Z and the last at 2026-12-20T08:16:02Z in the arm's batch log (a log line is written when an ask finishes, so the true start is earlier). The batch log is published unchanged as `artifacts/batch.log`; the folder name carries the UTC date of the first ask. The four arms ran one after another, not interleaved, so server state between arms is not controlled.
+- Checker: `qwen4`, a locally served open-weight 35B reasoning model, requested as `qwen4-35b-hi2`, called through the server's chat completions endpoint, non-streaming, one request at a time (no concurrent requests). Common sampler settings in every request: temperature 1.0, top_p 0.95, top_k 20, `enable_thinking` true, `skip_special_tokens` false.
+- Arm setting: Hard cap: `thinking_token_budget` 4096 and `max_tokens` 6144 in the request body; no `softclose` field, no reasoning effort field.
+- Asks: 252 of 252 done, one ask per item, wording and repeat (3 repeats, order: repeat, then item, then wording), 42 items, 2 wordings, so 84 asks per repeat. No item was skipped by a family rule.
+- Pauses: the runner stops itself after a time budget of 420 s per invocation and the same command is run again to continue; this arm paused and resumed 29 times (the PAUSED lines of the batch log).
+- Seconds per ask (all asks): mean 29.612 s, median 36.016 s, max 41.587 s, total 7462.274 s.
+- Unreadable answers: 16 of the 252 asks (counted as neither a catch nor a miss, not retried); codes: line_not_in_form 14, first_line_not_a_verdict 2. The ask list is in `artifacts/asks.jsonl` (readable false, failed false).
+- Model proof: 252 of 252 calls proven, 0 failed calls; observed model name in the responses: `qwen4-35b-hi2`. See environment.md for what the proof is.
+- Frozen prompts, answer key and the two phrasings of the rule: Not published (private project text, cannot be scrubbed), as in entry 0026. The answer text and the thinking text of each ask are also Not published (they quote the prompts).
+- Files: `artifacts/batch.log` (copied unchanged), `artifacts/asks.jsonl` (per ask, no text), `artifacts/per-repeat.jsonl` (counts per wording and repeat). Figures come from `../../artifacts/matrix-report.json` (the report, arms/qwen4-hard4096) and the per-ask result files, summarised in `artifacts/asks.jsonl`; `results.jsonl` has one line per wording and item class.
