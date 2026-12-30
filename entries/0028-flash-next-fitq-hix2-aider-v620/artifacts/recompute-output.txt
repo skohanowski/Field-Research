@@ -1,0 +1,31 @@
+== 1. wire records (requests as the client saw them)
+REF (entry 0024, llama.cpp): 282 attempts {'200': 272, 'ReadTimeout': 9, '400': 1}; HTTP 200 272; completion tokens 333295; summed elapsed 23439.8 s; tokens per elapsed s 14.22; median elapsed 51.1 s; mean elapsed 86.2 s; mean completion tokens 1225; ReadTimeout 9 (5400.6 s); answers with no reasoning 0
+NEW (second window): 276 attempts {'200': 274, 'ReadTimeout': 2}; HTTP 200 274; completion tokens 297263; summed elapsed 27255.8 s; tokens per elapsed s 10.91; median elapsed 70.1 s; mean elapsed 99.5 s; mean completion tokens 1085; ReadTimeout 2 (1200.1 s); answers with no reasoning 51
+FIRST window (crashed): 309 attempts {'200': 53, 'ReadTimeout': 1, 'RemoteProtocolError': 5, 'ConnectError': 250}; HTTP 200 53; completion tokens 58130; summed elapsed 4901.5 s; tokens per elapsed s 11.86; median elapsed 75.2 s; mean elapsed 92.5 s; mean completion tokens 1097; ReadTimeout 1 (600.1 s); answers with no reasoning 9
+
+== 2. scores per exercise
+NEW: 60 exercises, passed within 2 tries 48, first try 28
+REF: 60 exercises, passed within 2 tries 51, first try 23
+FIRST window (partial, not a score): 19 exercises finished, passed within 2 tries 18, first try 12
+within 2 tries: NEW only 1, REF only 4, exact two-sided McNemar p = 0.375
+first try: NEW only 9, REF only 4, exact two-sided McNemar p = 0.267
+first try without go/connect (go/connect first try: NEW True, REF False): NEW only 8, REF only 4, exact two-sided McNemar p = 0.388
+main replies (chat_hashes entries) in NEW: 140; error outputs in NEW: 0
+main-reply completion tokens: NEW 244627, REF (stats.txt) see 0024; ratio NEW/269376 = 0.908
+
+== 3. time to first token and decode rate per request, from the server log (ttft-per-request.tsv, requests 4 onward)
+274 requests; TTFT median 24.5 s, p10 8.3 s, p90 63.4 s (linear interpolation), max 217.2 s
+decode per request: median 17.6 tok/s, p10 12.6, p90 27.0, min 10.3, max 46.0
+prompt 0 to 2000 tokens: 113 requests, TTFT median 23.3 s
+prompt 2000 to 4000 tokens: 107 requests, TTFT median 18.2 s
+prompt 4000 to 8000 tokens: 37 requests, TTFT median 40.6 s
+prompt 8000 to 1000000000 tokens: 17 requests, TTFT median 82.1 s
+completion tokens summed 297263; prompt tokens summed 906059
+
+== 4. answers without reasoning, and which wire rows are main replies
+answers without reasoning: 51 of 274; reasoning_chars values among them: [2]; completion tokens 189 to 435
+the 51 answers without reasoning hold 41 distinct (prompt, completion) token pairs; 7 pairs occur more than once (at most 4 times); 10 answers repeat an earlier pair
+FIRST window (unpatched, uninstrumented): answers without reasoning 9 of 53 HTTP 200; reasoning_chars values [2]; completion tokens 201 to 365
+exercises whose main replies match one set of wire rows exactly (prompt and completion token sums, time window): 54 of 60 (92 main replies); main replies without reasoning among them: 0; smallest reasoning among them 154 characters
+exercises not matched by this script (6, main replies 48): cpp/circular-buffer (8 replies), cpp/dnd-character (8 replies), cpp/crypto-square (8 replies), cpp/kindergarten-garden (8 replies), cpp/diamond (8 replies), cpp/parallel-letter-frequency (8 replies)
+remaining answers: 182, of which without reasoning 51 (all 51 no-reasoning answers fall outside the matched main replies: True)

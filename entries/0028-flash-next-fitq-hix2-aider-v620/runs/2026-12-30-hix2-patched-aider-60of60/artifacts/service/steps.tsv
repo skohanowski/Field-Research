@@ -1,0 +1,3 @@
+step	tier	planned_s	cap_s	state	message
+S1.stop	1	300	900	PASS	rc=0 dur=20 planned=300 cap=900
+S1.env	1	60	300	not-reached	-

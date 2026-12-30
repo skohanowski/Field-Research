@@ -1,0 +1,12 @@
+# cmd: env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin HOME=<path>/state/hix-home LANG=C.UTF-8 <path>/hix2-oom/fixwork/fix-hip-out/bin/hix2 test smoke --gpus 0 --hsaco-dir <path>/hix2-build/work/hix2/zig-out/hsaco
+[hix2-smoke] backend=kfd_aql arch=gfx1030 gpu=0 gpu_id=47242 drm=renderD128 simd=144 ecc=off vcn=on
+[hix2-smoke] zero_rocm_maps=true
+[PASS] doorbell_ping (200 iters): min=19.67 us  p50=19.81 us  p99=31.49 us
+[PASS] fwht128_dpp (8192 elems, col_off=384): max_abs_err_vs_f64=0.000e0 (fp16_ulp_diff_elems=0/8192)
+[PASS] hi2_gemv (gate_up_m1, M=1, R=2304 [i3=1317,i4=658,i2=329], k_loc=2304, col_off=0, act_off=0, k_pad=2304): max_abs_err=9.766e-4 rel_l2=4.333e-4
+[BENCH] hi2_gemv (gate_up_m1, 200 iters): min=66.15 us  p50=68.61 us  p99=269.67 us  eff_bw=30.63 GB/s
+[PASS] hi2_gemv (gate_up_m8, M=8, R=2304 [i3=1317,i4=658,i2=329], k_loc=2304, col_off=0, act_off=0, k_pad=2304): max_abs_err=9.766e-4 rel_l2=3.366e-4
+[BENCH] hi2_gemv (gate_up_m8, 50 iters): min=101.02 us  p50=401.40 us  p99=421.02 us  eff_bw=5.40 GB/s
+[PASS] hi2_gemv (down_tp2_r1, M=1, R=2304 [i3=1316,i4=659,i2=329], k_loc=576, col_off=512, act_off=64, k_pad=640): max_abs_err=4.883e-4 rel_l2=3.691e-4
+[PASS] hi2_gemv (down_tp4_r3, M=1, R=2304 [i3=1316,i4=659,i2=329], k_loc=288, col_off=768, act_off=96, k_pad=384): max_abs_err=2.441e-4 rel_l2=2.665e-4
+[PASS] kfd_evicted_ms_delta=0 ms

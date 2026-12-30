@@ -1,0 +1,9 @@
+05:54:36 driver start
+05:54:39 server pid 3566021
+05:56:50 listening
+05:56:55 container started
+06:35:11 SERVER_GONE reason=server_died
+hix2-oom-aider-diag
+Error response from daemon: removal of container hix2-oom-aider-diag is already in progress
+06:35:17 container stopped
+06:35:17 driver end

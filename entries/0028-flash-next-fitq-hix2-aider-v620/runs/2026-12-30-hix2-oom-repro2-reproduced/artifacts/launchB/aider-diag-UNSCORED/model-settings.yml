@@ -1,0 +1,14 @@
+# aider model settings for hix2 (entry 0024 fn-iq3-xxs-1.0 had use_temperature false and its sampler in llama-server launch flags; hix2 has no launch-flag sampler, so the same values go in the request)
+- name: openai/flashnext-fitq
+  edit_format: whole
+  use_repo_map: false
+  use_temperature: 1.0
+  streaming: false
+  use_system_prompt: true
+  reminder: user
+  extra_params:
+    top_p: 0.95
+    extra_body:
+      top_k: 20
+      enable_thinking: true
+      max_tokens: 49152

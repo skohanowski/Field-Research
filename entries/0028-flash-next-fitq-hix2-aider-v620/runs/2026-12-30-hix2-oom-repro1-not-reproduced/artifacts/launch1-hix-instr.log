@@ -1,0 +1,88 @@
+info: qwen4 fitq tp sharding: world=2 moe_ep=true ep_experts=256/512 inter_local=640 hc_sharded=false
+[P2P] world=2 transport=host_mailbox hier=auto(G=0,pf=auto) asym_shards=false coded=auto piecewise=auto prio_handoff=false
+info: qwen4 load complete: tp_world=2 shared_mmap=false wall=114581.7ms
+[hix2-smoke] backend=kfd_aql arch=gfx1030 tp=2 gpus=0(id=47242,bus=0x1),1(id=18890,bus=0x2) ecc=off vcn=on
+[hix2-smoke] zero_rocm_maps=true
+[hix2-serve] arch=qwen4_moe model=flashnext-fitq tp=2 layers=48 max_seq_len=49152 chunk=896 max_seqs=4 vram_snaps=14 kv=int8_per32 host_embed=false ple_storage=disk moe_offload_vram_mb=0 megakernel=false verify_mega=false steer=off speculator=none mtp_max_draft=0 moe_topk=10/10 moe_token_alpha=auto(off) memlock_unlimited=false compact_unevictable=1 evicted_ms=0 autotune=off
+[hix2-serve] OpenAI + Anthropic io_uring HTTP/SSE listening on localhost:8410
+[hix2-kvtrace] t=0ms ev=tick site=- note=[] waiting=1 spot=0 active=0 preempt_total=0 radix_evict_total=0 cancelled_total=0 snaps_used=0/14 snaps_in_vram=0 | r0 free_l0=12296(win=0) free_gmin=12296 free_smin=0 pool_g=12296 radix_blocks=0 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=0 | r1 free_l0=12296(win=0) free_gmin=12296 free_smin=0 pool_g=12296 radix_blocks=0 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=0
+[hix2-kvtrace] t=1125ms ev=tick site=step:prefill_need note=[] waiting=0 spot=0 active=4 preempt_total=0 radix_evict_total=0 cancelled_total=0 snaps_used=0/14 snaps_in_vram=0 | r0 free_l0=12128(win=0) free_gmin=12128 free_smin=0 pool_g=12296 radix_blocks=0 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[s0:rq1:168g/0s:pp2688/8679 s1:rq3:0g/0s:pp0/8428 s2:rq4:0g/0s:pp0/8522 s3:rq2:0g/0s:pp0/8582 ] slot_g_sum=168 idle_slot_g=0 | r1 free_l0=12128(win=0) free_gmin=12128 free_smin=0 pool_g=12296 radix_blocks=0 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=168
+[hix2-kvtrace] t=2184ms ev=tick site=step:prefill_need note=[] waiting=0 spot=0 active=4 preempt_total=0 radix_evict_total=0 cancelled_total=0 snaps_used=1/14 snaps_in_vram=1 | r0 free_l0=12072(win=0) free_gmin=12072 free_smin=0 pool_g=12296 radix_blocks=224 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[s0:rq1:224g/0s:pp3584/8679 s1:rq3:0g/0s:pp0/8428 s2:rq4:0g/0s:pp0/8522 s3:rq2:0g/0s:pp0/8582 ] slot_g_sum=224 idle_slot_g=0 | r1 free_l0=12072(win=0) free_gmin=12072 free_smin=0 pool_g=12296 radix_blocks=224 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=224
+[hix2-kvtrace] t=3240ms ev=tick site=step:prefill_need note=[] waiting=0 spot=0 active=4 preempt_total=0 radix_evict_total=0 cancelled_total=0 snaps_used=1/14 snaps_in_vram=1 | r0 free_l0=12016(win=0) free_gmin=12016 free_smin=0 pool_g=12296 radix_blocks=224 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[s0:rq1:280g/0s:pp4480/8679 s1:rq3:0g/0s:pp0/8428 s2:rq4:0g/0s:pp0/8522 s3:rq2:0g/0s:pp0/8582 ] slot_g_sum=280 idle_slot_g=0 | r1 free_l0=12016(win=0) free_gmin=12016 free_smin=0 pool_g=12296 radix_blocks=224 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=280
+[hix2-kvtrace] t=4292ms ev=tick site=step:prefill_need note=[] waiting=0 spot=0 active=4 preempt_total=0 radix_evict_total=0 cancelled_total=0 snaps_used=1/14 snaps_in_vram=1 | r0 free_l0=11960(win=0) free_gmin=11960 free_smin=0 pool_g=12296 radix_blocks=224 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[s0:rq1:336g/0s:pp5376/8679 s1:rq3:0g/0s:pp0/8428 s2:rq4:0g/0s:pp0/8522 s3:rq2:0g/0s:pp0/8582 ] slot_g_sum=336 idle_slot_g=0 | r1 free_l0=11960(win=0) free_gmin=11960 free_smin=0 pool_g=12296 radix_blocks=224 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=336
+[hix2-kvtrace] t=5345ms ev=tick site=step:prefill_need note=[] waiting=0 spot=0 active=4 preempt_total=0 radix_evict_total=0 cancelled_total=0 snaps_used=1/14 snaps_in_vram=1 | r0 free_l0=11904(win=0) free_gmin=11904 free_smin=0 pool_g=12296 radix_blocks=224 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[s0:rq1:392g/0s:pp6272/8679 s1:rq3:0g/0s:pp0/8428 s2:rq4:0g/0s:pp0/8522 s3:rq2:0g/0s:pp0/8582 ] slot_g_sum=392 idle_slot_g=0 | r1 free_l0=11904(win=0) free_gmin=11904 free_smin=0 pool_g=12296 radix_blocks=224 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=392
+[hix2-kvtrace] t=6397ms ev=tick site=step:prefill_need note=[] waiting=0 spot=0 active=4 preempt_total=0 radix_evict_total=0 cancelled_total=0 snaps_used=2/14 snaps_in_vram=2 | r0 free_l0=11848(win=0) free_gmin=11848 free_smin=0 pool_g=12296 radix_blocks=448 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[s0:rq1:448g/0s:pp7168/8679 s1:rq3:0g/0s:pp0/8428 s2:rq4:0g/0s:pp0/8522 s3:rq2:0g/0s:pp0/8582 ] slot_g_sum=448 idle_slot_g=0 | r1 free_l0=11848(win=0) free_gmin=11848 free_smin=0 pool_g=12296 radix_blocks=448 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=448
+[hix2-kvtrace] t=7431ms ev=tick site=step:prefill_need note=[] waiting=0 spot=0 active=4 preempt_total=0 radix_evict_total=0 cancelled_total=0 snaps_used=2/14 snaps_in_vram=2 | r0 free_l0=11792(win=0) free_gmin=11792 free_smin=0 pool_g=12296 radix_blocks=448 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[s0:rq1:504g/0s:pp8064/8679 s1:rq3:0g/0s:pp0/8428 s2:rq4:0g/0s:pp0/8522 s3:rq2:0g/0s:pp0/8582 ] slot_g_sum=504 idle_slot_g=0 | r1 free_l0=11792(win=0) free_gmin=11792 free_smin=0 pool_g=12296 radix_blocks=448 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=504
+[hix2-kvtrace] t=8467ms ev=tick site=step:prefill_need note=[] waiting=0 spot=0 active=4 preempt_total=0 radix_evict_total=0 cancelled_total=0 snaps_used=3/14 snaps_in_vram=3 | r0 free_l0=11736(win=0) free_gmin=11736 free_smin=0 pool_g=12296 radix_blocks=512 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[s0:rq1:512g/0s:pp8192/8679 s1:rq3:48g/0s:pp768/8428 s2:rq4:0g/0s:pp0/8522 s3:rq2:0g/0s:pp0/8582 ] slot_g_sum=560 idle_slot_g=0 | r1 free_l0=11736(win=0) free_gmin=11736 free_smin=0 pool_g=12296 radix_blocks=512 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=560
+[hix2-kvtrace] t=9499ms ev=tick site=step:prefill_need note=[] waiting=0 spot=0 active=4 preempt_total=0 radix_evict_total=0 cancelled_total=0 snaps_used=4/14 snaps_in_vram=4 | r0 free_l0=11680(win=0) free_gmin=11680 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[s0:rq1:542g/0s:pp8672/8679 s1:rq3:74g/0s:pp1184/8428 s2:rq4:0g/0s:pp0/8522 s3:rq2:0g/0s:pp0/8582 ] slot_g_sum=616 idle_slot_g=0 | r1 free_l0=11680(win=0) free_gmin=11680 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=616
+[hix2-kvtrace] engine worker fatal error Unsupported (baseline io_uring_http.zig:2653)
+<work>/run/hix2-oom/hix2-instr/src/hal/kfd_aql.zig:3226:34: 0x295a479 in ensureBlitReady (hix2-smoke)
+        if (blit_bytes.len == 0) return error.Unsupported;
+                                 ^
+<work>/run/hix2-oom/hix2-instr/src/hal/kfd_aql.zig:3484:27: 0x295bd52 in submitCopyAsync (hix2-smoke)
+        try submitKernelEx(ctx, q_handle, k, .{ blocks, 1, 1 }, .{ 256, 1, 1 }, 0, std.mem.asBytes(&args), signal, .{
+                          ^
+<work>/run/hix2-oom/hix2-instr/src/model/qwen4/forward.zig:10114:45: 0x1f175eb in submitFinalLmHeadAndSample__func_2445 (hix2-smoke)
+            try finishCapturedGraphsWithSigs(self, w, active_capture, tp_capturing, submitted_work, active_graphs, patch_data, if (all_staged) .step_sig else .none, sig_arr, !use_split_head);
+                                            ^
+<work>/run/hix2-oom/hix2-instr/src/model/qwen4/forward.zig:10114:45: 0x1f175f3 in submitFinalLmHeadAndSample__func_2445 (hix2-smoke)
+            try finishCapturedGraphsWithSigs(self, w, active_capture, tp_capturing, submitted_work, active_graphs, patch_data, if (all_staged) .step_sig else .none, sig_arr, !use_split_head);
+                                            ^
+<work>/run/hix2-oom/hix2-instr/src/model/qwen4/forward.zig:10922:52: 0x1f24fca in forwardBatchImpl__func_2217 (hix2-smoke)
+    errdefer if (prof_opt) |p| p.endKernelTraceStep(0, false);
+                                                   ^
+<work>/run/hix2-oom/hix2-instr/src/model/qwen4/engine.zig:5583:37: 0x1f84859 in forwardBatch__func_2467 (hix2-smoke)
+                            .head = @intCast(global_h),
+                                    ^
+<work>/run/hix2-oom/hix2-instr/src/model/qwen4/engine.zig:2488:9: 0x1f84861 in forwardBatch (hix2-smoke)
+        return forward.forwardBatch(self, items, out_tokens);
+        ^
+<work>/run/hix2-oom/hix2-instr/src/model/qwen4/engine.zig:4369:19: 0x1f8488c in step (hix2-smoke)
+        defer self.mtp_capture_sync = false;
+                  ^
+<work>/run/hix2-oom/hix2-instr/src/model/backend.zig:217:17: 0x27052e9 in sStep (hix2-smoke)
+                return @as(*T, @ptrCast(@alignCast(p))).step();
+                ^
+<work>/run/hix2-oom/hix2-instr/src/model/backend.zig:131:9: 0x2a071d7 in step (hix2-smoke)
+        return self.vtable.step(self.ptr);
+        ^
+[hix2-kvtrace] t=12854ms ev=fatal site=step:prefill_need note=[Unsupported] waiting=0 spot=0 active=4 preempt_total=0 radix_evict_total=0 cancelled_total=0 snaps_used=4/14 snaps_in_vram=4 | r0 free_l0=11623(win=0) free_gmin=11623 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[s0:rq1:543g/0s:pp8672/8679 s1:rq3:130g/0s:pp1184/8428 s2:rq4:0g/0s:pp0/8522 s3:rq2:0g/0s:pp0/8582 ] slot_g_sum=673 idle_slot_g=0 | r1 free_l0=11623(win=0) free_gmin=11623 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=673
+[hix2-kvtrace] t=12854ms ev=cancel_req site=step:prefill_need note=[req=1] waiting=0 spot=0 active=4 preempt_total=0 radix_evict_total=0 cancelled_total=0 snaps_used=4/14 snaps_in_vram=4 | r0 free_l0=11623(win=0) free_gmin=11623 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[s0:rq1:543g/0s:pp8672/8679 s1:rq3:130g/0s:pp1184/8428 s2:rq4:0g/0s:pp0/8522 s3:rq2:0g/0s:pp0/8582 ] slot_g_sum=673 idle_slot_g=0 | r1 free_l0=11623(win=0) free_gmin=11623 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=673
+[hix2-kvtrace] t=12854ms ev=cancel_slot site=step:prefill_need note=[finalize slot=0 req=1 processed=8672 prompt=8679 gen=0] waiting=0 spot=0 active=4 preempt_total=0 radix_evict_total=0 cancelled_total=0 snaps_used=4/14 snaps_in_vram=4 | r0 free_l0=11623(win=0) free_gmin=11623 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[s0:rq1:543g/0s:pp8672/8679 s1:rq3:130g/0s:pp1184/8428 s2:rq4:0g/0s:pp0/8522 s3:rq2:0g/0s:pp0/8582 ] slot_g_sum=673 idle_slot_g=0 | r1 free_l0=11623(win=0) free_gmin=11623 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=673
+[hix2-kvtrace] t=12854ms ev=cancel_req site=step:prefill_need note=[req=2] waiting=0 spot=0 active=3 preempt_total=0 radix_evict_total=0 cancelled_total=1 snaps_used=4/14 snaps_in_vram=4 | r0 free_l0=11624(win=0) free_gmin=11624 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[s1:rq3:130g/0s:pp1184/8428 s2:rq4:0g/0s:pp0/8522 s3:rq2:0g/0s:pp0/8582 ] slot_g_sum=130 idle_slot_g=0 | r1 free_l0=11624(win=0) free_gmin=11624 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=130
+[hix2-kvtrace] t=12854ms ev=cancel_slot site=step:prefill_need note=[finalize slot=3 req=2 processed=0 prompt=8582 gen=0] waiting=0 spot=0 active=3 preempt_total=0 radix_evict_total=0 cancelled_total=1 snaps_used=4/14 snaps_in_vram=4 | r0 free_l0=11624(win=0) free_gmin=11624 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[s1:rq3:130g/0s:pp1184/8428 s2:rq4:0g/0s:pp0/8522 s3:rq2:0g/0s:pp0/8582 ] slot_g_sum=130 idle_slot_g=0 | r1 free_l0=11624(win=0) free_gmin=11624 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=130
+[hix2-kvtrace] t=12854ms ev=cancel_req site=step:prefill_need note=[req=3] waiting=0 spot=0 active=2 preempt_total=0 radix_evict_total=0 cancelled_total=2 snaps_used=4/14 snaps_in_vram=4 | r0 free_l0=11624(win=0) free_gmin=11624 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[s1:rq3:130g/0s:pp1184/8428 s2:rq4:0g/0s:pp0/8522 ] slot_g_sum=130 idle_slot_g=0 | r1 free_l0=11624(win=0) free_gmin=11624 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=130
+[hix2-kvtrace] t=12854ms ev=cancel_slot site=step:prefill_need note=[finalize slot=1 req=3 processed=1184 prompt=8428 gen=0] waiting=0 spot=0 active=2 preempt_total=0 radix_evict_total=0 cancelled_total=2 snaps_used=4/14 snaps_in_vram=4 | r0 free_l0=11624(win=0) free_gmin=11624 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[s1:rq3:130g/0s:pp1184/8428 s2:rq4:0g/0s:pp0/8522 ] slot_g_sum=130 idle_slot_g=0 | r1 free_l0=11624(win=0) free_gmin=11624 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=130
+[hix2-kvtrace] t=12854ms ev=cancel_req site=step:prefill_need note=[req=4] waiting=0 spot=0 active=1 preempt_total=0 radix_evict_total=0 cancelled_total=3 snaps_used=4/14 snaps_in_vram=4 | r0 free_l0=11754(win=0) free_gmin=11754 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[s2:rq4:0g/0s:pp0/8522 ] slot_g_sum=0 idle_slot_g=0 | r1 free_l0=11754(win=0) free_gmin=11754 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=0
+[hix2-kvtrace] t=12854ms ev=cancel_slot site=step:prefill_need note=[finalize slot=2 req=4 processed=0 prompt=8522 gen=0] waiting=0 spot=0 active=1 preempt_total=0 radix_evict_total=0 cancelled_total=3 snaps_used=4/14 snaps_in_vram=4 | r0 free_l0=11754(win=0) free_gmin=11754 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[s2:rq4:0g/0s:pp0/8522 ] slot_g_sum=0 idle_slot_g=0 | r1 free_l0=11754(win=0) free_gmin=11754 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=0
+[hix2-serve] fatal error from serveHttpLoop: Unsupported
+[hix2-serve] error return trace for Unsupported:
+<work>/run/hix2-build/zig/zig-x86_64-linux-0.17.1/lib/std/array_list.zig:1333:23: 0x1b093f8 in drainEngineEvents (hix2-smoke)
+            self.items.len = 0;
+                      ^
+<work>/run/hix2-build/zig/zig-x86_64-linux-0.17.1/lib/std/Thread.zig:349:18: 0x1b0c2f0 in run (hix2-smoke)
+    const impl = try Impl.spawn(config, function, args);
+                 ^
+<work>/run/hix2-oom/hix2-instr/src/cli/serve.zig:243:21: 0x1b0d99c in serveHttpLoop__func_751 (hix2-smoke)
+    defer srv.deinit();
+                    ^
+[hix2-kvtrace] t=12863ms ev=fatal site=step:prefill_need note=[Unsupported] waiting=0 spot=0 active=0 preempt_total=0 radix_evict_total=0 cancelled_total=4 snaps_used=4/14 snaps_in_vram=4 | r0 free_l0=11754(win=0) free_gmin=11754 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=0 | r1 free_l0=11754(win=0) free_gmin=11754 free_smin=0 pool_g=12296 radix_blocks=542 radix_off_ram=0 radix_off_disk=0 vsnap_slots=14 slots=[] slot_g_sum=0 idle_slot_g=0
+error: Unsupported
+<work>/run/hix2-build/zig/zig-x86_64-linux-0.17.1/lib/std/array_list.zig:1333:23: 0x1b093f8 in drainEngineEvents (hix2-smoke)
+            self.items.len = 0;
+                      ^
+<work>/run/hix2-build/zig/zig-x86_64-linux-0.17.1/lib/std/Thread.zig:349:18: 0x1b0c2f0 in run (hix2-smoke)
+    const impl = try Impl.spawn(config, function, args);
+                 ^
+<work>/run/hix2-oom/hix2-instr/src/cli/serve.zig:243:21: 0x1b0d99c in serveHttpLoop__func_751 (hix2-smoke)
+    defer srv.deinit();
+                    ^
+<work>/run/hix2-oom/hix2-instr/src/cli/serve.zig:322:39: 0x21056eb in serveHttpWithModel__func_3528 (hix2-smoke)
+    defer if (owned_tok) |*t| t.deinit();
+                                      ^
+<work>/run/hix2-oom/hix2-instr/src/cli/serve.zig:1452:13: 0x210b826 in runQwen4ServeOrLoopback__func_3510 (hix2-smoke)
+            try out.flush();
+            ^
+<work>/run/hix2-build/zig/zig-x86_64-linux-0.17.1/lib/std/Io/Writer.zig:388:5: 0x262a9ec in main (hix2-smoke)
+    return w.vtable.flush(w);
+    ^

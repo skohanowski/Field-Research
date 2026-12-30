@@ -1,0 +1,77 @@
+# cmd: env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin HOME=<path>/state/hix-home LANG=C.UTF-8 <path>/hix2-build/work/hix2/zig-out/bin/hix2 test fitq --gpus 0 --hsaco-dir <path>/hix2-build/work/hix2/zig-out/hsaco
+[hix2-smoke] backend=kfd_aql arch=gfx1030 gpu=0 gpu_id=47242 drm=renderD128 simd=144 ecc=off vcn=on
+[hix2-smoke] zero_rocm_maps=true
+[PASS] fitq t2 gemv (M=1, N=256, K=256, rot=256/128, f32=false): cos=0.999967 rel=8.152e-3
+[PASS] fitq t2 gemv_cta_sk4 (M=2, N=128, K=512, rot=512/128, f32=false): cos=0.999964 rel=8.524e-3
+[PASS] fitq t2 gemm_bm16 (M=16, N=256, K=256, rot=256/128, f32=false): cos=0.999976 rel=6.968e-3
+[PASS] fitq t2 gemm_bm16_splitk (M=16, N=256, K=256, rot=256/128, f32=false): cos=0.999977 rel=6.794e-3
+[PASS] fitq t2 gemm (M=33, N=256, K=256, rot=256/128, f32=false): cos=0.999973 rel=7.405e-3
+[PASS] fitq t2 gemm_splitk (M=19, N=256, K=512, rot=256/128, f32=true): cos=0.999973 rel=7.416e-3
+[PASS] fitq t2 gemm_bm64 (M=67, N=256, K=256, rot=256/128, f32=false): cos=0.999976 rel=6.897e-3
+[PASS] fitq t2 gemm_bm64_splitk (M=65, N=256, K=512, rot=256/128, f32=true): cos=0.999973 rel=7.314e-3
+[PASS] fitq t2p5 gemv (M=1, N=256, K=256, rot=256/128, f32=false): cos=0.999978 rel=6.710e-3
+[PASS] fitq t2p5 gemv_cta_sk4 (M=2, N=128, K=512, rot=512/128, f32=false): cos=0.999960 rel=9.019e-3
+[PASS] fitq t2p5 gemm_bm16 (M=16, N=256, K=256, rot=256/128, f32=false): cos=0.999976 rel=6.927e-3
+[PASS] fitq t2p5 gemm_bm16_splitk (M=16, N=256, K=256, rot=256/128, f32=false): cos=0.999978 rel=6.692e-3
+[PASS] fitq t2p5 gemm (M=33, N=256, K=256, rot=256/128, f32=false): cos=0.999975 rel=7.042e-3
+[PASS] fitq t2p5 gemm_splitk (M=19, N=256, K=512, rot=256/128, f32=true): cos=0.999971 rel=7.601e-3
+[PASS] fitq t2p5 gemm_bm64 (M=67, N=256, K=256, rot=256/128, f32=false): cos=0.999975 rel=7.083e-3
+[PASS] fitq t2p5 gemm_bm64_splitk (M=65, N=256, K=512, rot=256/128, f32=true): cos=0.999973 rel=7.283e-3
+[PASS] fitq t3 gemv (M=1, N=256, K=256, rot=256/128, f32=false): cos=0.999975 rel=7.027e-3
+[PASS] fitq t3 gemv_cta_sk4 (M=2, N=128, K=512, rot=512/128, f32=false): cos=0.999969 rel=7.866e-3
+[PASS] fitq t3 gemm_bm16 (M=16, N=256, K=256, rot=256/128, f32=false): cos=0.999977 rel=6.807e-3
+[PASS] fitq t3 gemm_bm16_splitk (M=16, N=256, K=256, rot=256/128, f32=false): cos=0.999977 rel=6.785e-3
+[PASS] fitq t3 gemm (M=33, N=256, K=256, rot=256/128, f32=false): cos=0.999975 rel=7.083e-3
+[PASS] fitq t3 gemm_splitk (M=19, N=256, K=512, rot=256/128, f32=true): cos=0.999973 rel=7.391e-3
+[PASS] fitq t3 gemm_bm64 (M=67, N=256, K=256, rot=256/128, f32=false): cos=0.999974 rel=7.249e-3
+[PASS] fitq t3 gemm_bm64_splitk (M=65, N=256, K=512, rot=256/128, f32=true): cos=0.999974 rel=7.280e-3
+[PASS] fitq t3p5 gemv (M=1, N=256, K=256, rot=256/128, f32=false): cos=0.999983 rel=5.874e-3
+[PASS] fitq t3p5 gemv_cta_sk4 (M=2, N=128, K=512, rot=512/128, f32=false): cos=0.999972 rel=7.504e-3
+[PASS] fitq t3p5 gemm_bm16 (M=16, N=256, K=256, rot=256/128, f32=false): cos=0.999978 rel=6.585e-3
+[PASS] fitq t3p5 gemm_bm16_splitk (M=16, N=256, K=256, rot=256/128, f32=false): cos=0.999975 rel=7.075e-3
+[PASS] fitq t3p5 gemm (M=33, N=256, K=256, rot=256/128, f32=false): cos=0.999975 rel=7.045e-3
+[PASS] fitq t3p5 gemm_splitk (M=19, N=256, K=512, rot=256/128, f32=true): cos=0.999971 rel=7.651e-3
+[PASS] fitq t3p5 gemm_bm64 (M=67, N=256, K=256, rot=256/128, f32=false): cos=0.999975 rel=7.068e-3
+[PASS] fitq t3p5 gemm_bm64_splitk (M=65, N=256, K=512, rot=256/128, f32=true): cos=0.999974 rel=7.206e-3
+[PASS] fitq t4 gemv (M=1, N=256, K=256, rot=256/128, f32=false): cos=0.999967 rel=8.146e-3
+[PASS] fitq t4 gemv_cta_sk4 (M=2, N=128, K=512, rot=512/128, f32=false): cos=0.999980 rel=6.359e-3
+[PASS] fitq t4 gemm_bm16 (M=16, N=256, K=256, rot=256/128, f32=false): cos=0.999972 rel=7.446e-3
+[PASS] fitq t4 gemm_bm16_splitk (M=16, N=256, K=256, rot=256/128, f32=false): cos=0.999977 rel=6.721e-3
+[PASS] fitq t4 gemm (M=33, N=256, K=256, rot=256/128, f32=false): cos=0.999976 rel=6.902e-3
+[PASS] fitq t4 gemm_splitk (M=19, N=256, K=512, rot=256/128, f32=true): cos=0.999974 rel=7.163e-3
+[PASS] fitq t4 gemm_bm64 (M=67, N=256, K=256, rot=256/128, f32=false): cos=0.999976 rel=6.991e-3
+[PASS] fitq t4 gemm_bm64_splitk (M=65, N=256, K=512, rot=256/128, f32=true): cos=0.999972 rel=7.502e-3
+[PASS] fitq t5 gemv (M=1, N=256, K=256, rot=256/128, f32=false): cos=0.999974 rel=7.243e-3
+[PASS] fitq t5 gemv_cta_sk4 (M=2, N=128, K=512, rot=512/128, f32=false): cos=0.999970 rel=7.734e-3
+[PASS] fitq t5 gemm_bm16 (M=16, N=256, K=256, rot=256/128, f32=false): cos=0.999972 rel=7.459e-3
+[PASS] fitq t5 gemm_bm16_splitk (M=16, N=256, K=256, rot=256/128, f32=false): cos=0.999971 rel=7.573e-3
+[PASS] fitq t5 gemm (M=33, N=256, K=256, rot=256/128, f32=false): cos=0.999976 rel=6.964e-3
+[PASS] fitq t5 gemm_splitk (M=19, N=256, K=512, rot=256/128, f32=true): cos=0.999973 rel=7.325e-3
+[PASS] fitq t5 gemm_bm64 (M=67, N=256, K=256, rot=256/128, f32=false): cos=0.999975 rel=7.051e-3
+[PASS] fitq t5 gemm_bm64_splitk (M=65, N=256, K=512, rot=256/128, f32=true): cos=0.999973 rel=7.406e-3
+[PASS] fitq t6 gemv (M=1, N=256, K=256, rot=256/128, f32=false): cos=0.999978 rel=6.613e-3
+[PASS] fitq t6 gemv_cta_sk4 (M=2, N=128, K=512, rot=512/128, f32=false): cos=0.999978 rel=6.640e-3
+[PASS] fitq t6 gemm_bm16 (M=16, N=256, K=256, rot=256/128, f32=false): cos=0.999976 rel=6.994e-3
+[PASS] fitq t6 gemm_bm16_splitk (M=16, N=256, K=256, rot=256/128, f32=false): cos=0.999973 rel=7.352e-3
+[PASS] fitq t6 gemm (M=33, N=256, K=256, rot=256/128, f32=false): cos=0.999976 rel=6.969e-3
+[PASS] fitq t6 gemm_splitk (M=19, N=256, K=512, rot=256/128, f32=true): cos=0.999971 rel=7.591e-3
+[PASS] fitq t6 gemm_bm64 (M=67, N=256, K=256, rot=256/128, f32=false): cos=0.999976 rel=6.923e-3
+[PASS] fitq t6 gemm_bm64_splitk (M=65, N=256, K=512, rot=256/128, f32=true): cos=0.999971 rel=7.593e-3
+[PASS] fitq plain8 gemv (M=1, N=256, K=2048, rot=2048/128, f32=false): cos=0.999971 rel=7.598e-3
+[PASS] fitq plain8 gemv_cta_sk4 (M=2, N=256, K=2048, rot=2048/128, f32=false): cos=0.999972 rel=7.428e-3
+[PASS] fitq plain8 gemm_splitk (M=17, N=256, K=256, rot=1/1, f32=true): cos=0.999993 rel=3.799e-3
+[PASS] fitq plain8 gemm_bm64 (M=67, N=256, K=256, rot=1/1, f32=false): cos=0.999992 rel=3.955e-3
+[PASS] fitq t4 gemv_grouped (M=2, N=128, K=256): cos=0.999992 rel=3.974e-3
+[PASS] fitq t4 gemv_cta_sk4_grouped (M=2, N=128, K=256): cos=0.999994 rel=3.522e-3
+[PASS] fitq plain8 gemv_grouped (M=2, N=128, K=256): cos=0.999994 rel=3.546e-3
+[PASS] fitq plain8 gemv_cta_sk4_grouped (M=2, N=128, K=256): cos=0.999992 rel=3.896e-3
+[PASS] fitq swiglu_quant_a8 EP (pair=0, local_e=0): cos=0.999967 rel=8.102e-3
+[PASS] fitq swiglu_quant_a8 EP (pair=2, local_e=1): cos=0.999976 rel=7.003e-3
+[BENCH] fitq_t3p5 [2048x2048] gemv_m1=116.7us (15.8 GB/s) sk4_m1=39.1us (47.2 GB/s) gemm_m128=118.0us (9.10 TFLOPS)
+[BENCH] fitq_t4 [2048x2048] gemv_m1=77.0us (27.4 GB/s) sk4_m1=34.6us (61.0 GB/s) gemm_m128=160.9us (6.67 TFLOPS)
+[BENCH] fitq_t4 [2048x6144] gemv_m1=218.1us (28.9 GB/s) sk4_m1=52.0us (121.3 GB/s) gemm_m128=132.5us (24.31 TFLOPS)
+[BENCH] fitq_t5 [2048x2048] gemv_m1=122.3us (21.5 GB/s) sk4_m1=45.7us (57.6 GB/s) gemm_m128=103.1us (10.42 TFLOPS)
+[BENCH] fitq_t6 [2048x2048] gemv_m1=80.6us (39.1 GB/s) sk4_m1=37.2us (84.9 GB/s) gemm_m128=171.3us (6.27 TFLOPS)
+[BENCH] fitq_plain8 [2048x6144] gemv_m1=258.3us (48.8 GB/s) sk4_m1=32.4us (388.3 GB/s) gemm_m128=125.7us (25.62 TFLOPS)
+FITQ kernel suite ALL PASSED (kfd_evicted_ms_delta=0)
+[PASS] kfd_evicted_ms_delta=0 ms

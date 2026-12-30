@@ -1,0 +1,16 @@
+06:51:34 driver start server=3598343
+06:51:34 PHASE v1 start: --clients 3 --rounds 25 --tlimit 420 --maxtok 600 --seed 1
+06:58:55 PHASE 0 end: 
+06:58:55 PHASE v2 start: --clients 6 --multiturn --cancel 0.2 --maxtok 700 --seed 5 --cpt0 6.0 --tlimit 540 --rounds 200
+07:08:35 PHASE 0 end: 
+07:08:35 PHASE s6 start: --clients 6 --multiturn --cancel 0.2 --maxtok 700 --seed 6 --cpt0 6.0 --tlimit 540 --rounds 200
+07:09:25 PHASE 0 end: 
+07:09:25 PHASE c8 start: --clients 8 --multiturn --cancel 0.2 --maxtok 700 --seed 7 --cpt0 6.0 --tlimit 540 --rounds 200
+07:19:16 PHASE 0 end: 
+07:19:16 PHASE x6 start: --clients 6 --multiturn --cancel 0.5 --maxtok 700 --seed 8 --cpt0 6.0 --tlimit 540 --rounds 200
+07:20:16 PHASE 0 end: 
+07:20:16 PHASE s9 start: --clients 6 --multiturn --cancel 0.2 --maxtok 700 --seed 9 --cpt0 6.0 --tlimit 540 --rounds 200
+07:29:57 PHASE 0 end: 
+07:29:57 PHASE s10 start: --clients 6 --multiturn --cancel 0.3 --maxtok 700 --seed 10 --cpt0 6.0 --tlimit 540 --rounds 200
+07:39:37 PHASE 0 end: 
+07:39:37 LOAD_DONE

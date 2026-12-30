@@ -1,0 +1,1095 @@
+From dc4dbe503afaa377d50b1755aa0dd9b971b35be0 Mon Sep 17 00:00:00 2001
+From: hix2-oom-fix <fix@localhost>
+Date: Wed, 30 Dec 2026 06:36:56 +0000
+Subject: [PATCH] qwen4 TP: keep per-rank radix tree state identical (fixes
+ OutOfMemory crash)
+
+At TP>1 every rank owns its own KvPager and RadixTree. The scheduler probe
+(selectWaitingCandidate), the admission probe (admitOneWaiting) and the
+capture existing-check (captureRadixPrefix) called matchPrefixSalted on rank 0
+only. matchPrefixSalted is not read-only: it advances the tree tick and touches
+every matched node (hit_count, protected SLRU segment, list order). The ranks'
+trees therefore evicted different nodes once the pool was full, insert-adopt
+freed blocks on rank 0 only, and a reservation that the rank-0-only budget
+check allowed failed with error.OutOfMemory on rank 1, which ends the server
+("fatal error from serveHttpLoop: OutOfMemory"). A prefix bound shorter on a
+peer than on rank 0 also left unmapped blocks below start_pos on that peer.
+
+- radixProbe: the same probe runs on every rank; rank 0's result is used, so
+  rank 0's eviction policy is unchanged. A differing peer result is counted
+  (total_tp_radix_divergence) and logged.
+- bindAdmissionPrefix: the debug-only assert (removed in ReleaseFast) is a
+  runtime check. On a peer mismatch the slot is released on all ranks, prefill
+  restarts at position 0, total_tp_prefix_bind_mismatch is counted, a line is
+  logged.
+- kvBudgetFreeBlocks: budget checks use the minimum free blocks over ranks;
+  peers evict to their own target also when rank 0 freed nothing.
+- ensureRangeAllRanks logs rank, slot and free counts when an allocation fails;
+  the error still propagates.
+- CPU tests (TP=2 engine rig with CPU pagers): S1 divergence, S2 hole,
+  S3 OutOfMemory on rank 1, S4 control, both guards, and a randomised run
+  (4 seeds x 2 pool sizes x 5000 ops) that checks pager state, tree content,
+  LRU order and ticks are identical on both ranks after every operation.
+
+No change to sampling, numerics, scheduling policy or prompt handling while
+the ranks are in step (always, with this change).
+
+Co-Authored-By: Claude Opus 5.5 <address removed>
+---
+ src/model/qwen4/engine.zig | 951 +++++++++++++++++++++++++++++++++----
+ 1 file changed, 858 insertions(+), 93 deletions(-)
+
+diff --git a/src/model/qwen4/engine.zig b/src/model/qwen4/engine.zig
+index 95c56f0..adba14b 100644
+--- a/src/model/qwen4/engine.zig
++++ b/src/model/qwen4/engine.zig
+@@ -248,6 +248,10 @@ pub const Qwen4Engine = struct {
+     total_ragged_steps: u64 = 0,
+     total_preemptions: u64 = 0,
+     total_radix_evictions: u64 = 0,
++    /// TP: probe/free-count/eviction results that differed between rank 0 and a peer rank.
++    total_tp_radix_divergence: u64 = 0,
++    /// TP: admissions whose cached-prefix bind differed between ranks (released and recomputed from 0).
++    total_tp_prefix_bind_mismatch: u64 = 0,
+     total_kv_offload_demotions: u64 = 0,
+     total_kv_offload_promotions: u64 = 0,
+     total_seq_swaps_out: u64 = 0,
+@@ -2719,7 +2723,12 @@ pub const Qwen4Engine = struct {
+     pub fn ensureRangeAllRanks(self: *Qwen4Engine, slot_idx: usize, pos: usize, len: usize) !void {
+         for (0..self.tp_world) |r| {
+             const rk = self.rankAt(r);
+-            if (rk.kv_pager.*) |*kp| try kp.ensureRangeAllLayers(slot_idx, pos, len);
++            if (rk.kv_pager.*) |*kp| kp.ensureRangeAllLayers(slot_idx, pos, len) catch |e| {
++                std.debug.print("[ERROR][qwen4-tp-radix] KV block allocation failed: rank={d} slot={d} pos={d} len={d} free_l0={d} (rank0 free_l0={d}) err={s}\n", .{
++                    r, slot_idx, pos, len, kp.freeBlocksRemaining(0), if (self.kv_pager) |*k0| k0.freeBlocksRemaining(0) else 0, @errorName(e),
++                });
++                return e;
++            };
+         }
+     }
+ 
+@@ -2817,22 +2826,27 @@ pub const Qwen4Engine = struct {
+             if (extra == 0) break;
+             freed_blocks += extra;
+         }
+-        if (freed_blocks > 0) {
+-            for (self.peer_ranks) |*pr| {
+-                if (pr.radix) |*rt_r| {
+-                    if (pr.kv_pager) |*kp_r| {
+-                        const st_r: ?*KvOffloadMod.KvOffloadStore = if (pr.kv_offload) |*kvo_r| kvo_r else null;
+-                        var peer_snaps = std.ArrayList(u32).empty;
+-                        defer peer_snaps.deinit(self.allocator);
+-                        const t_free_r = kp_r.freeBlocksRemaining(0) + rem_needed;
+-                        _ = rt_r.evictLruWithSnapsEx(kp_r, st_r, rem_needed, &peer_snaps, self.allocator, false);
+-                        while (kp_r.freeBlocksRemaining(0) < t_free_r) {
+-                            const ex_r = rt_r.evictLruWithSnapsEx(kp_r, st_r, 1, &peer_snaps, self.allocator, true);
+-                            if (ex_r == 0) break;
+-                        }
++        // Peers evict by their own SLRU order up to their own target, also when rank 0 freed nothing
++        // (identical trees give identical choices; the budget check uses the minimum over ranks).
++        for (self.peer_ranks, 1..) |*pr, r| {
++            if (pr.radix) |*rt_r| {
++                if (pr.kv_pager) |*kp_r| {
++                    const st_r: ?*KvOffloadMod.KvOffloadStore = if (pr.kv_offload) |*kvo_r| kvo_r else null;
++                    var peer_snaps = std.ArrayList(u32).empty;
++                    defer peer_snaps.deinit(self.allocator);
++                    const t_free_r = kp_r.freeBlocksRemaining(0) + rem_needed;
++                    _ = rt_r.evictLruWithSnapsEx(kp_r, st_r, rem_needed, &peer_snaps, self.allocator, false);
++                    while (kp_r.freeBlocksRemaining(0) < t_free_r) {
++                        const ex_r = rt_r.evictLruWithSnapsEx(kp_r, st_r, 1, &peer_snaps, self.allocator, true);
++                        if (ex_r == 0) break;
++                    }
++                    if (rt_r.cached_blocks != rt0.cached_blocks) {
++                        self.noteTpRadixDivergence("radix cached blocks after eviction", r, rt0.cached_blocks, rt_r.cached_blocks);
+                     }
+                 }
+             }
++        }
++        if (freed_blocks > 0) {
+             for (rel_snaps.items) |ss_idx| self.freeSnapSlot(ss_idx);
+             self.total_radix_evictions += freed_blocks;
+         }
+@@ -3031,13 +3045,13 @@ pub const Qwen4Engine = struct {
+         exclude_slot: ?usize,
+         protected_cands: []const types.StepCandidate,
+     ) !bool {
+-        const kp = if (self.kv_pager) |*k| k else return true;
++        if (self.kv_pager == null) return true;
+         if (min_free_blocks == 0) return true;
+-        var free_now = kp.freeBlocksRemaining(0);
++        var free_now = self.kvBudgetFreeBlocks();
+         if (free_now >= min_free_blocks) return true;
+ 
+         _ = self.evictRadixLru(min_free_blocks - free_now);
+-        free_now = kp.freeBlocksRemaining(0);
++        free_now = self.kvBudgetFreeBlocks();
+         if (free_now >= min_free_blocks) return true;
+ 
+         while (free_now < min_free_blocks) {
+@@ -3066,8 +3080,8 @@ pub const Qwen4Engine = struct {
+             const v_idx = victim orelse return false;
+             try self.drainInflightPrefill();
+             try self.preemptSlot(v_idx);
+-            _ = self.evictRadixLru(min_free_blocks -| kp.freeBlocksRemaining(0));
+-            free_now = kp.freeBlocksRemaining(0);
++            _ = self.evictRadixLru(min_free_blocks -| self.kvBudgetFreeBlocks());
++            free_now = self.kvBudgetFreeBlocks();
+         }
+         return true;
+     }
+@@ -3124,22 +3138,14 @@ pub const Qwen4Engine = struct {
+         if (sl.processed_pos <= sl.cached_prefix_len) return;
+         if (sl.processed_pos % RadixMod.BLOCK_SIZE != 0) return;
+         if (sl.history.items.len < sl.processed_pos) return;
+-        const rt = if (self.radix) |*r| r else return;
+-        const kp = if (self.kv_pager) |*k| k else return;
++        if (self.radix == null or self.kv_pager == null) return;
+         if (self.solospec) |*ss| try ss.syncSlotBankToLive(self, sl.slot_idx);
+         if (self.dflash2) |*df| try df.syncSlotBankToLive(self, sl.slot_idx);
+ 
+         const prefix_toks = sl.history.items[0..sl.processed_pos];
+-        const existing = rt.matchPrefixSalted(prefix_toks, steer_salt);
+-        if (existing.matched_tokens == sl.processed_pos and existing.snapshot_tokens == sl.processed_pos) {
+-            if (existing.snapshot_slot) |old_ss| {
+-                self.snap_lru_clock += 1;
+-                if (old_ss < self.snaps.len and self.snaps[old_ss].used) {
+-                    self.snaps[old_ss].last_used_seq = self.snap_lru_clock;
+-                }
+-                sl.cached_prefix_len = sl.processed_pos;
+-                return;
+-            }
++        if (self.radixPrefixCaptured(prefix_toks, steer_salt)) {
++            sl.cached_prefix_len = sl.processed_pos;
++            return;
+         }
+ 
+         const ss = self.allocOrRecycleSnapSlot() orelse return;
+@@ -3184,13 +3190,123 @@ pub const Qwen4Engine = struct {
+                     sl.processed_pos,
+                 );
+             }
+-            _ = try pr.radix.?.insertFromSeqSalted(&(pr.kv_pager.?), sl.slot_idx, prefix_toks, ss, steer_salt);
+         }
+ 
+-        _ = try rt.insertFromSeqSalted(kp, sl.slot_idx, prefix_toks, ss, steer_salt);
++        try self.radixInsertPrefixAllRanks(sl.slot_idx, prefix_toks, ss, steer_salt);
+         sl.cached_prefix_len = sl.processed_pos;
+     }
+ 
++    /// Radix prefix probe used by the scheduler, the admission path and the capture check.
++    /// `matchPrefixSalted` is not read-only: it advances `tick` and touches every matched node
++    /// (hit_count, SLRU segment, list order). TP ranks keep separate trees that must stay
++    /// identical, so the same probe runs on every rank. Returns rank 0's result; a peer result
++    /// that differs is counted and logged.
++    fn radixProbe(self: *Qwen4Engine, tokens: []const u32, steer_salt: u128) RadixMod.MatchResult {
++        const m0 = self.radix.?.matchPrefixSalted(tokens, steer_salt);
++        for (self.peer_ranks, 1..) |*pr, r| {
++            const rt_r = if (pr.radix) |*t| t else continue;
++            const m_r = rt_r.matchPrefixSalted(tokens, steer_salt);
++            if (m_r.matched_tokens != m0.matched_tokens) {
++                self.noteTpRadixDivergence("radix probe matched tokens", r, m0.matched_tokens, m_r.matched_tokens);
++            } else if (m_r.snapshot_tokens != m0.snapshot_tokens or !std.meta.eql(m_r.snapshot_slot, m0.snapshot_slot)) {
++                self.noteTpRadixDivergence("radix probe snapshot tokens", r, m0.snapshot_tokens, m_r.snapshot_tokens);
++            }
++        }
++        return m0;
++    }
++
++    /// Free KV blocks seen by the budget checks (admission, prefill, decode, spotlight): the
++    /// minimum over all TP ranks, because ensureRangeAllRanks allocates on every rank.
++    fn kvBudgetFreeBlocks(self: *Qwen4Engine) usize {
++        const kp = if (self.kv_pager) |*k| k else return 0;
++        const f0 = kp.freeBlocksRemaining(0);
++        var f_min = f0;
++        for (self.peer_ranks, 1..) |*pr, r| {
++            const kp_r = if (pr.kv_pager) |*k| k else continue;
++            const f_r = kp_r.freeBlocksRemaining(0);
++            if (f_r != f0) self.noteTpRadixDivergence("free KV blocks", r, f0, f_r);
++            f_min = @min(f_min, f_r);
++        }
++        return f_min;
++    }
++
++    /// Counts a cross-rank radix/KV difference and logs it (first 8, then at powers of two).
++    fn noteTpRadixDivergence(self: *Qwen4Engine, what: []const u8, rank: usize, v0: usize, v_r: usize) void {
++        self.total_tp_radix_divergence += 1;
++        const n = self.total_tp_radix_divergence;
++        if (n <= 8 or std.math.isPowerOfTwo(n)) {
++            std.debug.print("[WARN][qwen4-tp-radix] rank {d} differs from rank 0: {s} r0={d} r{d}={d} (divergence events={d})\n", .{ rank, what, v0, rank, v_r, n });
++        }
++    }
++
++    /// captureRadixPrefix early-out: true when `prefix_toks` is already cached with a snapshot at
++    /// exactly its end (bumps that snapshot's LRU clock).
++    fn radixPrefixCaptured(self: *Qwen4Engine, prefix_toks: []const u32, steer_salt: u128) bool {
++        const existing = self.radixProbe(prefix_toks, steer_salt);
++        if (existing.matched_tokens == prefix_toks.len and existing.snapshot_tokens == prefix_toks.len) {
++            if (existing.snapshot_slot) |old_ss| {
++                self.snap_lru_clock += 1;
++                if (old_ss < self.snaps.len and self.snaps[old_ss].used) {
++                    self.snaps[old_ss].last_used_seq = self.snap_lru_clock;
++                }
++                return true;
++            }
++        }
++        return false;
++    }
++
++    /// captureRadixPrefix tree insert: peers first, then rank 0 (same order as before).
++    fn radixInsertPrefixAllRanks(self: *Qwen4Engine, slot_idx: usize, prefix_toks: []const u32, ss: u32, steer_salt: u128) !void {
++        for (self.peer_ranks) |*pr| {
++            _ = try pr.radix.?.insertFromSeqSalted(&(pr.kv_pager.?), slot_idx, prefix_toks, ss, steer_salt);
++        }
++        _ = try self.radix.?.insertFromSeqSalted(&(self.kv_pager.?), slot_idx, prefix_toks, ss, steer_salt);
++    }
++
++    /// Admission: probe `prompt_tokens[0 .. len-1]` and bind the cached snapshot prefix into
++    /// `slot_idx` on every rank. Returns rank 0's bind result, or null when nothing was bound.
++    fn bindAdmissionPrefix(self: *Qwen4Engine, slot_idx: usize, prompt_tokens: []const u32, wr_salt: u128) !?RadixMod.MatchResult {
++        if (self.radix == null) return null;
++        const kp = if (self.kv_pager) |*k| k else return null;
++        if (prompt_tokens.len <= 1) return null;
++        const rt = &(self.radix.?);
++        const probe_len = prompt_tokens.len - 1;
++        const probe = self.radixProbe(prompt_tokens[0..probe_len], wr_salt);
++        if (!(self.steerSaltMatchesSnap(probe.snapshot_slot, wr_salt) and probe.snapshot_tokens > 0 and probe.snapshot_tokens <= probe_len)) return null;
++        const max_blks = probe.snapshot_tokens / RadixMod.BLOCK_SIZE;
++        const promo_blks = max_blks -| probe.vram_snapshot_blocks;
++        const m_res = if (self.kv_offload) |*kvo| blk: {
++            if (promo_blks > self.kvBudgetFreeBlocks()) {
++                _ = try self.ensureKvBudgetForSlot(promo_blks, slot_idx);
++            }
++            const prom_before = kvo.stats.promotions_h2d;
++            const res = try rt.bindPrefixWithOffloadSalted(kp, kvo, self.q, slot_idx, prompt_tokens[0..probe.snapshot_tokens], max_blks, wr_salt);
++            self.total_kv_offload_promotions += kvo.stats.promotions_h2d - prom_before;
++            break :blk res;
++        } else try rt.bindPrefixToSeqSalted(kp, slot_idx, prompt_tokens[0..probe.snapshot_tokens], wr_salt);
++
++        // Runtime check (was a debug-only assert, compiled out in ReleaseFast): every rank must bind
++        // the same prefix, otherwise a peer would attend over unmapped blocks below start_pos.
++        var bad: ?struct { rank: usize, m_r: RadixMod.MatchResult } = null;
++        for (self.peer_ranks, 1..) |*pr, r| {
++            const m_r = if (pr.kv_offload) |*kvo_r|
++                try pr.radix.?.bindPrefixWithOffloadSalted(&(pr.kv_pager.?), kvo_r, pr.q, slot_idx, prompt_tokens[0..probe.snapshot_tokens], max_blks, wr_salt)
++            else
++                try pr.radix.?.bindPrefixToSeqSalted(&(pr.kv_pager.?), slot_idx, prompt_tokens[0..probe.snapshot_tokens], wr_salt);
++            const same = m_r.matched_tokens == m_res.matched_tokens and m_r.snapshot_tokens == m_res.snapshot_tokens and std.meta.eql(m_r.snapshot_slot, m_res.snapshot_slot);
++            if (!same and bad == null) bad = .{ .rank = r, .m_r = m_r };
++        }
++        if (bad) |b| {
++            self.freeSequenceAllRanks(slot_idx);
++            self.total_tp_prefix_bind_mismatch += 1;
++            std.debug.print("[WARN][qwen4-tp-radix] admission prefix bind differs between ranks: slot={d} r0 matched={d} snapshot={d} r{d} matched={d} snapshot={d}; slot released on all ranks, recompute from position 0 (bind mismatches={d})\n", .{
++                slot_idx, m_res.matched_tokens, m_res.snapshot_tokens, b.rank, b.m_r.matched_tokens, b.m_r.snapshot_tokens, self.total_tp_prefix_bind_mismatch,
++            });
++            return null;
++        }
++        return m_res;
++    }
++
+     fn finalizeCancelledSlot(self: *Qwen4Engine, sl: *types.Qwen4SeqSlot) void {
+         const req_id = sl.req_id;
+         self.deltas.append(self.allocator, .{
+@@ -3262,9 +3378,9 @@ pub const Qwen4Engine = struct {
+             } else {
+                 var reusable_blks: usize = 0;
+                 if (wr.vis_emb.len == 0 and wr.mrope_pos.len == 0 and wr.prompt_tokens.len > 1) {
+-                    if (self.radix) |*rt| {
++                    if (self.radix != null) {
+                         const wr_salt = self.effectiveSteerCacheSalt(wr.sampling.steer_alpha);
+-                        const probe = rt.matchPrefixSalted(wr.prompt_tokens[0 .. wr.prompt_tokens.len - 1], wr_salt);
++                        const probe = self.radixProbe(wr.prompt_tokens[0 .. wr.prompt_tokens.len - 1], wr_salt);
+                         if (self.steerSaltMatchesSnap(probe.snapshot_slot, wr_salt)) {
+                             hit_toks = probe.snapshot_tokens;
+                             reusable_blks = probe.vram_snapshot_blocks;
+@@ -3381,11 +3497,11 @@ pub const Qwen4Engine = struct {
+             const sl = free_slot orelse return false;
+ 
+             var pick = self.selectWaitingCandidate(null) orelse return false;
+-            if (self.kv_pager) |*kp| {
+-                var free_now = kp.freeBlocksRemaining(0);
++            if (self.kv_pager != null) {
++                var free_now = self.kvBudgetFreeBlocks();
+                 if (free_now < pick.need_blocks) {
+                     _ = self.evictRadixLru(pick.need_blocks - free_now);
+-                    free_now = kp.freeBlocksRemaining(0);
++                    free_now = self.kvBudgetFreeBlocks();
+                 }
+                 if (free_now < pick.need_blocks and self.activeSlotCount() > 0) {
+                     pick = self.selectWaitingCandidate(free_now) orelse return false;
+@@ -3462,64 +3578,37 @@ pub const Qwen4Engine = struct {
+ 
+             var start_pos: usize = 0;
+             if (wr.vis_emb.len == 0 and wr.mrope_pos.len == 0) {
+-                if (self.radix) |*rt| {
+-                    if (self.kv_pager) |*kp| {
+-                        if (wr.prompt_tokens.len > 1) {
+-                            const probe_len = wr.prompt_tokens.len - 1;
+-                            const wr_salt = self.effectiveSteerCacheSalt(wr.sampling.steer_alpha);
+-                            const probe = rt.matchPrefixSalted(wr.prompt_tokens[0..probe_len], wr_salt);
+-                            if (self.steerSaltMatchesSnap(probe.snapshot_slot, wr_salt) and probe.snapshot_tokens > 0 and probe.snapshot_tokens <= probe_len) {
+-                                const max_blks = probe.snapshot_tokens / RadixMod.BLOCK_SIZE;
+-                                const promo_blks = max_blks -| probe.vram_snapshot_blocks;
+-                                const m_res = if (self.kv_offload) |*kvo| blk: {
+-                                    if (promo_blks > kp.freeBlocksRemaining(0)) {
+-                                        _ = try self.ensureKvBudgetForSlot(promo_blks, sl.slot_idx);
+-                                    }
+-                                    const prom_before = kvo.stats.promotions_h2d;
+-                                    const res = try rt.bindPrefixWithOffloadSalted(kp, kvo, self.q, sl.slot_idx, wr.prompt_tokens[0..probe.snapshot_tokens], max_blks, wr_salt);
+-                                    self.total_kv_offload_promotions += kvo.stats.promotions_h2d - prom_before;
+-                                    break :blk res;
+-                                } else try rt.bindPrefixToSeqSalted(kp, sl.slot_idx, wr.prompt_tokens[0..probe.snapshot_tokens], wr_salt);
+-
+-                                for (self.peer_ranks) |*pr| {
+-                                    const m_r = if (pr.kv_offload) |*kvo_r|
+-                                        try pr.radix.?.bindPrefixWithOffloadSalted(&(pr.kv_pager.?), kvo_r, pr.q, sl.slot_idx, wr.prompt_tokens[0..probe.snapshot_tokens], max_blks, wr_salt)
+-                                    else
+-                                        try pr.radix.?.bindPrefixToSeqSalted(&(pr.kv_pager.?), sl.slot_idx, wr.prompt_tokens[0..probe.snapshot_tokens], wr_salt);
+-                                    std.debug.assert(m_r.matched_tokens == m_res.matched_tokens and m_r.snapshot_slot == m_res.snapshot_slot);
+-                                }
+-
+-                                if (m_res.snapshot_slot) |ss| {
+-                                    if (m_res.snapshot_tokens > 0 and m_res.snapshot_tokens <= probe_len and ss < self.snaps.len and self.snaps[ss].used) {
+-                                        if (self.snaps[ss].in_vram and self.allRanksHaveVramSnap()) {
+-                                            try self.vram_snap.?.submitSlotCopyAsync(self.device, self.q, self.k.batch_copy_u32, ss, sl, self.snaps[ss].comp_bytes, false);
+-                                        } else {
+-                                            try self.syncComputeQueue();
+-                                            try self.snaps[ss].snap.restoreToArenaSlot(self.device, &self.state_arena, sl);
+-                                        }
+-                                        for (self.peer_ranks) |*pr| {
+-                                            if (self.snaps[ss].in_vram and self.allRanksHaveVramSnap()) {
+-                                                try pr.vram_snap.?.submitSlotCopyAsync(self.device, pr.q, pr.k.batch_copy_u32, ss, &pr.slots[sl.slot_idx], self.snaps[ss].comp_bytes, false);
+-                                            } else {
+-                                                try pr.snaps[ss].restoreToArenaSlot(self.device, &pr.state_arena, &pr.slots[sl.slot_idx]);
+-                                            }
+-                                        }
+-                                        self.snap_lru_clock += 1;
+-                                        self.snaps[ss].last_used_seq = self.snap_lru_clock;
+-                                        if (m_res.matched_tokens > m_res.snapshot_tokens) {
+-                                            self.truncateSequenceAllRanks(sl.slot_idx, m_res.snapshot_tokens);
+-                                        }
+-                                        start_pos = m_res.snapshot_tokens;
+-                                        self.total_radix_hits += 1;
+-                                        self.total_prefill_tokens_saved += start_pos;
+-                                    } else if (m_res.matched_tokens > 0) {
+-                                        self.freeSequenceAllRanks(sl.slot_idx);
+-                                    }
+-                                } else if (m_res.matched_tokens > 0) {
+-                                    self.freeSequenceAllRanks(sl.slot_idx);
++                const wr_salt = self.effectiveSteerCacheSalt(wr.sampling.steer_alpha);
++                if (try self.bindAdmissionPrefix(sl.slot_idx, wr.prompt_tokens, wr_salt)) |m_res| {
++                    const probe_len = wr.prompt_tokens.len - 1;
++                    if (m_res.snapshot_slot) |ss| {
++                        if (m_res.snapshot_tokens > 0 and m_res.snapshot_tokens <= probe_len and ss < self.snaps.len and self.snaps[ss].used) {
++                            if (self.snaps[ss].in_vram and self.allRanksHaveVramSnap()) {
++                                try self.vram_snap.?.submitSlotCopyAsync(self.device, self.q, self.k.batch_copy_u32, ss, sl, self.snaps[ss].comp_bytes, false);
++                            } else {
++                                try self.syncComputeQueue();
++                                try self.snaps[ss].snap.restoreToArenaSlot(self.device, &self.state_arena, sl);
++                            }
++                            for (self.peer_ranks) |*pr| {
++                                if (self.snaps[ss].in_vram and self.allRanksHaveVramSnap()) {
++                                    try pr.vram_snap.?.submitSlotCopyAsync(self.device, pr.q, pr.k.batch_copy_u32, ss, &pr.slots[sl.slot_idx], self.snaps[ss].comp_bytes, false);
++                                } else {
++                                    try pr.snaps[ss].restoreToArenaSlot(self.device, &pr.state_arena, &pr.slots[sl.slot_idx]);
+                                 }
+                             }
++                            self.snap_lru_clock += 1;
++                            self.snaps[ss].last_used_seq = self.snap_lru_clock;
++                            if (m_res.matched_tokens > m_res.snapshot_tokens) {
++                                self.truncateSequenceAllRanks(sl.slot_idx, m_res.snapshot_tokens);
++                            }
++                            start_pos = m_res.snapshot_tokens;
++                            self.total_radix_hits += 1;
++                            self.total_prefill_tokens_saved += start_pos;
++                        } else if (m_res.matched_tokens > 0) {
++                            self.freeSequenceAllRanks(sl.slot_idx);
+                         }
++                    } else if (m_res.matched_tokens > 0) {
++                        self.freeSequenceAllRanks(sl.slot_idx);
+                     }
+                 }
+             }
+@@ -6284,3 +6373,679 @@ test "Qwen4Engine skips vision loading on non-embedding PP stages" {
+     try std.testing.expect(!Qwen4Engine.shouldLoadVisionForStage(false, true, plan.stages[1]));
+     try std.testing.expect(!Qwen4Engine.shouldLoadVisionForStage(false, true, plan.stages[2]));
+ }
++
++// ---------------------------------------------------------------------------------------------
++// TP=2 radix tree / KV pager rank consistency (CPU only, no device).
++// The rig is a Qwen4Engine with rank 0 and one peer rank that own a CPU KvPager and RadixTree
++// each. The tests drive the engine's own scheduler probe, admission bind, capture, budget,
++// eviction, preemption and free functions; only the GPU snapshot copies are left out.
++// Scenarios S1..S4 follow run/hix2-oom/sim/src/oom_sim.zig (fba1ca4 OutOfMemory investigation).
++// ---------------------------------------------------------------------------------------------
++
++const TpRig = struct {
++    const n_seqs = 4;
++    const max_seq = 256;
++    const max_snaps = 8;
++    const layer_specs = [_]KvPagerMod.KvLayerSpec{ .{}, .{} };
++    const tracked = [_]usize{ 0, 1 };
++
++    eng: Qwen4Engine,
++    peer: [1]weights.Qwen4PeerRank,
++    slots0: [n_seqs]types.Qwen4SeqSlot,
++    slots1: [n_seqs]types.Qwen4SeqSlot,
++    snaps0: [max_snaps]weights.Qwen4SnapSlot,
++    snaps1: [max_snaps]weights.Qwen4PrefixSnapshot,
++
++    fn emptySlot(i: usize) types.Qwen4SeqSlot {
++        return .{
++            .slot_idx = i,
++            .ple_conv_state = &.{},
++            .gdn_conv_state = &.{},
++            .gdn_rec_state = &.{},
++            .qsa_idx_k_ring = &.{},
++            .qsa_idx_k_comp = &.{},
++        };
++    }
++
++    fn create(a: std.mem.Allocator, pool_blocks: usize, n_snaps: usize) !*TpRig {
++        std.debug.assert(n_snaps <= max_snaps);
++        const rig = try a.create(TpRig);
++        errdefer a.destroy(rig);
++        rig.eng = undefined;
++        rig.peer[0] = undefined;
++        for (&rig.slots0, &rig.slots1, 0..) |*s0, *s1, i| {
++            s0.* = emptySlot(i);
++            s1.* = emptySlot(i);
++        }
++        rig.snaps0 = @splat(.{});
++        rig.snaps1 = @splat(.{});
++        var kp0 = try KvPagerMod.KvPager.init(a, null, null, .int8_per32, &layer_specs, n_seqs, pool_blocks, max_seq, 2, 256);
++        errdefer kp0.deinit();
++        var kp1 = try KvPagerMod.KvPager.init(a, null, null, .int8_per32, &layer_specs, n_seqs, pool_blocks, max_seq, 2, 256);
++        errdefer kp1.deinit();
++
++        const e = &rig.eng;
++        e.allocator = a;
++        e.tp_world = 2;
++        e.peer_ranks = &rig.peer;
++        e.kv_pager = kp0;
++        e.radix = RadixMod.RadixTree.initWithLayers(a, &tracked);
++        e.kv_offload = null;
++        e.qsa_kvstream = null;
++        e.vram_snap = null;
++        e.snaps = rig.snaps0[0..n_snaps];
++        e.snap_lru_clock = 0;
++        e.slots = &rig.slots0;
++        e.waiting = .empty;
++        e.steer = null;
++        e.prof = null;
++        e.step_pipeline = .{};
++        e.solospec = null;
++        e.dflash2 = null;
++        e.mtp = null;
++        e.qsa_ws = null;
++        e.chunk_inflight = .{ false, false };
++        e.ple_job_pending = false;
++        e.total_radix_hits = 0;
++        e.total_prefill_tokens_saved = 0;
++        e.total_preemptions = 0;
++        e.total_radix_evictions = 0;
++        e.total_kv_offload_demotions = 0;
++        e.total_kv_offload_promotions = 0;
++        e.total_tp_radix_divergence = 0;
++        e.total_tp_prefix_bind_mismatch = 0;
++
++        const p = &rig.peer[0];
++        p.kv_pager = kp1;
++        p.radix = RadixMod.RadixTree.initWithLayers(a, &tracked);
++        p.kv_offload = null;
++        p.qsa_kvstream = null;
++        p.vram_snap = null;
++        p.snaps = rig.snaps1[0..n_snaps];
++        p.slots = &rig.slots1;
++        return rig;
++    }
++
++    fn destroy(rig: *TpRig, a: std.mem.Allocator) void {
++        for (rig.eng.waiting.items) |wr| a.free(wr.prompt_tokens);
++        rig.eng.waiting.deinit(a);
++        for (&rig.slots0) |*sl| sl.history.deinit(a);
++        for (rig.eng.snaps) |*ss| ss.snap.deinit(a);
++        for (rig.peer[0].snaps) |*ps| ps.deinit(a);
++        rig.eng.radix.?.deinit();
++        rig.peer[0].radix.?.deinit();
++        rig.eng.kv_pager.?.deinit();
++        rig.peer[0].kv_pager.?.deinit();
++        a.destroy(rig);
++    }
++
++    fn kp(rig: *TpRig, r: usize) *KvPagerMod.KvPager {
++        return if (r == 0) &rig.eng.kv_pager.? else &rig.peer[0].kv_pager.?;
++    }
++
++    fn rt(rig: *TpRig, r: usize) *RadixMod.RadixTree {
++        return if (r == 0) &rig.eng.radix.? else &rig.peer[0].radix.?;
++    }
++
++    fn free(rig: *TpRig, r: usize) usize {
++        return rig.kp(r).freeBlocksRemaining(0);
++    }
++
++    /// step() KV reservation of one candidate: budget check, then ensureRangeAllRanks.
++    fn reserve(rig: *TpRig, slot: usize, pos: usize, len: usize) !bool {
++        const bs = RadixMod.BLOCK_SIZE;
++        const need = ((pos + len + bs - 1) / bs) -| ((pos + bs - 1) / bs);
++        if (need == 0) return true;
++        if (!try rig.eng.ensureKvBudgetExcludingPrefix(need, slot, &.{})) return false;
++        try rig.eng.ensureRangeAllRanks(slot, pos, len);
++        return true;
++    }
++
++    /// captureRadixPrefix without the GPU snapshot copy (same guards, same radix calls).
++    fn capture(rig: *TpRig, slot: usize) !void {
++        const e = &rig.eng;
++        const sl = &e.slots[slot];
++        if (sl.processed_pos <= sl.cached_prefix_len) return;
++        if (sl.processed_pos % RadixMod.BLOCK_SIZE != 0) return;
++        if (sl.history.items.len < sl.processed_pos) return;
++        const prefix = sl.history.items[0..sl.processed_pos];
++        if (e.radixPrefixCaptured(prefix, 0)) {
++            sl.cached_prefix_len = sl.processed_pos;
++            return;
++        }
++        const ss = e.allocOrRecycleSnapSlot() orelse return;
++        e.snaps[ss].used = true;
++        e.snaps[ss].in_vram = false;
++        e.snaps[ss].comp_bytes = 0;
++        e.snaps[ss].steer_cache_salt = 0;
++        e.snap_lru_clock += 1;
++        e.snaps[ss].last_used_seq = e.snap_lru_clock;
++        try e.radixInsertPrefixAllRanks(slot, prefix, ss, 0);
++        sl.cached_prefix_len = sl.processed_pos;
++    }
++
++    /// admitOneWaiting radix part without the GPU snapshot restore. Returns start_pos.
++    fn admitPrefix(rig: *TpRig, slot: usize, prompt: []const u32) !usize {
++        const e = &rig.eng;
++        const m_res = (try e.bindAdmissionPrefix(slot, prompt, 0)) orelse return 0;
++        const probe_len = prompt.len - 1;
++        if (m_res.snapshot_slot) |ss| {
++            if (m_res.snapshot_tokens > 0 and m_res.snapshot_tokens <= probe_len and ss < e.snaps.len and e.snaps[ss].used) {
++                e.snap_lru_clock += 1;
++                e.snaps[ss].last_used_seq = e.snap_lru_clock;
++                if (m_res.matched_tokens > m_res.snapshot_tokens) e.truncateSequenceAllRanks(slot, m_res.snapshot_tokens);
++                e.total_radix_hits += 1;
++                return m_res.snapshot_tokens;
++            }
++        }
++        if (m_res.matched_tokens > 0) e.freeSequenceAllRanks(slot);
++        return 0;
++    }
++
++    /// Puts a request in a slot (admitOneWaiting slot setup) and returns start_pos.
++    fn admit(rig: *TpRig, a: std.mem.Allocator, slot: usize, req_id: u64, prompt: []const u32, max_tokens: u32) !usize {
++        const start = try rig.admitPrefix(slot, prompt);
++        const sl = &rig.eng.slots[slot];
++        sl.history.clearRetainingCapacity();
++        try sl.history.appendSlice(a, prompt);
++        sl.in_use = true;
++        sl.pending_cancel = false;
++        sl.req_id = req_id;
++        sl.sampling = .{ .max_tokens = max_tokens };
++        sl.prompt_len = prompt.len;
++        sl.processed_pos = start;
++        sl.generated_count = 0;
++        sl.cached_prefix_len = start;
++        sl.cached_prompt_tokens = start;
++        return start;
++    }
++
++    fn retire(rig: *TpRig, slot: usize) void {
++        rig.eng.retireSequenceAllRanks(slot);
++        const sl = &rig.eng.slots[slot];
++        sl.in_use = false;
++        sl.history.clearRetainingCapacity();
++        sl.processed_pos = 0;
++        sl.prompt_len = 0;
++        sl.cached_prefix_len = 0;
++    }
++
++    /// Prompt fully prefilled in one chunk, captured, retired (oom_sim.zig runPrompt).
++    fn runPrompt(rig: *TpRig, a: std.mem.Allocator, slot: usize, toks: []const u32) !void {
++        _ = try rig.admit(a, slot, 1, toks, 1);
++        if (!try rig.reserve(slot, 0, toks.len)) return error.NoBudget;
++        rig.eng.slots[slot].processed_pos = toks.len;
++        try rig.capture(slot);
++        rig.retire(slot);
++    }
++
++    fn enqueue(rig: *TpRig, a: std.mem.Allocator, req_id: u64, prompt: []const u32) !void {
++        const toks = try a.dupe(u32, prompt);
++        errdefer a.free(toks);
++        try rig.eng.waiting.append(a, .{
++            .req_id = req_id,
++            .prompt_tokens = toks,
++            .sampling = .{},
++            .eos_token_id = null,
++            .arrival_seq = req_id,
++        });
++    }
++
++    fn cachedTokens(rig: *TpRig, r: usize, toks: []const u32) usize {
++        // Read-only walk over the node array (no tick, no touch): the check cannot change LRU state.
++        const bs = RadixMod.BLOCK_SIZE;
++        const t = rig.rt(r);
++        var parent: ?u32 = null;
++        var n: usize = 0;
++        outer: while ((n + 1) * bs <= toks.len) {
++            const blk = toks[n * bs ..][0..bs];
++            for (t.nodes.items, 0..) |*node, i| {
++                if (node.alive and node.tier == .vram and std.meta.eql(node.parent, parent) and std.mem.eql(u32, &node.tokens, blk)) {
++                    parent = @intCast(i);
++                    n += 1;
++                    continue :outer;
++                }
++            }
++            break;
++        }
++        return n * bs;
++    }
++
++    fn holesBelow(rig: *TpRig, r: usize, slot: usize, pos: usize) usize {
++        const k = rig.kp(r);
++        var holes: usize = 0;
++        for (0..k.num_layers) |l| {
++            const max_l = k.maxLogicalBlocksForLayer(l);
++            for (0..pos / RadixMod.BLOCK_SIZE) |lb| {
++                if (k.host_tables[l][slot * max_l + lb] == KvPagerMod.TAP_NONE) holes += 1;
++            }
++        }
++        return holes;
++    }
++
++    fn slotMapped(rig: *TpRig, r: usize, slot: usize) usize {
++        const k = rig.kp(r);
++        var n: usize = 0;
++        for (0..k.num_layers) |l| {
++            const max_l = k.maxLogicalBlocksForLayer(l);
++            for (k.host_tables[l][slot * max_l ..][0..max_l]) |e| {
++                if (e != KvPagerMod.TAP_NONE) n += 1;
++            }
++        }
++        return n;
++    }
++
++    /// Kinds of cross-rank difference, most severe first.
++    const Diff = enum { pager_or_tree_content, lru_order, tick_only };
++
++    fn report(what: []const u8, idx: usize, verbose: bool, kind: Diff) Diff {
++        if (verbose) std.debug.print("  TP ranks differ ({s}): {s} (index {d})\n", .{ @tagName(kind), what, idx });
++        return kind;
++    }
++
++    /// Node with the LRU/SLRU fields (and optionally the tick fields) cleared, for staged comparison.
++    fn nodeMasked(n: RadixMod.RadixNode, comptime clear_lru: bool) RadixMod.RadixNode {
++        var m = n;
++        m.last_used_tick = 0;
++        if (clear_lru) {
++            m.protected = false;
++            m.hit_count = 0;
++            m.gen = 0;
++            m.slru_seg = .none;
++            m.slru_prev = 0;
++            m.slru_next = 0;
++            m.frontier_seg = .none;
++            m.frontier_prev = 0;
++            m.frontier_next = 0;
++        }
++        return m;
++    }
++
++    /// Most severe difference between the ranks, or null when they are byte-identical in pager
++    /// state, tree content, LRU/SLRU state and ticks.
++    fn diff(rig: *TpRig, verbose: bool) ?Diff {
++        const k0 = rig.kp(0);
++        const k1 = rig.kp(1);
++        const t0 = rig.rt(0);
++        const t1 = rig.rt(1);
++        // 1. Pager and tree content.
++        for (0..k0.num_layers) |l| {
++            const fc = k0.free_counts[l];
++            if (fc != k1.free_counts[l]) return report("pager free_counts", l, verbose, .pager_or_tree_content);
++            if (!std.mem.eql(u32, k0.free_stacks[l][0..fc], k1.free_stacks[l][0..fc])) return report("pager free_stacks", l, verbose, .pager_or_tree_content);
++            if (!std.mem.eql(u32, k0.host_tables[l], k1.host_tables[l])) return report("pager block tables", l, verbose, .pager_or_tree_content);
++            if (!std.mem.eql(u32, k0.ref_counts[l], k1.ref_counts[l])) return report("pager ref_counts", l, verbose, .pager_or_tree_content);
++            if (!std.mem.eql(u32, k0.high_water[l], k1.high_water[l])) return report("pager high_water", l, verbose, .pager_or_tree_content);
++        }
++        if (t0.cached_blocks != t1.cached_blocks) return report("radix cached_blocks", 0, verbose, .pager_or_tree_content);
++        if (t0.nodes.items.len != t1.nodes.items.len) return report("radix node count", 0, verbose, .pager_or_tree_content);
++        for (t0.nodes.items, t1.nodes.items, 0..) |n0, n1, i| {
++            if (!std.meta.eql(nodeMasked(n0, true), nodeMasked(n1, true))) return report("radix node content (tokens, parent, children, pin, tier)", i, verbose, .pager_or_tree_content);
++        }
++        if (!std.mem.eql(u32, t0.phys_blocks_pool.items, t1.phys_blocks_pool.items)) return report("radix node physical blocks", 0, verbose, .pager_or_tree_content);
++        if (!std.mem.eql(u32, t0.free_node_ids.items, t1.free_node_ids.items)) return report("radix free node ids", 0, verbose, .pager_or_tree_content);
++        if (t0.edge_head.count() != t1.edge_head.count()) return report("radix edge map size", 0, verbose, .pager_or_tree_content);
++        var it = t0.edge_head.iterator();
++        while (it.next()) |kv| {
++            const v1 = t1.edge_head.get(kv.key_ptr.*) orelse return report("radix edge map key", 0, verbose, .pager_or_tree_content);
++            if (v1 != kv.value_ptr.*) return report("radix edge map value", 0, verbose, .pager_or_tree_content);
++        }
++        // 2. LRU/SLRU order and segments.
++        if (t0.protected_vram_count != t1.protected_vram_count) return report("radix protected_vram_count", 0, verbose, .lru_order);
++        const heads0 = [_]usize{ t0.prob_head, t0.prob_tail, t0.prob_len, t0.prot_head, t0.prot_tail, t0.prot_len, t0.f_prob_head, t0.f_prob_tail, t0.f_prob_len, t0.f_prot_head, t0.f_prot_tail, t0.f_prot_len };
++        const heads1 = [_]usize{ t1.prob_head, t1.prob_tail, t1.prob_len, t1.prot_head, t1.prot_tail, t1.prot_len, t1.f_prob_head, t1.f_prob_tail, t1.f_prob_len, t1.f_prot_head, t1.f_prot_tail, t1.f_prot_len };
++        for (heads0, heads1, 0..) |h0, h1, i| if (h0 != h1) return report("radix SLRU/frontier list heads, tails or lengths", i, verbose, .lru_order);
++        for (t0.nodes.items, t1.nodes.items, 0..) |n0, n1, i| {
++            if (!std.meta.eql(nodeMasked(n0, false), nodeMasked(n1, false))) return report("radix node SLRU links, segment, hit_count, gen", i, verbose, .lru_order);
++        }
++        // 3. Ticks.
++        if (t0.tick != t1.tick) return report("radix tick", 0, verbose, .tick_only);
++        for (t0.nodes.items, t1.nodes.items, 0..) |n0, n1, i| {
++            if (n0.last_used_tick != n1.last_used_tick) return report("radix node last_used_tick", i, verbose, .tick_only);
++        }
++        return null;
++    }
++
++    /// Both ranks byte-identical in pager state, tree content, LRU/SLRU state and ticks.
++    fn expectIdentical(rig: *TpRig) !void {
++        if (rig.diff(true)) |_| return error.TpRanksDiverged;
++    }
++};
++
++fn tpFill(buf: []u32, base: u32) void {
++    for (buf, 0..) |*t, i| t.* = base + @as(u32, @intCast(i));
++}
++
++/// oom_sim.zig setup(): prompts A and B cached on a 12-block pool, then (optionally) the scheduler
++/// probes a waiting request W = A + 8 tokens, then C (slot 1, 8 blocks) forces an eviction of 4.
++fn tpSetup(rig: *TpRig, a: std.mem.Allocator, probe_waiting: bool, pa: []u32, pb: []u32, pc: []u32) !void {
++    tpFill(pa, 1000);
++    tpFill(pb, 2000);
++    tpFill(pc, 3000);
++    try rig.runPrompt(a, 0, pa);
++    try rig.runPrompt(a, 0, pb);
++    var w: [72]u32 = undefined;
++    @memcpy(w[0..64], pa);
++    tpFill(w[64..], 9000);
++    if (probe_waiting) {
++        try rig.enqueue(a, 7, &w);
++        _ = rig.eng.selectWaitingCandidate(null);
++    }
++    _ = try rig.admit(a, 1, 3, pc, 1);
++    if (!try rig.reserve(1, 0, pc.len)) return error.NoBudget;
++    rig.eng.slots[1].processed_pos = pc.len;
++}
++
++test "TP radix S1 divergence: scheduler probe of a waiting request keeps both ranks' eviction choice identical" {
++    const a = std.testing.allocator;
++    const rig = try TpRig.create(a, 12, TpRig.max_snaps);
++    defer rig.destroy(a);
++    var pa: [64]u32 = undefined;
++    var pb: [64]u32 = undefined;
++    var pc: [128]u32 = undefined;
++    try tpSetup(rig, a, true, &pa, &pb, &pc);
++    const a0 = rig.cachedTokens(0, &pa);
++    const a1 = rig.cachedTokens(1, &pa);
++    const b0 = rig.cachedTokens(0, &pb);
++    const b1 = rig.cachedTokens(1, &pb);
++    std.debug.print("\n  S1: prefix A cached r0={d} r1={d}; prefix B r0={d} r1={d}; free r0={d} r1={d}\n", .{ a0, a1, b0, b1, rig.free(0), rig.free(1) });
++    try std.testing.expectEqual(a0, a1);
++    try std.testing.expectEqual(b0, b1);
++    try rig.expectIdentical();
++}
++
++test "TP radix S2 hole: admission never binds a shorter prefix on the peer than on rank 0" {
++    const a = std.testing.allocator;
++    const rig = try TpRig.create(a, 12, TpRig.max_snaps);
++    defer rig.destroy(a);
++    var pa: [64]u32 = undefined;
++    var pb: [64]u32 = undefined;
++    var pc: [128]u32 = undefined;
++    try tpSetup(rig, a, true, &pa, &pb, &pc);
++    try rig.capture(1);
++    rig.retire(1);
++    var w: [80]u32 = undefined;
++    @memcpy(w[0..64], &pa);
++    tpFill(w[64..], 9000);
++    const start = try rig.admit(a, 2, 7, w[0..72], 8);
++    const h0 = rig.holesBelow(0, 2, start);
++    const h1 = rig.holesBelow(1, 2, start);
++    std.debug.print("\n  S2: start_pos={d} unmapped blocks below start_pos r0={d} r1={d} bind_mismatch={d}\n", .{ start, h0, h1, rig.eng.total_tp_prefix_bind_mismatch });
++    try std.testing.expectEqual(@as(usize, 0), h0);
++    try std.testing.expectEqual(@as(usize, 0), h1);
++    // Prefill [start, 72), decode 8 tokens, capture 80 tokens: must not hit error.UnallocatedBlock.
++    try std.testing.expect(try rig.reserve(2, start, 72 - start));
++    rig.eng.slots[2].processed_pos = 72;
++    try rig.eng.slots[2].history.appendSlice(a, w[72..80]);
++    try std.testing.expect(try rig.reserve(2, 72, 8));
++    rig.eng.slots[2].processed_pos = 80;
++    try rig.capture(2);
++    try rig.expectIdentical();
++}
++
++test "TP radix S3 OutOfMemory: insert-adopt plus exact-fit reservation does not fail on rank 1" {
++    const a = std.testing.allocator;
++    const rig = try TpRig.create(a, 12, TpRig.max_snaps);
++    defer rig.destroy(a);
++    var pa: [64]u32 = undefined;
++    var pb: [64]u32 = undefined;
++    var pc: [128]u32 = undefined;
++    try tpSetup(rig, a, true, &pa, &pb, &pc);
++    try rig.capture(1);
++    rig.retire(1);
++    // A's snapshot slot is recycled (allocOrRecycleSnapSlot: detach on all ranks, then free).
++    for (0..2) |r| rig.rt(r).detachSnapshotSlot(0);
++    rig.eng.freeSnapSlot(0);
++    // D = A + 16 tokens: no snapshot, full recompute in slot 2; prefill checkpoint at 64.
++    var d: [80]u32 = undefined;
++    @memcpy(d[0..64], &pa);
++    tpFill(d[64..], 7000);
++    const start = try rig.admit(a, 2, 9, &d, 200);
++    try std.testing.expectEqual(@as(usize, 0), start);
++    try std.testing.expect(try rig.reserve(2, 0, 64));
++    rig.eng.slots[2].processed_pos = 64;
++    try rig.capture(2); // existing A nodes adopt D's blocks
++    std.debug.print("\n  S3: after D checkpoint capture at 64 free r0={d} r1={d}\n", .{ rig.free(0), rig.free(1) });
++    const res16 = rig.reserve(2, 64, 16);
++    std.debug.print("  S3: reserve 1 block for [64,80) -> {any}\n", .{res16});
++    try std.testing.expect(try res16);
++    rig.eng.slots[2].processed_pos = 80;
++    const f0 = rig.free(0);
++    const f1 = rig.free(1);
++    std.debug.print("  S3: free r0={d} r1={d}\n", .{ f0, f1 });
++    // Exact-fit reservation of rank 0's free count (the crash site in fba1ca4).
++    const res = rig.reserve(2, 80, f0 * RadixMod.BLOCK_SIZE);
++    std.debug.print("  S3: reserve {d} blocks -> {any}\n", .{ f0, res });
++    _ = try res;
++    try rig.expectIdentical();
++}
++
++test "TP radix S4 control: no scheduler probe, content and free counts identical (passes before and after the fix)" {
++    const a = std.testing.allocator;
++    const rig = try TpRig.create(a, 12, TpRig.max_snaps);
++    defer rig.destroy(a);
++    var pa: [64]u32 = undefined;
++    var pb: [64]u32 = undefined;
++    var pc: [128]u32 = undefined;
++    try tpSetup(rig, a, false, &pa, &pb, &pc);
++    try std.testing.expectEqual(rig.cachedTokens(0, &pa), rig.cachedTokens(1, &pa));
++    try std.testing.expectEqual(rig.cachedTokens(0, &pb), rig.cachedTokens(1, &pb));
++    try std.testing.expectEqual(rig.free(0), rig.free(1));
++    try std.testing.expectEqual(rig.rt(0).cached_blocks, rig.rt(1).cached_blocks);
++}
++
++test "TP radix guard: a peer bind that differs from rank 0 releases the slot on all ranks and recomputes from 0" {
++    const a = std.testing.allocator;
++    const rig = try TpRig.create(a, 12, TpRig.max_snaps);
++    defer rig.destroy(a);
++    var pa: [64]u32 = undefined;
++    var pb: [64]u32 = undefined;
++    tpFill(&pa, 1000);
++    tpFill(&pb, 2000);
++    try rig.runPrompt(a, 0, &pa);
++    try rig.runPrompt(a, 0, &pb);
++    try std.testing.expectEqual(rig.cachedTokens(0, &pa), rig.cachedTokens(1, &pa));
++    try std.testing.expectEqual(rig.free(0), rig.free(1));
++    // Force a desync on the peer only (stands in for any unknown cause): A's last block evicted on rank 1.
++    _ = rig.rt(1).matchPrefixSalted(&pb, 0);
++    _ = rig.rt(1).evictLru(rig.kp(1), 1);
++    try std.testing.expectEqual(@as(usize, 64), rig.cachedTokens(0, &pa));
++    try std.testing.expectEqual(@as(usize, 48), rig.cachedTokens(1, &pa));
++    const free_before = [2]usize{ rig.free(0), rig.free(1) };
++    var w: [72]u32 = undefined;
++    @memcpy(w[0..64], &pa);
++    tpFill(w[64..], 9000);
++    const start = try rig.admit(a, 2, 7, &w, 8);
++    std.debug.print("\n  guard(b): start_pos={d} mapped r0={d} r1={d} bind_mismatch={d}\n", .{ start, rig.slotMapped(0, 2), rig.slotMapped(1, 2), rig.eng.total_tp_prefix_bind_mismatch });
++    try std.testing.expectEqual(@as(usize, 0), start);
++    try std.testing.expectEqual(@as(u64, 1), rig.eng.total_tp_prefix_bind_mismatch);
++    try std.testing.expectEqual(@as(usize, 0), rig.slotMapped(0, 2));
++    try std.testing.expectEqual(@as(usize, 0), rig.slotMapped(1, 2));
++    try std.testing.expectEqual(free_before[0], rig.free(0));
++    try std.testing.expectEqual(free_before[1], rig.free(1));
++    // Recompute from 0 allocates every block on both ranks: no hole, no error.
++    try std.testing.expect(try rig.reserve(2, 0, w.len));
++    try std.testing.expectEqual(@as(usize, 0), rig.holesBelow(1, 2, 64));
++}
++
++test "TP radix guard: KV budget uses the minimum free count over ranks" {
++    const a = std.testing.allocator;
++    const rig = try TpRig.create(a, 12, TpRig.max_snaps);
++    defer rig.destroy(a);
++    var pa: [64]u32 = undefined;
++    tpFill(&pa, 1000);
++    try rig.runPrompt(a, 0, &pa);
++    // Force a free-count drift: rank 1 holds 2 more blocks than rank 0 (idle slot 3, rank 1 only).
++    try rig.kp(1).ensureRangeAllLayers(3, 0, 32);
++    try std.testing.expectEqual(@as(usize, 8), rig.free(0));
++    try std.testing.expectEqual(@as(usize, 6), rig.free(1));
++    var c: [128]u32 = undefined;
++    tpFill(&c, 3000);
++    _ = try rig.admit(a, 0, 2, &c, 1);
++    // Needs exactly rank 0's free count (8 blocks): must evict on rank 1 too (or refuse), never OutOfMemory.
++    const res = rig.reserve(0, 0, c.len);
++    std.debug.print("\n  guard(c): reserve 8 blocks with free r0=8 r1=6 -> {any}; free now r0={d} r1={d} divergence={d}\n", .{ res, rig.free(0), rig.free(1), rig.eng.total_tp_radix_divergence });
++    try std.testing.expect(try res);
++    try std.testing.expect(rig.eng.total_tp_radix_divergence > 0);
++}
++
++/// Randomised TP=2 workload through the engine's scheduler probe, admission, prefill/decode
++/// reservation, capture (prefill checkpoints and every 64 decode tokens), eviction, preemption,
++/// cancel and finish. After every operation both ranks must be identical.
++fn tpOpFail(err: anyerror, seed: u64, pool_blocks: usize, op_i: usize, what: []const u8) anyerror {
++    std.debug.print("  seed {d} pool {d}: {s} returned error.{s} at op {d}\n", .{ seed, pool_blocks, what, @errorName(err), op_i });
++    return err;
++}
++
++fn tpRandomRun(seed: u64, n_ops: usize, pool_blocks: usize) !void {
++    const a = std.testing.allocator;
++    const rig = try TpRig.create(a, pool_blocks, 6);
++    defer rig.destroy(a);
++    var prng = std.Random.DefaultPrng.init(seed);
++    const rnd = prng.random();
++    const n_docs = 3;
++    var docs: [n_docs][TpRig.max_seq]u32 = undefined;
++    for (&docs, 0..) |*d, di| tpFill(d, @intCast(100_000 * (di + 1)));
++    var target: [TpRig.n_seqs]usize = @splat(0);
++    var next_req: u64 = 1;
++    var counts = struct { probe: usize = 0, admit: usize = 0, prefill: usize = 0, decode: usize = 0, capture: usize = 0, evict: usize = 0, cancel: usize = 0, finish: usize = 0, skipped: usize = 0 }{};
++    var prompt_buf: [TpRig.max_seq]u32 = undefined;
++    const e = &rig.eng;
++    var first_diff_op: [3]?usize = @splat(null);
++    defer if (first_diff_op[0] != null or first_diff_op[1] != null or first_diff_op[2] != null) {
++        std.debug.print("  seed {d}: first difference op: content={?d} lru_order={?d} tick_only={?d}\n", .{ seed, first_diff_op[0], first_diff_op[1], first_diff_op[2] });
++    };
++
++    for (0..n_ops) |op_i| {
++        const op = rnd.uintLessThan(u32, 100);
++        if (op < 12) {
++            // New request: shared document prefix (often block aligned) plus a unique suffix.
++            if (e.waiting.items.len < 4) {
++                const d = rnd.uintLessThan(usize, n_docs);
++                const pre = if (rnd.boolean()) rnd.uintLessThan(usize, 11) * 16 else rnd.uintLessThan(usize, 170);
++                const suf = 1 + rnd.uintLessThan(usize, 40);
++                @memcpy(prompt_buf[0..pre], docs[d][0..pre]);
++                tpFill(prompt_buf[pre .. pre + suf], @intCast(1_000_000 + next_req * 1000));
++                try rig.enqueue(a, next_req, prompt_buf[0 .. pre + suf]);
++                next_req += 1;
++            }
++        } else if (op < 22) {
++            counts.probe += 1;
++            _ = e.selectWaitingCandidate(if (rnd.boolean()) null else e.kvBudgetFreeBlocks());
++        } else if (op < 34) {
++            // admitOneWaiting: pick, evict for the pick, re-pick under budget, bind cached prefix.
++            var free_slot: ?usize = null;
++            for (e.slots, 0..) |*sl, i| {
++                if (!sl.in_use) {
++                    free_slot = i;
++                    break;
++                }
++            }
++            const slot = free_slot orelse continue;
++            var pick = e.selectWaitingCandidate(null) orelse continue;
++            var free_now = e.kvBudgetFreeBlocks();
++            if (free_now < pick.need_blocks) {
++                _ = e.evictRadixLru(pick.need_blocks - free_now);
++                free_now = e.kvBudgetFreeBlocks();
++            }
++            if (free_now < pick.need_blocks and e.activeSlotCount() > 0) {
++                pick = e.selectWaitingCandidate(free_now) orelse continue;
++            }
++            const wr = e.waiting.orderedRemove(pick.index);
++            defer a.free(wr.prompt_tokens);
++            const room = TpRig.max_seq - 1 - wr.prompt_tokens.len;
++            const gen = 1 + rnd.uintLessThan(usize, @max(@as(usize, 1), @min(room, 120)));
++            _ = rig.admit(a, slot, wr.req_id, wr.prompt_tokens, @intCast(gen)) catch |err| return tpOpFail(err, seed, pool_blocks, op_i, "admit");
++            target[slot] = wr.prompt_tokens.len + gen;
++            counts.admit += 1;
++        } else if (op < 80) {
++            // One prefill chunk or one decode step of a random active slot.
++            const slot = rnd.uintLessThan(usize, TpRig.n_seqs);
++            const sl = &e.slots[slot];
++            if (!sl.in_use) continue;
++            if (sl.processed_pos < sl.prompt_len) {
++                var chunk = @min(sl.prompt_len - sl.processed_pos, 1 + rnd.uintLessThan(usize, 64));
++                const next_ck = (sl.processed_pos / 16 + 1) * 16;
++                if (next_ck < sl.prompt_len and rnd.boolean()) chunk = @min(chunk, next_ck - sl.processed_pos);
++                if (!(rig.reserve(slot, sl.processed_pos, chunk) catch |err| return tpOpFail(err, seed, pool_blocks, op_i, "prefill reserve"))) {
++                    counts.skipped += 1;
++                    continue;
++                }
++                if (!sl.in_use) continue;
++                sl.processed_pos += chunk;
++                counts.prefill += 1;
++                if (sl.processed_pos % 16 == 0) {
++                    rig.capture(slot) catch |err| return tpOpFail(err, seed, pool_blocks, op_i, "capture");
++                    counts.capture += 1;
++                }
++            } else {
++                if (sl.history.items.len >= target[slot] or sl.history.items.len + 1 >= TpRig.max_seq) {
++                    rig.capture(slot) catch {};
++                    rig.retire(slot);
++                    counts.finish += 1;
++                    continue;
++                }
++                const tok: u32 = if (rnd.uintLessThan(u32, 4) == 0) @intCast(100_000 + sl.history.items.len) else @intCast(2_000_000 + sl.req_id * 1000 + sl.history.items.len);
++                try sl.history.append(a, tok);
++                if (!(rig.reserve(slot, sl.processed_pos, 1) catch |err| return tpOpFail(err, seed, pool_blocks, op_i, "decode reserve"))) {
++                    sl.history.items.len -= 1;
++                    counts.skipped += 1;
++                    continue;
++                }
++                if (!sl.in_use) continue;
++                sl.processed_pos += 1;
++                sl.generated_count += 1;
++                counts.decode += 1;
++                if (sl.processed_pos % 64 == 0) {
++                    rig.capture(slot) catch |err| return tpOpFail(err, seed, pool_blocks, op_i, "capture");
++                    counts.capture += 1;
++                }
++            }
++        } else if (op < 88) {
++            counts.evict += 1;
++            _ = e.evictRadixLru(1 + rnd.uintLessThan(usize, 4));
++        } else if (op < 94) {
++            const slot = rnd.uintLessThan(usize, TpRig.n_seqs);
++            if (!e.slots[slot].in_use) continue;
++            // Client cancel: finalizeCancelledSlot frees the slot on every rank without a capture.
++            rig.retire(slot);
++            counts.cancel += 1;
++        } else {
++            const slot = rnd.uintLessThan(usize, TpRig.n_seqs);
++            const sl = &e.slots[slot];
++            if (!sl.in_use or sl.processed_pos < sl.prompt_len) continue;
++            // Finish: final capture (engine: captureRadixPrefix(sl) catch {}) and retire.
++            rig.capture(slot) catch {};
++            rig.retire(slot);
++            counts.finish += 1;
++        }
++        if (rig.diff(false)) |d| {
++            const di: usize = switch (d) {
++                .pager_or_tree_content => 0,
++                .lru_order => 1,
++                .tick_only => 2,
++            };
++            if (first_diff_op[di] == null) {
++                first_diff_op[di] = op_i;
++                std.debug.print("  seed {d}: first {s} difference after op {d} (op kind {d}):\n", .{ seed, @tagName(d), op_i, op });
++                _ = rig.diff(true);
++            }
++        }
++    }
++    std.debug.print("  seed {d} pool {d}: {d} ops; {any}; evicted={d} preempted={d} radix_hits={d} divergence={d} bind_mismatch={d}\n", .{
++        seed, pool_blocks, n_ops, counts, e.total_radix_evictions, e.total_preemptions, e.total_radix_hits, e.total_tp_radix_divergence, e.total_tp_prefix_bind_mismatch,
++    });
++    for (first_diff_op) |fd| try std.testing.expect(fd == null);
++    try std.testing.expect(e.total_radix_evictions > 0);
++    try std.testing.expect(e.total_radix_hits > 0);
++    try std.testing.expectEqual(@as(u64, 0), e.total_tp_radix_divergence);
++    try std.testing.expectEqual(@as(u64, 0), e.total_tp_prefix_bind_mismatch);
++}
++
++test "TP radix randomised: probe/admit/bind/capture/evict/preempt/cancel/finish keep both ranks identical" {
++    std.debug.print("\n", .{});
++    // 40 blocks: eviction-heavy; 24 blocks: also preemption.
++    for ([_]usize{ 40, 24 }) |pool| {
++        for ([_]u64{ 1, 2, 3, 0x5eed }) |seed| try tpRandomRun(seed, 5000, pool);
++    }
++}
+-- 
+2.43.0
+

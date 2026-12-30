@@ -1,0 +1,93 @@
+{"tag": "c0-r0", "t0": 0.0, "cancelled": true, "dt": 19.7, "round": 0}
+{"tag": "c3-r0", "t0": 0.3, "status": 200, "pt": 618, "ct": 700, "fin": "length", "dt": 22.7, "round": 0}
+{"tag": "c2-r0", "t0": 0.2, "status": 200, "pt": 819, "ct": 32, "fin": "length", "dt": 27.6, "round": 0}
+{"tag": "c3-r1", "t0": 23.0, "cancelled": true, "dt": 21.8, "round": 1}
+{"tag": "c1-r0", "t0": 0.1, "status": 200, "pt": 616, "ct": 700, "fin": "length", "dt": 44.8, "round": 0}
+{"tag": "c5-r0", "t0": 0.5, "status": 200, "pt": 816, "ct": 32, "fin": "length", "dt": 49.2, "round": 0}
+{"tag": "c4-r0", "t0": 0.4, "status": 200, "pt": 617, "ct": 700, "fin": "length", "dt": 51.4, "round": 0}
+{"tag": "c2-r1", "t0": 27.8, "status": 200, "pt": 837, "ct": 32, "fin": "length", "dt": 28.9, "round": 1}
+{"tag": "c0-r1", "t0": 19.7, "status": 200, "pt": 619, "ct": 700, "fin": "length", "dt": 54.0, "round": 1}
+{"tag": "c3-r2", "t0": 44.8, "status": 200, "pt": 619, "ct": 700, "fin": "length", "dt": 34.4, "round": 2}
+{"tag": "c5-r1", "t0": 49.7, "status": 200, "pt": 873, "ct": 32, "fin": "length", "dt": 34.5, "round": 1}
+{"tag": "c5-r2", "t0": 84.3, "cancelled": true, "dt": 5.7, "round": 2}
+{"tag": "c0-r2", "t0": 73.7, "cancelled": true, "dt": 22.9, "round": 2}
+{"tag": "c1-r1", "t0": 44.9, "status": 200, "pt": 967, "ct": 700, "fin": "length", "dt": 55.1, "round": 1}
+{"tag": "c2-r2", "t0": 56.7, "status": 200, "pt": 883, "ct": 32, "fin": "length", "dt": 48.5, "round": 2}
+{"tag": "c4-r1", "t0": 51.8, "status": 200, "pt": 988, "ct": 700, "fin": "length", "dt": 58.3, "round": 1}
+{"tag": "c5-r3", "t0": 89.9, "status": 200, "pt": 884, "ct": 32, "fin": "length", "dt": 25.3, "round": 3}
+{"tag": "c3-r3", "t0": 79.2, "status": 200, "pt": 929, "ct": 700, "fin": "length", "dt": 50.9, "round": 3}
+{"tag": "c0-r3", "t0": 96.5, "status": 200, "pt": 621, "ct": 700, "fin": "length", "dt": 37.8, "round": 3}
+{"tag": "c2-r3", "t0": 105.1, "status": 200, "pt": 874, "ct": 32, "fin": "length", "dt": 34.3, "round": 3}
+{"tag": "c0-r4", "t0": 134.4, "cancelled": true, "dt": 18.8, "round": 4}
+{"tag": "c1-r2", "t0": 100.0, "status": 200, "pt": 618, "ct": 700, "fin": "length", "dt": 53.4, "round": 2}
+{"tag": "c5-r4", "t0": 115.2, "status": 200, "pt": 864, "ct": 32, "fin": "length", "dt": 43.2, "round": 4}
+{"tag": "c4-r2", "t0": 110.1, "status": 200, "pt": 1031, "ct": 700, "fin": "length", "dt": 53.4, "round": 2}
+{"tag": "c2-r4", "t0": 139.4, "status": 200, "pt": 862, "ct": 32, "fin": "length", "dt": 29.0, "round": 4}
+{"tag": "c3-r4", "t0": 130.0, "status": 200, "pt": 620, "ct": 700, "fin": "length", "dt": 50.4, "round": 4}
+{"tag": "c0-r5", "t0": 153.2, "status": 200, "pt": 623, "ct": 700, "fin": "length", "dt": 35.8, "round": 5}
+{"tag": "c5-r5", "t0": 158.4, "status": 200, "pt": 887, "ct": 32, "fin": "length", "dt": 35.7, "round": 5}
+{"tag": "c0-r6", "t0": 188.9, "cancelled": true, "dt": 14.2, "round": 6}
+{"tag": "c1-r3", "t0": 153.4, "status": 200, "pt": 985, "ct": 700, "fin": "length", "dt": 50.9, "round": 3}
+{"tag": "c2-r5", "t0": 168.5, "status": 200, "pt": 865, "ct": 32, "fin": "length", "dt": 40.9, "round": 5}
+{"tag": "c5-r6", "t0": 194.1, "cancelled": true, "dt": 21.0, "round": 6}
+{"tag": "c4-r3", "t0": 163.5, "status": 200, "pt": 617, "ct": 700, "fin": "length", "dt": 54.5, "round": 3}
+{"tag": "c5-r7", "t0": 215.1, "cancelled": true, "dt": 6.6, "round": 7}
+{"tag": "c3-r5", "t0": 180.4, "status": 200, "pt": 910, "ct": 700, "fin": "length", "dt": 50.9, "round": 5}
+{"tag": "c0-r7", "t0": 203.2, "status": 200, "pt": 620, "ct": 700, "fin": "length", "dt": 34.0, "round": 7}
+{"tag": "c2-r6", "t0": 209.4, "status": 200, "pt": 868, "ct": 32, "fin": "length", "dt": 32.8, "round": 6}
+{"tag": "c1-r4", "t0": 204.3, "status": 200, "pt": 619, "ct": 700, "fin": "length", "dt": 49.9, "round": 4}
+{"tag": "c2-r7", "t0": 242.2, "cancelled": true, "dt": 13.4, "round": 7}
+{"tag": "c5-r8", "t0": 221.8, "status": 200, "pt": 890, "ct": 32, "fin": "length", "dt": 37.7, "round": 8}
+{"tag": "c4-r4", "t0": 218.0, "status": 200, "pt": 904, "ct": 700, "fin": "length", "dt": 47.7, "round": 4}
+{"tag": "c2-r8", "t0": 255.6, "cancelled": true, "dt": 18.6, "round": 8}
+{"tag": "c3-r6", "t0": 231.3, "status": 200, "pt": 620, "ct": 700, "fin": "length", "dt": 48.5, "round": 6}
+{"tag": "c0-r8", "t0": 237.1, "status": 200, "pt": 970, "ct": 700, "fin": "length", "dt": 50.9, "round": 8}
+{"tag": "c5-r9", "t0": 259.4, "status": 200, "pt": 880, "ct": 32, "fin": "length", "dt": 33.7, "round": 9}
+{"tag": "c1-r5", "t0": 254.2, "status": 200, "pt": 995, "ct": 700, "fin": "length", "dt": 49.6, "round": 5}
+{"tag": "c2-r9", "t0": 274.2, "status": 200, "pt": 876, "ct": 32, "fin": "length", "dt": 34.7, "round": 9}
+{"tag": "c2-r10", "t0": 308.9, "cancelled": true, "dt": 6.5, "round": 10}
+{"tag": "c4-r5", "t0": 265.7, "status": 200, "pt": 619, "ct": 700, "fin": "length", "dt": 50.7, "round": 5}
+{"tag": "c3-r7", "t0": 279.8, "status": 200, "pt": 977, "ct": 700, "fin": "length", "dt": 50.1, "round": 7}
+{"tag": "c5-r10", "t0": 293.1, "status": 200, "pt": 881, "ct": 32, "fin": "length", "dt": 41.9, "round": 10}
+{"tag": "c2-r11", "t0": 315.4, "cancelled": true, "dt": 22.3, "round": 11}
+{"tag": "c0-r9", "t0": 288.0, "status": 200, "pt": 621, "ct": 700, "fin": "length", "dt": 50.4, "round": 9}
+{"tag": "c1-r6", "t0": 303.8, "status": 200, "pt": 617, "ct": 700, "fin": "length", "dt": 51.6, "round": 6}
+{"tag": "c4-r6", "t0": 316.3, "status": 200, "pt": 974, "ct": 700, "fin": "length", "dt": 43.0, "round": 6}
+{"tag": "c5-r11", "t0": 335.0, "status": 200, "pt": 859, "ct": 32, "fin": "length", "dt": 29.3, "round": 11}
+{"tag": "c2-r12", "t0": 337.7, "status": 200, "pt": 874, "ct": 32, "fin": "length", "dt": 31.7, "round": 12}
+{"tag": "c1-r7", "t0": 355.4, "cancelled": true, "dt": 22.0, "round": 7}
+{"tag": "c3-r8", "t0": 329.9, "status": 200, "pt": 620, "ct": 700, "fin": "length", "dt": 51.6, "round": 8}
+{"tag": "c3-r9", "t0": 381.4, "cancelled": true, "dt": 7.0, "round": 9}
+{"tag": "c0-r10", "t0": 338.3, "status": 200, "pt": 1002, "ct": 700, "fin": "length", "dt": 52.1, "round": 10}
+{"tag": "c5-r12", "t0": 364.3, "status": 200, "pt": 870, "ct": 32, "fin": "length", "dt": 31.2, "round": 12}
+{"tag": "c1-r8", "t0": 377.4, "cancelled": true, "dt": 20.5, "round": 8}
+{"tag": "c5-r13", "t0": 395.5, "cancelled": true, "dt": 4.3, "round": 13}
+{"tag": "c2-r13", "t0": 369.3, "status": 200, "pt": 881, "ct": 32, "fin": "length", "dt": 31.3, "round": 13}
+{"tag": "c4-r7", "t0": 359.3, "status": 200, "pt": 617, "ct": 700, "fin": "length", "dt": 46.9, "round": 7}
+{"tag": "c3-r10", "t0": 388.4, "status": 200, "pt": 620, "ct": 700, "fin": "length", "dt": 31.4, "round": 10}
+{"tag": "c0-r11", "t0": 390.4, "status": 200, "pt": 621, "ct": 700, "fin": "length", "dt": 35.0, "round": 11}
+{"tag": "c5-r14", "t0": 399.8, "status": 200, "pt": 867, "ct": 32, "fin": "length", "dt": 30.7, "round": 14}
+{"tag": "c2-r14", "t0": 400.6, "status": 200, "pt": 873, "ct": 32, "fin": "length", "dt": 35.0, "round": 14}
+{"tag": "c1-r9", "t0": 397.9, "status": 200, "pt": 617, "ct": 700, "fin": "length", "dt": 48.0, "round": 9}
+{"tag": "c4-r8", "t0": 406.2, "status": 200, "pt": 974, "ct": 700, "fin": "length", "dt": 51.7, "round": 8}
+{"tag": "c3-r11", "t0": 419.8, "status": 200, "pt": 999, "ct": 700, "fin": "length", "dt": 48.5, "round": 11}
+{"tag": "c5-r15", "t0": 430.5, "status": 200, "pt": 880, "ct": 32, "fin": "length", "dt": 42.9, "round": 15}
+{"tag": "c2-r15", "t0": 435.6, "status": 200, "pt": 887, "ct": 32, "fin": "length", "dt": 42.9, "round": 15}
+{"tag": "c5-r16", "t0": 473.4, "cancelled": true, "dt": 8.2, "round": 16}
+{"tag": "c3-r12", "t0": 468.3, "cancelled": true, "dt": 13.7, "round": 12}
+{"tag": "c0-r12", "t0": 425.5, "status": 200, "pt": 973, "ct": 700, "fin": "length", "dt": 60.5, "round": 12}
+{"tag": "c5-r17", "t0": 481.6, "cancelled": true, "dt": 10.5, "round": 17}
+{"tag": "c1-r10", "t0": 445.9, "status": 200, "pt": 1000, "ct": 700, "fin": "length", "dt": 53.8, "round": 10}
+{"tag": "c2-r16", "t0": 478.5, "status": 200, "pt": 876, "ct": 32, "fin": "length", "dt": 26.2, "round": 16}
+{"tag": "c1-r11", "t0": 499.7, "cancelled": true, "dt": 8.3, "round": 11}
+{"tag": "c4-r9", "t0": 458.0, "status": 200, "pt": 618, "ct": 700, "fin": "length", "dt": 50.0, "round": 9}
+{"tag": "c3-r13", "t0": 482.0, "status": 200, "pt": 620, "ct": 700, "fin": "length", "dt": 42.0, "round": 13}
+{"tag": "c5-r18", "t0": 492.2, "status": 200, "pt": 853, "ct": 32, "fin": "length", "dt": 36.7, "round": 18}
+{"tag": "c0-r13", "t0": 486.0, "status": 200, "pt": 619, "ct": 700, "fin": "length", "dt": 44.9, "round": 13}
+{"tag": "c2-r17", "t0": 504.7, "status": 200, "pt": 862, "ct": 32, "fin": "length", "dt": 27.6, "round": 17}
+{"tag": "c3-r14", "t0": 523.9, "cancelled": true, "dt": 23.8, "round": 14}
+{"tag": "c5-r19", "t0": 528.9, "cancelled": true, "dt": 21.9, "round": 19}
+{"tag": "c1-r12", "t0": 508.0, "status": 200, "pt": 618, "ct": 700, "fin": "length", "dt": 43.4, "round": 12}
+{"tag": "c4-r10", "t0": 508.0, "status": 200, "pt": 984, "ct": 700, "fin": "length", "dt": 46.5, "round": 10}
+{"tag": "c2-r18", "t0": 532.3, "status": 200, "pt": 889, "ct": 32, "fin": "length", "dt": 27.4, "round": 18}
+{"tag": "c0-r14", "t0": 530.8, "status": 200, "pt": 974, "ct": 700, "fin": "length", "dt": 41.2, "round": 14}

@@ -1,0 +1,87 @@
+2026-12-30T06:37:06Z
+main-test
++- run test stderr
+[arena] OOM dev=0 offset=100 aligned=128 need=4096 total=4096
+[crc-bench] hw_crc32c=true crc32c=15.38GB/s ieee=0.46GB/s (acc=0/0)
+codebook 1: 81 codes, Kraft sum = 524288/524288
+codebook 2: 81 codes, Kraft sum = 524288/524288
+codebook 3: 81 codes, Kraft sum = 524288/524288
+codebook 4: 81 codes, Kraft sum = 524288/524288
+codebook 5: 81 codes, Kraft sum = 524288/524288
+codebook 6: 81 codes, Kraft sum = 524288/524288
+codebook 7: 64 codes, Kraft sum = 524288/524288
+codebook 8: 64 codes, Kraft sum = 524288/524288
+codebook 9: 169 codes, Kraft sum = 524288/524288
+codebook 10: 169 codes, Kraft sum = 524288/524288
+codebook 11: 289 codes, Kraft sum = 524288/524288
+codebook sf0: 121 codes, Kraft sum = 524288/524288
+IMDCT M=128: max rel err 8.511955719040553e-8
+IMDCT M=1024: max rel err 1.208347405350028e-7
+m44_speech_64k         44100 Hz 1 ch  66 frames: max err 1.529e-5 SNR 83.8 dB (16896 samples)
+s48_sweep_ms_128k      48000 Hz 2 ch  58 frames: max err 1.538e-5 SNR 87.8 dB (19798 samples)
+s48_noise_pns_is_48k   48000 Hz 2 ch  58 frames: max err 1.527e-5 SNR 73.1 dB (19798 samples)
+m32_clicks_tns_fast    32000 Hz 1 ch  39 frames: max err 1.529e-5 SNR 83.9 dB (19967 samples)
+m16_speech_32k         16000 Hz 1 ch  25 frames: max err 1.530e-5 SNR 83.5 dB (12800 samples)
+s22_clicks_noise_64k   22050 Hz 2 ch  27 frames: max err 1.529e-5 SNR 81.3 dB (18432 samples)
+m8_speech_16k           8000 Hz 1 ch  13 frames: max err 1.529e-5 SNR 83.4 dB (13312 samples)
+m11_clicks_24k         11025 Hz 1 ch  18 frames: max err 1.532e-5 SNR 83.6 dB (18428 samples)
+s24_sweep_64k          24000 Hz 2 ch  30 frames: max err 1.538e-5 SNR 90.1 dB (15360 samples)
+c51_mix_192k           48000 Hz 6 ch  39 frames: max err 1.532e-5 SNR 86.4 dB (19967 samples)
+s96_sweep_128k         96000 Hz 2 ch  48 frames: max err 1.535e-5 SNR 89.6 dB (19662 samples)
+m64_clicks_64k         64000 Hz 1 ch  39 frames: max err 1.529e-5 SNR 84.2 dB (19959 samples)
+s44_pce_96k            44100 Hz 2 ch  27 frames: max err 1.532e-5 SNR 89.6 dB (18432 samples)
+coverage: band types { 1556, 2614, 7423, 281, 6134, 264, 1562, 247, 1546, 136, 1529, 4566, 0, 5214, 6, 214 }
+  short 70 start/stop 77 kbd 778 ms 3342 is 220 pns 5214 tns 81 pulses 0 escapes 8654 pce 1 fil 13
+mp4 esds s24_mp4: 16 AUs, max err 1.532e-5 SNR 84.2 dB
+fuzz: 4067 frames rejected, 622 decoded without error
+
+  S1: prefix A cached r0=64 r1=64; prefix B r0=0 r1=0; free r0=0 r1=0
+
+  S2: start_pos=64 unmapped blocks below start_pos r0=0 r1=0 bind_mismatch=0
+
+  S3: after D checkpoint capture at 64 free r0=4 r1=4
+  S3: reserve 1 block for [64,80) -> true
+  S3: free r0=3 r1=3
+  S3: reserve 3 blocks -> true
+[WARN][qwen4-tp-radix] rank 1 differs from rank 0: radix probe matched tokens r0=64 r1=48 (divergence events=1)
+[WARN][qwen4-tp-radix] admission prefix bind differs between ranks: slot=2 r0 matched=64 snapshot=64 r1 matched=48 snapshot=0; slot released on all ranks, recompute from position 0 (bind mismatches=1)
+
+  guard(b): start_pos=0 mapped r0=0 r1=0 bind_mismatch=1
+[WARN][qwen4-tp-radix] rank 1 differs from rank 0: free KV blocks r0=4 r1=5 (divergence events=2)
+[WARN][qwen4-tp-radix] rank 1 differs from rank 0: radix cached blocks after eviction r0=7 r1=6 (divergence events=3)
+[WARN][qwen4-tp-radix] rank 1 differs from rank 0: free KV blocks r0=5 r1=6 (divergence events=4)
+[WARN][qwen4-tp-radix] rank 1 differs from rank 0: free KV blocks r0=8 r1=6 (divergence events=1)
+[WARN][qwen4-tp-radix] rank 1 differs from rank 0: free KV blocks r0=10 r1=8 (divergence events=2)
+
+  guard(c): reserve 8 blocks with free r0=8 r1=6 -> true; free now r0=2 r1=0 divergence=2
+
+  seed 1 pool 40: 5000 ops; .{ .probe = 481, .admit = 338, .prefill = 963, .decode = 783, .capture = 416, .evict = 415, .cancel = 231, .finish = 104, .skipped = 0 }; evicted=531 preempted=0 radix_hits=162 divergence=0 bind_mismatch=0
+  seed 2 pool 40: 5000 ops; .{ .probe = 475, .admit = 323, .prefill = 991, .decode = 635, .capture = 408, .evict = 442, .cancel = 220, .finish = 102, .skipped = 0 }; evicted=535 preempted=0 radix_hits=143 divergence=0 bind_mismatch=0
+  seed 3 pool 40: 5000 ops; .{ .probe = 445, .admit = 334, .prefill = 1015, .decode = 704, .capture = 390, .evict = 387, .cancel = 228, .finish = 104, .skipped = 0 }; evicted=509 preempted=0 radix_hits=156 divergence=0 bind_mismatch=0
+  seed 24301 pool 40: 5000 ops; .{ .probe = 531, .admit = 328, .prefill = 1008, .decode = 735, .capture = 422, .evict = 410, .cancel = 228, .finish = 95, .skipped = 0 }; evicted=533 preempted=1 radix_hits=148 divergence=0 bind_mismatch=0
+  seed 1 pool 24: 5000 ops; .{ .probe = 477, .admit = 336, .prefill = 1004, .decode = 715, .capture = 406, .evict = 416, .cancel = 207, .finish = 114, .skipped = 0 }; evicted=560 preempted=13 radix_hits=139 divergence=0 bind_mismatch=0
+  seed 2 pool 24: 5000 ops; .{ .probe = 467, .admit = 332, .prefill = 1040, .decode = 563, .capture = 446, .evict = 431, .cancel = 218, .finish = 85, .skipped = 0 }; evicted=599 preempted=25 radix_hits=148 divergence=0 bind_mismatch=0
+  seed 3 pool 24: 5000 ops; .{ .probe = 471, .admit = 349, .prefill = 1047, .decode = 641, .capture = 439, .evict = 407, .cancel = 229, .finish = 85, .skipped = 0 }; evicted=619 preempted=31 radix_hits=151 divergence=0 bind_mismatch=0
+  seed 24301 pool 24: 5000 ops; .{ .probe = 525, .admit = 344, .prefill = 1028, .decode = 663, .capture = 450, .evict = 399, .cancel = 232, .finish = 89, .skipped = 0 }; evicted=646 preempted=19 radix_hits=160 divergence=0 bind_mismatch=0
+[DSV41-PROF m=1 pos=4] engram_host=0.00ms
+failed command: <work>/fixwork/zcache-test-base/o/3e07d14e426dfed9fa17d01fe268a3a8/test --cache-dir=<work>/fixwork/zcache-test-base --seed=0x7cb4120 --listen=-
+
+Build Summary: 10/10 steps succeeded; 1156/1164 tests passed (8 skipped)
+main-test success
++- run test 1156 pass, 8 skip (1164 total) 21s MaxRSS:495M
+   +- compile test fast native success 7m MaxRSS:6G
+      +- WriteFile cached
+      +- compile obj cpu_avx2 fast x86_64-linux-gnu cached 6ms MaxRSS:37M
+      +- WriteFile cached
+      +- compile obj cpu_avx512 fast x86_64-linux-gnu cached 7ms MaxRSS:40M
+      +- compile obj cpu_avx2 fast x86_64-linux-gnu (reused)
+      +- compile obj cpu_avx512 fast x86_64-linux-gnu (reused)
+      +- translate-c success 48ms MaxRSS:37M
+      +- options cached
+      +- WriteFile empty_blit.hsaco cached
+      +- WriteFile empty_blit.hsaco (reused)
+      +- WriteFile empty_blit.hsaco (reused)
+      +- WriteFile empty_blit.hsaco (reused)
+
+EXIT=0
+2026-12-30T06:45:03Z

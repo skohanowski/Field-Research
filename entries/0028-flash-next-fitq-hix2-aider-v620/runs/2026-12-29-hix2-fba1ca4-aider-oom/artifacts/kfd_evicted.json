@@ -1,0 +1,12 @@
+{
+ "session": "SESSA",
+ "per_server_process": {
+  "3156247": {
+   "first_ms": 0,
+   "last_ms": 0,
+   "max_ms": 0,
+   "samples": 1491
+  }
+ },
+ "note": "sum of /sys/class/kfd/kfd/proc/<pid>/stats_*/evicted_ms at 1 Hz; empty = no value could be read"
+}

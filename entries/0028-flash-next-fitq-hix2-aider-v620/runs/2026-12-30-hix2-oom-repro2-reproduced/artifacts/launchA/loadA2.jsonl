@@ -1,0 +1,27 @@
+{"tag": "c0-r0", "t0": 0.0, "cancelled": true, "dt": 19.7, "round": 0}
+{"tag": "c3-r0", "t0": 0.3, "status": 200, "pt": 618, "ct": 700, "fin": "length", "dt": 22.5, "round": 0}
+{"tag": "c2-r0", "t0": 0.2, "status": 200, "pt": 819, "ct": 32, "fin": "length", "dt": 27.4, "round": 0}
+{"tag": "c3-r1", "t0": 22.8, "cancelled": true, "dt": 21.8, "round": 1}
+{"tag": "c1-r0", "t0": 0.1, "status": 200, "pt": 616, "ct": 700, "fin": "length", "dt": 44.7, "round": 0}
+{"tag": "c5-r0", "t0": 0.5, "status": 200, "pt": 816, "ct": 32, "fin": "length", "dt": 49.1, "round": 0}
+{"tag": "c4-r0", "t0": 0.4, "status": 200, "pt": 617, "ct": 700, "fin": "length", "dt": 51.1, "round": 0}
+{"tag": "c2-r1", "t0": 27.6, "status": 200, "pt": 837, "ct": 32, "fin": "length", "dt": 28.8, "round": 1}
+{"tag": "c0-r1", "t0": 19.7, "status": 200, "pt": 619, "ct": 700, "fin": "length", "dt": 53.9, "round": 1}
+{"tag": "c3-r2", "t0": 44.6, "status": 200, "pt": 619, "ct": 700, "fin": "length", "dt": 34.3, "round": 2}
+{"tag": "c5-r1", "t0": 49.6, "status": 200, "pt": 873, "ct": 32, "fin": "length", "dt": 34.4, "round": 1}
+{"tag": "c5-r2", "t0": 84.0, "cancelled": true, "dt": 5.7, "round": 2}
+{"tag": "c0-r2", "t0": 73.5, "cancelled": true, "dt": 22.8, "round": 2}
+{"tag": "c1-r1", "t0": 44.8, "status": 200, "pt": 987, "ct": 700, "fin": "length", "dt": 55.1, "round": 1}
+{"tag": "c2-r2", "t0": 56.4, "status": 200, "pt": 883, "ct": 32, "fin": "length", "dt": 48.7, "round": 2}
+{"tag": "c4-r1", "t0": 51.5, "status": 200, "pt": 988, "ct": 700, "fin": "length", "dt": 58.3, "round": 1}
+{"tag": "c5-r3", "t0": 89.6, "status": 200, "pt": 884, "ct": 32, "fin": "length", "dt": 25.3, "round": 3}
+{"tag": "c3-r3", "t0": 78.9, "status": 200, "pt": 930, "ct": 700, "fin": "length", "dt": 51.1, "round": 3}
+{"tag": "c0-r3", "t0": 96.4, "status": 200, "pt": 621, "ct": 700, "fin": "length", "dt": 37.7, "round": 3}
+{"tag": "c5-r4", "t0": 114.9, "cancelled": true, "dt": 19.4, "round": 4}
+{"tag": "c2-r3", "t0": 105.1, "status": 200, "pt": 872, "ct": 32, "fin": "length", "dt": 34.1, "round": 3}
+{"tag": "c0-r4", "t0": 134.1, "err": "RemoteDisconnected('Remote end closed connection without response')", "dt": 11.2, "round": 4}
+{"tag": "c3-r4", "t0": 130.0, "err": "RemoteDisconnected('Remote end closed connection without response')", "dt": 15.4, "round": 4}
+{"tag": "c1-r2", "t0": 99.9, "err": "RemoteDisconnected('Remote end closed connection without response')", "dt": 45.4, "round": 2}
+{"tag": "c2-r4", "t0": 139.2, "err": "RemoteDisconnected('Remote end closed connection without response')", "dt": 6.2, "round": 4}
+{"tag": "c4-r2", "t0": 109.8, "err": "RemoteDisconnected('Remote end closed connection without response')", "dt": 35.6, "round": 2}
+{"tag": "c5-r5", "t0": 134.3, "err": "RemoteDisconnected('Remote end closed connection without response')", "dt": 11.1, "round": 5}

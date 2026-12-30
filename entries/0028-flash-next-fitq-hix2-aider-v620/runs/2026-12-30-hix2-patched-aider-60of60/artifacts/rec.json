@@ -1,0 +1,123 @@
+{
+ "close": {
+  "duration_s": 6950.7,
+  "epoch": 1798624117.2388506,
+  "gpu_performance_level": {
+   "card0": "auto",
+   "card1": "auto"
+  },
+  "kernel_events": [],
+  "kernel_events_count": 0,
+  "kernel_events_why_unknown": null,
+  "kernel_gpu_related_lines": [],
+  "kernel_lines_in_interval": 0,
+  "utc": "2026-12-30T09:48:37Z"
+ },
+ "engine": "hix2",
+ "label": "hix2-SESSA",
+ "open": {
+  "checkpoint": {
+   "config_json_sha256": "889658f2508e8c61d409b02e70e0d78d8d4452ec65aaafbe129805d213d2e74b",
+   "container_version": 1,
+   "header_bytes": 31170544,
+   "header_sha256": "456297bea70a0b8328d11a9c11631e710ac7790fec4467fee2470c64a426d31e",
+   "name": "Qwen3.8-Flash-Next-FITQ.fitq",
+   "size_bytes": 105788142016
+  },
+  "engine_files": {
+   "binary": {
+    "matches_pin": true,
+    "name": "hix2",
+    "path": "<path>/hix2-oom/fixwork/fix-hip-out/bin/hix2",
+    "pinned_sha256": "8e662aee9c9c979a05a320f0d00c583064537c625185489ccbff1e312a36ec1d",
+    "sha256": "8e662aee9c9c979a05a320f0d00c583064537c625185489ccbff1e312a36ec1d",
+    "sha256_how": "cached",
+    "size_bytes": 104918760
+   },
+   "hsaco": {
+    "bytes": 29953296,
+    "combined_sha256": "669d267d21e2f30c7522b1a76694b43a84d34ed0fa0ac320e8e6f3e99b24a5a9",
+    "count": 84
+   },
+   "source": {
+    "commit": "2ba155e7ffa4dad6098e0f1d25e2fe3951ef5bb6",
+    "matches_pin": true,
+    "pinned_commit": "2ba155e7ffa4dad6098e0f1d25e2fe3951ef5bb6",
+    "working_tree_modified": false
+   }
+  },
+  "epoch": 1798617166.5773823,
+  "gpu_performance_level": {
+   "card0": "auto",
+   "card1": "auto"
+  },
+  "kernel_cmdline": "ro console=tty1 console=ttyS0 amdgpu.ras_enable=0 amdgpu.lockup_timeout=2000,10000,2000,2000 crashkernel=512M",
+  "kernel_release": "6.8.0-151-generic",
+  "machine": "x86_64",
+  "mem_available_kib": 44206064,
+  "model_files": [
+   {
+    "name": "DOWNLOAD_MANIFEST.txt",
+    "size_bytes": 3523
+   },
+   {
+    "name": "LICENSE",
+    "size_bytes": 3235
+   },
+   {
+    "name": "Qwen3.8-Flash-Next-FITQ.fitq",
+    "size_bytes": 105788142016
+   },
+   {
+    "name": "README.md",
+    "size_bytes": 5240
+   },
+   {
+    "name": "chat_template.jinja",
+    "size_bytes": 9004
+   },
+   {
+    "name": "config.json",
+    "size_bytes": 4745
+   },
+   {
+    "name": "fitq_stats.json",
+    "size_bytes": 8492939
+   },
+   {
+    "name": "generation_config.json",
+    "size_bytes": 202
+   },
+   {
+    "name": "merges.txt",
+    "size_bytes": 3353259
+   },
+   {
+    "name": "preprocessor_config.json",
+    "size_bytes": 390
+   },
+   {
+    "name": "tokenizer.json",
+    "size_bytes": 12809320
+   },
+   {
+    "name": "tokenizer_config.json",
+    "size_bytes": 9984
+   },
+   {
+    "name": "video_preprocessor_config.json",
+    "size_bytes": 385
+   },
+   {
+    "name": "vocab.json",
+    "size_bytes": 6722759
+   }
+  ],
+  "server_cmdline": "<path>/hix2-oom/fixwork/fix-hip-out/bin/hix2 serve <path> --offline --gpus 0,1 --p2p off --speculator none --no-vision --kv-cache int8 --host localhost --port 8410 --served-model-name flashnext-fitq --hsaco-dir <path>/hix2-build/work/hix2/zig-out/hsaco --max-active-seqs 4 --max-seq-len 49152",
+  "server_env": "env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin HOME=<path>/state/hix-home LANG=C.UTF-8 HIX2_KV_TRACE=1 ",
+  "uptime_s": 114325.95,
+  "utc": "2026-12-30T07:52:46Z"
+ },
+ "session": "SESSA",
+ "slots": 4
+}

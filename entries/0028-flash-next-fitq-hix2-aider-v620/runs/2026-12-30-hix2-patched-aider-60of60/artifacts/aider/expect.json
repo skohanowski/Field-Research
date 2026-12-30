@@ -1,0 +1,1 @@
+{"think": "on", "body": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "enable_thinking": true, "max_tokens": 49152}}

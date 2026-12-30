@@ -1,0 +1,1 @@
+status=failed wall_s=20687 finished=NA planned=60 result_files=19 reason=aider rc 137

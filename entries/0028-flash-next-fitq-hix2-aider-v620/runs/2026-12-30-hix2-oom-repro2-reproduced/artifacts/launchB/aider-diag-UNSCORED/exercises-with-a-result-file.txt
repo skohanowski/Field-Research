@@ -1,0 +1,14 @@
+cpp/kindergarten-garden
+cpp/linked-list
+go/food-chain
+go/robot-simulator
+java/dominoes
+java/palindrome-products
+javascript/forth
+javascript/pig-latin
+javascript/rectangles
+python/affine-cipher
+python/bottle-song
+rust/decimal
+rust/nucleotide-codons
+rust/react

@@ -1,0 +1,2 @@
+step	tier	planned_s	cap_s	state	message
+S2.smoke	1	60	120	PASS	rc=0 dur=1 planned=60 cap=120

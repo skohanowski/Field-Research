@@ -1,0 +1,63 @@
+# first 60 lines of the server log, then up to 140 further lines that match warn, fallback, mailbox, OOM, error or fail; the full log is `full-server-log.txt` in this folder
+=== 2026-12-29T22:18:55Z launch SESSA flags=[--max-active-seqs 4 --max-seq-len 49152] env -i [PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin HOME=<path>/state/hix-home LANG=C.UTF-8] meminfo: MemFree:=6588584 MemAvailable:=43157676 Cached:=35355516 Unevictable:=27452 Mlocked:=27452  fitq_cached_bytes=6808383488 memlock_soft_kb=6092016 memlock_hard_kb=6092016
+info: qwen4 fitq tp sharding: world=2 moe_ep=true ep_experts=256/512 inter_local=640 hc_sharded=false
+[P2P] world=2 transport=host_mailbox hier=auto(G=0,pf=auto) asym_shards=false coded=auto piecewise=auto prio_handoff=false
+info: qwen4 load complete: tp_world=2 shared_mmap=false wall=108423.2ms
+[hix2-smoke] backend=kfd_aql arch=gfx1030 tp=2 gpus=0(id=47242,bus=0x1),1(id=18890,bus=0x2) ecc=off vcn=on
+[hix2-smoke] zero_rocm_maps=true
+[hix2-serve] arch=qwen4_moe model=flashnext-fitq tp=2 layers=48 max_seq_len=49152 chunk=896 max_seqs=4 vram_snaps=14 kv=int8_per32 host_embed=false ple_storage=disk moe_offload_vram_mb=0 megakernel=false verify_mega=false steer=off speculator=none mtp_max_draft=0 moe_topk=10/10 moe_token_alpha=auto(off) memlock_unlimited=false compact_unevictable=1 evicted_ms=0 autotune=off
+[hix2-serve] OpenAI + Anthropic io_uring HTTP/SSE listening on localhost:8410
+[hix2-serve] req=1 /v1/chat/completions prompt=24 gen=4 finish=stop ttft=122.2ms total=183.7ms dec=48.9tok/s
+[hix2-serve] req=2 /v1/chat/completions prompt=1750 gen=3 finish=stop ttft=2152.3ms total=2195.2ms dec=46.6tok/s
+[hix2-serve] req=3 /v1/chat/completions prompt=8778 gen=3 finish=stop ttft=9583.0ms total=9626.5ms dec=45.9tok/s
+[hix2-serve] req=7 /v1/chat/completions prompt=1165 gen=1403 finish=stop ttft=18532.1ms total=68773.4ms dec=27.9tok/s
+[hix2-serve] req=8 /v1/chat/completions prompt=1344 gen=303 finish=stop ttft=7847.2ms total=18715.7ms dec=27.8tok/s
+[hix2-serve] req=4 /v1/chat/completions prompt=1429 gen=2051 finish=stop ttft=3957.5ms total=96700.2ms dec=22.1tok/s
+[hix2-serve] req=10 /v1/chat/completions prompt=1587 gen=451 finish=stop ttft=9339.6ms total=25463.4ms dec=27.9tok/s
+[hix2-serve] req=9 /v1/chat/completions prompt=1547 gen=1519 finish=stop ttft=24267.6ms total=90349.9ms dec=23.0tok/s
+[hix2-serve] req=5 /v1/chat/completions prompt=1641 gen=3827 finish=stop ttft=5909.6ms total=179753.5ms dec=22.0tok/s
+[hix2-serve] req=12 /v1/chat/completions prompt=1902 gen=283 finish=stop ttft=11116.2ms total=25907.1ms dec=19.1tok/s
+[hix2-serve] req=14 /v1/chat/completions prompt=1803 gen=228 finish=stop ttft=19534.0ms total=27739.1ms dec=27.7tok/s
+[hix2-serve] req=13 /v1/chat/completions prompt=1286 gen=1211 finish=stop ttft=22818.4ms total=76768.4ms dec=22.4tok/s
+[hix2-serve] req=16 /v1/chat/completions prompt=1221 gen=424 finish=stop ttft=7179.1ms total=22483.4ms dec=27.6tok/s
+[hix2-serve] req=11 /v1/chat/completions prompt=1597 gen=2962 finish=stop ttft=34041.1ms total=168014.4ms dec=22.1tok/s
+[hix2-serve] req=18 /v1/chat/completions prompt=1628 gen=418 finish=stop ttft=8977.4ms total=36763.3ms dec=15.0tok/s
+[hix2-serve] req=17 /v1/chat/completions prompt=3819 gen=940 finish=stop ttft=31454.1ms total=77545.9ms dec=20.4tok/s
+[hix2-serve] req=20 /v1/chat/completions prompt=3483 gen=341 finish=stop ttft=20750.3ms total=33177.1ms dec=27.4tok/s
+[hix2-serve] req=15 /v1/chat/completions prompt=1000 gen=3512 finish=stop ttft=32945.6ms total=214409.3ms dec=19.3tok/s
+[hix2-serve] req=21 /v1/chat/completions prompt=1600 gen=905 finish=stop ttft=15948.4ms total=54991.3ms dec=23.2tok/s
+[hix2-serve] req=22 /v1/chat/completions prompt=1717 gen=498 finish=stop ttft=10120.0ms total=28301.3ms dec=27.3tok/s
+[hix2-serve] req=24 /v1/chat/completions prompt=1528 gen=343 finish=stop ttft=19425.8ms total=31897.3ms dec=27.4tok/s
+[hix2-serve] req=19 /v1/chat/completions prompt=3303 gen=4127 finish=stop ttft=19544.2ms total=268251.9ms dec=16.6tok/s
+[hix2-serve] req=25 /v1/chat/completions prompt=16144 gen=703 finish=stop ttft=98312.2ms total=134276.4ms dec=19.5tok/s
+[hix2-serve] req=26 /v1/chat/completions prompt=2743 gen=592 finish=stop ttft=16230.1ms total=66898.9ms dec=11.7tok/s
+[hix2-serve] req=27 /v1/chat/completions prompt=1633 gen=1268 finish=stop ttft=26241.2ms total=136341.4ms dec=11.5tok/s
+[hix2-serve] req=28 /v1/chat/completions prompt=15739 gen=321 finish=stop ttft=113859.1ms total=132699.7ms dec=17.0tok/s
+[hix2-serve] req=23 /v1/chat/completions prompt=1849 gen=4065 finish=stop ttft=38246.3ms total=345864.0ms dec=13.2tok/s
+[hix2-serve] req=31 /v1/chat/completions prompt=1440 gen=337 finish=stop ttft=21394.5ms total=35988.1ms dec=23.0tok/s
+[hix2-serve] req=33 /v1/chat/completions prompt=2141 gen=365 finish=stop ttft=19598.3ms total=32620.5ms dec=28.0tok/s
+[hix2-serve] req=29 /v1/chat/completions prompt=1455 gen=2276 finish=stop ttft=53975.4ms total=211227.7ms dec=14.5tok/s
+[hix2-serve] req=35 /v1/chat/completions prompt=1470 gen=388 finish=stop ttft=8584.3ms total=22534.9ms dec=27.7tok/s
+[hix2-serve] req=34 /v1/chat/completions prompt=4068 gen=1376 finish=stop ttft=23970.1ms total=83323.9ms dec=23.2tok/s
+[hix2-serve] req=32 /v1/chat/completions prompt=1252 gen=2326 finish=stop ttft=38963.7ms total=164086.8ms dec=18.6tok/s
+[hix2-serve] req=37 /v1/chat/completions prompt=2587 gen=489 finish=stop ttft=15093.5ms total=37501.9ms dec=21.8tok/s
+[hix2-serve] req=36 /v1/chat/completions prompt=1276 gen=1452 finish=stop ttft=29758.0ms total=100525.0ms dec=20.5tok/s
+[hix2-serve] req=38 /v1/chat/completions prompt=1341 gen=685 finish=stop ttft=23814.2ms total=59627.2ms dec=19.1tok/s
+[hix2-serve] req=39 /v1/chat/completions prompt=1240 gen=331 finish=stop ttft=28353.3ms total=51570.7ms dec=14.2tok/s
+[hix2-serve] req=30 /v1/chat/completions prompt=1915 gen=4022 finish=stop ttft=119819.6ms total=341046.5ms dec=18.2tok/s
+[hix2-serve] req=42 /v1/chat/completions prompt=1351 gen=274 finish=stop ttft=15269.5ms total=26528.0ms dec=24.2tok/s
+[hix2-serve] req=41 /v1/chat/completions prompt=1251 gen=401 finish=stop ttft=20708.0ms total=42745.3ms dec=18.2tok/s
+[hix2-serve] req=40 /v1/chat/completions prompt=1883 gen=767 finish=stop ttft=40450.8ms total=90921.2ms dec=15.2tok/s
+[hix2-serve] req=46 /v1/chat/completions prompt=1809 gen=430 finish=stop ttft=5280.8ms total=35745.3ms dec=14.1tok/s
+[hix2-serve] req=45 /v1/chat/completions prompt=7073 gen=502 finish=stop ttft=28503.2ms total=64025.1ms dec=14.1tok/s
+[hix2-serve] req=43 /v1/chat/completions prompt=3902 gen=361 finish=stop ttft=53237.0ms total=75204.4ms dec=16.4tok/s
+[hix2-serve] req=48 /v1/chat/completions prompt=6635 gen=265 finish=stop ttft=37896.9ms total=51892.4ms dec=18.9tok/s
+[hix2-serve] req=44 /v1/chat/completions prompt=1205 gen=1343 finish=stop ttft=31148.3ms total=133799.2ms dec=13.1tok/s
+[hix2-serve] req=47 /v1/chat/completions prompt=1377 gen=914 finish=stop ttft=43535.4ms total=115101.9ms dec=12.8tok/s
+[hix2-serve] req=52 /v1/chat/completions prompt=1345 gen=201 finish=stop ttft=6986.3ms total=25144.0ms dec=11.0tok/s
+[hix2-serve] req=49 /v1/chat/completions prompt=1233 gen=677 finish=stop ttft=42912.6ms total=93951.3ms dec=13.2tok/s
+[hix2-serve] req=51 /v1/chat/completions prompt=1448 gen=360 finish=stop ttft=106646.8ms total=123817.9ms dec=20.9tok/s
+[hix2-serve] req=53 /v1/chat/completions prompt=13778 gen=580 finish=stop ttft=74507.7ms total=112028.7ms dec=15.4tok/s
+[hix2-serve] req=54 /v1/chat/completions prompt=1115 gen=660 finish=stop ttft=86160.0ms total=131209.6ms dec=14.6tok/s
+[hix2-serve] fatal error from serveHttpLoop: OutOfMemory
+error: OutOfMemory

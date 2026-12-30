@@ -1,0 +1,4 @@
+# environment of one hix2 process: env -i plus exactly these variables (nothing from the caller's environment)
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+HOME=<path>/state/hix-home
+LANG=C.UTF-8

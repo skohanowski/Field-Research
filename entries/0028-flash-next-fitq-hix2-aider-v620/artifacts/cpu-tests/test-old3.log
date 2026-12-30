@@ -1,0 +1,83 @@
+2026-12-30T06:37:06Z
+2b58537 qwen4 TP tests: report error and op index when the randomised run stops early
+main-test
++- run test 1150 pass, 8 skip, 6 fail (1164 total)
+[DSV41-PROF m=1 pos=4] engram_host=0.00ms
+error: 'model.qwen4.engine.test.TP radix S1 divergence: scheduler probe of a waiting request keeps both ranks' eviction choice identical' failed:
+       [arena] OOM dev=0 offset=100 aligned=128 need=4096 total=4096
+       [crc-bench] hw_crc32c=true crc32c=16.68GB/s ieee=0.47GB/s (acc=0/0)
+       codebook 1: 81 codes, Kraft sum = 524288/524288
+       codebook 2: 81 codes, Kraft sum = 524288/524288
+       codebook 3: 81 codes, Kraft sum = 524288/524288
+       codebook 4: 81 codes, Kraft sum = 524288/524288
+       codebook 5: 81 codes, Kraft sum = 524288/524288
+       codebook 6: 81 codes, Kraft sum = 524288/524288
+       codebook 7: 64 codes, Kraft sum = 524288/524288
+       codebook 8: 64 codes, Kraft sum = 524288/524288
+       codebook 9: 169 codes, Kraft sum = 524288/524288
+       codebook 10: 169 codes, Kraft sum = 524288/524288
+       codebook 11: 289 codes, Kraft sum = 524288/524288
+       codebook sf0: 121 codes, Kraft sum = 524288/524288
+       IMDCT M=128: max rel err 8.511955719040553e-8
+       IMDCT M=1024: max rel err 1.208347405350028e-7
+       m44_speech_64k         44100 Hz 1 ch  66 frames: max err 1.529e-5 SNR 83.8 dB (16896 samples)
+       s48_sweep_ms_128k      48000 Hz 2 ch  58 frames: max err 1.538e-5 SNR 87.8 dB (19798 samples)
+       s48_noise_pns_is_48k   48000 Hz 2 ch  58 frames: max err 1.527e-5 SNR 73.1 dB (19798 samples)
+       m32_clicks_tns_fast    32000 Hz 1 ch  39 frames: max err 1.529e-5 SNR 83.9 dB (19967 samples)
+       m16_speech_32k         16000 Hz 1 ch  25 frames: max err 1.530e-5 SNR 83.5 dB (12800 samples)
+       s22_clicks_noise_64k   22050 Hz 2 ch  27 frames: max err 1.529e-5 SNR 81.3 dB (18432 samples)
+       m8_speech_16k           8000 Hz 1 ch  13 frames: max err 1.529e-5 SNR 83.4 dB (13312 samples)
+       m11_clicks_24k         11025 Hz 1 ch  18 frames: max err 1.532e-5 SNR 83.6 dB (18428 samples)
+       s24_sweep_64k          24000 Hz 2 ch  30 frames: max err 1.538e-5 SNR 90.1 dB (15360 samples)
+       c51_mix_192k           48000 Hz 6 ch  39 frames: max err 1.532e-5 SNR 86.4 dB (19967 samples)
+       s96_sweep_128k         96000 Hz 2 ch  48 frames: max err 1.535e-5 SNR 89.6 dB (19662 samples)
+       m64_clicks_64k         64000 Hz 1 ch  39 frames: max err 1.529e-5 SNR 84.2 dB (19959 samples)
+       s44_pce_96k            44100 Hz 2 ch  27 frames: max err 1.532e-5 SNR 89.6 dB (18432 samples)
+       coverage: band types { 1556, 2614, 7423, 281, 6134, 264, 1562, 247, 1546, 136, 1529, 4566, 0, 5214, 6, 214 }
+         short 70 start/stop 77 kbd 778 ms 3342 is 220 pns 5214 tns 81 pulses 0 escapes 8654 pce 1 fil 13
+       mp4 esds s24_mp4: 16 AUs, max err 1.532e-5 SNR 84.2 dB
+       fuzz: 4067 frames rejected, 622 decoded without error
+       
+         S1: prefix A cached r0=64 r1=32; prefix B r0=0 r1=32; free r0=0 r1=0
+       expected 64, found 32
+error: 'model.qwen4.engine.test.TP radix S2 hole: admission never binds a shorter prefix on the peer than on rank 0' failed:
+         S2: start_pos=64 unmapped blocks below start_pos r0=0 r1=4 bind_mismatch=0
+       expected 0, found 4
+error: 'model.qwen4.engine.test.TP radix S3 OutOfMemory: insert-adopt plus exact-fit reservation does not fail on rank 1' failed:
+         S3: after D checkpoint capture at 64 free r0=4 r1=0
+         S3: reserve 1 block for [64,80) -> error.OutOfMemory
+error: 'model.qwen4.engine.test.TP radix guard: a peer bind that differs from rank 0 releases the slot on all ranks and recomputes from 0' failed:
+         guard(b): start_pos=64 mapped r0=8 r1=6 bind_mismatch=0
+       expected 0, found 64
+error: 'model.qwen4.engine.test.TP radix guard: KV budget uses the minimum free count over ranks' failed:
+         guard(c): reserve 8 blocks with free r0=8 r1=6 -> error.OutOfMemory; free now r0=0 r1=0 divergence=0
+error: 'model.qwen4.engine.test.TP radix randomised: probe/admit/bind/capture/evict/preempt/cancel/finish keep both ranks identical' failed:
+         seed 1: first tick_only difference after op 8 (op kind 25):
+         TP ranks differ (tick_only): radix tick (index 0)
+         seed 1: first lru_order difference after op 37 (op kind 29):
+         TP ranks differ (lru_order): radix node SLRU links, segment, hit_count, gen (index 0)
+         seed 1: first pager_or_tree_content difference after op 452 (op kind 82):
+         TP ranks differ (pager_or_tree_content): pager free_stacks (index 0)
+         seed 1 pool 40: capture returned error.UnallocatedBlock at op 2747
+         seed 1: first difference op: content=452 lru_order=37 tick_only=8
+failed command: <work>/fixwork/zcache-test-old/o/c4a5785b5885bf1c09c11e9c8d025e50/test --cache-dir=<work>/fixwork/zcache-test-old --seed=0xfaa89798 --listen=-
+
+Build Summary: 8/10 steps succeeded (1 failed); 1150/1164 tests passed (8 skipped, 6 failed)
+main-test transitive failure
++- run test 1150 pass, 8 skip, 6 fail (1164 total)
+   +- compile test fast native success 7m MaxRSS:6G
+      +- WriteFile cached
+      +- compile obj cpu_avx2 fast x86_64-linux-gnu cached 5ms MaxRSS:40M
+      +- WriteFile cached
+      +- compile obj cpu_avx512 fast x86_64-linux-gnu cached 6ms MaxRSS:40M
+      +- compile obj cpu_avx2 fast x86_64-linux-gnu (reused)
+      +- compile obj cpu_avx512 fast x86_64-linux-gnu (reused)
+      +- translate-c cached 11ms MaxRSS:38M
+      +- options cached
+      +- WriteFile empty_blit.hsaco cached
+      +- WriteFile empty_blit.hsaco (reused)
+      +- WriteFile empty_blit.hsaco (reused)
+      +- WriteFile empty_blit.hsaco (reused)
+
+EXIT=1
+2026-12-30T06:45:02Z

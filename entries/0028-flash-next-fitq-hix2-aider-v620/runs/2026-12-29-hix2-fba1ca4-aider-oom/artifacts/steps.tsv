@@ -1,0 +1,6 @@
+step	tier	planned_s	cap_s	state	message
+S1.env	1	60	300	PASS	rc=0 dur=1 planned=60 cap=300
+SESSA.aider	4	7500	22500	not-reached	-
+SESSA.calib	4	30	300	PASS	rc=0 dur=12 planned=30 cap=300
+SESSA.env	4	60	300	not-reached	-
+SESSA.launch	4	600	3300	PASS	rc=0 dur=114 planned=600 cap=3300

@@ -1,0 +1,85 @@
+{
+ "session": "SESSA",
+ "launch_epoch": 1798582736.1544974,
+ "banner_epoch": 1798582846.4484031,
+ "listening_epoch": 1798582846.450659,
+ "healthy_epoch": 1798582846.4611092,
+ "load_s": 110.3,
+ "banner_to_healthy_s": 0.0,
+ "banner_raw": "[hix2-serve] arch=qwen4_moe model=flashnext-fitq tp=2 layers=48 max_seq_len=49152 chunk=896 max_seqs=4 vram_snaps=14 kv=int8_per32 host_embed=false ple_storage=disk moe_offload_vram_mb=0 megakernel=false verify_mega=false steer=off speculator=none mtp_max_draft=0 moe_topk=10/10 moe_token_alpha=auto(off) memlock_unlimited=false compact_unevictable=1 evicted_ms=0 autotune=off",
+ "banner": {
+  "arch": "qwen4_moe",
+  "model": "flashnext-fitq",
+  "tp": "2",
+  "layers": "48",
+  "max_seq_len": "49152",
+  "chunk": "896",
+  "max_seqs": "4",
+  "vram_snaps": "14",
+  "kv": "int8_per32",
+  "host_embed": "false",
+  "ple_storage": "disk",
+  "moe_offload_vram_mb": "0",
+  "megakernel": "false",
+  "verify_mega": "false",
+  "steer": "off",
+  "speculator": "none",
+  "mtp_max_draft": "0",
+  "moe_topk": "10/10",
+  "moe_token_alpha": "auto(off)",
+  "memlock_unlimited": "false",
+  "compact_unevictable": "1",
+  "evicted_ms": "0",
+  "autotune": "off"
+ },
+ "chunk": "896",
+ "max_seqs": "4",
+ "max_seq_len": "49152",
+ "kv": "int8_per32",
+ "host_embed": "false",
+ "ple_storage": "disk",
+ "speculator": "none",
+ "megakernel": "false",
+ "vram_snaps": "14",
+ "kvstream": 0,
+ "pool_blocks_per_layer": 12296,
+ "block_size": 16,
+ "pool_tokens": 196736,
+ "models": {
+  "object": "list",
+  "data": [
+   {
+    "id": "flashnext-fitq",
+    "object": "model",
+    "owned_by": "hix2",
+    "max_model_len": 49152,
+    "context_window": 49152,
+    "max_output_tokens": 16384,
+    "reasoning": true,
+    "tools": true,
+    "capabilities": {
+     "tools": true,
+     "reasoning": true,
+     "vision": false,
+     "audio": false,
+     "spotlight": true,
+     "decisions": false
+    }
+   }
+  ]
+ },
+ "cmdline": "<path>/hix2-build/work/hix2/zig-out/bin/hix2 serve <path> --offline --gpus 0,1 --p2p off --speculator none --no-vision --kv-cache int8 --host localhost --port 8410 --served-model-name flashnext-fitq --hsaco-dir <path>/hix2-build/work/hix2/zig-out/hsaco --max-active-seqs 4 --max-seq-len 49152 ",
+ "env": " ",
+ "env_list": [
+  "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+  "HOME=<path>/state/hix-home",
+  "LANG=C.UTF-8"
+ ],
+ "env_mode": "env -i (nothing from the caller)",
+ "fitq_cached_bytes_before": "6808383488",
+ "peak_rss_kb": "65142472",
+ "log_lines_with_warn": [
+  "[P2P] world=2 transport=host_mailbox hier=auto(G=0,pf=auto) asym_shards=false coded=auto piecewise=auto prio_handoff=false"
+ ],
+ "expectation_failures": []
+}

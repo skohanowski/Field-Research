@@ -1,0 +1,41 @@
+# last 40 lines only
+The API provider's servers are down or overloaded.
+Retrying in 1.0 seconds...
+litellm.InternalServerError: InternalServerError: OpenAIException - Connection 
+error.
+The API provider's servers are down or overloaded.
+Retrying in 2.0 seconds...
+litellm.InternalServerError: InternalServerError: OpenAIException - Connection 
+error.
+The API provider's servers are down or overloaded.
+Retrying in 2.0 seconds...
+litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+The API provider's servers are down or overloaded.
+Retrying in 2.0 seconds...
+litellm.InternalServerError: InternalServerError: OpenAIException - Connection 
+error.
+The API provider's servers are down or overloaded.
+Retrying in 2.0 seconds...
+litellm.InternalServerError: InternalServerError: OpenAIException - Connection 
+error.
+The API provider's servers are down or overloaded.
+Retrying in 2.0 seconds...
+litellm.InternalServerError: InternalServerError: OpenAIException - Connection 
+error.
+The API provider's servers are down or overloaded.
+Retrying in 4.0 seconds...
+litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+The API provider's servers are down or overloaded.
+Retrying in 4.0 seconds...
+litellm.InternalServerError: InternalServerError: OpenAIException - Connection 
+error.
+The API provider's servers are down or overloaded.
+Retrying in 4.0 seconds...
+litellm.InternalServerError: InternalServerError: OpenAIException - Connection 
+error.
+The API provider's servers are down or overloaded.
+Retrying in 4.0 seconds...
+litellm.InternalServerError: InternalServerError: OpenAIException - Connection 
+error.
+The API provider's servers are down or overloaded.
+Retrying in 4.0 seconds...

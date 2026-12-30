@@ -1,0 +1,35 @@
+[load] mode=mixed clients=4 url=http://localhost:8410 time-limit=780s log=<work>/run/hix2-oom/logs/load-mixed3.jsonl
+[load    77.6s] c1 #1 mixed status=200 fin=stop prompt=1897/1626 gen=840 77.6s | total=2737 (p=1897 g=840) req=1 err=0 cancelled=0
+[load    91.9s] c2 #1 mixed status=200 fin=stop prompt=5740/5108 gen=555 91.9s | total=9032 (p=7637 g=1395) req=2 err=0 cancelled=0
+[load   102.8s] c0 #1 mixed status=200 fin=stop prompt=3477/2766 gen=1185 102.8s | total=13694 (p=11114 g=2580) req=3 err=0 cancelled=0
+[load   112.2s] c1 #2 mixed status=200 fin=stop prompt=2204/1626 gen=560 34.6s | total=16458 (p=13318 g=3140) req=4 err=0 cancelled=0
+[load   116.6s] c2 #2 mixed status=200 fin=stop prompt=5948/5108 gen=412 24.7s | total=22818 (p=19266 g=3552) req=5 err=0 cancelled=0
+[load   135.7s] c1 #3 mixed status=cancelled_by_client fin=None prompt=None/1626 gen=None 23.5s | total=22818 (p=19266 g=3552) req=6 err=0 cancelled=1
+[load   183.1s] c1 #4 mixed status=200 fin=stop prompt=2264/1626 gen=511 47.4s | total=25593 (p=21530 g=4063) req=7 err=0 cancelled=1
+[load   269.6s] c0 #2 mixed status=200 fin=stop prompt=12611/12607 gen=1172 166.8s | total=39376 (p=34141 g=5235) req=8 err=0 cancelled=1
+[load   309.2s] c1 #5 mixed status=200 fin=stop prompt=7397/7080 gen=1570 126.1s | total=48343 (p=41538 g=6805) req=9 err=0 cancelled=1
+[load   313.9s] c0 #3 mixed status=200 fin=stop prompt=1618/1255 gen=910 44.3s | total=50871 (p=43156 g=7715) req=10 err=0 cancelled=1
+[load   348.2s] c2 #3 mixed status=200 fin=stop prompt=6935/6536 gen=2163 231.6s | total=59969 (p=50091 g=9878) req=11 err=0 cancelled=1
+[load   422.9s] c2 #4 mixed status=200 fin=stop prompt=7505/6536 gen=816 74.7s | total=68290 (p=57596 g=10694) req=12 err=0 cancelled=1
+[load   444.3s] c1 #6 mixed status=200 fin=stop prompt=7724/7080 gen=2469 135.1s | total=78483 (p=65320 g=13163) req=13 err=0 cancelled=1
+[load   463.8s] c1 #7 mixed status=cancelled_by_client fin=None prompt=None/7080 gen=None 19.5s | total=78483 (p=65320 g=13163) req=14 err=0 cancelled=2
+[load   513.9s] c0 #4 mixed status=200 fin=stop prompt=2109/1255 gen=3126 200.0s | total=83718 (p=67429 g=16289) req=15 err=0 cancelled=2
+[load   533.8s] c1 #8 mixed status=200 fin=stop prompt=2397/2294 gen=660 69.9s | total=86775 (p=69826 g=16949) req=16 err=0 cancelled=2
+[load   572.1s] c0 #5 mixed status=200 fin=stop prompt=2768/1255 gen=613 58.2s | total=90156 (p=72594 g=17562) req=17 err=0 cancelled=2
+[load   590.4s] c1 #9 mixed status=200 fin=stop prompt=5431/5078 gen=473 56.6s | total=96060 (p=78025 g=18035) req=18 err=0 cancelled=2
+[load   607.8s] c2 #5 mixed status=200 fin=stop prompt=10276/9856 gen=1312 184.8s | total=107648 (p=88301 g=19347) req=19 err=0 cancelled=2
+[load   612.5s] c0 #6 mixed status=200 fin=stop prompt=2120/2006 gen=673 40.4s | total=110441 (p=90421 g=20020) req=20 err=0 cancelled=2
+[load   632.4s] c1 #10 mixed status=cancelled_by_client fin=None prompt=None/5078 gen=None 42.0s | total=110441 (p=90421 g=20020) req=21 err=0 cancelled=3
+[load   649.0s] c1 #11 mixed status=200 fin=stop prompt=5823/5078 gen=382 16.6s | total=116646 (p=96244 g=20402) req=22 err=0 cancelled=3
+[load   651.3s] c0 #7 mixed status=200 fin=stop prompt=2485/2006 gen=900 38.8s | total=120031 (p=98729 g=21302) req=23 err=0 cancelled=3
+[load   666.1s] c1 #12 mixed status=cancelled_by_client fin=None prompt=None/2979 gen=None 17.1s | total=120031 (p=98729 g=21302) req=24 err=0 cancelled=4
+[load   679.6s] c1 #13 mixed status=cancelled_by_client fin=None prompt=None/2979 gen=None 13.5s | total=120031 (p=98729 g=21302) req=25 err=0 cancelled=5
+[load   684.6s] c0 #8 mixed status=200 fin=stop prompt=3023/2006 gen=338 33.3s | total=123392 (p=101752 g=21640) req=26 err=0 cancelled=5
+[load   692.4s] c2 #6 mixed status=200 fin=stop prompt=10648/9856 gen=1719 84.6s | total=135759 (p=112400 g=23359) req=27 err=0 cancelled=5
+[load   713.1s] c1 #14 mixed status=200 fin=stop prompt=3258/2979 gen=520 33.5s | total=139537 (p=115658 g=23879) req=28 err=0 cancelled=5
+[load   739.4s] c3 #1 mixed status=200 fin=stop prompt=7258/6617 gen=10619 739.4s | total=157414 (p=122916 g=34498) req=29 err=0 cancelled=5
+[load   863.8s] c1 #15 mixed status=200 fin=stop prompt=3258/2979 gen=3754 150.7s | total=164426 (p=126174 g=38252) req=30 err=0 cancelled=5
+[load   897.9s] c0 #9 mixed status=200 fin=stop prompt=2999/2006 gen=5176 213.2s | total=172601 (p=129173 g=43428) req=31 err=0 cancelled=5
+[load   900.1s] c3 #2 mixed status=conn_error fin=None prompt=None/2273 gen=None 160.7s | total=172601 (p=129173 g=43428) req=32 err=1 cancelled=5  ERR connection error: timeout after 161s
+[load   900.2s] c2 #7 mixed status=conn_error fin=None prompt=None/4082 gen=None 207.7s | total=172601 (p=129173 g=43428) req=33 err=2 cancelled=5  ERR connection error: timeout after 208s
+[load] done: {"summary": true, "mode": "mixed", "clients": 4, "requests": 33, "errors": 2, "cancelled": 5, "prompt_tokens": 129173, "completion_tokens": 43428, "total_tokens": 172601, "elapsed_s": 900.2, "stopped_on": "client 3 req 2: timeout after 161s", "chars_per_token": {"mixed": 3.942346849050148}}

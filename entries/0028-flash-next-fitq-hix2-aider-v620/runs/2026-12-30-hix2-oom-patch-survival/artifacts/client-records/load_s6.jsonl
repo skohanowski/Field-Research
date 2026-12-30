@@ -1,0 +1,7 @@
+{"tag": "c0-r0", "t0": 0.0, "cancelled": true, "dt": 6.1, "round": 0}
+{"tag": "c2-r0", "t0": 0.2, "err": "ResponseNotReady('Idle')", "dt": 10.6, "round": 0}
+{"tag": "c1-r0", "t0": 0.1, "status": 200, "pt": 616, "ct": 700, "fin": "length", "dt": 21.9, "round": 0}
+{"tag": "c3-r0", "t0": 0.3, "cancelled": true, "dt": 22.8, "round": 0}
+{"tag": "c5-r0", "t0": 0.5, "status": 200, "pt": 818, "ct": 32, "fin": "length", "dt": 27.4, "round": 0}
+{"tag": "c4-r0", "t0": 0.4, "status": 200, "pt": 615, "ct": 700, "fin": "length", "dt": 43.4, "round": 0}
+{"tag": "c0-r1", "t0": 6.1, "status": 200, "pt": 618, "ct": 700, "fin": "length", "dt": 40.2, "round": 1}

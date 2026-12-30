@@ -1,0 +1,5 @@
+07:24:20 driver start server=3598343
+07:39:40 driver2 start (after driver1; client fix applied)
+07:39:40 PHASE x6b start: --clients 6 --multiturn --cancel 0.5 --maxtok 700 --seed 8 --cpt0 6.0 --tlimit 540 --rounds 200
+07:49:21 PHASE x6b end: done 572 stop False
+07:49:21 LOAD2_DONE

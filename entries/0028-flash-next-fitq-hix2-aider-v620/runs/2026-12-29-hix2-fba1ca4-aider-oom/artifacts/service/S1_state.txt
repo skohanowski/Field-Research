@@ -1,0 +1,12 @@
+label=before_stop t=1798582698 utc=2026-12-29T22:18:18Z
+meminfo: MemFree:=5455844 MemAvailable:=42021296 Cached:=35346836 Unevictable:=27452 Mlocked:=27452 
+unit: active=active NRestarts=0 MainPID=1253 Result=success
+card0: vram_used=31620550656 vram_total=34342961152 gtt_used=1754976256 busy=0 link=16.0 GT/s PCIe/x16 power_uW=6000000 temp_edge=25000
+card1: vram_used=32542834688 vram_total=34342961152 gtt_used=17731584 busy=0 link=16.0 GT/s PCIe/x16 power_uW=7000000 temp_edge=26000
+listening: (line removed: it listed local addresses and ports)
+label=after_drain t=1798582718 utc=2026-12-29T22:18:38Z
+meminfo: MemFree:=6861628 MemAvailable:=43422160 Cached:=35346932 Unevictable:=27452 Mlocked:=27452 
+unit: active=inactive NRestarts=0 MainPID=0 Result=success
+card0: vram_used=17186816 vram_total=34342961152 gtt_used=13553664 busy=0 link=16.0 GT/s PCIe/x16 power_uW=7000000 temp_edge=25000
+card1: vram_used=17186816 vram_total=34342961152 gtt_used=13553664 busy=0 link=16.0 GT/s PCIe/x16 power_uW=8000000 temp_edge=26000
+listening: (line removed: it listed local addresses and ports)
