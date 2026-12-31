@@ -1,0 +1,9 @@
+{
+ "samples": 4778,
+ "temp_edge_max": 53.0,
+ "temp_junction_max": 64.0,
+ "temp_mem_max": 62.0,
+ "power_w_max": 184.0,
+ "vram_used_gib_max": 30.13,
+ "mem_available_gib_min": 39.67
+}

@@ -1,0 +1,2 @@
+single189_cold_s1 VERDICT OK all 1 streams answered, needles right [5]
+x4_189_cold_s1 VERDICT OK all 4 streams answered, needles right [5, 5, 5, 5] | FLAGS: client cap cut from 7200 s to 5604 s by the arm time left (the cell still finished within it)

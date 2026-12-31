@@ -1,0 +1,56 @@
+{
+ "cell": "short_during_long_prefill_s1",
+ "mode": "cold",
+ "engine": "hix2",
+ "pids": [
+  "p2_vbase_s1_t0",
+  "p96_vlong_s1_t0",
+  "p2_vover_s1_t0"
+ ],
+ "streams": 3,
+ "ok": 3,
+ "statuses": [
+  "ok"
+ ],
+ "batch_wall_s": 117.089,
+ "aggregate_tps": null,
+ "completion_tokens_ok": 600,
+ "timeout_s": 1500,
+ "start_utc": "2026-12-31T00:49:23Z",
+ "needles_right": [
+  1,
+  5,
+  1
+ ],
+ "crossed": false,
+ "short_during_long": {
+  "stagger_s": 10.0,
+  "margin_s": 5.0,
+  "idle": {
+   "before_base": {
+    "idle": true,
+    "waited_s": 1.0
+   },
+   "before_overlap": {
+    "idle": true,
+    "waited_s": 1.0
+   }
+  },
+  "overlap": {
+   "valid": true,
+   "why": [],
+   "margin_s": 89.235,
+   "gap_s": 10.001,
+   "short_before_long_first": false,
+   "short_first_minus_long_first_s": 0.67,
+   "stagger_s": 10.0,
+   "required_margin_s": 5.0
+  },
+  "slots": {
+   "method": "not exposed by hix2 (VERIFIED: no slot id in the HTTP responses or /metrics)",
+   "base": null,
+   "long": null,
+   "short": null
+  }
+ }
+}

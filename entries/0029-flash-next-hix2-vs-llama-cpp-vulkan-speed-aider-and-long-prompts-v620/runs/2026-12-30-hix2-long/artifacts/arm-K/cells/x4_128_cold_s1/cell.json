@@ -1,0 +1,28 @@
+{
+ "cell": "x4_128_cold_s1",
+ "mode": "cold",
+ "engine": "hix2",
+ "pids": [
+  "p128_x4_s1_t0",
+  "p128_x4_s1_t1",
+  "p128_x4_s1_t2",
+  "p128_x4_s1_t3"
+ ],
+ "streams": 4,
+ "ok": 4,
+ "statuses": [
+  "ok"
+ ],
+ "batch_wall_s": 649.324,
+ "aggregate_tps": 2.464,
+ "completion_tokens_ok": 1600,
+ "timeout_s": 5400,
+ "start_utc": "2026-12-31T01:18:38Z",
+ "needles_right": [
+  5,
+  5,
+  5,
+  5
+ ],
+ "crossed": false
+}

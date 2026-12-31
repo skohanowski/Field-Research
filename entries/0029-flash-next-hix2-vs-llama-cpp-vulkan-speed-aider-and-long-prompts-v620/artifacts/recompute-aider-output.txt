@@ -1,0 +1,28 @@
+== 1. scores per exercise (passed first try, passed within 2 tries)
+N (this entry, chunk 256, clean build): 60 exercises, within 2 tries 46, first try 25
+P (0028, chunk default, trace build): 60 exercises, within 2 tries 48, first try 28
+R (0024, llama.cpp UD-IQ3_XXS): 60 exercises, within 2 tries 51, first try 23
+N against P, within 2 tries: N only 3, P only 5, exact two-sided McNemar p = 0.727
+N against P, first try: N only 5, P only 8, exact two-sided McNemar p = 0.581
+N against R, within 2 tries: N only 2, R only 7, exact two-sided McNemar p = 0.180
+N against R, first try: N only 6, R only 4, exact two-sided McNemar p = 0.754
+P against R, within 2 tries: P only 1, R only 4, exact two-sided McNemar p = 0.375
+P against R, first try: P only 9, R only 4, exact two-sided McNemar p = 0.267
+N against R, first try, without go/connect (N first try True, R first try False): N only 5, R only 4
+error outputs: N 0, P 0; main replies (chat_hashes): N 146, P 140; main-reply completion tokens N 308072, P 244627
+
+== 2. wire records (requests as the client saw them)
+N: 284 attempts {'200': 284}; HTTP 200 284; completion tokens 362829; summed elapsed 19128 s; completion tokens per elapsed s 18.97; median elapsed 38.3 s; mean 67.4 s; p90 142.7 s; max 547 s; ReadTimeout 0 (0 s); answers without reasoning 56 of 284
+P: 276 attempts {'200': 274, 'ReadTimeout': 2}; HTTP 200 274; completion tokens 297263; summed elapsed 27256 s; completion tokens per elapsed s 10.91; median elapsed 70.1 s; mean 99.5 s; p90 214.6 s; max 511 s; ReadTimeout 2 (1200 s); answers without reasoning 51 of 274
+R: 282 attempts {'200': 272, 'ReadTimeout': 9, '400': 1}; HTTP 200 272; completion tokens 333295; summed elapsed 23440 s; completion tokens per elapsed s 14.22; median elapsed 51.1 s; mean 86.2 s; p90 186.6 s; max 519 s; ReadTimeout 9 (5401 s); answers without reasoning 0 of 272
+N answers without reasoning: 56, reasoning_chars values [2], completion tokens 137 to 463
+
+== 3. time to first token and decode per request, from the server logs (requests 1 to 3 dropped)
+N: 284 requests; first token median 4.8 s, p10 2.0, p90 19.8, max 56.3; decode per request median 22.9 tok/s, p10 17.9, p90 27.3, min 9.2, max 46.4
+  N prompt 0 to 2000 tokens: 112 requests, first token median 4.0 s
+  N prompt 2000 to 4000 tokens: 109 requests, first token median 4.1 s
+  N prompt 4000 to 8000 tokens: 39 requests, first token median 8.7 s
+  N prompt 8000 to 1000000000 tokens: 24 requests, first token median 14.7 s
+  N requests with 4,000 or more prompt tokens: 63, decode median 22.7 tok/s
+P (0028's table): 274 requests; first token median 24.5 s, p10 8.3, p90 63.4, max 217.2; decode median 17.6 tok/s, p10 12.6, p90 27.0
+N log: cancel lines 0, [WARN] or [ERROR] lines 0

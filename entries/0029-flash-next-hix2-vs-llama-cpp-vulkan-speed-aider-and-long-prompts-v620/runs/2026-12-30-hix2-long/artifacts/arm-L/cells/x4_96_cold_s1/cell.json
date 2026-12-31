@@ -1,0 +1,29 @@
+{
+ "cell": "x4_96_cold_s1",
+ "mode": "cold",
+ "engine": "llama",
+ "pids": [
+  "p96_x4_s1_t0",
+  "p96_x4_s1_t1",
+  "p96_x4_s1_t2",
+  "p96_x4_s1_t3"
+ ],
+ "streams": 4,
+ "ok": 0,
+ "statuses": [
+  "http_500",
+  "stream_error"
+ ],
+ "batch_wall_s": 546.184,
+ "aggregate_tps": null,
+ "completion_tokens_ok": 0,
+ "timeout_s": 3600,
+ "start_utc": "2026-12-30T23:57:27Z",
+ "needles_right": [
+  0,
+  5,
+  0,
+  2
+ ],
+ "crossed": false
+}

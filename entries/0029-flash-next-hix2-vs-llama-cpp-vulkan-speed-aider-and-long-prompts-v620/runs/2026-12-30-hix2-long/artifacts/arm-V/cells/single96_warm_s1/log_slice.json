@@ -1,0 +1,13 @@
+{
+ "bytes": 121,
+ "lines": 1,
+ "counts": {
+  "preempt": 0,
+  "radix_warn": 0,
+  "ring_overflow": 0,
+  "oom": 0,
+  "other_warn": 0,
+  "error": 0
+ },
+ "examples": {}
+}

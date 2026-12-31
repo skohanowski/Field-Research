@@ -1,0 +1,17 @@
+{
+ "mode": "cold",
+ "observe": false,
+ "client_rc": 0,
+ "streams": 4,
+ "cap_s": 7200.0,
+ "cap_now_s": 5604.0,
+ "est_s": 1500.0,
+ "cap_cut": true,
+ "ok": 4,
+ "statuses": [],
+ "verdict": "OK",
+ "detail": "all 4 streams answered, needles right [5, 5, 5, 5]",
+ "flags": [
+  "client cap cut from 7200 s to 5604 s by the arm time left (the cell still finished within it)"
+ ]
+}

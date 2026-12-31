@@ -1,0 +1,113 @@
+2026-12-30T23:46:34Z verify_hix_flags: ACCEPTED arm V
+2026-12-30T23:46:34Z verify_hix_flags: ACCEPTED arm K
+2026-12-30T23:46:34Z verify_hix_flags: ACCEPTED arm X
+2026-12-30T23:46:34Z preflight guard: guard mem=40G margin=70.0C sysfs_margin=70.0C 23:46:34
+2026-12-30T23:46:34Z sampler pid 1136342, clocks pid 1136343, watchdog pid 1136344, memguard pid 1136345
+2026-12-30T23:46:34Z /usr/bin/sudo -n /usr/bin/systemctl stop flashnext.service
+2026-12-30T23:46:34Z systemctl stop rc=0
+2026-12-30T23:46:54Z service stopped: unit inactive, vram_used_mb=16 16, MemFree:=15876860 MemAvailable:=43309004 Cached:=27048464 Unevictable:=27452 Mlocked:=27452 ; total cap ends 2026-12-31T04:46:34Z
+2026-12-30T23:48:43Z arm L healthy after 107.9 s
+2026-12-30T23:48:44Z arm L: warm-up answered: {"choices":[{"finish_reason":"length","index":0,"message":{"role":"assistant","content":"One fact about the Moon is that it is **tidally locked** to Earth"}}],"created":1798674524,"model":"local-flash-next-iq3-vulkan","system_fingerprint":"b12191-6ef57cca0","object":"chat.completion","usage":{"compl
+2026-12-30T23:48:45Z arm L: probe OK: {  "math_reasoning_content": null,  "math_http": "200",  "math_text": "391",  "sentence_reasoning_content": null,  "sentence_http": "200",  "sentence_text": "The lighthouse stood tall against the storm, its beam cutting through the darkness to guide ships safely home.",  "verdict": "OK",  "notes": [] }
+2026-12-30T23:48:46Z arm L cell single96_cold_s1: start (arm time left 5588 s, cap 1200 s)
+2026-12-30T23:51:47Z arm L cell single96_cold_s1: client rc=0
+2026-12-30T23:51:47Z arm L cell single96_cold_s1: VERDICT OK all 1 streams answered, needles right [5]
+2026-12-30T23:51:48Z arm L cell single96_warm_s1: start (arm time left 5407 s, cap 600 s)
+2026-12-30T23:52:02Z arm L cell single96_warm_s1: client rc=0
+2026-12-30T23:52:02Z arm L cell single96_warm_s1: VERDICT OK all 1 streams answered, needles right [5]
+2026-12-30T23:52:02Z arm L cell single128_cold_s1: start (arm time left 5392 s, cap 1500 s)
+2026-12-30T23:56:31Z arm L cell single128_cold_s1: client rc=0
+2026-12-30T23:56:31Z arm L cell single128_cold_s1: VERDICT OK all 1 streams answered, needles right [5]
+2026-12-30T23:56:31Z arm L cell x4_60_cold_s1: start (arm time left 5123 s, cap 2400 s)
+2026-12-30T23:57:27Z arm L cell x4_60_cold_s1: client rc=10
+2026-12-30T23:57:27Z arm L cell x4_60_cold_s1: VERDICT FAIL 0 of 4 streams answered; statuses ['http_500', 'stream_error']
+2026-12-30T23:57:27Z arm L cell x4_96_cold_s1: start (arm time left 5067 s, cap 3600 s)
+2026-12-31T00:06:34Z arm L cell x4_96_cold_s1: client rc=10
+2026-12-31T00:06:34Z arm L cell x4_96_cold_s1: VERDICT OBSERVED_NONE_OK 0 of 4 streams answered; the others: stream 0 stream_error ({"code": 500, "message": "Context size has been exceeded.", "type": "server_erro), stream 1 stream_error ({"code": 500, "message": "Context size has been exceeded.", "type": "server_erro), stream 2 http_500 ({"error":{"code":500,"message":"Context size has been exceeded.","type":"server_), stream 3 stream_error ({"code": 500, "message": "Context size has been exceeded.", "type": "server_erro)
+2026-12-31T00:06:34Z arm L cell x4_96_warm_s1: start (arm time left 4520 s, cap 2400 s)
+2026-12-31T00:15:39Z arm L cell x4_96_warm_s1: client rc=10
+2026-12-31T00:15:39Z arm L cell x4_96_warm_s1: VERDICT OBSERVED_NONE_OK 0 of 4 streams answered; the others: stream 0 stream_error ({"code": 500, "message": "Context size has been exceeded.", "type": "server_erro), stream 1 stream_error ({"code": 500, "message": "Context size has been exceeded.", "type": "server_erro), stream 2 http_500 ({"error":{"code":500,"message":"Context size has been exceeded.","type":"server_), stream 3 stream_error ({"code": 500, "message": "Context size has been exceeded.", "type": "server_erro)
+2026-12-31T00:15:40Z arm L cell short_during_long_prefill_s1: start (arm time left 3974 s, cap 1500 s)
+2026-12-31T00:18:42Z arm L cell short_during_long_prefill_s1: client rc=0
+2026-12-31T00:18:42Z arm L cell short_during_long_prefill_s1: VERDICT OK all 3 requests answered, overlap valid (long first token 148.4 s after the short one was sent), needles right [1, 5, 1]
+2026-12-31T00:18:42Z hix_kill_all: TERM 1137121  (<path>/llama.cpp-vulkan/build/bin/llama-server -m <path>|)
+2026-12-31T00:18:44Z arm L server stopped; vram_used_mb=16 16
+{"samples": 1910, "cards": {"card0": [30863.0, 252.0], "card1": [32482.0, 253.0]}, "kfd_evicted_ms_max": null}
+2026-12-31T00:18:44Z arm L: FAILED: 1 cell(s) FAIL (7 instances ran, 0 skipped, 1 with verdict FAIL, 1908 s)
+2026-12-31T00:20:54Z arm V healthy after 128.7 s
+2026-12-31T00:20:54Z arm V: warm-up answered: {"id":"chatcmpl-hix2-1","object":"chat.completion","model":"flashnext-fitq","choices":[{"index":0,"message":{"role":"assistant","content":"\n\nThe Moon is moving away from Earth at a rate of approximately 3."},"finish_reason":"length"}],"usage":{"prompt_tokens":17,"completion_tokens":16,"total_token
+2026-12-31T00:20:55Z arm V: probe OK: {  "math_reasoning_content": null,  "math_http": "200",  "math_text": "\n\n391",  "sentence_reasoning_content": null,  "sentence_http": "200",  "sentence_text": "\n\nThe lighthouse stood tall against the crashing waves, its beam cutting through the darkness to guide ships safely home.",  "verdict": "OK",  "notes": [] }
+2026-12-31T00:20:56Z arm V cell single96_cold_s1: start (arm time left 5568 s, cap 1200 s)
+2026-12-31T00:22:57Z arm V cell single96_cold_s1: client rc=0
+2026-12-31T00:22:57Z arm V cell single96_cold_s1: VERDICT OK all 1 streams answered, needles right [5]
+2026-12-31T00:22:57Z arm V cell single96_warm_s1: start (arm time left 5447 s, cap 600 s)
+2026-12-31T00:24:48Z arm V cell single96_warm_s1: client rc=0
+2026-12-31T00:24:48Z arm V cell single96_warm_s1: VERDICT NOT_WARM stream(s) [0] reused less than half of the prompt
+2026-12-31T00:24:48Z arm V cell single128_cold_s1: start (arm time left 5336 s, cap 1500 s)
+2026-12-31T00:27:20Z arm V cell single128_cold_s1: client rc=0
+2026-12-31T00:27:20Z arm V cell single128_cold_s1: VERDICT OK all 1 streams answered, needles right [5]
+2026-12-31T00:27:20Z arm V cell x4_60_cold_s1: start (arm time left 5184 s, cap 2400 s)
+2026-12-31T00:32:41Z arm V cell x4_60_cold_s1: client rc=0
+2026-12-31T00:32:41Z arm V cell x4_60_cold_s1: VERDICT OK all 4 streams answered, needles right [5, 5, 5, 5]
+2026-12-31T00:32:41Z arm V cell x4_96_cold_s1: start (arm time left 4863 s, cap 3600 s)
+2026-12-31T00:41:07Z arm V cell x4_96_cold_s1: client rc=0
+2026-12-31T00:41:07Z arm V cell x4_96_cold_s1: VERDICT OK all 4 streams answered, needles right [5, 5, 5, 5]
+2026-12-31T00:41:07Z arm V cell x4_96_warm_s1: start (arm time left 4357 s, cap 2400 s)
+2026-12-31T00:49:22Z arm V cell x4_96_warm_s1: client rc=0
+2026-12-31T00:49:22Z arm V cell x4_96_warm_s1: VERDICT NOT_WARM stream(s) [0, 1, 2, 3] reused less than half of the prompt
+2026-12-31T00:49:23Z arm V cell short_during_long_prefill_s1: start (arm time left 3861 s, cap 1500 s)
+2026-12-31T00:51:23Z arm V cell short_during_long_prefill_s1: client rc=0
+2026-12-31T00:51:23Z arm V cell short_during_long_prefill_s1: VERDICT OK all 3 requests answered, overlap valid (long first token 89.2 s after the short one was sent), needles right [1, 5, 1]
+2026-12-31T00:51:23Z hix_kill_all: TERM 1171377  (<path>/hix2-speed/build/out/bin/hix2 serve <path>|)
+2026-12-31T00:51:24Z arm V server stopped; vram_used_mb=16 16
+{"samples": 1960, "cards": {"card0": [30929.0, 184.0], "card1": [30929.0, 190.0]}, "kfd_evicted_ms_max": 0}
+2026-12-31T00:51:24Z arm V: OK: 7 cell instances ran, 0 skipped (see cell_verdicts.txt), 1959 s
+2026-12-31T00:53:34Z arm K healthy after 128.6 s
+2026-12-31T00:53:34Z arm K: warm-up answered: {"id":"chatcmpl-hix2-1","object":"chat.completion","model":"flashnext-fitq","choices":[{"index":0,"message":{"role":"assistant","content":"\n\nThe Moon is moving away from Earth at a rate of approximately 3."},"finish_reason":"length"}],"usage":{"prompt_tokens":17,"completion_tokens":16,"total_token
+2026-12-31T00:53:35Z arm K: probe OK: {  "math_reasoning_content": null,  "math_http": "200",  "math_text": "\n\n391",  "sentence_reasoning_content": null,  "sentence_http": "200",  "sentence_text": "\n\nThe lighthouse stood tall against the crashing waves, its beam cutting through the darkness to guide ships safely home.",  "verdict": "OK",  "notes": [] }
+2026-12-31T00:53:36Z arm K cell single96_cold_s1: start (arm time left 7968 s, cap 1200 s)
+2026-12-31T00:55:34Z arm K cell single96_cold_s1: client rc=0
+2026-12-31T00:55:34Z arm K cell single96_cold_s1: VERDICT OK all 1 streams answered, needles right [5]
+2026-12-31T00:55:34Z arm K cell single96_warm_s1: start (arm time left 7850 s, cap 600 s)
+2026-12-31T00:55:48Z arm K cell single96_warm_s1: client rc=0
+2026-12-31T00:55:48Z arm K cell single96_warm_s1: VERDICT OK all 1 streams answered, needles right [5]
+2026-12-31T00:55:48Z arm K cell single128_cold_s1: start (arm time left 7836 s, cap 1500 s)
+2026-12-31T00:58:18Z arm K cell single128_cold_s1: client rc=0
+2026-12-31T00:58:18Z arm K cell single128_cold_s1: VERDICT OK all 1 streams answered, needles right [5]
+2026-12-31T00:58:18Z arm K cell x4_60_cold_s1: start (arm time left 7686 s, cap 2400 s)
+2026-12-31T01:03:39Z arm K cell x4_60_cold_s1: client rc=0
+2026-12-31T01:03:39Z arm K cell x4_60_cold_s1: VERDICT OK all 4 streams answered, needles right [5, 5, 5, 5]
+2026-12-31T01:03:39Z arm K cell x4_96_cold_s1: start (arm time left 7365 s, cap 3600 s)
+2026-12-31T01:12:08Z arm K cell x4_96_cold_s1: client rc=0
+2026-12-31T01:12:08Z arm K cell x4_96_cold_s1: VERDICT OK all 4 streams answered, needles right [5, 5, 5, 5]
+2026-12-31T01:12:09Z arm K cell x4_96_warm_s1: start (arm time left 6856 s, cap 2400 s)
+2026-12-31T01:18:37Z arm K cell x4_96_warm_s1: client rc=0
+2026-12-31T01:18:37Z arm K cell x4_96_warm_s1: VERDICT NOT_WARM stream(s) [1, 2, 3] reused less than half of the prompt
+2026-12-31T01:18:37Z arm K cell x4_128_cold_s1: start (arm time left 6467 s, cap 5400 s)
+2026-12-31T01:29:28Z arm K cell x4_128_cold_s1: client rc=0
+2026-12-31T01:29:28Z arm K cell x4_128_cold_s1: VERDICT OK all 4 streams answered, needles right [5, 5, 5, 5]
+2026-12-31T01:29:28Z arm K cell short_during_long_prefill_s1: start (arm time left 5816 s, cap 1500 s)
+2026-12-31T01:31:28Z arm K cell short_during_long_prefill_s1: client rc=0
+2026-12-31T01:31:28Z arm K cell short_during_long_prefill_s1: VERDICT OK all 3 requests answered, overlap valid (long first token 88.7 s after the short one was sent), needles right [1, 5, 1]
+2026-12-31T01:31:28Z hix_kill_all: TERM 1209328  (<path>/hix2-speed/build/out/bin/hix2 serve <path>|)
+2026-12-31T01:31:31Z arm K server stopped; vram_used_mb=16 16
+{"samples": 2407, "cards": {"card0": [31298.0, 182.0], "card1": [31298.0, 186.0]}, "kfd_evicted_ms_max": 0}
+2026-12-31T01:31:31Z arm K: OK: 8 cell instances ran, 0 skipped (see cell_verdicts.txt), 2404 s
+2026-12-31T01:33:55Z arm X healthy after 142.8 s
+2026-12-31T01:33:55Z arm X: warm-up answered: {"id":"chatcmpl-hix2-1","object":"chat.completion","model":"flashnext-fitq","choices":[{"index":0,"message":{"role":"assistant","content":"\n\nThe Moon is moving away from Earth at a rate of approximately 3."},"finish_reason":"length"}],"usage":{"prompt_tokens":17,"completion_tokens":16,"total_token
+2026-12-31T01:33:56Z arm X: probe OK: {  "math_reasoning_content": null,  "math_http": "200",  "math_text": "\n\n391",  "sentence_reasoning_content": null,  "sentence_http": "200",  "sentence_text": "\n\nThe lighthouse stood tall against the crashing waves, its beam cutting through the darkness to guide ships safely home.",  "verdict": "OK",  "notes": [] }
+2026-12-31T01:33:57Z arm X cell single189_cold_s1: start (arm time left 5854 s, cap 3000 s)
+2026-12-31T01:37:37Z arm X cell single189_cold_s1: client rc=0
+2026-12-31T01:37:37Z arm X cell single189_cold_s1: VERDICT OK all 1 streams answered, needles right [5]
+2026-12-31T01:37:37Z arm X cell x4_189_cold_s1: start (arm time left 5634 s, cap 5604 s)
+2026-12-31T01:52:46Z arm X cell x4_189_cold_s1: client rc=0
+2026-12-31T01:52:46Z arm X cell x4_189_cold_s1: VERDICT OK all 4 streams answered, needles right [5, 5, 5, 5] | FLAGS: client cap cut from 7200 s to 5604 s by the arm time left (the cell still finished within it)
+2026-12-31T01:52:46Z hix_kill_all: TERM 1259499  (<path>/hix2-speed/build/out/bin/hix2 serve <path>|)
+2026-12-31T01:52:48Z arm X server stopped; vram_used_mb=16 16
+{"samples": 1277, "cards": {"card0": [31574.0, 180.0], "card1": [31574.0, 186.0]}, "kfd_evicted_ms_max": 0}
+2026-12-31T01:52:48Z arm X: OK: 2 cell instances ran, 0 skipped (see cell_verdicts.txt), 1275 s
+2026-12-31T01:52:48Z arms done: L=FAILED: 1 cell(s) FAIL (7 instances ran, 0 skipped, 1 with verdict FAIL, 1908 s) | V=OK: 7 cell instances ran, 0 skipped (see cell_verdicts.txt), 1959 s | K=OK: 8 cell instances ran, 0 skipped (see cell_verdicts.txt), 2404 s | X=OK: 2 cell instances ran, 0 skipped (see cell_verdicts.txt), 1275 s
+2026-12-31T01:52:48Z exit handler: rc=0 signal=none abort=no
+2026-12-31T01:52:48Z calling restore.sh
+2026-12-31T01:54:00Z restore.sh rc=0: RESTORE_STATUS=OK health=200 active=active models_ok check.sh=PASS ack_unchanged at 2026-12-31T01:54:00Z
+2026-12-31T01:54:02Z run_long.sh exit=30 (restore rc=0, arm failed=1, not run=0)

@@ -1,0 +1,10 @@
+label=before_stop t=1798653125 utc=2026-12-30T17:52:05Z
+meminfo: MemFree:=7052440 MemAvailable:=42178856 Cached:=34008968 Unevictable:=27452 Mlocked:=27452 
+unit: active=active NRestarts=0 MainPID=3829677 Result=success
+card0: vram_used=31610785792 vram_total=34342961152 gtt_used=1754976256 busy=0 power_uW=6000000
+card1: vram_used=32539914240 vram_total=34342961152 gtt_used=17731584 busy=0 power_uW=7000000
+label=after_drain t=1798653146 utc=2026-12-30T17:52:26Z
+meminfo: MemFree:=8326460 MemAvailable:=43450636 Cached:=34009044 Unevictable:=27452 Mlocked:=27452 
+unit: active=inactive NRestarts=0 MainPID=0 Result=success
+card0: vram_used=17186816 vram_total=34342961152 gtt_used=13553664 busy=0 power_uW=6000000
+card1: vram_used=17186816 vram_total=34342961152 gtt_used=13553664 busy=0 power_uW=7000000

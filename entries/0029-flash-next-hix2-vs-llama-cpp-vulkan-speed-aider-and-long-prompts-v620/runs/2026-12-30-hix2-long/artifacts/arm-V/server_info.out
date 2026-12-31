@@ -1,0 +1,1 @@
+{"arm": "V", "load_s": 128.7, "chunk": "896", "max_seqs": "4", "max_seq_len": "131584", "kv": "int8_per32", "ple_storage": "disk", "speculator": "none", "vram_snaps": "1", "pool_tokens": 344736, "kvstream_info_line": null, "expectation_failures": []}

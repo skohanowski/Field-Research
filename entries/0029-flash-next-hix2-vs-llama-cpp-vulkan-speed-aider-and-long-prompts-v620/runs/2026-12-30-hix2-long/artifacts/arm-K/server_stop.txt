@@ -1,0 +1,8 @@
+arm=K pid=1209328
+kfd_evicted_ms_total=0
+VmLck:	       0 kB
+VmHWM:	63929360 kB
+VmRSS:	  335392 kB
+rchar: 82245465
+read_bytes: 125545066496
+stopped=2026-12-31T01:31:28Z

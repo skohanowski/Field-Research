@@ -1,0 +1,8 @@
+single96_cold_s1 VERDICT OK all 1 streams answered, needles right [5]
+single96_warm_s1 VERDICT OK all 1 streams answered, needles right [5]
+single128_cold_s1 VERDICT OK all 1 streams answered, needles right [5]
+x4_60_cold_s1 VERDICT OK all 4 streams answered, needles right [5, 5, 5, 5]
+x4_96_cold_s1 VERDICT OK all 4 streams answered, needles right [5, 5, 5, 5]
+x4_96_warm_s1 VERDICT NOT_WARM stream(s) [1, 2, 3] reused less than half of the prompt
+x4_128_cold_s1 VERDICT OK all 4 streams answered, needles right [5, 5, 5, 5]
+short_during_long_prefill_s1 VERDICT OK all 3 requests answered, overlap valid (long first token 88.7 s after the short one was sent), needles right [1, 5, 1]

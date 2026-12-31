@@ -1,0 +1,52 @@
+{
+ "bytes": 18773,
+ "lines": 190,
+ "counts": {
+  "no_memory_slot": 45,
+  "decode_failed": 45,
+  "prompt_too_big": 0,
+  "evict_purge": 2,
+  "checkpoint": 2,
+  "error": 74
+ },
+ "examples": {
+  "no_memory_slot": [
+   "10.27.642.537 W decode: failed to find a memory slot for batch of size 2048",
+   "10.27.642.613 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 1024, ret = 1",
+   "10.29.603.600 W decode: failed to find a memory slot for batch of size 1024",
+   "10.29.603.675 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 1024, n_batch = 1024, ret = 1",
+   "10.29.608.360 W decode: failed to find a memory slot for batch of size 1024",
+   "10.29.608.422 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 1024, n_batch = 512, ret = 1",
+   "10.29.613.210 W decode: failed to find a memory slot for batch of size 512",
+   "10.29.613.276 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 1024, n_batch = 256, ret = 1"
+  ],
+  "decode_failed": [
+   "10.27.642.537 W decode: failed to find a memory slot for batch of size 2048",
+   "10.27.642.613 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 1024, ret = 1",
+   "10.29.603.600 W decode: failed to find a memory slot for batch of size 1024",
+   "10.29.603.675 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 1024, n_batch = 1024, ret = 1",
+   "10.29.608.360 W decode: failed to find a memory slot for batch of size 1024",
+   "10.29.608.422 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 1024, n_batch = 512, ret = 1",
+   "10.29.613.210 W decode: failed to find a memory slot for batch of size 512",
+   "10.29.613.276 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 1024, n_batch = 256, ret = 1"
+  ],
+  "evict_purge": [
+   "9.36.054.861 I slot   operator(): id  0 | task 1472 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)",
+   "9.36.054.864 I slot   operator(): id  0 | task 1472 | erased invalidated context checkpoint (pos_min = 16, pos_max = 16, n_tokens = 17, n_swa = 0, pos_next = 0, size = 112.571 MiB)"
+  ],
+  "checkpoint": [
+   "9.36.054.861 I slot   operator(): id  0 | task 1472 | checking checkpoint with [16, 16] against 3...",
+   "9.36.054.864 I slot   operator(): id  0 | task 1472 | erased invalidated context checkpoint (pos_min = 16, pos_max = 16, n_tokens = 17, n_swa = 0, pos_next = 0, size = 112.571 MiB)"
+  ],
+  "error": [
+   "10.27.642.462 E init_batch: failed to prepare attention ubatches",
+   "10.27.642.537 W decode: failed to find a memory slot for batch of size 2048",
+   "10.27.642.613 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 1024, ret = 1",
+   "10.29.603.567 E init_batch: failed to prepare attention ubatches",
+   "10.29.603.600 W decode: failed to find a memory slot for batch of size 1024",
+   "10.29.603.675 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 1024, n_batch = 1024, ret = 1",
+   "10.29.608.328 E init_batch: failed to prepare attention ubatches",
+   "10.29.608.360 W decode: failed to find a memory slot for batch of size 1024"
+  ]
+ }
+}

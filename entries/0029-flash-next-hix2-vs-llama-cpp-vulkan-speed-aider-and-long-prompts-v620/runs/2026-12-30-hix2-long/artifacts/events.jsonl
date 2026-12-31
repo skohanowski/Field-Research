@@ -1,0 +1,10 @@
+{"t":1798674394.5322523,"ev":"stop_begin","id":"service","note":"service stop issued"}
+{"t":1798674414.8258634,"ev":"stop_done","id":"service","note":"vram_mb=16 16"}
+{"t":1798674415.2474473,"ev":"arm_start","id":"L","note":"deadline=1798680114"}
+{"t":1798676324.807173,"ev":"arm_end","id":"L","note":"FAILED: 1 cell(s) FAIL (7 instances ran, 0 skipped, 1 with verdict FAIL, 1908 s)"}
+{"t":1798676325.2920494,"ev":"arm_start","id":"V","note":"deadline=1798682024"}
+{"t":1798678284.5221064,"ev":"arm_end","id":"V","note":"OK: 7 cell instances ran, 0 skipped (see cell_verdicts.txt), 1959 s"}
+{"t":1798678285.0944636,"ev":"arm_start","id":"K","note":"deadline=1798686384"}
+{"t":1798680691.5507324,"ev":"arm_end","id":"K","note":"OK: 8 cell instances ran, 0 skipped (see cell_verdicts.txt), 2404 s"}
+{"t":1798680692.062467,"ev":"arm_start","id":"X","note":"deadline=1798686691"}
+{"t":1798681968.91909,"ev":"arm_end","id":"X","note":"OK: 2 cell instances ran, 0 skipped (see cell_verdicts.txt), 1275 s"}

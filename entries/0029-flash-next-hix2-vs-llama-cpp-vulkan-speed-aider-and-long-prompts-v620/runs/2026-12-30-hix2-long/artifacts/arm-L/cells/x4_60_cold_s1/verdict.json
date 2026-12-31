@@ -1,0 +1,18 @@
+{
+ "mode": "cold",
+ "observe": false,
+ "client_rc": 10,
+ "streams": 4,
+ "cap_s": 2400.0,
+ "cap_now_s": 2400.0,
+ "est_s": 400.0,
+ "cap_cut": false,
+ "ok": 0,
+ "statuses": [
+  "http_500",
+  "stream_error"
+ ],
+ "verdict": "FAIL",
+ "detail": "0 of 4 streams answered; statuses ['http_500', 'stream_error']",
+ "flags": []
+}

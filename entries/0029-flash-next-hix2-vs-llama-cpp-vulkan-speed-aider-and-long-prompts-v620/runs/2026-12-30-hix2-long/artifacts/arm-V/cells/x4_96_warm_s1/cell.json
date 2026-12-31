@@ -1,0 +1,28 @@
+{
+ "cell": "x4_96_warm_s1",
+ "mode": "warm",
+ "engine": "hix2",
+ "pids": [
+  "p96_x4_s1_t0",
+  "p96_x4_s1_t1",
+  "p96_x4_s1_t2",
+  "p96_x4_s1_t3"
+ ],
+ "streams": 4,
+ "ok": 4,
+ "statuses": [
+  "ok"
+ ],
+ "batch_wall_s": 493.428,
+ "aggregate_tps": 3.243,
+ "completion_tokens_ok": 1600,
+ "timeout_s": 2400,
+ "start_utc": "2026-12-31T00:41:08Z",
+ "needles_right": [
+  5,
+  5,
+  5,
+  5
+ ],
+ "crossed": false
+}

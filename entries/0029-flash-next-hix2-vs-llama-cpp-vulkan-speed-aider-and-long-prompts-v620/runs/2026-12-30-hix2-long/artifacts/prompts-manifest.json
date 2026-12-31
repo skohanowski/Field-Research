@@ -1,0 +1,1485 @@
+{
+ "generated_utc": "2026-12-30T20:18:56Z",
+ "max_tokens": 400,
+ "max_tokens_short": 100,
+ "prompts": {
+  "p128_single_s1_t0": {
+   "chars": 437599,
+   "filler_lines": 4050,
+   "needles": [
+    {
+     "code": "COBALT-3063",
+     "depth_char": 0.0604,
+     "depth_planned": 0.06,
+     "n": 1
+    },
+    {
+     "code": "IVORY-3760",
+     "depth_char": 0.2701,
+     "depth_planned": 0.27,
+     "n": 2
+    },
+    {
+     "code": "IVORY-5623",
+     "depth_char": 0.4999,
+     "depth_planned": 0.5,
+     "n": 3
+    },
+    {
+     "code": "AMBER-6715",
+     "depth_char": 0.7297,
+     "depth_planned": 0.73,
+     "n": 4
+    },
+    {
+     "code": "ONYX-9114",
+     "depth_char": 0.9395,
+     "depth_planned": 0.94,
+     "n": 5
+    }
+   ],
+   "pid": "p128_single_s1_t0",
+   "sha256": "c10aea31cac96705fef53e730c5a6001b99ff03fa29b58bfa22354b12d779ad1",
+   "tag": "p128_single_s1_t0-8672ce6a",
+   "target": 131072,
+   "tokens_hix2": 131057,
+   "tokens_llama": 131059
+  },
+  "p128_single_s2_t0": {
+   "chars": 438658,
+   "filler_lines": 4058,
+   "needles": [
+    {
+     "code": "COBALT-3468",
+     "depth_char": 0.0672,
+     "depth_planned": 0.067,
+     "n": 1
+    },
+    {
+     "code": "AMBER-9961",
+     "depth_char": 0.2773,
+     "depth_planned": 0.277,
+     "n": 2
+    },
+    {
+     "code": "CRIMSON-2611",
+     "depth_char": 0.507,
+     "depth_planned": 0.507,
+     "n": 3
+    },
+    {
+     "code": "VIOLET-9805",
+     "depth_char": 0.7367,
+     "depth_planned": 0.737,
+     "n": 4
+    },
+    {
+     "code": "ONYX-9750",
+     "depth_char": 0.9325,
+     "depth_planned": 0.933,
+     "n": 5
+    }
+   ],
+   "pid": "p128_single_s2_t0",
+   "sha256": "82eb6cd38cf28cd915b4c851227ea30b21def2caab134396ca9575cfe86278d1",
+   "tag": "p128_single_s2_t0-d140d18a",
+   "target": 131072,
+   "tokens_hix2": 131068,
+   "tokens_llama": 131070
+  },
+  "p128_x4_s1_t0": {
+   "chars": 438294,
+   "filler_lines": 4059,
+   "needles": [
+    {
+     "code": "JADE-7410",
+     "depth_char": 0.0603,
+     "depth_planned": 0.06,
+     "n": 1
+    },
+    {
+     "code": "TEAL-9620",
+     "depth_char": 0.2702,
+     "depth_planned": 0.27,
+     "n": 2
+    },
+    {
+     "code": "ONYX-2264",
+     "depth_char": 0.5,
+     "depth_planned": 0.5,
+     "n": 3
+    },
+    {
+     "code": "JADE-2537",
+     "depth_char": 0.7297,
+     "depth_planned": 0.73,
+     "n": 4
+    },
+    {
+     "code": "AMBER-1653",
+     "depth_char": 0.9395,
+     "depth_planned": 0.94,
+     "n": 5
+    }
+   ],
+   "pid": "p128_x4_s1_t0",
+   "sha256": "f81901a0695d2dea38efb61d55b32f9f3d04522641b8a0f484f31eca620fa653",
+   "tag": "p128_x4_s1_t0-cb70493c",
+   "target": 131072,
+   "tokens_hix2": 131066,
+   "tokens_llama": 131068
+  },
+  "p128_x4_s1_t1": {
+   "chars": 437851,
+   "filler_lines": 4051,
+   "needles": [
+    {
+     "code": "JADE-8803",
+     "depth_char": 0.0714,
+     "depth_planned": 0.071,
+     "n": 1
+    },
+    {
+     "code": "TEAL-4049",
+     "depth_char": 0.281,
+     "depth_planned": 0.281,
+     "n": 2
+    },
+    {
+     "code": "IVORY-3168",
+     "depth_char": 0.511,
+     "depth_planned": 0.511,
+     "n": 3
+    },
+    {
+     "code": "JADE-2657",
+     "depth_char": 0.7407,
+     "depth_planned": 0.741,
+     "n": 4
+    },
+    {
+     "code": "COBALT-7122",
+     "depth_char": 0.9286,
+     "depth_planned": 0.929,
+     "n": 5
+    }
+   ],
+   "pid": "p128_x4_s1_t1",
+   "sha256": "7b7a5b2700f6aa30ca6cb357ec9d6b21ecdb2e1b2f65f3889b733dc6e597442a",
+   "tag": "p128_x4_s1_t1-2fc2d3e1",
+   "target": 131072,
+   "tokens_hix2": 131038,
+   "tokens_llama": 131040
+  },
+  "p128_x4_s1_t2": {
+   "chars": 438072,
+   "filler_lines": 4055,
+   "needles": [
+    {
+     "code": "IVORY-4764",
+     "depth_char": 0.0823,
+     "depth_planned": 0.082,
+     "n": 1
+    },
+    {
+     "code": "IVORY-1949",
+     "depth_char": 0.292,
+     "depth_planned": 0.292,
+     "n": 2
+    },
+    {
+     "code": "ONYX-3221",
+     "depth_char": 0.5218,
+     "depth_planned": 0.522,
+     "n": 3
+    },
+    {
+     "code": "ONYX-8931",
+     "depth_char": 0.7518,
+     "depth_planned": 0.752,
+     "n": 4
+    },
+    {
+     "code": "VIOLET-6353",
+     "depth_char": 0.9176,
+     "depth_planned": 0.918,
+     "n": 5
+    }
+   ],
+   "pid": "p128_x4_s1_t2",
+   "sha256": "49cf931c8d4d510a7a9952c11e00013d9a3d1cbecda2a261d471b01e36a7486f",
+   "tag": "p128_x4_s1_t2-07621b73",
+   "target": 131072,
+   "tokens_hix2": 131059,
+   "tokens_llama": 131061
+  },
+  "p128_x4_s1_t3": {
+   "chars": 437936,
+   "filler_lines": 4051,
+   "needles": [
+    {
+     "code": "AMBER-6203",
+     "depth_char": 0.0933,
+     "depth_planned": 0.093,
+     "n": 1
+    },
+    {
+     "code": "AMBER-5280",
+     "depth_char": 0.303,
+     "depth_planned": 0.303,
+     "n": 2
+    },
+    {
+     "code": "IVORY-2019",
+     "depth_char": 0.5329,
+     "depth_planned": 0.533,
+     "n": 3
+    },
+    {
+     "code": "TEAL-3739",
+     "depth_char": 0.7628,
+     "depth_planned": 0.763,
+     "n": 4
+    },
+    {
+     "code": "AMBER-6778",
+     "depth_char": 0.9064,
+     "depth_planned": 0.907,
+     "n": 5
+    }
+   ],
+   "pid": "p128_x4_s1_t3",
+   "sha256": "13b0295413f2bf407b098cb7607361aad0d261cff6571cee2e5a1b7462379b97",
+   "tag": "p128_x4_s1_t3-c434eda4",
+   "target": 131072,
+   "tokens_hix2": 131044,
+   "tokens_llama": 131046
+  },
+  "p128_x4_s2_t0": {
+   "chars": 437962,
+   "filler_lines": 4053,
+   "needles": [
+    {
+     "code": "AMBER-4835",
+     "depth_char": 0.0672,
+     "depth_planned": 0.067,
+     "n": 1
+    },
+    {
+     "code": "AMBER-7365",
+     "depth_char": 0.2772,
+     "depth_planned": 0.277,
+     "n": 2
+    },
+    {
+     "code": "IVORY-3561",
+     "depth_char": 0.5069,
+     "depth_planned": 0.507,
+     "n": 3
+    },
+    {
+     "code": "VIOLET-5061",
+     "depth_char": 0.7367,
+     "depth_planned": 0.737,
+     "n": 4
+    },
+    {
+     "code": "ONYX-4026",
+     "depth_char": 0.9325,
+     "depth_planned": 0.933,
+     "n": 5
+    }
+   ],
+   "pid": "p128_x4_s2_t0",
+   "sha256": "0ddc1469fd55568706ee57529cd377c2df61f88afc6fe64e4cd79f9a83a44fda",
+   "tag": "p128_x4_s2_t0-5ad62aa9",
+   "target": 131072,
+   "tokens_hix2": 131064,
+   "tokens_llama": 131066
+  },
+  "p128_x4_s2_t1": {
+   "chars": 437260,
+   "filler_lines": 4051,
+   "needles": [
+    {
+     "code": "ONYX-5292",
+     "depth_char": 0.0782,
+     "depth_planned": 0.078,
+     "n": 1
+    },
+    {
+     "code": "ONYX-9531",
+     "depth_char": 0.2881,
+     "depth_planned": 0.288,
+     "n": 2
+    },
+    {
+     "code": "TEAL-6030",
+     "depth_char": 0.518,
+     "depth_planned": 0.518,
+     "n": 3
+    },
+    {
+     "code": "ONYX-5803",
+     "depth_char": 0.7476,
+     "depth_planned": 0.748,
+     "n": 4
+    },
+    {
+     "code": "JADE-2061",
+     "depth_char": 0.9214,
+     "depth_planned": 0.922,
+     "n": 5
+    }
+   ],
+   "pid": "p128_x4_s2_t1",
+   "sha256": "2d68c5e7756c68b231909cd4d204a57911eef04f6326ae208d70af4e53c47a54",
+   "tag": "p128_x4_s2_t1-83ce1463",
+   "target": 131072,
+   "tokens_hix2": 131062,
+   "tokens_llama": 131064
+  },
+  "p128_x4_s2_t2": {
+   "chars": 438159,
+   "filler_lines": 4052,
+   "needles": [
+    {
+     "code": "VIOLET-2154",
+     "depth_char": 0.0893,
+     "depth_planned": 0.089,
+     "n": 1
+    },
+    {
+     "code": "AMBER-7935",
+     "depth_char": 0.299,
+     "depth_planned": 0.299,
+     "n": 2
+    },
+    {
+     "code": "TEAL-8059",
+     "depth_char": 0.529,
+     "depth_planned": 0.529,
+     "n": 3
+    },
+    {
+     "code": "IVORY-4012",
+     "depth_char": 0.7586,
+     "depth_planned": 0.759,
+     "n": 4
+    },
+    {
+     "code": "IVORY-8856",
+     "depth_char": 0.9107,
+     "depth_planned": 0.911,
+     "n": 5
+    }
+   ],
+   "pid": "p128_x4_s2_t2",
+   "sha256": "01b52cccf9283de32e20a0c14f5fa269676adbdd4abc89f22aa549094c3ebde1",
+   "tag": "p128_x4_s2_t2-f17ba294",
+   "target": 131072,
+   "tokens_hix2": 131048,
+   "tokens_llama": 131050
+  },
+  "p128_x4_s2_t3": {
+   "chars": 437487,
+   "filler_lines": 4049,
+   "needles": [
+    {
+     "code": "JADE-3992",
+     "depth_char": 0.1003,
+     "depth_planned": 0.1,
+     "n": 1
+    },
+    {
+     "code": "JADE-9891",
+     "depth_char": 0.3102,
+     "depth_planned": 0.31,
+     "n": 2
+    },
+    {
+     "code": "IVORY-9888",
+     "depth_char": 0.54,
+     "depth_planned": 0.54,
+     "n": 3
+    },
+    {
+     "code": "AMBER-5959",
+     "depth_char": 0.7697,
+     "depth_planned": 0.77,
+     "n": 4
+    },
+    {
+     "code": "ONYX-3266",
+     "depth_char": 0.8997,
+     "depth_planned": 0.9,
+     "n": 5
+    }
+   ],
+   "pid": "p128_x4_s2_t3",
+   "sha256": "a589037546d4efd7799fb89979094c9e79a3260933f295d8bc5d7b711a5f5488",
+   "tag": "p128_x4_s2_t3-9392dc26",
+   "target": 131072,
+   "tokens_hix2": 131056,
+   "tokens_llama": 131058
+  },
+  "p189_single_s1_t0": {
+   "chars": 630357,
+   "filler_lines": 5829,
+   "needles": [
+    {
+     "code": "ONYX-8026",
+     "depth_char": 0.0603,
+     "depth_planned": 0.06,
+     "n": 1
+    },
+    {
+     "code": "COBALT-1665",
+     "depth_char": 0.27,
+     "depth_planned": 0.27,
+     "n": 2
+    },
+    {
+     "code": "IVORY-6491",
+     "depth_char": 0.5,
+     "depth_planned": 0.5,
+     "n": 3
+    },
+    {
+     "code": "ONYX-3211",
+     "depth_char": 0.7298,
+     "depth_planned": 0.73,
+     "n": 4
+    },
+    {
+     "code": "JADE-3079",
+     "depth_char": 0.9396,
+     "depth_planned": 0.94,
+     "n": 5
+    }
+   ],
+   "pid": "p189_single_s1_t0",
+   "sha256": "4ab8aa6744faa2431cc4869766468a1f36ca28a9ebeb41917c2771e8cf7863af",
+   "tag": "p189_single_s1_t0-42ca5b89",
+   "target": 188881,
+   "tokens_hix2": 188850,
+   "tokens_llama": 188852
+  },
+  "p189_x4_s1_t0": {
+   "chars": 630324,
+   "filler_lines": 5836,
+   "needles": [
+    {
+     "code": "JADE-6906",
+     "depth_char": 0.0602,
+     "depth_planned": 0.06,
+     "n": 1
+    },
+    {
+     "code": "ONYX-3871",
+     "depth_char": 0.27,
+     "depth_planned": 0.27,
+     "n": 2
+    },
+    {
+     "code": "COBALT-3317",
+     "depth_char": 0.4999,
+     "depth_planned": 0.5,
+     "n": 3
+    },
+    {
+     "code": "AMBER-4665",
+     "depth_char": 0.7297,
+     "depth_planned": 0.73,
+     "n": 4
+    },
+    {
+     "code": "VIOLET-6709",
+     "depth_char": 0.9397,
+     "depth_planned": 0.94,
+     "n": 5
+    }
+   ],
+   "pid": "p189_x4_s1_t0",
+   "sha256": "3d76839a996fd1faec581a25500e07d7ee4d48baeb6aaf865dd2eabab399914c",
+   "tag": "p189_x4_s1_t0-115fa9cd",
+   "target": 188881,
+   "tokens_hix2": 188864,
+   "tokens_llama": 188866
+  },
+  "p189_x4_s1_t1": {
+   "chars": 630336,
+   "filler_lines": 5834,
+   "needles": [
+    {
+     "code": "TEAL-9090",
+     "depth_char": 0.0712,
+     "depth_planned": 0.071,
+     "n": 1
+    },
+    {
+     "code": "TEAL-5903",
+     "depth_char": 0.2812,
+     "depth_planned": 0.281,
+     "n": 2
+    },
+    {
+     "code": "CRIMSON-8531",
+     "depth_char": 0.511,
+     "depth_planned": 0.511,
+     "n": 3
+    },
+    {
+     "code": "AMBER-8412",
+     "depth_char": 0.7408,
+     "depth_planned": 0.741,
+     "n": 4
+    },
+    {
+     "code": "CRIMSON-8037",
+     "depth_char": 0.9286,
+     "depth_planned": 0.929,
+     "n": 5
+    }
+   ],
+   "pid": "p189_x4_s1_t1",
+   "sha256": "c3988859120bd304481c9f87d41d4baa16ada11d4f1b42daf0b3822339ea3854",
+   "tag": "p189_x4_s1_t1-d6f8dbc2",
+   "target": 188881,
+   "tokens_hix2": 188851,
+   "tokens_llama": 188853
+  },
+  "p189_x4_s1_t2": {
+   "chars": 629641,
+   "filler_lines": 5830,
+   "needles": [
+    {
+     "code": "VIOLET-4676",
+     "depth_char": 0.0822,
+     "depth_planned": 0.082,
+     "n": 1
+    },
+    {
+     "code": "VIOLET-4313",
+     "depth_char": 0.2921,
+     "depth_planned": 0.292,
+     "n": 2
+    },
+    {
+     "code": "IVORY-7367",
+     "depth_char": 0.522,
+     "depth_planned": 0.522,
+     "n": 3
+    },
+    {
+     "code": "ONYX-1972",
+     "depth_char": 0.7517,
+     "depth_planned": 0.752,
+     "n": 4
+    },
+    {
+     "code": "VIOLET-8617",
+     "depth_char": 0.9177,
+     "depth_planned": 0.918,
+     "n": 5
+    }
+   ],
+   "pid": "p189_x4_s1_t2",
+   "sha256": "4b4b04019f0c3eeca9510b8290852589612b5e00796451de7fe231aaac685372",
+   "tag": "p189_x4_s1_t2-1be43875",
+   "target": 188881,
+   "tokens_hix2": 188853,
+   "tokens_llama": 188855
+  },
+  "p189_x4_s1_t3": {
+   "chars": 629795,
+   "filler_lines": 5827,
+   "needles": [
+    {
+     "code": "CRIMSON-5570",
+     "depth_char": 0.0933,
+     "depth_planned": 0.093,
+     "n": 1
+    },
+    {
+     "code": "TEAL-9132",
+     "depth_char": 0.3031,
+     "depth_planned": 0.303,
+     "n": 2
+    },
+    {
+     "code": "IVORY-7961",
+     "depth_char": 0.5329,
+     "depth_planned": 0.533,
+     "n": 3
+    },
+    {
+     "code": "ONYX-5255",
+     "depth_char": 0.7628,
+     "depth_planned": 0.763,
+     "n": 4
+    },
+    {
+     "code": "IVORY-3539",
+     "depth_char": 0.9067,
+     "depth_planned": 0.907,
+     "n": 5
+    }
+   ],
+   "pid": "p189_x4_s1_t3",
+   "sha256": "738dda5a92c35035146166e51950a0d6a129f800685d862a60472853c12eccf0",
+   "tag": "p189_x4_s1_t3-76c53072",
+   "target": 188881,
+   "tokens_hix2": 188853,
+   "tokens_llama": 188855
+  },
+  "p2_vbase_s1_t0": {
+   "chars": 7008,
+   "filler_lines": 62,
+   "max_tokens": 100,
+   "needles": [
+    {
+     "code": "TEAL-4446",
+     "depth_char": 0.5034,
+     "depth_planned": 0.5,
+     "n": 1
+    }
+   ],
+   "pid": "p2_vbase_s1_t0",
+   "sha256": "030345a4859d3be1783163894bc453fc7d3cf3f2e59d4eda4fa75e737559c703",
+   "tag": "p2_vbase_s1_t0-99cbaba9",
+   "target": 2000,
+   "tokens_hix2": 1997,
+   "tokens_llama": 1999
+  },
+  "p2_vover_s1_t0": {
+   "chars": 6904,
+   "filler_lines": 61,
+   "max_tokens": 100,
+   "needles": [
+    {
+     "code": "COBALT-4344",
+     "depth_char": 0.5004,
+     "depth_planned": 0.5,
+     "n": 1
+    }
+   ],
+   "pid": "p2_vover_s1_t0",
+   "sha256": "ca51bb062f40cedeb0aa9f924ebae62b14d1bfe4c2c50d3cce5d744c183710af",
+   "tag": "p2_vover_s1_t0-c532a74c",
+   "target": 2000,
+   "tokens_hix2": 1976,
+   "tokens_llama": 1978
+  },
+  "p60_x4_s1_t0": {
+   "chars": 206585,
+   "filler_lines": 1915,
+   "needles": [
+    {
+     "code": "COBALT-6869",
+     "depth_char": 0.061,
+     "depth_planned": 0.06,
+     "n": 1
+    },
+    {
+     "code": "IVORY-2412",
+     "depth_char": 0.2703,
+     "depth_planned": 0.27,
+     "n": 2
+    },
+    {
+     "code": "COBALT-9904",
+     "depth_char": 0.4998,
+     "depth_planned": 0.5,
+     "n": 3
+    },
+    {
+     "code": "COBALT-6562",
+     "depth_char": 0.7294,
+     "depth_planned": 0.73,
+     "n": 4
+    },
+    {
+     "code": "JADE-3937",
+     "depth_char": 0.9391,
+     "depth_planned": 0.94,
+     "n": 5
+    }
+   ],
+   "pid": "p60_x4_s1_t0",
+   "sha256": "45070ff911b0023a66486d7780c23b4178eccdeac48ff48865b8a66b5bb3df20",
+   "tag": "p60_x4_s1_t0-4def76aa",
+   "target": 61440,
+   "tokens_hix2": 61409,
+   "tokens_llama": 61411
+  },
+  "p60_x4_s1_t1": {
+   "chars": 206655,
+   "filler_lines": 1914,
+   "needles": [
+    {
+     "code": "VIOLET-5879",
+     "depth_char": 0.0716,
+     "depth_planned": 0.071,
+     "n": 1
+    },
+    {
+     "code": "ONYX-2427",
+     "depth_char": 0.2812,
+     "depth_planned": 0.281,
+     "n": 2
+    },
+    {
+     "code": "CRIMSON-4373",
+     "depth_char": 0.5108,
+     "depth_planned": 0.511,
+     "n": 3
+    },
+    {
+     "code": "IVORY-8703",
+     "depth_char": 0.7405,
+     "depth_planned": 0.741,
+     "n": 4
+    },
+    {
+     "code": "JADE-8481",
+     "depth_char": 0.9282,
+     "depth_planned": 0.929,
+     "n": 5
+    }
+   ],
+   "pid": "p60_x4_s1_t1",
+   "sha256": "e774fb98a404242ba7c8e2fb903810d636d9e4a46a5c897cfe970eb346d09944",
+   "tag": "p60_x4_s1_t1-d2844836",
+   "target": 61440,
+   "tokens_hix2": 61414,
+   "tokens_llama": 61416
+  },
+  "p60_x4_s1_t2": {
+   "chars": 206999,
+   "filler_lines": 1917,
+   "needles": [
+    {
+     "code": "VIOLET-5160",
+     "depth_char": 0.0826,
+     "depth_planned": 0.082,
+     "n": 1
+    },
+    {
+     "code": "VIOLET-3647",
+     "depth_char": 0.2924,
+     "depth_planned": 0.292,
+     "n": 2
+    },
+    {
+     "code": "COBALT-1022",
+     "depth_char": 0.5215,
+     "depth_planned": 0.522,
+     "n": 3
+    },
+    {
+     "code": "IVORY-6627",
+     "depth_char": 0.7515,
+     "depth_planned": 0.752,
+     "n": 4
+    },
+    {
+     "code": "JADE-8483",
+     "depth_char": 0.9171,
+     "depth_planned": 0.918,
+     "n": 5
+    }
+   ],
+   "pid": "p60_x4_s1_t2",
+   "sha256": "5118f10f542eafd48ac026f25c8e606e4e152501cddc29c705cdac2aec1984f2",
+   "tag": "p60_x4_s1_t2-a640133e",
+   "target": 61440,
+   "tokens_hix2": 61432,
+   "tokens_llama": 61434
+  },
+  "p60_x4_s1_t3": {
+   "chars": 206686,
+   "filler_lines": 1915,
+   "needles": [
+    {
+     "code": "TEAL-5077",
+     "depth_char": 0.0938,
+     "depth_planned": 0.093,
+     "n": 1
+    },
+    {
+     "code": "COBALT-3865",
+     "depth_char": 0.303,
+     "depth_planned": 0.303,
+     "n": 2
+    },
+    {
+     "code": "IVORY-9821",
+     "depth_char": 0.533,
+     "depth_planned": 0.533,
+     "n": 3
+    },
+    {
+     "code": "IVORY-3532",
+     "depth_char": 0.762,
+     "depth_planned": 0.763,
+     "n": 4
+    },
+    {
+     "code": "COBALT-6044",
+     "depth_char": 0.9059,
+     "depth_planned": 0.907,
+     "n": 5
+    }
+   ],
+   "pid": "p60_x4_s1_t3",
+   "sha256": "b78629e99b8eaf7991e8349036cac0dffd60b6299a940934ef819f966b5193cf",
+   "tag": "p60_x4_s1_t3-41b54dff",
+   "target": 61440,
+   "tokens_hix2": 61427,
+   "tokens_llama": 61429
+  },
+  "p60_x4_s2_t0": {
+   "chars": 206125,
+   "filler_lines": 1911,
+   "needles": [
+    {
+     "code": "IVORY-2662",
+     "depth_char": 0.0677,
+     "depth_planned": 0.067,
+     "n": 1
+    },
+    {
+     "code": "IVORY-8832",
+     "depth_char": 0.2771,
+     "depth_planned": 0.277,
+     "n": 2
+    },
+    {
+     "code": "CRIMSON-4688",
+     "depth_char": 0.5071,
+     "depth_planned": 0.507,
+     "n": 3
+    },
+    {
+     "code": "COBALT-2781",
+     "depth_char": 0.7362,
+     "depth_planned": 0.737,
+     "n": 4
+    },
+    {
+     "code": "JADE-2410",
+     "depth_char": 0.9321,
+     "depth_planned": 0.933,
+     "n": 5
+    }
+   ],
+   "pid": "p60_x4_s2_t0",
+   "sha256": "f13b4fd31f3bee048d0ba1072d1dd0af4be55e83ee429532510b12a46bd38b2b",
+   "tag": "p60_x4_s2_t0-13fe557b",
+   "target": 61440,
+   "tokens_hix2": 61415,
+   "tokens_llama": 61417
+  },
+  "p60_x4_s2_t1": {
+   "chars": 207256,
+   "filler_lines": 1919,
+   "needles": [
+    {
+     "code": "CRIMSON-2905",
+     "depth_char": 0.0788,
+     "depth_planned": 0.078,
+     "n": 1
+    },
+    {
+     "code": "CRIMSON-6229",
+     "depth_char": 0.2884,
+     "depth_planned": 0.288,
+     "n": 2
+    },
+    {
+     "code": "CRIMSON-4637",
+     "depth_char": 0.5181,
+     "depth_planned": 0.518,
+     "n": 3
+    },
+    {
+     "code": "CRIMSON-4257",
+     "depth_char": 0.7471,
+     "depth_planned": 0.748,
+     "n": 4
+    },
+    {
+     "code": "TEAL-8864",
+     "depth_char": 0.9212,
+     "depth_planned": 0.922,
+     "n": 5
+    }
+   ],
+   "pid": "p60_x4_s2_t1",
+   "sha256": "1e20ddfadad6aa636ffe69cd4c6c7576e1132470710ef98335c39eda0dab7a2a",
+   "tag": "p60_x4_s2_t1-5798c736",
+   "target": 61440,
+   "tokens_hix2": 61421,
+   "tokens_llama": 61423
+  },
+  "p60_x4_s2_t2": {
+   "chars": 206766,
+   "filler_lines": 1918,
+   "needles": [
+    {
+     "code": "IVORY-1633",
+     "depth_char": 0.0896,
+     "depth_planned": 0.089,
+     "n": 1
+    },
+    {
+     "code": "IVORY-3449",
+     "depth_char": 0.2992,
+     "depth_planned": 0.299,
+     "n": 2
+    },
+    {
+     "code": "CRIMSON-8996",
+     "depth_char": 0.5288,
+     "depth_planned": 0.529,
+     "n": 3
+    },
+    {
+     "code": "CRIMSON-6845",
+     "depth_char": 0.758,
+     "depth_planned": 0.759,
+     "n": 4
+    },
+    {
+     "code": "AMBER-7485",
+     "depth_char": 0.9098,
+     "depth_planned": 0.911,
+     "n": 5
+    }
+   ],
+   "pid": "p60_x4_s2_t2",
+   "sha256": "4d85a21386b02716d214abedf43aacb2f9688aadba2c120482bd0bfd422813af",
+   "tag": "p60_x4_s2_t2-675191cf",
+   "target": 61440,
+   "tokens_hix2": 61422,
+   "tokens_llama": 61424
+  },
+  "p60_x4_s2_t3": {
+   "chars": 206639,
+   "filler_lines": 1916,
+   "needles": [
+    {
+     "code": "IVORY-9426",
+     "depth_char": 0.1004,
+     "depth_planned": 0.1,
+     "n": 1
+    },
+    {
+     "code": "COBALT-8745",
+     "depth_char": 0.3103,
+     "depth_planned": 0.31,
+     "n": 2
+    },
+    {
+     "code": "JADE-4739",
+     "depth_char": 0.5398,
+     "depth_planned": 0.54,
+     "n": 3
+    },
+    {
+     "code": "JADE-5568",
+     "depth_char": 0.7694,
+     "depth_planned": 0.77,
+     "n": 4
+    },
+    {
+     "code": "ONYX-9080",
+     "depth_char": 0.8991,
+     "depth_planned": 0.9,
+     "n": 5
+    }
+   ],
+   "pid": "p60_x4_s2_t3",
+   "sha256": "76f0ec6dbb5fb0ebd12a1335a53d6087be85c28c65dae9cfdd143c14af3b027d",
+   "tag": "p60_x4_s2_t3-8846e16e",
+   "target": 61440,
+   "tokens_hix2": 61437,
+   "tokens_llama": 61439
+  },
+  "p96_single_s1_t0": {
+   "chars": 328723,
+   "filler_lines": 3045,
+   "needles": [
+    {
+     "code": "AMBER-3653",
+     "depth_char": 0.0606,
+     "depth_planned": 0.06,
+     "n": 1
+    },
+    {
+     "code": "IVORY-9976",
+     "depth_char": 0.2701,
+     "depth_planned": 0.27,
+     "n": 2
+    },
+    {
+     "code": "AMBER-9497",
+     "depth_char": 0.4998,
+     "depth_planned": 0.5,
+     "n": 3
+    },
+    {
+     "code": "TEAL-1947",
+     "depth_char": 0.7296,
+     "depth_planned": 0.73,
+     "n": 4
+    },
+    {
+     "code": "COBALT-8744",
+     "depth_char": 0.9393,
+     "depth_planned": 0.94,
+     "n": 5
+    }
+   ],
+   "pid": "p96_single_s1_t0",
+   "sha256": "a33ed19118218802ad799edd7d80c620ed8756075880ef5c4bbbd8211561a746",
+   "tag": "p96_single_s1_t0-62a39576",
+   "target": 98304,
+   "tokens_hix2": 98269,
+   "tokens_llama": 98271
+  },
+  "p96_single_s2_t0": {
+   "chars": 329439,
+   "filler_lines": 3050,
+   "needles": [
+    {
+     "code": "AMBER-7884",
+     "depth_char": 0.0675,
+     "depth_planned": 0.067,
+     "n": 1
+    },
+    {
+     "code": "COBALT-3749",
+     "depth_char": 0.2771,
+     "depth_planned": 0.277,
+     "n": 2
+    },
+    {
+     "code": "COBALT-9876",
+     "depth_char": 0.5071,
+     "depth_planned": 0.507,
+     "n": 3
+    },
+    {
+     "code": "IVORY-5057",
+     "depth_char": 0.7367,
+     "depth_planned": 0.737,
+     "n": 4
+    },
+    {
+     "code": "TEAL-5634",
+     "depth_char": 0.9323,
+     "depth_planned": 0.933,
+     "n": 5
+    }
+   ],
+   "pid": "p96_single_s2_t0",
+   "sha256": "8daaf7cd5f441d4c58baae51db9f0d0ce4c81567fbf5e735534af1ce536aa0b5",
+   "tag": "p96_single_s2_t0-657a746e",
+   "target": 98304,
+   "tokens_hix2": 98292,
+   "tokens_llama": 98294
+  },
+  "p96_vlong_s1_t0": {
+   "chars": 328960,
+   "filler_lines": 3048,
+   "needles": [
+    {
+     "code": "VIOLET-7576",
+     "depth_char": 0.0604,
+     "depth_planned": 0.06,
+     "n": 1
+    },
+    {
+     "code": "COBALT-4901",
+     "depth_char": 0.2704,
+     "depth_planned": 0.27,
+     "n": 2
+    },
+    {
+     "code": "TEAL-2292",
+     "depth_char": 0.5001,
+     "depth_planned": 0.5,
+     "n": 3
+    },
+    {
+     "code": "AMBER-8531",
+     "depth_char": 0.7298,
+     "depth_planned": 0.73,
+     "n": 4
+    },
+    {
+     "code": "VIOLET-6197",
+     "depth_char": 0.9395,
+     "depth_planned": 0.94,
+     "n": 5
+    }
+   ],
+   "pid": "p96_vlong_s1_t0",
+   "sha256": "5b65e348dba35312dc0ad1f42ac38a0ab82294effea7657b1d5ca434c1a11d57",
+   "tag": "p96_vlong_s1_t0-034fb67c",
+   "target": 98304,
+   "tokens_hix2": 98293,
+   "tokens_llama": 98295
+  },
+  "p96_x4_s1_t0": {
+   "chars": 328918,
+   "filler_lines": 3046,
+   "needles": [
+    {
+     "code": "COBALT-7481",
+     "depth_char": 0.0605,
+     "depth_planned": 0.06,
+     "n": 1
+    },
+    {
+     "code": "AMBER-1506",
+     "depth_char": 0.2701,
+     "depth_planned": 0.27,
+     "n": 2
+    },
+    {
+     "code": "IVORY-5366",
+     "depth_char": 0.4998,
+     "depth_planned": 0.5,
+     "n": 3
+    },
+    {
+     "code": "ONYX-7308",
+     "depth_char": 0.7297,
+     "depth_planned": 0.73,
+     "n": 4
+    },
+    {
+     "code": "VIOLET-2379",
+     "depth_char": 0.9393,
+     "depth_planned": 0.94,
+     "n": 5
+    }
+   ],
+   "pid": "p96_x4_s1_t0",
+   "sha256": "83d8e4815d57e86b7b6b7cdef9f0cd97071fb0c45d0ddb0da7d59426258f1504",
+   "tag": "p96_x4_s1_t0-ac2f5e67",
+   "target": 98304,
+   "tokens_hix2": 98297,
+   "tokens_llama": 98299
+  },
+  "p96_x4_s1_t1": {
+   "chars": 329007,
+   "filler_lines": 3047,
+   "needles": [
+    {
+     "code": "JADE-5424",
+     "depth_char": 0.0714,
+     "depth_planned": 0.071,
+     "n": 1
+    },
+    {
+     "code": "TEAL-9276",
+     "depth_char": 0.2811,
+     "depth_planned": 0.281,
+     "n": 2
+    },
+    {
+     "code": "VIOLET-4763",
+     "depth_char": 0.5109,
+     "depth_planned": 0.511,
+     "n": 3
+    },
+    {
+     "code": "JADE-9742",
+     "depth_char": 0.7407,
+     "depth_planned": 0.741,
+     "n": 4
+    },
+    {
+     "code": "AMBER-4655",
+     "depth_char": 0.9283,
+     "depth_planned": 0.929,
+     "n": 5
+    }
+   ],
+   "pid": "p96_x4_s1_t1",
+   "sha256": "145178853f544ec58139f7ade5203645898947d48d9da9665460451fc5e26977",
+   "tag": "p96_x4_s1_t1-7dfccc08",
+   "target": 98304,
+   "tokens_hix2": 98275,
+   "tokens_llama": 98277
+  },
+  "p96_x4_s1_t2": {
+   "chars": 329203,
+   "filler_lines": 3048,
+   "needles": [
+    {
+     "code": "AMBER-4920",
+     "depth_char": 0.0824,
+     "depth_planned": 0.082,
+     "n": 1
+    },
+    {
+     "code": "ONYX-8111",
+     "depth_char": 0.2921,
+     "depth_planned": 0.292,
+     "n": 2
+    },
+    {
+     "code": "JADE-4395",
+     "depth_char": 0.5218,
+     "depth_planned": 0.522,
+     "n": 3
+    },
+    {
+     "code": "ONYX-5395",
+     "depth_char": 0.7516,
+     "depth_planned": 0.752,
+     "n": 4
+    },
+    {
+     "code": "JADE-7153",
+     "depth_char": 0.9174,
+     "depth_planned": 0.918,
+     "n": 5
+    }
+   ],
+   "pid": "p96_x4_s1_t2",
+   "sha256": "b2604ea26d6bea53de7b57dc05dd92158b149bd61d7e61d98a17b200f33da96a",
+   "tag": "p96_x4_s1_t2-381f8c30",
+   "target": 98304,
+   "tokens_hix2": 98296,
+   "tokens_llama": 98298
+  },
+  "p96_x4_s1_t3": {
+   "chars": 329076,
+   "filler_lines": 3047,
+   "needles": [
+    {
+     "code": "TEAL-7642",
+     "depth_char": 0.0935,
+     "depth_planned": 0.093,
+     "n": 1
+    },
+    {
+     "code": "CRIMSON-3039",
+     "depth_char": 0.3031,
+     "depth_planned": 0.303,
+     "n": 2
+    },
+    {
+     "code": "ONYX-9844",
+     "depth_char": 0.5327,
+     "depth_planned": 0.533,
+     "n": 3
+    },
+    {
+     "code": "AMBER-7868",
+     "depth_char": 0.7626,
+     "depth_planned": 0.763,
+     "n": 4
+    },
+    {
+     "code": "AMBER-4356",
+     "depth_char": 0.9064,
+     "depth_planned": 0.907,
+     "n": 5
+    }
+   ],
+   "pid": "p96_x4_s1_t3",
+   "sha256": "c90390c7f29f2dab3ae854744510a42d8005606a085010e984f9b876cb3acf50",
+   "tag": "p96_x4_s1_t3-8f28e799",
+   "target": 98304,
+   "tokens_hix2": 98298,
+   "tokens_llama": 98300
+  },
+  "p96_x4_s2_t0": {
+   "chars": 328865,
+   "filler_lines": 3048,
+   "needles": [
+    {
+     "code": "ONYX-7824",
+     "depth_char": 0.0675,
+     "depth_planned": 0.067,
+     "n": 1
+    },
+    {
+     "code": "AMBER-5642",
+     "depth_char": 0.2772,
+     "depth_planned": 0.277,
+     "n": 2
+    },
+    {
+     "code": "IVORY-9206",
+     "depth_char": 0.5068,
+     "depth_planned": 0.507,
+     "n": 3
+    },
+    {
+     "code": "COBALT-6546",
+     "depth_char": 0.7365,
+     "depth_planned": 0.737,
+     "n": 4
+    },
+    {
+     "code": "AMBER-4672",
+     "depth_char": 0.9325,
+     "depth_planned": 0.933,
+     "n": 5
+    }
+   ],
+   "pid": "p96_x4_s2_t0",
+   "sha256": "753f364cfcbc39a8e8d3ed7864a0d65a01aaa03c669a99c16415f353af9c0051",
+   "tag": "p96_x4_s2_t0-d86445a6",
+   "target": 98304,
+   "tokens_hix2": 98298,
+   "tokens_llama": 98300
+  },
+  "p96_x4_s2_t1": {
+   "chars": 329272,
+   "filler_lines": 3047,
+   "needles": [
+    {
+     "code": "COBALT-9262",
+     "depth_char": 0.0783,
+     "depth_planned": 0.078,
+     "n": 1
+    },
+    {
+     "code": "VIOLET-3058",
+     "depth_char": 0.2881,
+     "depth_planned": 0.288,
+     "n": 2
+    },
+    {
+     "code": "ONYX-8263",
+     "depth_char": 0.518,
+     "depth_planned": 0.518,
+     "n": 3
+    },
+    {
+     "code": "VIOLET-8487",
+     "depth_char": 0.7476,
+     "depth_planned": 0.748,
+     "n": 4
+    },
+    {
+     "code": "AMBER-9656",
+     "depth_char": 0.9214,
+     "depth_planned": 0.922,
+     "n": 5
+    }
+   ],
+   "pid": "p96_x4_s2_t1",
+   "sha256": "8083ec90460a7f931554480cc918cd512a3438ba6e606a33a2deec1fa2c1575d",
+   "tag": "p96_x4_s2_t1-4d534cb2",
+   "target": 98304,
+   "tokens_hix2": 98297,
+   "tokens_llama": 98299
+  },
+  "p96_x4_s2_t2": {
+   "chars": 328339,
+   "filler_lines": 3043,
+   "needles": [
+    {
+     "code": "VIOLET-3589",
+     "depth_char": 0.0895,
+     "depth_planned": 0.089,
+     "n": 1
+    },
+    {
+     "code": "JADE-9100",
+     "depth_char": 0.2991,
+     "depth_planned": 0.299,
+     "n": 2
+    },
+    {
+     "code": "IVORY-5901",
+     "depth_char": 0.5288,
+     "depth_planned": 0.529,
+     "n": 3
+    },
+    {
+     "code": "VIOLET-5441",
+     "depth_char": 0.7586,
+     "depth_planned": 0.759,
+     "n": 4
+    },
+    {
+     "code": "TEAL-8380",
+     "depth_char": 0.9104,
+     "depth_planned": 0.911,
+     "n": 5
+    }
+   ],
+   "pid": "p96_x4_s2_t2",
+   "sha256": "0592c3247e4d7bec9df638808f06a325509bfefa8512a8c9bdcf0dfb25f11451",
+   "tag": "p96_x4_s2_t2-e18ccb97",
+   "target": 98304,
+   "tokens_hix2": 98288,
+   "tokens_llama": 98290
+  },
+  "p96_x4_s2_t3": {
+   "chars": 329287,
+   "filler_lines": 3047,
+   "needles": [
+    {
+     "code": "COBALT-9415",
+     "depth_char": 0.1004,
+     "depth_planned": 0.1,
+     "n": 1
+    },
+    {
+     "code": "ONYX-3876",
+     "depth_char": 0.31,
+     "depth_planned": 0.31,
+     "n": 2
+    },
+    {
+     "code": "IVORY-7854",
+     "depth_char": 0.54,
+     "depth_planned": 0.54,
+     "n": 3
+    },
+    {
+     "code": "ONYX-5157",
+     "depth_char": 0.7696,
+     "depth_planned": 0.77,
+     "n": 4
+    },
+    {
+     "code": "IVORY-3176",
+     "depth_char": 0.8994,
+     "depth_planned": 0.9,
+     "n": 5
+    }
+   ],
+   "pid": "p96_x4_s2_t3",
+   "sha256": "edb0f8ff3aafc533efedbe36a2d7d25343af77e3f337bd88b0c820f81e0f1088",
+   "tag": "p96_x4_s2_t3-f15c28aa",
+   "target": 98304,
+   "tokens_hix2": 98296,
+   "tokens_llama": 98298
+  }
+ },
+ "question": "Question: list the access code of every vault from 1 to 5, one per line, formatted exactly as 'vault N: CODE'. Use only the NOTE lines. Then, on the next line, write the whole numbers from 1 to 200 in order, separated by single spaces, and write nothing else.",
+ "question_short": "Question: give the access code of vault 1, formatted exactly as 'vault 1: CODE'. Use only the NOTE line. Then, on the next line, write the whole numbers from 1 to 200 in order, separated by single spaces, and write nothing else.",
+ "sizes": {
+  "p128": 131072,
+  "p189": 188881,
+  "p2": 2000,
+  "p60": 61440,
+  "p96": 98304
+ },
+ "tokenizer": "lib/qtok.py (tokenizer.json of the FITQ model dir, ASCII BPE, llama.cpp template)",
+ "tolerance_tokens_below_target": 60,
+ "version": 1
+}

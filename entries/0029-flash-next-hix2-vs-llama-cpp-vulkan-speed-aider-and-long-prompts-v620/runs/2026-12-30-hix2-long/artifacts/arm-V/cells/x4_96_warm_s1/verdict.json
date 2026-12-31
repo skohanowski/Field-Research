@@ -1,0 +1,15 @@
+{
+ "mode": "warm",
+ "observe": true,
+ "client_rc": 0,
+ "streams": 4,
+ "cap_s": 2400.0,
+ "cap_now_s": 2400.0,
+ "est_s": 150.0,
+ "cap_cut": false,
+ "ok": 4,
+ "statuses": [],
+ "verdict": "NOT_WARM",
+ "detail": "stream(s) [0, 1, 2, 3] reused less than half of the prompt",
+ "flags": []
+}

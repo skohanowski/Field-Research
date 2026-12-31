@@ -2,8 +2,10 @@
 #   plain text      case-insensitive substring match
 #   re:<regex>      regular expression (case-insensitive)
 #   # ...           comment
-# Built-in checks (always on): home-directory paths, private IPv4 ranges,
-# email addresses. This file adds repository-specific entries.
+# Built-in checks (always on): home-directory paths, private IPv4 ranges
+# (the Tailscale IPv4 range among them), IPv6 host addresses, email
+# addresses, and the same checks on the text inside .gz files. This file
+# adds repository-specific entries.
 #
 # Private entries (real hostnames, personal names) belong in
 # tools/scrub-patterns.local.txt, which is git-ignored and read in addition
@@ -13,5 +15,11 @@ re:\bubuntu-\d+-[a-z0-9-]+\b
 re:/va[r]/lib/
 re:/etc/[^\s"']*(token|secret|credential)
 token.env
-re:\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b
+re:(?<![0-9a-f])[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![0-9a-f])
 re:(api[_-]?key|secret|passwd|password|token)\s*[=:]\s*\S{8,}
+# Tailscale: its IPv6 range and interface names.
+re:\bfd7a:115c:a1e0:
+re:\btailscale\d+\b
+# Session ids and environment of local agent tools.
+re:\blocal_[0-9a-f]{8}-?[0-9a-f]{4}
+CLAUDE_CODE_

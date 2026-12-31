@@ -1,0 +1,29 @@
+{
+ "engine": "llama",
+ "label": "L",
+ "url_host_port": "localhost:8401",
+ "model_alias": "local-flash-next-iq3-vulkan",
+ "bench_conc_sha256": "e9570eeb005e1c26e3f2ac61a282ce064afc7459aa34619e320271b953d3cca0",
+ "bench_common_sha256": "52dcab73ec52e895d9c3ba6a1335e2fad32dec025a8d4a18db737514ba189319",
+ "corpus_sha256_file_sha256": "7417ea72088186d95ffc0a56eef4c1c9431e0851a8f6a8b26cc9f2557b33e765",
+ "seed_timeout_s": 580,
+ "interference_timeout_s": 1500,
+ "request_extras": {
+  "no_think_flag": true,
+  "extra_json": {
+   "enable_thinking": false
+  }
+ },
+ "sizing": {
+  "12000": {
+   "chars": 47034,
+   "real_tokens": 12002,
+   "method": "llama.cpp /tokenize via the client's --tokenize-url"
+  },
+  "40000": {
+   "chars": 158536,
+   "real_tokens": 40277,
+   "method": "llama.cpp /tokenize via the client's --tokenize-url"
+  }
+ }
+}

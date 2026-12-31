@@ -1,0 +1,7 @@
+single96_cold_s1 118.972 OK
+single96_warm_s1 109.21 NOT_WARM
+single128_cold_s1 150.045 OK
+x4_60_cold_s1 319.547 OK
+x4_96_cold_s1 503.765 OK
+x4_96_warm_s1 493.428 NOT_WARM
+short_during_long_prefill_s1 117.089 OK

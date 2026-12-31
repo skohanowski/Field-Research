@@ -1,0 +1,74 @@
+{
+ "kv_buffers_mib": [
+  [
+   "Vulkan0",
+   1632.0
+  ],
+  [
+   "Vulkan1",
+   1632.0
+  ],
+  [
+   "Vulkan0",
+   408.0
+  ],
+  [
+   "Vulkan1",
+   408.0
+  ]
+ ],
+ "rs_buffers_mib": [
+  [
+   "Vulkan0",
+   238.31
+  ],
+  [
+   "Vulkan1",
+   211.97
+  ]
+ ],
+ "compute_buffers_mib": [
+  [
+   "Vulkan0",
+   1954.13
+  ],
+  [
+   "Vulkan1",
+   2484.33
+  ],
+  [
+   "Vulkan_Host",
+   1139.59
+  ]
+ ],
+ "model_buffers_mib": [
+  [
+   "Vulkan0",
+   25734.63
+  ],
+  [
+   "Vulkan1",
+   26043.97
+  ],
+  [
+   "Vulkan_Host",
+   497.32
+  ],
+  [
+   "CPU_Mapped",
+   27465.95
+  ]
+ ],
+ "n_ctx": "262144",
+ "n_ctx_seq": "262144",
+ "kv_unified": "true",
+ "n_slots": "4",
+ "kv_total_mib_per_card": {
+  "Vulkan0": 2040.0,
+  "Vulkan1": 2040.0
+ },
+ "kv_mib_per_token_per_card": {
+  "Vulkan0": 0.00778,
+  "Vulkan1": 0.00778
+ }
+}

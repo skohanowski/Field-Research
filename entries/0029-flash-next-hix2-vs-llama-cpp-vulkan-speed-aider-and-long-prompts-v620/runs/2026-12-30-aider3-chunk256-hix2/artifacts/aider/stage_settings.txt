@@ -1,0 +1,34 @@
+# The harness's explanatory notes were removed from this file (no reasons and no engine behaviour are kept); each line is a setting or a recorded value.
+thinking: on
+reasoning_effort: medium in the reference (launch flag --chat-template-kwargs)
+temperature: 1.0
+top_p: 0.95
+top_k: 20
+min_p: not sent (reference value 0)
+presence_penalty: not sent (reference value 0)
+sampler_source: request body (aider model settings), checked on the wire (expect.json); reference: llama-server launch flags
+thinking_source: top-level enable_thinking true in the request body (extra_body); reference: llama-server --reasoning on
+reasoning_budget: none set (reference --reasoning-budget -1)
+max_tokens: 49152 in the request body (aider extra_body, checked on the wire); reference: no -n, slot context 49152
+context_per_sequence: 49152 (--max-seq-len 49152, as the reference slots); max active sequences 4
+over_long_prompt: note removed
+client_disconnect: note removed
+retries_on_errors: note removed
+sampling_seed: none sent in the request body; seed handling in either engine not matched or tested
+chat_template: hix2's built-in ChatML; the model's chat_template.jinja not used; reference: the model's jinja template
+prompt_cache: hix2 radix prefix cache (default); reference: llama-server -cram 0, 4 checkpoints
+kv_cache: hix2 --kv-cache int8; reference q8_0 keys and values
+run_order: aider's unseeded random.shuffle of the 60 exercises (benchmark.py)
+model_engine: FITQ 3.21 bpw on hix2 tensor parallel 2; reference: UD-IQ3_XXS GGUF on llama.cpp Vulkan layer split
+repo_map: off in both (use_repo_map false); streaming off in both; whole-file edit format, 2 tries, 4 threads, the 60 exercises of method/aider-subset60.txt, aider commit 5dc9490; use_system_prompt true, reminder user, as in the reference; use_temperature 1.0 here (sent in the body), false in the reference (sampler in the launch flags)
+request_timeout_s: 600 (aider default; the settings file carries no timeout)
+stage_cap_s: 21600
+reference_stage_cap: 14400 s in the matched run of entry 0024 (fn-iq3-xxs-1.0), which ended at 7217 s with 60 of 60 finished; three other Flash-Next arms of that entry were stopped at 9000 s with 58 or 59 finished
+exercises_finished_by_9000s: counted after the run from the result files' times (exercise_finish_times.tsv, stage_report.txt line exercises_finished_by_mark)
+image: aider-benchmark:latest id sha256:6ea21b56b521073dd423c2f94016526c7b55a894c60d36331dedb81a8f11f76a
+engine_binary: <path>/hix2-speed/build/out/bin/hix2, sha256 measured at the start of this stage 6a144517f5f1749632ba2f867aaa59f0202ae3097c6d263df65eb31f88572fed, pinned 6a144517f5f1749632ba2f867aaa59f0202ae3097c6d263df65eb31f88572fed
+engine_patch: <path>/hix2-oom/0003-qwen4-tp-keep-radix-state-identical.patch, sha256 pinned e13b28f065c7d4c212cfe98ca5d2b7d605808d63f73afd26fbe8972be3bebce6, measured e13b28f065c7d4c212cfe98ca5d2b7d605808d63f73afd26fbe8972be3bebce6
+server_trace: HIX2_KV_TRACE not set; binary built without the trace instrumentation
+server_env_hix2: HIX2_QWEN4_MIXED_PREFILL_CHUNK=256 
+differs_from_earlier_windows: third aider window (gpu-window-aider3, rerun of all 60 exercises). Window 2 (gpu-window-aider2, scored run of 2026-12-30): 48 of 60 within two tries, 28 first try, 6817 s. (1) engine binary <path>/hix2-speed/build/out/bin/hix2 sha256 6a144517f5f1749632ba2f867aaa59f0202ae3097c6d263df65eb31f88572fed, the clean speed build, upstream fba1ca4 plus patch 0003 only, without the HIX2_KV_TRACE instrumentation (window 2 binary: hix2-oom/fixwork/fix-hip-out/bin/hix2 sha256 8e662aee9c9c979a05a320f0d00c583064537c625185489ccbff1e312a36ec1d, built at 2d010ca = fba1ca4 plus the trace instrumentation plus the same patch), hsaco directory <path>/hix2-speed/build/out/hsaco (window 2: hix2-build/work/hix2/zig-out/hsaco; all 84 files differ by sha256); patch <path>/hix2-oom/0003-qwen4-tp-keep-radix-state-identical.patch sha256 e13b28f065c7d4c212cfe98ca5d2b7d605808d63f73afd26fbe8972be3bebce6 (src/model/qwen4/engine.zig only); (2) server environment: HIX2_QWEN4_MIXED_PREFILL_CHUNK=256 and no HIX2_KV_TRACE (window 2: HIX2_KV_TRACE=1 and no chunk variable); 256 is the value of arm T of run/hix2-speed. Window 1 (gpu-window-aider) used binary 491b24f1... without the patch and its server ended with OutOfMemory 23 min into the stage. Every other server and aider argument, the checkpoint (FITQ 3.21 bpw), the image, the exercises, threads, thinking, temperature 1.0, limits and timeouts are the same as in window 2
+server_watch: every 10s the pid and :8410/health are checked; dead = pid gone, or 6 misses in a row over at least 120s; on death state/SERVER_DIED is written, the container is stopped and this stage is failed with the reason server died

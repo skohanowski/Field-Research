@@ -1,0 +1,90 @@
+{
+ "arm": "K",
+ "launch_epoch": 1798678285.340799,
+ "healthy_epoch": 1798678413.981217,
+ "load_s": 128.6,
+ "banner_raw": "[hix2-serve] arch=qwen4_moe model=flashnext-fitq tp=2 layers=48 max_seq_len=131584 chunk=896 max_seqs=4 vram_snaps=16 kv=int8_per32 host_embed=false ple_storage=disk moe_offload_vram_mb=0 megakernel=false verify_mega=false steer=off speculator=none mtp_max_draft=0 moe_topk=10/10 moe_token_alpha=auto(off) memlock_unlimited=false compact_unevictable=1 evicted_ms=0 autotune=off",
+ "banner": {
+  "arch": "qwen4_moe",
+  "model": "flashnext-fitq",
+  "tp": "2",
+  "layers": "48",
+  "max_seq_len": "131584",
+  "chunk": "896",
+  "max_seqs": "4",
+  "vram_snaps": "16",
+  "kv": "int8_per32",
+  "host_embed": "false",
+  "ple_storage": "disk",
+  "moe_offload_vram_mb": "0",
+  "megakernel": "false",
+  "verify_mega": "false",
+  "steer": "off",
+  "speculator": "none",
+  "mtp_max_draft": "0",
+  "moe_topk": "10/10",
+  "moe_token_alpha": "auto(off)",
+  "memlock_unlimited": "false",
+  "compact_unevictable": "1",
+  "evicted_ms": "0",
+  "autotune": "off"
+ },
+ "chunk": "896",
+ "max_seqs": "4",
+ "max_seq_len": "131584",
+ "kv": "int8_per32",
+ "ple_storage": "disk",
+ "speculator": "none",
+ "vram_snaps": "16",
+ "memlock_unlimited": "false",
+ "pool_blocks_per_layer": 32904,
+ "pool_tokens": 526464,
+ "kvstream_expected": 1,
+ "kvstream_info_line": {
+  "resident_slots": 3160,
+  "resident_tok": 50560,
+  "host_blocks": 32904,
+  "host_tok": 526464,
+  "stage_cap": 8226,
+  "vram_mib_rank": 336,
+  "host_mirror_mib_rank": 3470
+ },
+ "auto_enabled_kvstream_lines": [],
+ "models": {
+  "object": "list",
+  "data": [
+   {
+    "id": "flashnext-fitq",
+    "object": "model",
+    "owned_by": "hix2",
+    "max_model_len": 131584,
+    "context_window": 131584,
+    "max_output_tokens": 16384,
+    "reasoning": true,
+    "tools": true,
+    "capabilities": {
+     "tools": true,
+     "reasoning": true,
+     "vision": false,
+     "audio": false,
+     "spotlight": true,
+     "decisions": false
+    }
+   }
+  ]
+ },
+ "cmdline": "<path>/hix2-speed/build/out/bin/hix2 serve <path> --offline --gpus 0,1 --p2p off --speculator none --no-vision --host localhost --port 8410 --served-model-name flashnext-fitq --hsaco-dir <path>/hix2-speed/build/out/hsaco --kv-cache int8 --max-active-seqs 4 --max-seq-len 131584 --kv-resident 16384 ",
+ "env_list": [
+  "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+  "HOME=<path>/hix2-long/state/hix-home",
+  "LANG=C.UTF-8",
+  "HIX2_QWEN4_MIXED_PREFILL_CHUNK=256"
+ ],
+ "peak_rss_kb": "63929360",
+ "log_lines_warn": [],
+ "gtt_growth_mib": 7402.0,
+ "gtt_expected_mirror_mib_both_ranks": 6940,
+ "gtt_check": "CONFIRMED",
+ "exe_sha256": "6a144517f5f1749632ba2f867aaa59f0202ae3097c6d263df65eb31f88572fed",
+ "expectation_failures": []
+}

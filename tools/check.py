@@ -3,15 +3,18 @@
 
     python3 tools/check.py
 
-Checks: scrub scan of every file (private paths, private IPs, emails, ids, pattern files); text only;
-no symbolic links; entry folder names; front matter; headings; relative links; results.jsonl; INDEX.md current.
+Checks: scrub scan of every file and of the text inside every .gz file (private paths, private IPv4 and IPv6
+addresses, emails, ids, pattern files); text only; no symbolic links; entry folder names; front matter; headings; relative links; results.jsonl; INDEX.md current.
 Python 3 standard library only.
 """
+import gzip
+import ipaddress
 import json
 import os
 import re
 import subprocess
 import sys
+import zlib
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -33,6 +36,12 @@ BUILTIN = [(re.compile(p), why) for p, why in [
     (r"[\w.%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}", "email address"),
     (r"\b(?:wf|agent|session)[_-][0-9a-f]{6,}", "session or agent id"),
 ]]
+# IPv6 candidates: a whole run of hex digits and colons with at least two colons; ipaddress decides if it is one.
+IPV6 = re.compile(r"(?<![0-9A-Za-z:.])([0-9A-Fa-f]{0,4}(?::[0-9A-Fa-f]{0,4}){2,7})(?![0-9A-Za-z:]|\.\d)")
+# The same right after a label and a colon with no space between them (`addr:` then the address).
+IPV6_LABELLED = re.compile(r"(?<=[0-9A-Za-z_]:)([0-9A-Fa-f]{0,4}(?::[0-9A-Fa-f]{0,4}){2,7})(?![0-9A-Za-z:]|\.\d)")
+# Repo-relative paths of .gz files whose content may be non-text; every other .gz must hold UTF-8 text.
+GZ_BINARY_OK = set()
 IPV4 = re.compile(r"(?<![\d.])(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(?![\d]|\.\d)")
 ENTRY_RE = re.compile(r"^(\d{4})-[a-z0-9-]+$")
 REQUIRED_FM = ("title", "date", "outcome", "hardware", "tags", "summary")
@@ -66,6 +75,22 @@ def private_ip(m):
                                        or (a == 169 and b == 254) or (a == 100 and 64 <= b <= 127))
 
 
+def private_ipv6(m):
+    """True for a valid IPv6 host address: private, link-local or global unicast; not loopback or unspecified.
+    Reserved ranges are skipped, so code such as `A::f` (a reserved address if read as IPv6) does not count."""
+    try:
+        a = ipaddress.IPv6Address(m.group(1))
+    except ValueError:
+        return False
+    if a.is_unspecified or a.is_loopback:
+        return False
+    return a.is_private or a.is_link_local or a.is_site_local or not a.is_reserved
+
+
+def has_ipv6(text):
+    return any(private_ipv6(m) for rx in (IPV6, IPV6_LABELLED) for m in rx.finditer(text))
+
+
 def load_patterns():
     pats = []
     for name in PATTERN_FILES:
@@ -96,6 +121,54 @@ def walk():
                 yield Path(dirpath, f)
 
 
+def scan_text(where, text, pats, name):
+    for n, line in enumerate(text.splitlines(), 1):
+        for rx, why in BUILTIN:
+            if rx.search(line):
+                err(where, n, "scrub: " + why)
+        if any(private_ip(m) for m in IPV4.finditer(line)):
+            err(where, n, "scrub: private IPv4 address")
+        if has_ipv6(line):
+            err(where, n, "scrub: IPv6 address")
+        for label, rx, src in pats:
+            if src == name:  # a pattern file always matches its own patterns
+                continue
+            if rx.search(line):
+                err(where, n, "scrub: forbidden pattern %s" % label)
+
+
+def gzip_header_fields(data):
+    """Return (label, text) for the optional FEXTRA, FNAME and FCOMMENT fields of every member of a gzip file.
+    Raises ValueError if a header cannot be parsed."""
+    out = []
+    member = 0
+    while data:
+        member += 1
+        if len(data) < 18 or data[0] != 0x1F or data[1] != 0x8B or data[2] != 8:
+            raise ValueError("member %d has no valid gzip header" % member)
+        flg = data[3]
+        pos = 10
+        if flg & 4:
+            xlen = int.from_bytes(data[pos:pos + 2], "little")
+            out.append(("member %d extra field" % member, data[pos + 2:pos + 2 + xlen].decode("latin-1")))
+            pos += 2 + xlen
+        for bit, label in ((8, "file name"), (16, "comment")):
+            if flg & bit:
+                end = data.index(b"\0", pos)
+                out.append(("member %d %s" % (member, label), data[pos:end].decode("latin-1")))
+                pos = end + 1
+        if flg & 2:
+            pos += 2
+        d = zlib.decompressobj(-15)
+        d.decompress(data[pos:])
+        if not d.eof:
+            raise ValueError("member %d is truncated" % member)
+        data = d.unused_data[8:]
+        if data.strip(b"\0") == b"":
+            break
+    return out
+
+
 def scrub(files):
     pats = load_patterns()
     scanned = 0
@@ -107,6 +180,8 @@ def scrub(files):
                     err(name, 0, "scrub (file name): " + why)
             if any(private_ip(m) for m in IPV4.finditer(name)):
                 err(name, 0, "scrub (file name): private IPv4 address")
+            if has_ipv6(name):
+                err(name, 0, "scrub (file name): IPv6 address")
             for label, rx, src in pats:
                 if rx.search(name):
                     err(name, 0, "scrub (file name): forbidden pattern %s" % label)
@@ -114,6 +189,39 @@ def scrub(files):
             data = p.read_bytes()
         except OSError as e:
             err(name, 0, "unreadable: %s" % e)
+            continue
+        if p.suffix.lower() == ".gz":
+            try:
+                inner = gzip.decompress(data)
+            except (OSError, EOFError, gzip.BadGzipFile) as e:
+                err(name, 0, "gzip file that cannot be decompressed: %s" % e)
+                continue
+            try:
+                text = inner.replace(b"\0", b"\n").decode("utf-8")
+            except UnicodeDecodeError:
+                if name in GZ_BINARY_OK:
+                    print("HUMAN READ NEEDED (gzip content is not text, allowlisted): %s" % name)
+                else:
+                    err(name, 0, "gzip content is not UTF-8 text and the file is not in GZ_BINARY_OK")
+                continue
+            try:
+                header_fields = gzip_header_fields(data)
+            except (ValueError, IndexError, zlib.error) as e:
+                err(name, 0, "gzip header that cannot be read: %s" % e)
+                continue
+            for label, htext in header_fields:
+                for rx, why in BUILTIN:
+                    if rx.search(htext):
+                        err(name, 0, "scrub (gzip header %s): %s" % (label, why))
+                if any(private_ip(m) for m in IPV4.finditer(htext)):
+                    err(name, 0, "scrub (gzip header %s): private IPv4 address" % label)
+                if has_ipv6(htext):
+                    err(name, 0, "scrub (gzip header %s): IPv6 address" % label)
+                for plabel, rx, src in pats:
+                    if rx.search(htext):
+                        err(name, 0, "scrub (gzip header %s): forbidden pattern %s" % (label, plabel))
+            scanned += 1
+            scan_text(name + " (gzip content)", text, pats, name)
             continue
         try:
             text = data.replace(b"\0", b"\n").decode("utf-8")
@@ -126,17 +234,7 @@ def scrub(files):
         scanned += 1
         if name == PATTERN_FILES[1]:
             continue
-        for n, line in enumerate(text.splitlines(), 1):
-            for rx, why in BUILTIN:
-                if rx.search(line):
-                    err(name, n, "scrub: " + why)
-            if any(private_ip(m) for m in IPV4.finditer(line)):
-                err(name, n, "scrub: private IPv4 address")
-            for label, rx, src in pats:
-                if src == name:  # a pattern file always matches its own patterns
-                    continue
-                if rx.search(line):
-                    err(name, n, "scrub: forbidden pattern %s" % label)
+        scan_text(name, text, pats, name)
     if scanned == 0:
         err("repository", 0, "zero files scanned")
 

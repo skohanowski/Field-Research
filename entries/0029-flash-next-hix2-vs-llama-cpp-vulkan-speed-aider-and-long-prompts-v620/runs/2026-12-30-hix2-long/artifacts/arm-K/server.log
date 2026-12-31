@@ -1,0 +1,34 @@
+=== 2026-12-31T00:51:25Z launch K: env -i [PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin HOME=<path>/hix2-long/state/hix-home LANG=C.UTF-8 HIX2_QWEN4_MIXED_PREFILL_CHUNK=256] <path>/hix2-speed/build/out/bin/hix2 serve <path> --offline --gpus 0,1 --p2p off --speculator none --no-vision --host localhost --port 8410 --served-model-name flashnext-fitq --hsaco-dir <path>/hix2-speed/build/out/hsaco --kv-cache int8 --max-active-seqs 4 --max-seq-len 131584 --kv-resident 16384
+info: qwen4 fitq tp sharding: world=2 moe_ep=true ep_experts=256/512 inter_local=640 hc_sharded=false
+[P2P] world=2 transport=host_mailbox hier=auto(G=0,pf=auto) asym_shards=false coded=auto piecewise=auto prio_handoff=false
+info: qwen4 load complete: tp_world=2 shared_mmap=false wall=126077.0ms
+[hix2-smoke] backend=kfd_aql arch=gfx1030 tp=2 gpus=0(id=47242,bus=0x1),1(id=18890,bus=0x2) ecc=off vcn=on
+[hix2-smoke] zero_rocm_maps=true
+info: qwen4 qsa kv-stream: resident_slots=3160 (50560 tok) host_blocks=32904 (526464 tok) stage_cap=8226 vram=336MiB/rank host_mirror=3470MiB/rank
+[hix2-serve] arch=qwen4_moe model=flashnext-fitq tp=2 layers=48 max_seq_len=131584 chunk=896 max_seqs=4 vram_snaps=16 kv=int8_per32 host_embed=false ple_storage=disk moe_offload_vram_mb=0 megakernel=false verify_mega=false steer=off speculator=none mtp_max_draft=0 moe_topk=10/10 moe_token_alpha=auto(off) memlock_unlimited=false compact_unevictable=1 evicted_ms=0 autotune=off
+[hix2-serve] OpenAI + Anthropic io_uring HTTP/SSE listening on localhost:8410
+[hix2-serve] req=1 /v1/chat/completions prompt=17 gen=16 finish=length ttft=91.0ms total=391.4ms dec=49.9tok/s
+[hix2-serve] req=2 /v1/chat/completions prompt=25 gen=5 finish=stop ttft=118.8ms total=198.4ms dec=50.2tok/s
+[hix2-serve] req=3 /v1/chat/completions prompt=19 gen=24 finish=stop ttft=85.8ms total=552.6ms dec=49.3tok/s
+[hix2-serve] req=4 /v1/chat/completions prompt=98269 gen=400 finish=length ttft=104740.9ms total=116970.6ms dec=32.6tok/s
+[hix2-serve] req=5 /v1/chat/completions prompt=98269 gen=400 finish=length ttft=85.3ms total=12135.3ms dec=33.1tok/s
+[hix2-serve] req=6 /v1/chat/completions prompt=131057 gen=400 finish=length ttft=134519.2ms total=147989.9ms dec=29.6tok/s
+[hix2-serve] req=7 /v1/chat/completions prompt=61414 gen=400 finish=length ttft=62664.7ms total=198704.5ms dec=2.9tok/s
+[hix2-serve] req=10 /v1/chat/completions prompt=61409 gen=400 finish=length ttft=143115.0ms total=279584.0ms dec=2.9tok/s
+[hix2-serve] req=8 /v1/chat/completions prompt=61427 gen=400 finish=length ttft=225575.9ms total=312403.3ms dec=4.6tok/s
+[hix2-serve] req=9 /v1/chat/completions prompt=61432 gen=400 finish=length ttft=307560.6ms total=318734.3ms dec=35.7tok/s
+[hix2-serve] req=11 /v1/chat/completions prompt=98298 gen=400 finish=length ttft=99719.9ms total=237342.6ms dec=2.9tok/s
+[hix2-serve] req=12 /v1/chat/completions prompt=98275 gen=400 finish=length ttft=230273.5ms total=367730.6ms dec=2.9tok/s
+[hix2-serve] req=13 /v1/chat/completions prompt=98296 gen=400 finish=length ttft=363069.9ms total=496076.0ms dec=3.0tok/s
+[hix2-serve] req=14 /v1/chat/completions prompt=98297 gen=400 finish=length ttft=495533.9ms total=507673.7ms dec=32.9tok/s
+[hix2-serve] req=15 /v1/chat/completions prompt=98275 gen=400 finish=length ttft=96087.6ms total=232447.5ms dec=2.9tok/s
+[hix2-serve] req=18 /v1/chat/completions prompt=98297 gen=400 finish=length ttft=112959.3ms total=249019.1ms dec=2.9tok/s
+[hix2-serve] req=17 /v1/chat/completions prompt=98296 gen=400 finish=length ttft=244477.9ms total=374803.7ms dec=3.1tok/s
+[hix2-serve] req=16 /v1/chat/completions prompt=98298 gen=400 finish=length ttft=374289.3ms total=386394.2ms dec=33.0tok/s
+[hix2-serve] req=19 /v1/chat/completions prompt=131038 gen=400 finish=length ttft=130825.2ms total=269718.3ms dec=2.9tok/s
+[hix2-serve] req=20 /v1/chat/completions prompt=131044 gen=400 finish=length ttft=299223.3ms total=438178.6ms dec=2.9tok/s
+[hix2-serve] req=21 /v1/chat/completions prompt=131059 gen=400 finish=length ttft=467673.6ms total=606544.0ms dec=2.9tok/s
+[hix2-serve] req=22 /v1/chat/completions prompt=131066 gen=400 finish=length ttft=635831.6ms total=649245.3ms dec=29.7tok/s
+[hix2-serve] req=23 /v1/chat/completions prompt=1997 gen=100 finish=length ttft=1991.2ms total=3986.1ms dec=49.6tok/s
+[hix2-serve] req=25 /v1/chat/completions prompt=1976 gen=100 finish=length ttft=89343.1ms total=92712.1ms dec=29.4tok/s
+[hix2-serve] req=24 /v1/chat/completions prompt=98293 gen=400 finish=length ttft=98665.3ms total=111638.0ms dec=30.8tok/s

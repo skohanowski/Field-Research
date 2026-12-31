@@ -1,0 +1,44 @@
+== single stream, 12k prompts
+  L      single12k_cold rows 3 decode 33.31 (33.18-33.93) first token 14.78 (14.60-16.66) s; cached [0, 0, 0]; prompt [12068, 12066, 12064]; completion tokens [509, 466, 523]; prefill t/s (median prompt / median first token, cold only) 816
+  L      single12k_warm rows 3 decode 32.54 (32.31-32.88) first token 2.20 (2.17-2.20) s; cached [11040, 11040, 11040]; prompt [12067, 12066, 12065]; completion tokens [473, 425, 473]; prefill t/s (median prompt / median first token, cold only) -
+  H      single12k_cold rows 3 decode 46.88 (46.84-46.91) first token 12.03 (11.99-14.78) s; cached [0, 0, 0]; prompt [12067, 12065, 12063]; completion tokens [505, 485, 446]; prefill t/s (median prompt / median first token, cold only) 1003
+  H      single12k_warm rows 3 decode 47.13 (46.59-47.13) first token 0.40 (0.40-0.42) s; cached [11776, 11776, 11776]; prompt [12066, 12065, 12064]; completion tokens [501, 502, 487]; prefill t/s (median prompt / median first token, cold only) -
+  T      single12k_cold rows 3 decode 46.70 (46.64-46.83) first token 12.02 (12.00-14.36) s; cached [0, 0, 0]; prompt [12067, 12065, 12063]; completion tokens [505, 485, 446]; prefill t/s (median prompt / median first token, cold only) 1003
+  T      single12k_warm rows 3 decode 47.09 (46.68-47.13) first token 0.40 (0.40-0.42) s; cached [11776, 11776, 11776]; prompt [12066, 12065, 12064]; completion tokens [501, 502, 487]; prefill t/s (median prompt / median first token, cold only) -
+== four streams, 12k prompts
+  L      x4_cold  batches 3 rows 12 per-stream decode 11.54 (5.50-18.82); aggregate 17.66 (17.49-18.53) t/s; batch wall 87.10 (86.36-87.11) s; first token mean/worst (median over batches) 47.92 / 65.86 s; completion tokens per batch [1600, 1524, 1538]; rows not ended by length [324, 338]; cached tokens median 0.0
+  L      x4_warm  batches 3 rows 12 per-stream decode 18.15 (16.42-18.30); aggregate 51.78 (51.75-55.77) t/s; batch wall 30.90 (28.69-30.92) s; first token mean/worst (median over batches) 8.18 / 8.88 s; completion tokens per batch [1600, 1600, 1600]; rows not ended by length []; cached tokens median 11042.5
+  H      x4_cold  batches 3 rows 12 per-stream decode 12.04 (11.79-46.91); aggregate 11.62 (11.57-11.63) t/s; batch wall 137.68 (137.53-138.27) s; first token mean/worst (median over batches) 72.48 / 129.15 s; completion tokens per batch [1600, 1600, 1600]; rows not ended by length []; cached tokens median 0.0
+  H      x4_warm  batches 3 rows 12 per-stream decode 28.74 (25.57-33.12); aggregate 92.32 (91.56-98.71) t/s; batch wall 17.33 (16.21-17.47) s; first token mean/worst (median over batches) 2.82 / 5.25 s; completion tokens per batch [1600, 1600, 1600]; rows not ended by length []; cached tokens median 11776.0
+  T      x4_cold  batches 3 rows 12 per-stream decode 12.64 (7.52-34.40); aggregate 22.60 (22.55-22.90) t/s; batch wall 70.79 (69.87-70.96) s; first token mean/worst (median over batches) 36.35 / 59.13 s; completion tokens per batch [1600, 1600, 1600]; rows not ended by length []; cached tokens median 0.0
+  T      x4_warm  batches 3 rows 12 per-stream decode 31.87 (29.35-32.34); aggregate 112.90 (112.38-113.12) t/s; batch wall 14.17 (14.14-14.24) s; first token mean/worst (median over batches) 1.36 / 1.78 s; completion tokens per batch [1600, 1600, 1600]; rows not ended by length []; cached tokens median 11776.0
+== two 40k prompts, second sent at the first one's first token
+  L      interference_2x40k_cold
+    seed 0: stream0 first token 52.0 s; stream1 first token (from its send) 66.3 s; time to both first tokens 118.3 s; stream0 decode while stream1 prefills 0.23 t/s (coverage 1.00 of stream1's prefill time, status ok); stream1 decode 27.3 t/s; call wall 151.6 s; completion tokens 533, 910; prompt tokens 40341, 40348
+             stream1 overlap_decode_tps None coverage None status ok
+    seed 1: stream0 first token 50.7 s; stream1 first token (from its send) 69.2 s; time to both first tokens 119.9 s; stream0 decode while stream1 prefills 0.22 t/s (coverage 1.00 of stream1's prefill time, status ok); stream1 decode 24.9 t/s; call wall 144.3 s; completion tokens 550, 609; prompt tokens 40342, 40348
+             stream1 overlap_decode_tps None coverage None status ok
+  H      interference_2x40k_cold
+    seed 0: stream0 first token 44.8 s; stream1 first token (from its send) 82.4 s; time to both first tokens 127.2 s; stream0 decode while stream1 prefills 11.56 t/s (coverage 0.62 of stream1's prefill time, status window_partial); stream1 decode 41.2 t/s; call wall 149.0 s; completion tokens 594, 899; prompt tokens 40337, 40344
+             stream1 overlap_decode_tps None coverage None status ok
+    seed 1: stream0 first token 40.2 s; stream1 first token (from its send) 78.6 s; time to both first tokens 118.9 s; stream0 decode while stream1 prefills 11.63 t/s (coverage 0.60 of stream1's prefill time, status window_partial); stream1 decode 41.2 t/s; call wall 144.9 s; completion tokens 547, 1073; prompt tokens 40338, 40344
+             stream1 overlap_decode_tps None coverage None status ok
+  T      interference_2x40k_cold
+    seed 0: stream0 first token 44.4 s; stream1 first token (from its send) 52.4 s; time to both first tokens 96.8 s; stream0 decode while stream1 prefills 3.06 t/s (coverage 1.00 of stream1's prefill time, status ok); stream1 decode 38.0 t/s; call wall 117.3 s; completion tokens 618, 777; prompt tokens 40337, 40344
+             stream1 overlap_decode_tps None coverage None status ok
+    seed 1: stream0 first token 40.0 s; stream1 first token (from its send) 52.4 s; time to both first tokens 92.5 s; stream0 decode while stream1 prefills 3.06 t/s (coverage 1.00 of stream1's prefill time, status ok); stream1 decode 38.9 t/s; call wall 117.6 s; completion tokens 557, 977; prompt tokens 40338, 40344
+             stream1 overlap_decode_tps None coverage None status ok
+== derived
+  L x4_cold batch 0: wall 86.4 s, last stream to end had 400 completion tokens (finish length), batch tokens 1600, aggregate 18.53 t/s, at 1600 tokens 18.53 t/s
+  L x4_cold batch 1: wall 87.1 s, last stream to end had 400 completion tokens (finish length), batch tokens 1524, aggregate 17.49 t/s, at 1600 tokens 18.37 t/s
+  L x4_cold batch 2: wall 87.1 s, last stream to end had 400 completion tokens (finish length), batch tokens 1538, aggregate 17.66 t/s, at 1600 tokens 18.37 t/s
+  single12k_cold decode: H/L 1.407 T/L 1.402 (L 33.31, H 46.88, T 46.70)
+  single12k_cold first token: H/L 0.814 T/L 0.813 (L 14.78, H 12.03, T 12.02)
+  single12k_warm decode: H/L 1.448 T/L 1.447 (L 32.54, H 47.13, T 47.09)
+  single12k_warm first token: H/L 0.181 T/L 0.182 (L 2.20, H 0.40, T 0.40)
+  x4_cold decode: H/L 1.043 T/L 1.096 (L 11.54, H 12.04, T 12.64)
+  x4_cold first token: H/L 1.461 T/L 0.711 (L 50.02, H 73.07, T 35.57)
+  x4_warm decode: H/L 1.583 T/L 1.756 (L 18.15, H 28.74, T 31.87)
+  x4_warm first token: H/L 0.291 T/L 0.209 (L 7.68, H 2.24, T 1.61)
+  time to both first tokens, H against L: seed 0 1.075, seed 1 0.991 (so -7.5 and 0.9 percent sooner for 'faster by')
+  time to both first tokens, T against L: seed 0 0.819, seed 1 0.771 (so 18.1 and 22.9 percent sooner for 'faster by')

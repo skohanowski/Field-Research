@@ -1,0 +1,9 @@
+{"t":1798653125.576845845,"ev":"stop_begin","id":"service","note":"service stop issued"}
+{"t":1798653146.145785999,"ev":"stop_done","id":"service","note":"vram_mb=16 16"}
+{"t":1798653146.526443523,"ev":"arm_start","id":"L","note":"deadline=1798655846"}
+{"t":1798654131.896678170,"ev":"arm_end","id":"L","note":"OK: 5 cells, 984 s"}
+{"t":1798654132.359486907,"ev":"arm_start","id":"H","note":"deadline=1798656832"}
+{"t":1798655292.621421820,"ev":"arm_end","id":"H","note":"OK: 5 cells, 1159 s; cell verdicts that are not plain OK: WINDOW_PARTIAL x1 (rows kept, see cell_verdicts.txt)"}
+{"t":1798655293.235888193,"ev":"arm_start","id":"T","note":"deadline=1798657992"}
+{"t":1798656114.268506132,"ev":"arm_end","id":"T","note":"OK: 5 cells, 821 s"}
+{"t":1798656114.456160197,"ev":"gap_wait","id":"restore","note":"109"}

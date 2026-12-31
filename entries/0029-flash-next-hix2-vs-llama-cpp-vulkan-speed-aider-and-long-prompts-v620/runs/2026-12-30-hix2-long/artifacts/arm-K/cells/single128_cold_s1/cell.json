@@ -1,0 +1,22 @@
+{
+ "cell": "single128_cold_s1",
+ "mode": "cold",
+ "engine": "hix2",
+ "pids": [
+  "p128_single_s1_t0"
+ ],
+ "streams": 1,
+ "ok": 1,
+ "statuses": [
+  "ok"
+ ],
+ "batch_wall_s": 148.01,
+ "aggregate_tps": 2.703,
+ "completion_tokens_ok": 400,
+ "timeout_s": 1500,
+ "start_utc": "2026-12-31T00:55:49Z",
+ "needles_right": [
+  5
+ ],
+ "crossed": false
+}

@@ -1,0 +1,104 @@
+== 1. per cell and arm (one seed). ok = request answered to its max_tokens; NOT_WARM = a warm row where a stream reused under half of its prompt
+single96_cold_s1   L ok 1/1 statuses ['ok']; first token median 168.0 max 168.0 s; decode per stream [29.77] (median 29.77) t/s; aggregate 2.20 t/s; wall 181.5 s; cached [0]; prompt 98271..98271; needles [5]
+single96_cold_s1   V ok 1/1 statuses ['ok']; first token median 106.9 max 106.9 s; decode per stream [33.02] (median 33.02) t/s; aggregate 3.36 t/s; wall 119.0 s; cached [0]; prompt 98269..98269; needles [5]
+single96_cold_s1   K ok 1/1 statuses ['ok']; first token median 104.8 max 104.8 s; decode per stream [32.71] (median 32.71) t/s; aggregate 3.42 t/s; wall 117.0 s; cached [0]; prompt 98269..98269; needles [5]
+single96_warm_s1   L ok 1/1 statuses ['ok']; first token median 0.3 max 0.3 s; decode per stream [30.34] (median 30.34) t/s; aggregate 29.61 t/s; wall 13.5 s; cached [98267]; prompt 98271..98271; needles [5]
+single96_warm_s1   V ok 1/1; NOT_WARM, warm figures withheld: cached tokens [0] of prompts [98269]; needles [5]; read only as a second cold prefill of the same prompt: first token 97.3 s against 106.9 s in the cold cell
+single96_warm_s1   K ok 1/1 statuses ['ok']; first token median 0.1 max 0.1 s; decode per stream [33.2] (median 33.20) t/s; aggregate 32.92 t/s; wall 12.2 s; cached [98256]; prompt 98269..98269; needles [5]
+single128_cold_s1  L ok 1/1 statuses ['ok']; first token median 253.1 max 253.1 s; decode per stream [26.37] (median 26.37) t/s; aggregate 1.49 t/s; wall 268.3 s; cached [0]; prompt 131059..131059; needles [5]
+single128_cold_s1  V ok 1/1 statuses ['ok']; first token median 136.8 max 136.8 s; decode per stream [30.12] (median 30.12) t/s; aggregate 2.67 t/s; wall 150.0 s; cached [0]; prompt 131057..131057; needles [5]
+single128_cold_s1  K ok 1/1 statuses ['ok']; first token median 134.5 max 134.5 s; decode per stream [29.69] (median 29.69) t/s; aggregate 2.70 t/s; wall 148.0 s; cached [0]; prompt 131057..131057; needles [5]
+x4_60_cold_s1      L ok 0/4 statuses ['http_500', 'stream_error']; first token median NA max NA s; decode per stream [] (median NA) t/s; aggregate NA t/s; wall 55.0 s; cached [None, None, None, None]; prompt 0..0; needles []
+x4_60_cold_s1      V ok 4/4 statuses ['ok']; first token median 185.9 max 308.5 s; decode per stream [2.93, 2.92, 36.34, 4.65] (median 3.79) t/s; aggregate 5.01 t/s; wall 319.5 s; cached [0, 0, 0, 0]; prompt 61409..61432; needles [5, 5, 5, 5]
+x4_60_cold_s1      K ok 4/4 statuses ['ok']; first token median 184.4 max 307.6 s; decode per stream [2.93, 2.94, 35.8, 4.61] (median 3.77) t/s; aggregate 5.02 t/s; wall 318.8 s; cached [0, 0, 0, 0]; prompt 61409..61432; needles [5, 5, 5, 5]
+x4_96_cold_s1      L ok 0/4 statuses ['http_500', 'stream_error']; first token median NA max NA s; decode per stream [] (median NA) t/s; aggregate NA t/s; wall 546.2 s; cached [None, None, None, None]; prompt 0..0; needles []; first tokens of streams that then failed: [158.247, 396.482]
+x4_96_cold_s1      V ok 4/4 statuses ['ok']; first token median 294.7 max 491.8 s; decode per stream [2.93, 2.94, 33.35, 3.04] (median 2.99) t/s; aggregate 3.18 t/s; wall 503.8 s; cached [0, 0, 0, 0]; prompt 98275..98298; needles [5, 5, 5, 5]
+x4_96_cold_s1      K ok 4/4 statuses ['ok']; first token median 296.7 max 495.6 s; decode per stream [32.95, 2.91, 3.01, 2.91] (median 2.96) t/s; aggregate 3.15 t/s; wall 507.7 s; cached [0, 0, 0, 0]; prompt 98275..98298; needles [5, 5, 5, 5]
+x4_96_warm_s1      L ok 0/4 statuses ['http_500', 'stream_error']; first token median NA max NA s; decode per stream [] (median NA) t/s; aggregate NA t/s; wall 544.7 s; cached [None, None, None, None]; prompt 0..0; needles []; first tokens of streams that then failed: [157.658, 394.815]
+x4_96_warm_s1      V ok 4/4; NOT_WARM, warm figures withheld: cached tokens [0, 0, 0, 0] of prompts [98297, 98275, 98296, 98298]; needles [5, 5, 5, 5]
+x4_96_warm_s1      K ok 4/4; NOT_WARM, warm figures withheld: cached tokens [86016, 0, 0, 0] of prompts [98297, 98275, 98296, 98298]; needles [5, 5, 5, 5]
+x4_128_cold_s1     K ok 4/4 statuses ['ok']; first token median 383.5 max 635.9 s; decode per stream [29.82, 2.88, 2.88, 2.88] (median 2.88) t/s; aggregate 2.46 t/s; wall 649.3 s; cached [0, 0, 0, 0]; prompt 131038..131066; needles [5, 5, 5, 5]
+single189_cold_s1  X ok 1/1 statuses ['ok']; first token median 201.9 max 201.9 s; decode per stream [24.34] (median 24.34) t/s; aggregate 1.83 t/s; wall 218.3 s; cached [0]; prompt 188850..188850; needles [5]
+x4_189_cold_s1     X ok 4/4 statuses ['ok']; first token median 543.9 max 891.2 s; decode per stream [24.89, 2.81, 2.81, 2.82] (median 2.81) t/s; aggregate 1.76 t/s; wall 907.3 s; cached [0, 0, 0, 0]; prompt 188851..188864; needles [5, 5, 5, 5]
+
+== 1b. prefill rate of the cold single-stream cells (prompt tokens over first token) and of the first stream of the four-stream cells
+single96_cold_s1   L 585 prefill t/s (98271 tokens in 168.0 s)
+single96_cold_s1   V 920 prefill t/s (98269 tokens in 106.9 s)
+single96_cold_s1   K 938 prefill t/s (98269 tokens in 104.8 s)
+single128_cold_s1  L 518 prefill t/s (131059 tokens in 253.1 s)
+single128_cold_s1  V 958 prefill t/s (131057 tokens in 136.8 s)
+single128_cold_s1  K 974 prefill t/s (131057 tokens in 134.5 s)
+single189_cold_s1  X 935 prefill t/s (188850 tokens in 201.9 s)
+x4_60_cold_s1      V four prompts 245,682 tokens, last first token at 308.5 s: 796 prefill t/s (sum of prompts over the last first token; decoders were running for most of it)
+x4_60_cold_s1      K four prompts 245,682 tokens, last first token at 307.6 s: 799 prefill t/s (sum of prompts over the last first token; decoders were running for most of it)
+x4_96_cold_s1      V four prompts 393,166 tokens, last first token at 491.8 s: 799 prefill t/s (sum of prompts over the last first token; decoders were running for most of it)
+x4_96_cold_s1      K four prompts 393,166 tokens, last first token at 495.6 s: 793 prefill t/s (sum of prompts over the last first token; decoders were running for most of it)
+x4_128_cold_s1     K four prompts 524,207 tokens, last first token at 635.9 s: 824 prefill t/s (sum of prompts over the last first token; decoders were running for most of it)
+x4_189_cold_s1     X four prompts 755,421 tokens, last first token at 891.2 s: 848 prefill t/s (sum of prompts over the last first token; decoders were running for most of it)
+VRAM left at the arm peaks, of 31.98 GiB per card (34342961152 bytes): see section 8
+
+== 2. rules of the plan (C3 = median decode of the four streams at least 5.0 t/s on cold and on warm; the warm half is only evaluated on a warm cell)
+R1 four at 96K, V: cold median decode 2.986 t/s (bar 5.0, MISS); warm cell NOT_WARM=True (cached [0, 0, 0, 0]), so no warm value counts
+R1 four at 96K, K: cold median decode 2.958 t/s (bar 5.0, MISS); warm cell NOT_WARM=True (cached [86016, 0, 0, 0]), so no warm value counts
+R2 four at 128K, K: cold median decode 2.880 t/s (MISS)
+R2b four at 189K, X: cold median decode 2.814 t/s (MISS)
+R3 single96 cold, V against L: first token ratio 0.636 (bar at most 0.90), decode ratio 1.1095 (bar at least 1.10); x4_60 L answered 0 of 4, so R3 is not comparable
+R3 single96 cold, K against L: first token ratio 0.623 (bar at most 0.90), decode ratio 1.0988 (bar at least 1.10); x4_60 L answered 0 of 4, so R3 is not comparable
+
+== 3. K against V (first token, decode, wall; cold cells)
+single96_cold_s1   first token 0.980  decode 0.990  wall 0.983 (K divided by V; medians)
+single128_cold_s1  first token 0.984  decode 0.986  wall 0.986 (K divided by V; medians)
+x4_60_cold_s1      first token 0.992  decode 0.995  wall 0.998 (K divided by V; medians)
+x4_96_cold_s1      first token 1.007  decode 0.991  wall 1.008 (K divided by V; medians)
+
+== 4. x4 cells, per interval of the 10 s polls (hix2 counters): decode steps and prefill tokens
+V x4_96_cold_s1: 38 polls with a prefilling stream and at least one decoder: median 2.90 decode steps/s, median 256 prefill tokens per step, median 742 prefill tokens/s; 10 polls with prefill and no decoder: median 986 prefill tokens/s
+K x4_96_cold_s1: 37 polls with a prefilling stream and at least one decoder: median 2.90 decode steps/s, median 256 prefill tokens per step, median 742 prefill tokens/s; 11 polls with prefill and no decoder: median 986 prefill tokens/s
+K x4_128_cold_s1: 38 polls with a prefilling stream and at least one decoder: median 2.90 decode steps/s, median 256 prefill tokens per step, median 742 prefill tokens/s; 24 polls with prefill and no decoder: median 986 prefill tokens/s
+X x4_189_cold_s1: 40 polls with a prefilling stream and at least one decoder: median 2.80 decode steps/s, median 256 prefill tokens per step, median 717 prefill tokens/s; 48 polls with prefill and no decoder: median 986 prefill tokens/s
+
+== 5. most decoders at once, and time with two or more decoders and no stream still prefilling (from first token and end of each stream)
+V x4_60_cold_s1: at most 2 streams decoding at once; 4.7 s with two or more decoding and no stream still prefilling
+V x4_96_cold_s1: at most 2 streams decoding at once; 0.5 s with two or more decoding and no stream still prefilling
+K x4_60_cold_s1: at most 2 streams decoding at once; 4.8 s with two or more decoding and no stream still prefilling
+K x4_96_cold_s1: at most 2 streams decoding at once; 0.5 s with two or more decoding and no stream still prefilling
+K x4_128_cold_s1: at most 1 streams decoding at once; 0.0 s with two or more decoding and no stream still prefilling
+X x4_189_cold_s1: at most 1 streams decoding at once; 0.0 s with two or more decoding and no stream still prefilling
+
+== 6. L x4 failures: slot sizes from the llama.cpp log (published as server.log.gz)
+  log line 761: I slot get_availabl: id  1 | task -1 | selected slot by LRU, n_tokens = 98670, t_last = 171881001552
+  log line 776: I slot get_availabl: id  2 | task -1 | selected slot by LRU, n_tokens = 131458, t_last = 172150146767
+  log line 816: I slot   operator(): id  0 | task 1472 | cached n_tokens = 30720, memory_seq_rm [30720, end)
+  log line 885: E srv        decode: Context size has been exceeded. off = 1296, n_batch = 1, ret = 1
+  98,670 + 131,458 + 30,720 + 1,296 = 262144 (n_ctx 262,144)
+  'failed to find a memory slot' lines in the whole L arm: 47
+
+== 7. short prompt during a long prefill (a 2K prompt sent 10 s after a 98K prompt)
+L: short alone first token 3.11 s; short during long prefill first token 148.53 s (wait over baseline 145.42 s); long first token 158.36 s; short decode 22.28 t/s (alone 32.33); short first token minus long first token +0.18 s; send gap 10.001 s; overlap valid True, margin 148.36 s; cached tokens [0, 0, 0]; prompt tokens alone 1999, long 98295, during 1978; max_tokens [100, 400, 100]; alone and during prompts are the same prompt: False
+V: short alone first token 2.00 s; short during long prefill first token 89.91 s (wait over baseline 87.90 s); long first token 99.24 s; short decode 30.04 t/s (alone 50.56); short first token minus long first token +0.67 s; send gap 10.001 s; overlap valid True, margin 89.23 s; cached tokens [0, 0, 0]; prompt tokens alone 1997, long 98293, during 1976; max_tokens [100, 400, 100]; alone and during prompts are the same prompt: False
+K: short alone first token 1.99 s; short during long prefill first token 89.34 s (wait over baseline 87.35 s); long first token 98.68 s; short decode 29.68 t/s (alone 50.13); short first token minus long first token +0.67 s; send gap 10.000 s; overlap valid True, margin 88.68 s; cached tokens [0, 0, 0]; prompt tokens alone 1997, long 98293, during 1976; max_tokens [100, 400, 100]; alone and during prompts are the same prompt: False
+
+== 8. sampler and arm resources (resources.json is the harness's own reduction of sampler.jsonl.gz)
+L: sampler peak VRAM 30863 / 32482 MiB (30.14 / 31.72 GiB of 31.98), peak GTT 1674 / 18 MiB, lowest MemAvailable 39.8 GiB; resources.json VRAM peak [30863.0, 32482.0], GTT peak [1674.0, 18.0], power peak [252.0, 253.0] W, junction peak [77.0, 78.0] C
+V: sampler peak VRAM 30929 / 30929 MiB (30.20 / 30.20 GiB of 31.98), peak GTT 205 / 197 MiB, lowest MemAvailable 40.4 GiB; resources.json VRAM peak [30929.0, 30929.0], GTT peak [205.0, 197.0], power peak [184.0, 190.0] W, junction peak [64.0, 66.0] C
+K: sampler peak VRAM 31298 / 31298 MiB (30.56 / 30.56 GiB of 31.98), peak GTT 3748 / 3739 MiB, lowest MemAvailable 34.9 GiB; resources.json VRAM peak [31298.0, 31298.0], GTT peak [3748.0, 3739.0], power peak [182.0, 186.0] W, junction peak [65.0, 67.0] C
+X: sampler peak VRAM 31574 / 31574 MiB (30.83 / 30.83 GiB of 31.98), peak GTT 7272 / 7264 MiB, lowest MemAvailable 22.8 GiB; resources.json VRAM peak [31574.0, 31574.0], GTT peak [7272.0, 7264.0], power peak [180.0, 186.0] W, junction peak [65.0, 66.0] C
+
+== 9. hix2 counters per cell (snap_after minus snap_before) and first-token order of the four-stream cells
+V single96_cold_s1   {'requests_preempted': 0, 'requests_cancelled': 0, 'radix_blocks_evicted': 0, 'prefill_tokens_saved': 0, 'radix_hits': 0}; http errors 0
+V single96_warm_s1   {'requests_preempted': 0, 'requests_cancelled': 0, 'radix_blocks_evicted': 0, 'prefill_tokens_saved': 0, 'radix_hits': 0}; http errors 0
+V single128_cold_s1  {'requests_preempted': 0, 'requests_cancelled': 0, 'radix_blocks_evicted': 0, 'prefill_tokens_saved': 0, 'radix_hits': 0}; http errors 0
+V x4_60_cold_s1      {'requests_preempted': 0, 'requests_cancelled': 0, 'radix_blocks_evicted': 8236, 'prefill_tokens_saved': 0, 'radix_hits': 0}; http errors 0; first tokens in order [63.4, 144.5, 227.3, 308.5] s, gaps [81.1, 82.8, 81.2] s; pool blocks free at the end 35 of 21546
+V x4_96_cold_s1      {'requests_preempted': 0, 'requests_cancelled': 0, 'radix_blocks_evicted': 24567, 'prefill_tokens_saved': 0, 'radix_hits': 0}; http errors 0; first tokens in order [99.7, 228.9, 360.6, 491.8] s, gaps [129.2, 131.7, 131.2] s; pool blocks free at the end 26 of 21546
+V x4_96_warm_s1      {'requests_preempted': 0, 'requests_cancelled': 0, 'radix_blocks_evicted': 10605, 'prefill_tokens_saved': 0, 'radix_hits': 0}; http errors 0; first tokens in order [98.2, 224.6, 353.1, 481.5] s, gaps [126.4, 128.5, 128.4] s; pool blocks free at the end 26 of 21546
+V short_during_long_prefill_s1 {'requests_preempted': 0, 'requests_cancelled': 0, 'radix_blocks_evicted': 6402, 'prefill_tokens_saved': 0, 'radix_hits': 0}; http errors 0
+K single96_cold_s1   {'requests_preempted': 0, 'requests_cancelled': 0, 'radix_blocks_evicted': 0, 'prefill_tokens_saved': 0, 'radix_hits': 0}; http errors 0
+K single96_warm_s1   {'requests_preempted': 0, 'requests_cancelled': 0, 'radix_blocks_evicted': 0, 'prefill_tokens_saved': 98256, 'radix_hits': 1}; http errors 0
+K single128_cold_s1  {'requests_preempted': 0, 'requests_cancelled': 0, 'radix_blocks_evicted': 0, 'prefill_tokens_saved': 0, 'radix_hits': 0}; http errors 0
+K x4_60_cold_s1      {'requests_preempted': 0, 'requests_cancelled': 0, 'radix_blocks_evicted': 0, 'prefill_tokens_saved': 0, 'radix_hits': 0}; http errors 0; first tokens in order [62.7, 143.2, 225.6, 307.6] s, gaps [80.5, 82.4, 82.0] s; pool blocks free at the end 3157 of 32904
+K x4_96_cold_s1      {'requests_preempted': 0, 'requests_cancelled': 0, 'radix_blocks_evicted': 21445, 'prefill_tokens_saved': 0, 'radix_hits': 0}; http errors 0; first tokens in order [99.7, 230.3, 363.1, 495.6] s, gaps [130.6, 132.8, 132.5] s; pool blocks free at the end 26 of 32904
+K x4_96_warm_s1      {'requests_preempted': 0, 'requests_cancelled': 0, 'radix_blocks_evicted': 6230, 'prefill_tokens_saved': 86016, 'radix_hits': 1}; http errors 0; first tokens in order [96.1, 113.0, 244.5, 374.3] s, gaps [16.9, 131.5, 129.8] s; pool blocks free at the end 1427 of 32904
+K x4_128_cold_s1     {'requests_preempted': 0, 'requests_cancelled': 0, 'radix_blocks_evicted': 31366, 'prefill_tokens_saved': 0, 'radix_hits': 0}; http errors 0; first tokens in order [130.8, 299.3, 467.7, 635.9] s, gaps [168.4, 168.5, 168.2] s; pool blocks free at the end 25 of 32904
+K short_during_long_prefill_s1 {'requests_preempted': 0, 'requests_cancelled': 0, 'radix_blocks_evicted': 6403, 'prefill_tokens_saved': 0, 'radix_hits': 0}; http errors 0
+X single189_cold_s1  {'requests_preempted': 0, 'requests_cancelled': 0, 'radix_blocks_evicted': 0, 'prefill_tokens_saved': 0, 'radix_hits': 0}; http errors 0
+X x4_189_cold_s1     {'requests_preempted': 0, 'requests_cancelled': 0, 'radix_blocks_evicted': 0, 'prefill_tokens_saved': 0, 'radix_hits': 0}; http errors 0; first tokens in order [194.1, 427.8, 660.0, 891.2] s, gaps [233.7, 232.2, 231.2] s; pool blocks free at the end 6500 of 65544

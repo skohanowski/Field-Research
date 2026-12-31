@@ -1,0 +1,22 @@
+{
+ "bytes": 23278,
+ "lines": 206,
+ "counts": {
+  "no_memory_slot": 0,
+  "decode_failed": 0,
+  "prompt_too_big": 0,
+  "evict_purge": 0,
+  "checkpoint": 6,
+  "error": 0
+ },
+ "examples": {
+  "checkpoint": [
+   "28.47.874.205 I slot create_check: id  0 | task 2019 | created context checkpoint 1 of 4 (pos_min = 1482, pos_max = 1482, n_tokens = 1483, size = 112.571 MiB)",
+   "28.48.932.775 I slot create_check: id  0 | task 2019 | created context checkpoint 2 of 4 (pos_min = 1994, pos_max = 1994, n_tokens = 1995, size = 112.571 MiB)",
+   "31.27.502.114 I slot create_check: id  1 | task 2138 | created context checkpoint 1 of 4 (pos_min = 97778, pos_max = 97778, n_tokens = 97779, size = 112.571 MiB)",
+   "31.30.425.558 I slot create_check: id  1 | task 2138 | created context checkpoint 2 of 4 (pos_min = 98290, pos_max = 98290, n_tokens = 98291, size = 112.571 MiB)",
+   "31.30.485.292 I slot create_check: id  2 | task 2164 | created context checkpoint 1 of 4 (pos_min = 1461, pos_max = 1461, n_tokens = 1462, size = 112.571 MiB)",
+   "31.31.807.609 I slot create_check: id  2 | task 2164 | created context checkpoint 2 of 4 (pos_min = 1973, pos_max = 1973, n_tokens = 1974, size = 112.571 MiB)"
+  ]
+ }
+}

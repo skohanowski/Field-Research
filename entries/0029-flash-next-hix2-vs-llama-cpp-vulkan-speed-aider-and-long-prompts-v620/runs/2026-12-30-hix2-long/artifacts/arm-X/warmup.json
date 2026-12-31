@@ -1,0 +1,1 @@
+{"id":"chatcmpl-hix2-1","object":"chat.completion","model":"flashnext-fitq","choices":[{"index":0,"message":{"role":"assistant","content":"\n\nThe Moon is moving away from Earth at a rate of approximately 3."},"finish_reason":"length"}],"usage":{"prompt_tokens":17,"completion_tokens":16,"total_tokens":33,"prompt_tokens_details":{"cached_tokens":0}}}

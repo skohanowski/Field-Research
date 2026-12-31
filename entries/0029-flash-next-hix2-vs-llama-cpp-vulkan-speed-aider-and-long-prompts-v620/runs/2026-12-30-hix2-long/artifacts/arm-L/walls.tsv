@@ -1,0 +1,7 @@
+single96_cold_s1 181.477 OK
+single96_warm_s1 13.508 OK
+single128_cold_s1 268.28 OK
+x4_60_cold_s1 55.036 FAIL
+x4_96_cold_s1 546.184 OBSERVED_NONE_OK
+x4_96_warm_s1 544.703 OBSERVED_NONE_OK
+short_during_long_prefill_s1 180.93 OK

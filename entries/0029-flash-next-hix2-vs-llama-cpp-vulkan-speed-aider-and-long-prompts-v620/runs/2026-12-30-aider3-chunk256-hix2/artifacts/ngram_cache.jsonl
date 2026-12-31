@@ -1,0 +1,2 @@
+{"t": 1798659018.111, "utc": "2026-12-30T19:30:18Z", "session": "SESSA", "step": "SESSA.launch", "phase": "before_load", "resident_bytes": 3170304, "range_bytes": 51840253952, "range_start": 3741268672, "parts_bytes": 51840248832, "file_size": 105788142016, "why": null}
+{"t": 1798659153.589, "utc": "2026-12-30T19:32:33Z", "session": "SESSA", "step": "SESSA.launch", "phase": "after_load", "resident_bytes": 184320, "range_bytes": 51840253952, "range_start": 3741268672, "parts_bytes": 51840248832, "file_size": 105788142016, "why": null}

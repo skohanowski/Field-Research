@@ -1,0 +1,15 @@
+{
+ "sizes": {
+  "12000": {
+   "chars": 47034,
+   "real_tokens": 12002,
+   "method": "llama.cpp /tokenize via the client's --tokenize-url"
+  },
+  "40000": {
+   "chars": 158536,
+   "real_tokens": 40277,
+   "method": "llama.cpp /tokenize via the client's --tokenize-url"
+  }
+ },
+ "measured_utc": "2026-12-30T17:53:35Z"
+}

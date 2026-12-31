@@ -1,0 +1,15 @@
+{
+ "mode": "warm",
+ "observe": false,
+ "client_rc": 0,
+ "streams": 1,
+ "cap_s": 600.0,
+ "cap_now_s": 600.0,
+ "est_s": 40.0,
+ "cap_cut": false,
+ "ok": 1,
+ "statuses": [],
+ "verdict": "OK",
+ "detail": "all 1 streams answered, needles right [5]",
+ "flags": []
+}

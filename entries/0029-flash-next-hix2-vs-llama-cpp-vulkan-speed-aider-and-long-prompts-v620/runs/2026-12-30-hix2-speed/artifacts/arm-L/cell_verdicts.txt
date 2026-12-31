@@ -1,0 +1,5 @@
+VERDICT OK all 3 seeds, 1 rows each
+VERDICT OK all 4 seeds, 1 rows each
+VERDICT OK all 3 seeds, 4 rows each
+VERDICT OK all 4 seeds, 4 rows each
+VERDICT OK all 2 seeds, 2 rows each

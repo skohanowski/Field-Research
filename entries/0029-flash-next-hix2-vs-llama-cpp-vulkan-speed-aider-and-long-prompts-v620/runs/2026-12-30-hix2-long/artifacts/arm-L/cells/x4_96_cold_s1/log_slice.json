@@ -1,0 +1,50 @@
+{
+ "bytes": 46216,
+ "lines": 397,
+ "counts": {
+  "no_memory_slot": 23,
+  "decode_failed": 23,
+  "prompt_too_big": 0,
+  "evict_purge": 0,
+  "checkpoint": 4,
+  "error": 41
+ },
+ "examples": {
+  "no_memory_slot": [
+   "19.37.984.377 W decode: failed to find a memory slot for batch of size 2048",
+   "19.37.984.436 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 1024, ret = 1",
+   "19.37.990.089 W decode: failed to find a memory slot for batch of size 1024",
+   "19.37.990.154 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 512, ret = 1",
+   "19.37.994.424 W decode: failed to find a memory slot for batch of size 512",
+   "19.37.994.479 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 256, ret = 1",
+   "19.37.998.277 W decode: failed to find a memory slot for batch of size 256",
+   "19.37.998.330 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 128, ret = 1"
+  ],
+  "decode_failed": [
+   "19.37.984.377 W decode: failed to find a memory slot for batch of size 2048",
+   "19.37.984.436 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 1024, ret = 1",
+   "19.37.990.089 W decode: failed to find a memory slot for batch of size 1024",
+   "19.37.990.154 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 512, ret = 1",
+   "19.37.994.424 W decode: failed to find a memory slot for batch of size 512",
+   "19.37.994.479 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 256, ret = 1",
+   "19.37.998.277 W decode: failed to find a memory slot for batch of size 256",
+   "19.37.998.330 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 128, ret = 1"
+  ],
+  "checkpoint": [
+   "13.03.441.090 I slot create_check: id  0 | task 1511 | created context checkpoint 1 of 4 (pos_min = 97760, pos_max = 97760, n_tokens = 97761, size = 112.571 MiB)",
+   "13.06.830.165 I slot create_check: id  0 | task 1511 | created context checkpoint 2 of 4 (pos_min = 98272, pos_max = 98272, n_tokens = 98273, size = 112.571 MiB)",
+   "17.00.219.453 I slot create_check: id  1 | task 1512 | created context checkpoint 1 of 4 (pos_min = 97783, pos_max = 97783, n_tokens = 97784, size = 112.571 MiB)",
+   "17.04.683.009 I slot create_check: id  1 | task 1512 | created context checkpoint 2 of 4 (pos_min = 98295, pos_max = 98295, n_tokens = 98296, size = 112.571 MiB)"
+  ],
+  "error": [
+   "19.37.984.334 E init_batch: failed to prepare attention ubatches",
+   "19.37.984.377 W decode: failed to find a memory slot for batch of size 2048",
+   "19.37.984.436 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 1024, ret = 1",
+   "19.37.990.052 E init_batch: failed to prepare attention ubatches",
+   "19.37.990.089 W decode: failed to find a memory slot for batch of size 1024",
+   "19.37.990.154 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 512, ret = 1",
+   "19.37.994.393 E init_batch: failed to prepare attention ubatches",
+   "19.37.994.424 W decode: failed to find a memory slot for batch of size 512"
+  ]
+ }
+}

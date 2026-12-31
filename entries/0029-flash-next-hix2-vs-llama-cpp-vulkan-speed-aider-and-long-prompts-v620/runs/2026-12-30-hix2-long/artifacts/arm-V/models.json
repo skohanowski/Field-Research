@@ -1,0 +1,1 @@
+{"object":"list","data":[{"id":"flashnext-fitq","object":"model","owned_by":"hix2","max_model_len":131584,"context_window":131584,"max_output_tokens":16384,"reasoning":true,"tools":true,"capabilities":{"tools":true,"reasoning":true,"vision":false,"audio":false,"spotlight":true,"decisions":false}}]}

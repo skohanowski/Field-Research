@@ -1,0 +1,25 @@
+{
+ "mode": "cold",
+ "observe": false,
+ "client_rc": 0,
+ "streams": 3,
+ "cap_s": 1500.0,
+ "cap_now_s": 1500.0,
+ "est_s": 230.0,
+ "cap_cut": false,
+ "ok": 3,
+ "statuses": [],
+ "overlap": {
+  "valid": true,
+  "why": [],
+  "margin_s": 148.358,
+  "gap_s": 10.001,
+  "short_before_long_first": false,
+  "short_first_minus_long_first_s": 0.176,
+  "stagger_s": 10.0,
+  "required_margin_s": 5.0
+ },
+ "verdict": "OK",
+ "detail": "all 3 requests answered, overlap valid (long first token 148.4 s after the short one was sent), needles right [1, 5, 1]",
+ "flags": []
+}

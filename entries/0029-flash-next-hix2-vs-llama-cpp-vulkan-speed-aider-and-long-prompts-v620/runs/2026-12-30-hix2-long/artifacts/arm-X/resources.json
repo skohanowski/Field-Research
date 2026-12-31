@@ -1,0 +1,67 @@
+{
+ "start_epoch": 1798680691.0,
+ "end_epoch": 1798681968.0,
+ "sampler_samples": 1277,
+ "clock_samples": 255,
+ "cards": {
+  "card0": {
+   "vram_used_mib_peak": 31574.0,
+   "vram_used_mib_median": 31574.0,
+   "gtt_used_mib_peak": 7272.0,
+   "power_w_peak": 180.0,
+   "power_w_median": 165.0,
+   "temp_junction_c_peak": 65.0,
+   "temp_mem_c_peak": 58.0,
+   "gpu_busy_pct_median": 99.0,
+   "sclk_samples": {
+    "S: 0Mhz *": 30,
+    "1: 2500Mhz *": 1,
+    "1: 2490Mhz *": 4,
+    "1: 2485Mhz *": 15,
+    "1: 2480Mhz *": 203,
+    "1: 1880Mhz *": 1,
+    "0: 500Mhz *": 1
+   },
+   "mclk_samples": {
+    "0: 96Mhz *": 27,
+    "1: 456Mhz *": 5,
+    "3: 1000Mhz *": 221,
+    "2: 673Mhz *": 2
+   },
+   "perf_level_samples": {
+    "auto": 255
+   },
+   "power_w_peak_5s_sampler": 180.0
+  },
+  "card1": {
+   "vram_used_mib_peak": 31574.0,
+   "vram_used_mib_median": 31574.0,
+   "gtt_used_mib_peak": 7264.0,
+   "power_w_peak": 186.0,
+   "power_w_median": 170.0,
+   "temp_junction_c_peak": 66.0,
+   "temp_mem_c_peak": 58.0,
+   "gpu_busy_pct_median": 99.0,
+   "sclk_samples": {
+    "S: 0Mhz *": 29,
+    "0: 500Mhz *": 3,
+    "1: 2480Mhz *": 1,
+    "1: 2475Mhz *": 1,
+    "1: 2470Mhz *": 19,
+    "1: 2465Mhz *": 159,
+    "1: 2460Mhz *": 43
+   },
+   "mclk_samples": {
+    "0: 96Mhz *": 30,
+    "3: 1000Mhz *": 221,
+    "1: 456Mhz *": 4
+   },
+   "perf_level_samples": {
+    "auto": 255
+   },
+   "power_w_peak_5s_sampler": 186.0
+  }
+ },
+ "kfd_evicted_ms_max": 0,
+ "host_mem_available_gib_min": 22.8
+}

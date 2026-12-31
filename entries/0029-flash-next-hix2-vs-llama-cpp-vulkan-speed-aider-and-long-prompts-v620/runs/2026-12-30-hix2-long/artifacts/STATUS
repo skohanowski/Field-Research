@@ -1,0 +1,17 @@
+state=ENDED_WITH_PROBLEMS
+arm=
+cell=
+started_utc=2026-12-30T23:46:33Z
+updated_utc=2026-12-31T01:54:02Z
+elapsed_s=7649
+total_cap_left_s=11337
+arm_cap_left_s=
+service=RESTORED
+restore=RESTORE_STATUS=OK health=200 active=active models_ok check.sh=PASS ack_unchanged at 2026-12-31T01:54:00Z
+note=exit 30 (restore rc 0, arm failed=1, arm not run=0). Results: <path>/hix2-long/results (SUMMARY.md)
+cell_log=<path>/hix2-long/logs/cell-X-x4_189_cold_s1.log
+pid=1136099
+arm_L=FAILED: 1 cell(s) FAIL (7 instances ran, 0 skipped, 1 with verdict FAIL, 1908 s)
+arm_V=OK: 7 cell instances ran, 0 skipped (see cell_verdicts.txt), 1959 s
+arm_K=OK: 8 cell instances ran, 0 skipped (see cell_verdicts.txt), 2404 s
+arm_X=OK: 2 cell instances ran, 0 skipped (see cell_verdicts.txt), 1275 s

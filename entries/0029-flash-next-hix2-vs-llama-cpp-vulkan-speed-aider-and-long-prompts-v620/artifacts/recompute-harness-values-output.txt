@@ -1,0 +1,46 @@
+Part 1: prompt_sha256 equal to 0011's row with the same seed and stream (equal / common rows)
+  L single12k_cold           3 of 3
+  L single12k_warm           4 of 4
+  L x4_cold                  12 of 12
+  L x4_warm                  16 of 16
+  L interference_2x40k_cold  4 of 4
+  H single12k_cold           3 of 3
+  H single12k_warm           4 of 4
+  H x4_cold                  12 of 12
+  H x4_warm                  16 of 16
+  H interference_2x40k_cold  4 of 4
+  T single12k_cold           3 of 3
+  T single12k_warm           4 of 4
+  T x4_cold                  12 of 12
+  T x4_warm                  16 of 16
+  T interference_2x40k_cold  4 of 4
+Part 2: long run
+  arm L: KFD evicted_ms max None
+  arm L: KV buffers MiB per card {'Vulkan0': 2040.0, 'Vulkan1': 2040.0}; n_ctx 262144; kv_unified true; slots 4
+    short_during_long_prefill_s1   rss after 3462.9 MiB; disk read 0.07 GiB; KFD evicted ms change None
+    single128_cold_s1              rss after 2626.2 MiB; disk read 0.38 GiB; KFD evicted ms change None
+    single96_cold_s1               rss after 1939.3 MiB; disk read 0.92 GiB; KFD evicted ms change None
+    single96_warm_s1               rss after 1956.1 MiB; disk read 0.00 GiB; KFD evicted ms change None
+    x4_60_cold_s1                  rss after 2276.9 MiB; disk read 0.06 GiB; KFD evicted ms change None
+    x4_96_cold_s1                  rss after 2640.2 MiB; disk read 0.29 GiB; KFD evicted ms change None
+    x4_96_warm_s1                  rss after 2716.3 MiB; disk read 0.03 GiB; KFD evicted ms change None
+  arm V: KFD evicted_ms max 0; banner chunk 896; gtt_check none printed
+    short_during_long_prefill_s1   rss after 278.3 MiB; disk read 0.05 GiB; KFD evicted ms change 0
+    single128_cold_s1              rss after 278.4 MiB; disk read 0.44 GiB; KFD evicted ms change 0
+    single96_cold_s1               rss after 277.5 MiB; disk read 1.44 GiB; KFD evicted ms change 0
+    single96_warm_s1               rss after 277.5 MiB; disk read 0.00 GiB; KFD evicted ms change 0
+    x4_60_cold_s1                  rss after 278.3 MiB; disk read 0.34 GiB; KFD evicted ms change 0
+    x4_96_cold_s1                  rss after 278.3 MiB; disk read 0.25 GiB; KFD evicted ms change 0
+    x4_96_warm_s1                  rss after 278.3 MiB; disk read 0.00 GiB; KFD evicted ms change 0
+  arm K: KFD evicted_ms max 0; banner chunk 896; gtt_check CONFIRMED
+    short_during_long_prefill_s1   rss after 327.5 MiB; disk read 0.04 GiB; KFD evicted ms change 0
+    single128_cold_s1              rss after 326.5 MiB; disk read 0.44 GiB; KFD evicted ms change 0
+    single96_cold_s1               rss after 325.5 MiB; disk read 1.44 GiB; KFD evicted ms change 0
+    single96_warm_s1               rss after 325.5 MiB; disk read 0.00 GiB; KFD evicted ms change 0
+    x4_128_cold_s1                 rss after 327.6 MiB; disk read 0.20 GiB; KFD evicted ms change 0
+    x4_60_cold_s1                  rss after 327.0 MiB; disk read 0.34 GiB; KFD evicted ms change 0
+    x4_96_cold_s1                  rss after 327.6 MiB; disk read 0.25 GiB; KFD evicted ms change 0
+    x4_96_warm_s1                  rss after 327.6 MiB; disk read 0.00 GiB; KFD evicted ms change 0
+  arm X: KFD evicted_ms max 0; banner chunk 896; gtt_check CONFIRMED
+    single189_cold_s1              rss after 5599.8 MiB; disk read 1.77 GiB; KFD evicted ms change 0
+    x4_189_cold_s1                 rss after 5750.1 MiB; disk read 0.72 GiB; KFD evicted ms change 0

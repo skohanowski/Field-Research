@@ -1,0 +1,18 @@
+{
+ "mode": "warm",
+ "observe": true,
+ "client_rc": 10,
+ "streams": 4,
+ "cap_s": 2400.0,
+ "cap_now_s": 2400.0,
+ "est_s": 150.0,
+ "cap_cut": false,
+ "ok": 0,
+ "statuses": [
+  "http_500",
+  "stream_error"
+ ],
+ "verdict": "OBSERVED_NONE_OK",
+ "detail": "0 of 4 streams answered; the others: stream 0 stream_error ({\"code\": 500, \"message\": \"Context size has been exceeded.\", \"type\": \"server_erro), stream 1 stream_error ({\"code\": 500, \"message\": \"Context size has been exceeded.\", \"type\": \"server_erro), stream 2 http_500 ({\"error\":{\"code\":500,\"message\":\"Context size has been exceeded.\",\"type\":\"server_), stream 3 stream_error ({\"code\": 500, \"message\": \"Context size has been exceeded.\", \"type\": \"server_erro)",
+ "flags": []
+}

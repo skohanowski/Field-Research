@@ -61,6 +61,28 @@ A row is in the first table if its run produced the measurements planned for it,
 | Qwen4-35B-A3B HI2 v5 4bpw on the dev114 image, short check (two cells) | as the row above | 2 | 128.28 (MTP 2) | not run | 2.36 | 0.35 (10,240 of about 11.4k tokens reused) | not run | [0023](../entries/0023-vllm-qwen4-hi2-v6-and-v5-aider-thinking-on-off/) |
 | Flash-Next UD-IQ1_M | llama.cpp Vulkan b13171 (Unsloth build), no speculative flag, 4 slots of 49,152, q8_0 KV cache, reasoning off, temperature 0 (rerun; the harness did not pass its independent review) | 2 | 35.66 | 57.47 (4) | 19.52 | 1.92 | 6.84 (4; pooled median 7.81) | [0025](../entries/0025-flash-next-iq1m-mtp-speed-and-aider-v620/) |
 | Flash-Next UD-IQ1_M | as the row above plus the separate Q8_0 head (`-md`), `--spec-type draft-mtp --spec-draft-n-max 2` (draft acceptance 0.6756 cold single stream) | 2 | 52.56 | 28.82 (4) | 19.98 | 1.96 | 7.77 (4; pooled median 8.14) | [0025](../entries/0025-flash-next-iq1m-mtp-speed-and-aider-v620/) |
+| Flash-Next IQ3_XXS | llama.cpp Vulkan b12191 (UD-IQ3_XXS, 77.87 GiB), the flags of 0011's base run plus `--spec-type none` (4 slots of 49,152, `-b 4096 -ub 1024`), reasoning off, temperature 0; same-day control for the hix2 rows below (against 0011's row: decode +4.4 percent, four-warm aggregate +2.4 percent, cold and warm first token within 0.5 percent) | 2 | 33.31 | 51.78 (4) | 14.78 | 2.20 | 8.18 (4) | [0029](../entries/0029-flash-next-hix2-vs-llama-cpp-vulkan-speed-aider-and-long-prompts-v620/) |
+| Flash-Next FITQ 3.21 bpw (a different quantisation, 98.52 GiB against 77.87 GiB) | hix2 fba1ca4 plus local patch 0003 (clean build, no trace), tensor parallel 2, KV int8, 4 sequences of 49,152, defaults | 2 | 46.88 | 92.32 (4) | 12.03 | 0.40 (11,776 tokens reused, llama.cpp 11,040) | 2.82 (4) | [0029](../entries/0029-flash-next-hix2-vs-llama-cpp-vulkan-speed-aider-and-long-prompts-v620/) |
+| Flash-Next FITQ 3.21 bpw | as the row above with `HIX2_QWEN4_MIXED_PREFILL_CHUNK=256` and nothing else changed | 2 | 46.70 | 112.90 (4) | 12.02 | 0.40 | 1.36 (4) | [0029](../entries/0029-flash-next-hix2-vs-llama-cpp-vulkan-speed-aider-and-long-prompts-v620/) |
+
+#### Long prompts (96K to 189K), one seed per cell
+
+Prompts of the sizes in the first column (one stream, or four distinct prompts sent at once), 400 output tokens, thinking off, temperature 0, synthetic text with five needle codes (every answered long-prompt stream had 5 of 5). The last row is different: two different 2K prompts (1,997 and 1,976 tokens on V and K, 1,999 and 1,978 on L; 100 output tokens each, one needle found in each) around one 98K prompt. Arms: L llama.cpp Vulkan UD-IQ3_XXS with `-np 4 -c 262144 --kv-unified -b 2048 -ub 512`, `--no-cache-idle-slots -cram 0`; V hix2 FITQ 3.21 bpw, chunk 256, `--max-seq-len 131584`, KV in VRAM; K as V with `--kv-resident 16384` (server log: kv-stream line, tokens on host); X as K with `--max-seq-len 262144`. The quantisations differ between L and the hix2 arms, and L's long arm used a smaller batch (`-b 2048 -ub 512`) than its speed arm (`-b 4096 -ub 1024`). Four-stream rows give the median first token over the answered streams and, in brackets, the last; decode is the median over the four streams (measured while other prompts were still being read; steady four-way decode was not measured). "not warm": a warm cell where a stream reused under half of its prompt, figures withheld. A blank cell was not planned for that arm. Every row is one seed, so differences of a few percent are not readable ([0029](../entries/0029-flash-next-hix2-vs-llama-cpp-vulkan-speed-aider-and-long-prompts-v620/)).
+
+| cell | L | V | K | X |
+|---|---|---|---|---|
+| one 98K prompt, cold: first token s / decode t/s | 168.0 / 29.77 | 106.9 / 33.02 | 104.8 / 32.71 | |
+| the same 98K prompt again | 0.3 / 30.34 (98,267 tokens reused) | not warm (0 reused) | 0.1 / 33.20 (98,256 reused) | |
+| one 131K prompt, cold | 253.1 / 26.37 | 136.8 / 30.12 | 134.5 / 29.69 | |
+| one 189K prompt, cold | | | | 201.9 / 24.34 |
+| four 61K prompts, cold: first token median (last) s / decode t/s / wall s | failed: 0 of 4 answered, HTTP 500 | 185.9 (308.5) / 3.79 / 319.5 | 184.4 (307.6) / 3.77 / 318.8 | |
+| four 98K prompts, cold | failed: 0 of 4 answered | 294.7 (491.8) / 2.99 / 503.8 | 296.7 (495.6) / 2.96 / 507.7 | |
+| the same four 98K prompts again | failed: 0 of 4 answered | not warm (0, 0, 0, 0 reused) | not warm (86,016, 0, 0, 0 reused) | |
+| four 131K prompts, cold | | | 383.5 (635.9) / 2.88 / 649.3 | |
+| four 189K prompts, cold | | | | 543.9 (891.2) / 2.81 / 907.3 |
+| a 2K prompt sent 10 s into a 98K prefill: its first token s (a different 2K prompt alone: s) | 148.53 (3.11) | 89.91 (2.00) | 89.34 (1.99) | |
+
+The bar for four long sessions decided before the run (median decode of the four streams at least 5.0 t/s; plan file not published) was not met on any cell it applies to (96K, 128K, 189K): 2.81 to 2.99 t/s; the four 61K cells, which that rule does not judge for decode, had medians of 3.79 and 3.77 t/s (V and K; the comparison with llama.cpp, rule R3, is not comparable because L answered 0 of 4). In the 96K, 128K and 189K four-stream cells the wall time was 1.04 to 1.10 times four single cold walls of the same depth. Peak VRAM per card (L llama.cpp UD-IQ3_XXS; V, K and X hix2 FITQ 3.21 bpw): L 30.14 and 31.72 GiB, V 30.20, K 30.56, X 30.83 GiB of 31.98 GiB; the `kv-stream` log lines of K and X give a host mirror of 3.39 and 6.75 GiB per rank.
 
 #### Incomplete, failed or aborted runs
 

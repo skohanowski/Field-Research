@@ -1,0 +1,22 @@
+{
+ "cell": "single96_warm_s1",
+ "mode": "warm",
+ "engine": "llama",
+ "pids": [
+  "p96_single_s1_t0"
+ ],
+ "streams": 1,
+ "ok": 1,
+ "statuses": [
+  "ok"
+ ],
+ "batch_wall_s": 13.508,
+ "aggregate_tps": 29.612,
+ "completion_tokens_ok": 400,
+ "timeout_s": 600,
+ "start_utc": "2026-12-30T23:51:48Z",
+ "needles_right": [
+  5
+ ],
+ "crossed": false
+}

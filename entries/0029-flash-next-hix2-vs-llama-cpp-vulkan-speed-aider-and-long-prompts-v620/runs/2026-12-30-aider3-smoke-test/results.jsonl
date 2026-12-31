@@ -1,0 +1,1 @@
+{"entry": "0029", "run_folder": "2026-12-30-aider3-smoke-test", "config": "hix2-tests", "engine": "hix2 (source build, ReleaseFast, gfx1030), no server", "model": "Qwen3.8-Flash-Next", "quant": "FITQ 3.21bpw", "gpus_used": 2, "cell": "test_smoke", "source": "artifacts/tests/S2.smoke.json, artifacts/tests/S2.smoke.out", "status": "worked", "rc": 0, "dur_s": 1.0, "pass_lines": 7}

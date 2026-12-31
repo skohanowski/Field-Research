@@ -1,0 +1,6 @@
+session=SESSA pid=4184780
+kfd_evicted_ms_total=0
+VmHWM:	63923572 kB
+VmRSS:	  334280 kB
+read_bytes: 128529522688
+stopped=2026-12-30T20:49:54Z

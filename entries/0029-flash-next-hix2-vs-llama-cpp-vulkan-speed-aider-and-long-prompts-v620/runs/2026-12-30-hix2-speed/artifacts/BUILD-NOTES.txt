@@ -1,0 +1,6 @@
+hix2 speed build (no trace). Built 2026-12-30 16:29:34Z to 16:55:06Z, EXIT=0 (build.log).
+Source: src/ = git archive of upstream fba1ca4ac8950d1295f6fcbcbd8c36448a9827ac + git apply of run/hix2-oom/0003-qwen4-tp-keep-radix-state-identical.patch (sha256 e13b28f0...). No 0001/0002, no instrumentation, no error_tracing change.
+Verified identical to run/hix2-oom/fixwork/base-copy (diff -rq, excluding .zig-cache and zig-out).
+Binary: out/bin/hix2 sha256 6a144517f5f1749632ba2f867aaa59f0202ae3097c6d263df65eb31f88572fed. hsaco dir: out/hsaco (84 files).
+Command: ./build-speed-hip.sh  (zig 0.17.1, ReleaseFast, -Dgpu-arch=gfx1030 -Dbuild-hip=true -Dbuild-ebpf=false -j8, own caches zcache and zglobal, --prefix out)
+Hash lists: hsaco-new.sha, hsaco-instr.sha (tested build), hsaco-scoredcfg.sha (hsaco dir the tested config passed: run/hix2-build/work/hix2/zig-out/hsaco).

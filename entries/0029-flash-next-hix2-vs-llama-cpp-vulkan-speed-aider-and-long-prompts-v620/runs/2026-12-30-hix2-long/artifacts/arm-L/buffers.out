@@ -1,0 +1,1 @@
+n_ctx 262144 n_ctx_seq 262144 kv_unified true slots 4 kv MiB per card {'Vulkan0': 2040.0, 'Vulkan1': 2040.0}

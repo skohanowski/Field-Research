@@ -1,0 +1,18 @@
+2026-12-30T20:49:55Z restore: cards drained: 16 16 MB
+
+2026-12-30T20:49:55Z restore: unit state before start: ActiveState=inactive Result=success ExecMainStatus=0
+2026-12-30T20:49:56Z restore: starts known in the last 3600 s: 0 (StartLimitBurst=3, every start of the unit counts; Result=success)
+2026-12-30T20:49:56Z restore: systemctl start flashnext.service
+2026-12-30T20:49:56Z restore: start rc=0
+2026-12-30T20:51:06Z restore: health=200 active=active after 70 s
+PASS /health http=200 body={"status":"ok"}
+ids/aliases seen: ['local-qwen-3.8-flash-next-iq3-xxs']
+PASS /v1/models lists exactly the one id
+props: total_slots=4 n_ctx_per_slot=262144 model_alias=local-qwen-3.8-flash-next-iq3-xxs build_info=b12191-6ef57cca0
+PASS /props 4 slots, unified pool 262144
+slots: count=4 n_ctx=[262144, 262144, 262144, 262144]
+PASS /slots 4 slots, each n_ctx 262144
+chat http=200 model_echoed='local-qwen-3.8-flash-next-iq3-xxs' finish='stop' completion_tokens=22 reasoning_chars=81 content='ready'
+PASS chat completion with model=local-qwen-3.8-flash-next-iq3-xxs
+ALL PASS
+2026-12-30T20:51:07Z restore: OK health=200 active=active models_ok check.sh=PASS ack_unchanged

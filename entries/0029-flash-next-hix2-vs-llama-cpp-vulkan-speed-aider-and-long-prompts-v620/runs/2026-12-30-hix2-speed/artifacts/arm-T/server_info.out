@@ -1,0 +1,1 @@
+{"session": "T", "load_s": 124.7, "chunk": "896", "max_seqs": "4", "max_seq_len": "49152", "kv": "int8_per32", "host_embed": "false", "ple_storage": "disk", "speculator": "none", "pool_tokens": 196736, "expectation_failures": []}

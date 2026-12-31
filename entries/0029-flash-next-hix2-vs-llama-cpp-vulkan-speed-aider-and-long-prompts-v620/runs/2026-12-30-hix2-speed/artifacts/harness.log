@@ -1,0 +1,80 @@
+2026-12-30T17:52:05Z verify_hix_flags: ACCEPTED env=[none]
+2026-12-30T17:52:05Z verify_hix_flags: ACCEPTED env=[HIX2_QWEN4_MIXED_PREFILL_CHUNK=256]
+2026-12-30T17:52:05Z preflight guard: guard mem=40G margin=70.0C sysfs_margin=70.0C 17:52:05
+2026-12-30T17:52:05Z sampler pid 4092871, clocks pid 4092872, watchdog pid 4092873
+2026-12-30T17:52:05Z /usr/bin/sudo -n /usr/bin/systemctl stop flashnext.service
+2026-12-30T17:52:05Z systemctl stop rc=0
+2026-12-30T17:52:26Z service stopped: unit inactive, vram_used_mb=16 16, MemFree:=8325044 MemAvailable:=43449220 Cached:=34009044 Unevictable:=27452 Mlocked:=27452 ; total cap ends 2026-12-30T20:22:05Z
+2026-12-30T17:53:32Z arm L healthy after 65.7 s
+2026-12-30T17:53:33Z arm L: warm-up answered: {"choices":[{"finish_reason":"length","index":0,"message":{"role":"assistant","content":"<think>\n\n</think>\n\nOne fact about the Moon is that it is **tidally locked** to Earth"}}],"created":1798653213,"model":"local-flash-next-iq3-vulkan","system_fingerprint":"b12191-6ef57cca0","object":"chat.comp
+2026-12-30T17:53:34Z arm L: probe OK: {  "math_reasoning_content": null,  "math_http": "200",  "math_text": "<think>\n\n</think>\n\n391",  "sentence_reasoning_content": null,  "sentence_http": "200",  "sentence_text": "<think>\n\n</think>\n\nThe lighthouse stood tall against the storm, its beam cutting through the darkness to guide ships safely home.",  "verdict": "OK",  "notes": [] }
+2026-12-30T17:53:34Z arm L cell single12k_cold: start (time left in the arm 2632 s)
+2026-12-30T17:55:08Z arm L cell single12k_cold: std_cells rc=0
+2026-12-30T17:55:08Z arm L cell single12k_cold: VERDICT OK all 3 seeds, 1 rows each
+sizing measured by L vs published: EQUAL
+2026-12-30T17:55:08Z arm L cell single12k_warm: start (time left in the arm 2538 s)
+2026-12-30T17:56:29Z arm L cell single12k_warm: std_cells rc=0
+2026-12-30T17:56:29Z arm L cell single12k_warm: VERDICT OK all 4 seeds, 1 rows each
+2026-12-30T17:56:29Z arm L cell x4_cold: start (time left in the arm 2457 s)
+2026-12-30T18:00:51Z arm L cell x4_cold: std_cells rc=0
+2026-12-30T18:00:51Z arm L cell x4_cold: VERDICT OK all 3 seeds, 4 rows each
+2026-12-30T18:00:51Z arm L cell x4_warm: start (time left in the arm 2195 s)
+2026-12-30T18:03:53Z arm L cell x4_warm: std_cells rc=0
+2026-12-30T18:03:53Z arm L cell x4_warm: VERDICT OK all 4 seeds, 4 rows each
+2026-12-30T18:03:53Z arm L cell interference_2x40k_cold: start (time left in the arm 2013 s)
+2026-12-30T18:08:50Z arm L cell interference_2x40k_cold: std_cells rc=0
+2026-12-30T18:08:50Z arm L cell interference_2x40k_cold: VERDICT OK all 2 seeds, 2 rows each
+2026-12-30T18:08:50Z hix_kill_all: TERM 4093648  (<path>/llama.cpp-vulkan/build/bin/llama-server -m <path>|)
+2026-12-30T18:08:51Z arm L server stopped; vram_used_mb=16 16
+{"samples": 985, "cards": {"card0": [28909.0, 252.0], "card1": [29479.0, 253.0]}, "kfd_evicted_ms_max": null}
+2026-12-30T18:08:51Z arm L: OK: 5 cells, 984 s
+2026-12-30T18:10:59Z arm H healthy after 126.8 s
+2026-12-30T18:10:59Z arm H: warm-up answered: {"id":"chatcmpl-hix2-1","object":"chat.completion","model":"flashnext-fitq","choices":[{"index":0,"message":{"role":"assistant","content":"\n\nThe Moon is moving away from Earth at a rate of approximately 3."},"finish_reason":"length"}],"usage":{"prompt_tokens":17,"completion_tokens":16,"total_token
+2026-12-30T18:11:00Z arm H: probe OK: {  "math_reasoning_content": null,  "math_http": "200",  "math_text": "\n\n391",  "sentence_reasoning_content": null,  "sentence_http": "200",  "sentence_text": "\n\nThe lighthouse stood tall against the crashing waves, its beam cutting through the darkness to guide ships safely home.",  "verdict": "OK",  "notes": [] }
+2026-12-30T18:11:01Z arm H cell single12k_cold: start (time left in the arm 2571 s)
+2026-12-30T18:12:12Z arm H cell single12k_cold: std_cells rc=0
+2026-12-30T18:12:12Z arm H cell single12k_cold: VERDICT OK all 3 seeds, 1 rows each
+2026-12-30T18:12:12Z arm H cell single12k_warm: start (time left in the arm 2500 s)
+2026-12-30T18:13:10Z arm H cell single12k_warm: std_cells rc=0
+2026-12-30T18:13:10Z arm H cell single12k_warm: VERDICT OK all 4 seeds, 1 rows each
+2026-12-30T18:13:10Z arm H cell x4_cold: start (time left in the arm 2442 s)
+2026-12-30T18:20:05Z arm H cell x4_cold: std_cells rc=0
+2026-12-30T18:20:05Z arm H cell x4_cold: VERDICT OK all 3 seeds, 4 rows each
+2026-12-30T18:20:05Z arm H cell x4_warm: start (time left in the arm 2027 s)
+2026-12-30T18:23:16Z arm H cell x4_warm: std_cells rc=0
+2026-12-30T18:23:16Z arm H cell x4_warm: VERDICT OK all 4 seeds, 4 rows each
+2026-12-30T18:23:16Z arm H cell interference_2x40k_cold: start (time left in the arm 1836 s)
+2026-12-30T18:28:11Z arm H cell interference_2x40k_cold: std_cells rc=10
+2026-12-30T18:28:11Z arm H cell interference_2x40k_cold: VERDICT WINDOW_PARTIAL some rows are status window_partial (overlap window rule of the client)
+2026-12-30T18:28:11Z hix_kill_all: TERM 4111458  (<path>/hix2-speed/build/out/bin/hix2 serve <path>|)
+2026-12-30T18:28:12Z arm H server stopped; vram_used_mb=16 16
+{"samples": 1160, "cards": {"card0": [30826.0, 187.0], "card1": [30826.0, 192.0]}, "kfd_evicted_ms_max": 0}
+2026-12-30T18:28:12Z arm H: OK: 5 cells, 1159 s; cell verdicts that are not plain OK: WINDOW_PARTIAL x1 (rows kept, see cell_verdicts.txt)
+2026-12-30T18:30:18Z arm T healthy after 124.7 s
+2026-12-30T18:30:18Z arm T: warm-up answered: {"id":"chatcmpl-hix2-1","object":"chat.completion","model":"flashnext-fitq","choices":[{"index":0,"message":{"role":"assistant","content":"\n\nThe Moon is moving away from Earth at a rate of approximately 3."},"finish_reason":"length"}],"usage":{"prompt_tokens":17,"completion_tokens":16,"total_token
+2026-12-30T18:30:19Z arm T: probe OK: {  "math_reasoning_content": null,  "math_http": "200",  "math_text": "\n\n391",  "sentence_reasoning_content": null,  "sentence_http": "200",  "sentence_text": "\n\nThe lighthouse stood tall against the crashing waves, its beam cutting through the darkness to guide ships safely home.",  "verdict": "OK",  "notes": [] }
+2026-12-30T18:30:20Z arm T cell single12k_cold: start (time left in the arm 2572 s)
+2026-12-30T18:31:30Z arm T cell single12k_cold: std_cells rc=0
+2026-12-30T18:31:30Z arm T cell single12k_cold: VERDICT OK all 3 seeds, 1 rows each
+2026-12-30T18:31:30Z arm T cell single12k_warm: start (time left in the arm 2502 s)
+2026-12-30T18:32:28Z arm T cell single12k_warm: std_cells rc=0
+2026-12-30T18:32:28Z arm T cell single12k_warm: VERDICT OK all 4 seeds, 1 rows each
+2026-12-30T18:32:28Z arm T cell x4_cold: start (time left in the arm 2444 s)
+2026-12-30T18:36:01Z arm T cell x4_cold: std_cells rc=0
+2026-12-30T18:36:01Z arm T cell x4_cold: VERDICT OK all 3 seeds, 4 rows each
+2026-12-30T18:36:01Z arm T cell x4_warm: start (time left in the arm 2231 s)
+2026-12-30T18:37:56Z arm T cell x4_warm: std_cells rc=0
+2026-12-30T18:37:56Z arm T cell x4_warm: VERDICT OK all 4 seeds, 4 rows each
+2026-12-30T18:37:56Z arm T cell interference_2x40k_cold: start (time left in the arm 2116 s)
+2026-12-30T18:41:53Z arm T cell interference_2x40k_cold: std_cells rc=0
+2026-12-30T18:41:53Z arm T cell interference_2x40k_cold: VERDICT OK all 2 seeds, 2 rows each
+2026-12-30T18:41:53Z hix_kill_all: TERM 4134081  (<path>/hix2-speed/build/out/bin/hix2 serve <path>|)
+2026-12-30T18:41:54Z arm T server stopped; vram_used_mb=16 16
+{"samples": 822, "cards": {"card0": [30826.0, 187.0], "card1": [30826.0, 192.0]}, "kfd_evicted_ms_max": 0}
+2026-12-30T18:41:54Z arm T: OK: 5 cells, 821 s
+2026-12-30T18:41:54Z arms done: L=OK: 5 cells, 984 s | H=OK: 5 cells, 1159 s; cell verdicts that are not plain OK: WINDOW_PARTIAL x1 (rows kept, see cell_verdicts.txt) | T=OK: 5 cells, 821 s
+2026-12-30T18:41:54Z exit handler: rc=0 signal=none abort=no
+2026-12-30T18:41:54Z calling restore.sh
+2026-12-30T18:41:54Z wait_gap(restore): 109 s until 930 s have passed since the last server start (marker epoch 1798655293)
+2026-12-30T18:44:55Z restore.sh rc=0: RESTORE_STATUS=OK health=200 active=active models_ok check.sh=PASS ack_unchanged at 2026-12-30T18:44:55Z
+2026-12-30T18:44:57Z run_speed.sh exit=0 (restore rc=0, arm failed=0, not run=0)

@@ -1,0 +1,4 @@
+HIX2_QWEN4_MIXED_PREFILL_CHUNK=256
+HOME=<path>/hix2-long/state/hix-home
+LANG=C.UTF-8
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

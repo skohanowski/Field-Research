@@ -1,0 +1,18 @@
+{
+ "bytes": 19862,
+ "lines": 165,
+ "counts": {
+  "no_memory_slot": 0,
+  "decode_failed": 0,
+  "prompt_too_big": 0,
+  "evict_purge": 0,
+  "checkpoint": 2,
+  "error": 0
+ },
+ "examples": {
+  "checkpoint": [
+   "9.17.833.853 I slot create_check: id  2 | task 949 | created context checkpoint 1 of 4 (pos_min = 130542, pos_max = 130542, n_tokens = 130543, size = 112.571 MiB)",
+   "9.20.041.171 I slot create_check: id  2 | task 949 | created context checkpoint 2 of 4 (pos_min = 131054, pos_max = 131054, n_tokens = 131055, size = 112.571 MiB)"
+  ]
+ }
+}
